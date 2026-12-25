@@ -31,7 +31,7 @@ windows-sys = { version = "0.61", features = [
     "Win32_UI_WindowsAndMessaging",
 ] }
 
-[target.'cfg(windows)'.build-dependencies]
+[target.'cfg(any(windows, target_os = "macos"))'.build-dependencies]
 # The same version as `wasm-bindgen` in popup/Cargo.toml.
 wasm-bindgen-cli-support = "=0.2.130"
 
@@ -43,11 +43,19 @@ objc2-app-kit = { version = "0.3", default-features = false, features = [
     "NSAppearance", "NSPanel", "NSScreen", "NSWindow", "NSRunningApplication", "NSGraphicsContext",
     "NSMenu", "NSMenuItem", "NSBox", "NSView", "NSFont", "NSControl",
     "NSParagraphStyle", "NSTextField", "NSEvent", "NSCell",
-    "NSBitmapImageRep", "NSColorSpace", "NSImageRep",
+    "NSBitmapImageRep", "NSColorSpace", "NSImageRep", "NSResponder",
 ] }
 objc2-foundation = { version = "0.3", default-features = false, features = [
-    "std", "block2", "NSData", "NSDate", "NSRunLoop", "NSString", "NSTimer", "NSUserDefaults",
+    "std", "block2", "NSData", "NSDate", "NSDictionary", "NSNotification", "NSOperation", "NSRunLoop",
+    "NSString", "NSTimer", "NSURL", "NSURLRequest", "NSURLResponse", "NSUserDefaults", "NSValue",
+    "NSKeyValueCoding", "NSUUID",
 ] }
+objc2-web-kit = { version = "0.3", default-features = false, features = [
+    "std", "block2", "objc2-app-kit", "objc2-core-foundation", "WKNavigation", "WKNavigationDelegate", "WKPreferences", "WKScriptMessage",
+    "WKScriptMessageHandler", "WKURLSchemeHandler", "WKURLSchemeTask", "WKUserContentController",
+    "WKUserScript", "WKWebView", "WKWebViewConfiguration", "WKWebsiteDataStore",
+] }
+serde_json = "1"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 tray-icon = { version = "0.28", default-features = false, features = ["ksni"] }

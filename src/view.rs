@@ -731,8 +731,8 @@ impl Panel {
                         if p.system_theme { 2 } else { p.light as usize },
                         Message::Background,
                     ))
-                    // Other systems have only one popup.
-                    .children((self.local_os == "windows").then(|| {
+                    // Linux has only one popup.
+                    .children((self.local_os != "linux").then(|| {
                         let looks = [Look::Keywave, Look::Glow, Look::Legacy];
                         group()
                             .child(Label::new(tr("Switch overlay")))
@@ -745,7 +745,7 @@ impl Panel {
                             .into()
                     }))
                     .children(
-                        (self.local_os == "windows" && p.look == Look::Keywave).then(|| {
+                        (self.local_os != "linux" && p.look == Look::Keywave).then(|| {
                             let ways = [
                                 Highlight::Heartbeat,
                                 Highlight::Spotlight,

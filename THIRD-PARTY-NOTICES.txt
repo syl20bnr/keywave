@@ -893,6 +893,9 @@ Copyright (c) the objc2-quartz-core 0.2.2 contributors
 objc2-quartz-core 0.3.2
 Copyright (c) the objc2-quartz-core 0.3.2 contributors
 
+objc2-web-kit 0.3.2
+Copyright (c) the objc2-web-kit 0.3.2 contributors
+
 render3d 0.1.0
 Copyright (c) the render3d 0.1.0 contributors
 

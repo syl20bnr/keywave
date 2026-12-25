@@ -1,5 +1,11 @@
 # Keywave changelog
 
+## Unreleased
+
+### New
+
+- macOS has the new switch popup too: your computers side by side, with a light that carries the keyboard and mouse from one to the next in time with the switch sound. **Settings → Style** offers the same **Switch overlay** and **Active computer** choices as on Windows.
+
 ## 1.2.0
 
 ### New

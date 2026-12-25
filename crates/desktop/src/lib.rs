@@ -19,12 +19,12 @@ mod fonts;
 mod i18n;
 mod menu;
 mod picker;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "macos"))]
 mod popup;
 mod preview;
 // Shared with the page in popup/.
 #[path = "../../../popup/src/protocol.rs"]
-#[allow(dead_code, reason = "only Windows shows the page, which uses the rest")]
+#[allow(dead_code, reason = "Linux doesn't show the page, which uses the rest")]
 mod protocol;
 #[cfg(test)]
 mod showcase;
@@ -115,7 +115,7 @@ pub struct Flash {
     pub sound: Option<relay_keyboard::Sound>,
     /// The sounds to draw when none plays.
     pub vibe: relay_keyboard::Vibe,
-    /// Only for Windows, like `vibe` and `row`.
+    /// Not for Linux, like `vibe` and `row`.
     pub look: Look,
     /// Only for the Keywave look.
     pub highlight: Highlight,
@@ -124,7 +124,7 @@ pub struct Flash {
     pub row: Row,
 }
 
-/// How the switch popup looks. Only Windows has more than one.
+/// How the switch popup looks. Linux has only the last one.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Look {
@@ -202,7 +202,7 @@ struct Shell {
     renderer: artwork::Renderer,
     flash: Option<TimedOverlay>,
     /// Shows switches once it is ready. `flash` shows them until then.
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "macos"))]
     popup: popup::Popup,
     wave: Option<LiveWave>,
     /// The last effect, which the next popup does not repeat.
@@ -249,6 +249,8 @@ impl Shell {
             flash,
             #[cfg(windows)]
             popup: popup::Popup::new(cache.to_owned()),
+            #[cfg(target_os = "macos")]
+            popup: popup::Popup::new()?,
             wave: None,
             effect: None,
             notifications: Notifications::default(),
@@ -355,20 +357,20 @@ impl Shell {
                 if !shown.is_some_and(|live| live.show(&mut self.renderer, &picker)) {
                     self.flash = None;
                     self.wave = None;
-                    #[cfg(windows)]
+                    #[cfg(any(windows, target_os = "macos"))]
                     self.popup.hide();
                     self.picker = Some(LivePicker::new(&mut self.renderer, picker)?);
                 }
             } else if let Some(live) = &mut self.picker {
                 live.close();
             }
-            #[cfg_attr(not(windows), allow(unused_mut))]
+            #[cfg_attr(target_os = "linux", allow(unused_mut))]
             let mut flash = update.flash;
             let effect = Effect::random(self.effect);
             if flash.is_some() {
                 self.effect = Some(effect);
             }
-            #[cfg(windows)]
+            #[cfg(any(windows, target_os = "macos"))]
             if flash
                 .take_if(|flash| self.popup.show(flash, effect))
                 .is_some()
@@ -378,7 +380,7 @@ impl Shell {
                 self.wave = None;
             }
             if let Some(flash) = flash {
-                #[cfg(windows)]
+                #[cfg(any(windows, target_os = "macos"))]
                 self.popup.hide();
                 self.overlay_status.set_text(tr("Preview overlay"));
                 let duration = Duration::from_millis(flash.duration_ms.into());
@@ -409,6 +411,8 @@ impl Shell {
                 self.wave = Some(wave);
             }
         }
+        #[cfg(target_os = "macos")]
+        self.popup.tick();
         if let Some(status) = &self.status
             && let Err(error) = self
                 .notifications

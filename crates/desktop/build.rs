@@ -2,14 +2,14 @@
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
-    // Only Windows shows the page.
-    #[cfg(windows)]
-    if std::env::var_os("CARGO_CFG_WINDOWS").is_some() {
+    // Linux doesn't show the page.
+    #[cfg(any(windows, target_os = "macos"))]
+    if ["windows", "macos"].contains(&&*std::env::var("CARGO_CFG_TARGET_OS").unwrap()) {
         page::build();
     }
 }
 
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "macos"))]
 mod page {
     use std::{
         env, fs,

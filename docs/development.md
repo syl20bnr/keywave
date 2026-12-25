@@ -50,11 +50,11 @@ CI builds and tests on Windows, macOS and Linux runners. If Ueye is private, con
 
 ## The switch popup
 
-On Windows the switch popup is a web page: `popup/` draws it with Ueye on its Dioxus backend, and WebGL2 adds the light. `crates/desktop/src/popup.rs` shows it in a transparent WebView2 window on each monitor. macOS and Linux keep the popup in `crates/desktop/src/wave.rs`, which Windows also uses for the Legacy look and while WebView2 isn't ready.
+On Windows and macOS the switch popup is a web page: `popup/` draws it with Ueye on its Dioxus backend, and WebGL2 adds the light. `crates/desktop/src/popup.rs` shows it in a transparent window on each monitor, with WebView2 on Windows and WebKit on macOS. Linux keeps the popup in `crates/desktop/src/wave.rs`, which the others also use for the Legacy look and while the page isn't ready.
 
 **Settings → Style** chooses the look. `popup/src/keywave.glsl` draws the cards and the light in the style of the app, and `popup/src/glow.glsl` draws the Glow look, from the website. Both take `common.glsl` first. In the Keywave look, `popup/src/letters.rs` moves the letters of the target with one of six effects and `popup/src/name.rs` puts them on the page.
 
-`popup/` is a Cargo workspace of its own. On Windows the build script of `relay-desktop` compiles it to WebAssembly and embeds the result, so `cargo build` is all you need. `rust-toolchain.toml` installs the `wasm32-unknown-unknown` target. `wasm-bindgen` in `popup/Cargo.toml` and `wasm-bindgen-cli-support` in `crates/desktop/Cargo.toml` must have the same version.
+`popup/` is a Cargo workspace of its own. On Windows and macOS the build script of `relay-desktop` compiles it to WebAssembly and embeds the result, so `cargo build` is all you need. `rust-toolchain.toml` installs the `wasm32-unknown-unknown` target. `wasm-bindgen` in `popup/Cargo.toml` and `wasm-bindgen-cli-support` in `crates/desktop/Cargo.toml` must have the same version.
 
 ```sh
 cd popup
@@ -64,7 +64,7 @@ xtask test popup
 
 The audio callback publishes the moment at which the first sample of a clip is heard. The page compares its clock with Keywave's on each switch and draws the part of the clip that is heard when the frame appears.
 
-To see it with the sound, run `cargo test --release -p relay-desktop popup_smoke -- --ignored`.
+To see it with the sound, run `cargo run --release -p relay-desktop --example popup`. It goes through the looks and sizes and then ends. On Windows, `cargo test --release -p relay-desktop popup_smoke -- --ignored` also checks that the page stays ready.
 
 ## Third-party notices
 
