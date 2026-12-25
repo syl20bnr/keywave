@@ -209,12 +209,18 @@ pub fn screens() -> (f32, f32) {
     )
 }
 
+/// AppKit lists the screen with the menu bar first. Its main screen is the one
+/// with the keyboard focus instead.
+fn menu_bar_screen(mtm: MainThreadMarker) -> Option<Retained<NSScreen>> {
+    NSScreen::screens(mtm).firstObject()
+}
+
 pub fn center_window() {
     let Some(mtm) = MainThreadMarker::new() else {
         return;
     };
     let windows = NSApplication::sharedApplication(mtm).windows();
-    if let (Some(window), Some(screen)) = (windows.firstObject(), NSScreen::mainScreen(mtm)) {
+    if let (Some(window), Some(screen)) = (windows.firstObject(), menu_bar_screen(mtm)) {
         let size = window.frame().size;
         window.setFrameOrigin(middle(screen.frame(), screen.visibleFrame(), size));
     }
@@ -236,7 +242,7 @@ fn middle(screen: NSRect, free: NSRect, size: NSSize) -> NSPoint {
 }
 
 pub fn room() -> Option<f32> {
-    let screen = NSScreen::mainScreen(MainThreadMarker::new()?)?;
+    let screen = menu_bar_screen(MainThreadMarker::new()?)?;
     Some(screen.visibleFrame().size.height as f32)
 }
 

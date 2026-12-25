@@ -148,7 +148,8 @@ const POPUP_FALL: f32 = 0.4;
 
 /// Call from the main thread. Keep the callback nonblocking. Native menus can
 /// run nested event loops, so input and network work belong on a worker.
-/// Put the only window of this process in the middle of the screen in use.
+/// Put the only window of this process in the middle of the screen with the menu
+/// bar.
 #[cfg(target_os = "macos")]
 pub fn center_window() {
     platform::center_window();
