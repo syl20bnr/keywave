@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: fi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Avaa Keywave"
+
+msgid "This Mac"
+msgstr "Tämä Mac"
+
+msgid "Setup"
+msgstr "Käyttöönotto"
+
+msgid "Paused"
+msgstr "Keskeytetty"
+
+msgid "Ready"
+msgstr "Valmis"
+
+msgid "Sending to"
+msgstr "Ohjataan:"
+
+msgid "Finish setup…"
+msgstr "Viimeistele käyttöönotto…"
+
+msgid "Review permissions…"
+msgstr "Tarkista luvat…"
+
+msgid "Private discovery"
+msgstr "Yksityinen haku"
+
+msgid "Set up this Mac to share input"
+msgstr "Ota jakaminen käyttöön tässä Macissa"
+
+msgid "Sound on switch"
+msgstr "Ääni vaihdettaessa"
+
+msgid "Show input direction"
+msgstr "Näytä ohjauksen suunta"
+
+msgid "Settings…"
+msgstr "Asetukset…"
+
+msgid "Sharing paused"
+msgstr "Jakaminen keskeytetty"
+
+msgid "Joined the Keywave network"
+msgstr "Liittyi Keywave-verkkoon"
+
+msgid "Left the Keywave network"
+msgstr "Poistui Keywave-verkosta"
+
+msgid "Open discovery"
+msgstr "Avoin haku"
+
+msgid "Discovery Key enabled"
+msgstr "Hakuavain käytössä"
+
+msgid "Resume sharing"
+msgstr "Jatka jakamista"
+
+msgid "Receiving from"
+msgstr "Ohjaa:"
+
+msgid "Return to"
+msgstr "Palaa:"
+
+msgid "Other computers"
+msgstr "Muut tietokoneet"
+
+msgid "Manage computers…"
+msgstr "Hallitse tietokoneita…"
+
+msgid "Pause sharing"
+msgstr "Keskeytä jakaminen"
+
+msgid "Preview overlay"
+msgstr "Kokeile ilmoitusta"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "Ilmoitus ei ole käytettävissä · Kokeile uudelleen"
+
+msgid "Quit Keywave"
+msgstr "Lopeta Keywave"
+
+msgid "All"
+msgstr "Kaikki"
+
+msgid "Selected"
+msgstr "Valitut"
+
+msgid "Send clipboard"
+msgstr "Lähetä leikepöytä"
+
+msgid "Send clipboard to"
+msgstr "Lähetä leikepöytä"
+
+msgid "All computers"
+msgstr "Kaikki tietokoneet"
+
+msgid "Press a key…"
+msgstr "Paina näppäintä…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "Napsauta pikanäppäintä ja paina mitä tahansa näppäintä tai yhdistelmää. Esc peruuttaa."
+
+msgid "Remove shortcut"
+msgstr "Poista pikanäppäin"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "Tämä tietokone ei koskaan lähetä leikepöytäänsä. Muut tietokoneesi voivat silti lähettää omansa tänne."
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{} lähettää kopioimasi sisällön mille tahansa luotetulle tietokoneellesi. Jos useita on yhteydessä, luettelo kysyy, mille niistä vai kaikille."
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{} lähettää kopioimasi sisällön vain tässä valituille tietokoneille. Jos useita niistä on yhteydessä, luettelo kysyy, mille niistä vai kaikille."
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "Tämä koskee tekstiä, kuvia ja tiedostoja. Kopioitu teksti voi sisältää salasanoja."
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "Muiden tietokoneidesi lähettämän sisällön voi liittää täällä heti. Kopio tallennetaan myös tähän kansioon."
+
+msgid "Save received clipboards in"
+msgstr "Tallenna vastaanotetut leikepöydät kansioon"
+
+msgid "Change folder…"
+msgstr "Vaihda kansio…"
+
+msgid "Open folder"
+msgstr "Avaa kansio"
+
+msgid "Use default"
+msgstr "Oletus"
+
+msgid "Could not open the folder."
+msgstr "Kansiota ei voitu avata."
+
+msgid "Choose a folder for received clipboards."
+msgstr "Valitse kansio vastaanotetuille leikepöydille."
+
+msgid "Clipboard sent"
+msgstr "Leikepöytä lähetetty"
+
+msgid "Clipboard not sent"
+msgstr "Leikepöytää ei lähetetty"
+
+msgid "Clipboard received"
+msgstr "Leikepöytä vastaanotettu"
+
+msgid "Could not save the clipboard"
+msgstr "Leikepöytää ei voitu tallentaa"
+
+msgid "No computer can receive it now."
+msgstr "Mikään tietokone ei voi nyt vastaanottaa."
+
+msgid "The previous one is still on its way."
+msgstr "Edellistä lähetetään vielä."
+
+msgid "The clipboard is not available."
+msgstr "Leikepöytä ei ole käytettävissä."
+
+msgid "The clipboard is empty."
+msgstr "Leikepöytä on tyhjä."
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "Leikepöytä on yli 64 Mt."
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "Kopioi tiedostot, älä kansiota."
+
+msgid "Could not read the copied files."
+msgstr "Tiedostoja ei voitu lukea."
+
+msgid "Discovery Keys cannot be sent."
+msgstr "Hakuavaimia ei voi lähettää."
+
+msgid "Accessibility"
+msgstr "Käyttöapu"
+
+msgid "Input Monitoring"
+msgstr "Syötteen tarkkailu"
+
+msgid "Open"
+msgstr "Avaa"
+
+msgid "Check and resume"
+msgstr "Tarkista ja jatka"
+
+msgid "Allowed"
+msgstr "Sallittu"
+
+msgid "Input access granted"
+msgstr "Käyttöoikeus myönnetty"
+
+msgid "Allow input sharing"
+msgstr "Salli jakaminen"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "Laita Keywave päälle jokaisessa alla olevassa asetuksessa. Jos Keywavea ei näy luettelossa, klikkaa + ja valitse se Ohjelmat-kansiosta."
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "Vastaanota pariksi liitettyjen tietokoneiden näppäimistöä ja hiirtä."
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "Lähetä näppäimistö ja hiiri pariksi liitettyihin tietokoneisiin."
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "Jos käyttöoikeus ei päivity, lopeta Keywave ja avaa se uudelleen."
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "Avaa Järjestelmäasetukset → Tietosuoja ja suojaus ja valitse lupa itse."
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "Jakaminen on yhä keskeytetty. Salli molemmat, lopeta Keywave ja avaa se uudelleen."
+
+msgid "Welcome to Keywave"
+msgstr "Tervetuloa Keywaveen"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "Valitse nimi, jonka tunnistat muilla tietokoneillasi."
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "Tämän verkon käyttäjät voivat nähdä nimen. Vain pariksi liitetyt tietokoneet jakavat näppäimistön ja hiiren."
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "Avaa Keywave toisella tietokoneella ja valitse molemmilla Liitä pariksi."
+
+msgid "Find computers"
+msgstr "Etsi tietokoneita"
+
+msgid "Input access"
+msgstr "Näppäimistön ja hiiren käyttö"
+
+msgid "No missing permissions detected."
+msgstr "Lupia ei puutu."
+
+msgid "Connection diagnostics"
+msgstr "Yhteyden diagnostiikka"
+
+msgid "Local network"
+msgstr "Paikallinen verkko"
+
+msgid "Private IPv4 network detected."
+msgstr "Yksityinen IPv4-verkko löytyi."
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "Yhdistä molemmat tietokoneet samaan yksityiseen IPv4-verkkoon."
+
+msgid "Network status unavailable."
+msgstr "Verkon tila ei ole saatavilla."
+
+msgid "Discovery stopped."
+msgstr "Haku pysäytetty."
+
+msgid "Private discovery is running."
+msgstr "Yksityinen haku on käynnissä."
+
+msgid "Open discovery is running."
+msgstr "Avoin haku on käynnissä."
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "Lähellä havaittiin toinen protokollaversio. Päivitä Keywave kaikilla tietokoneilla."
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "Tarkista, että hakuavaimet ovat samat. Salli Keywave yksityisten verkkojen palomuurissa. VPN ja vierasverkot voivat estää haun."
+
+msgid "Retry discovery"
+msgstr "Käynnistä haku uudelleen"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "Uudelleen yhdistäminen palauttaa näppäimistön ja hiiren tänne."
+
+msgid "Last connected"
+msgstr "Viimeksi yhdistetty"
+
+msgid "Just now"
+msgstr "Juuri äsken"
+
+msgid "{} min"
+msgstr "{} min"
+
+msgid "{} h"
+msgstr "{} t"
+
+msgid "{} d"
+msgstr "{} pv"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "Valitse molemmilla tietokoneilla Liitä pariksi ja vertaa koodeja. Kokeile sitten seuraavan tietokoneen oikotietä."
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "NÄPPÄIMISTÖ + HIIRI:"
+
+msgid "KEYBOARD ON"
+msgstr "NÄPPÄIMISTÖ:"
+
+msgid "MOUSE ON"
+msgstr "HIIRI:"
+
+msgid "Next computer"
+msgstr "Seuraava tietokone"
+
+msgid "Return here"
+msgstr "Palaa tänne"
+
+msgid "Computers"
+msgstr "Tietokoneet"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "Näppäimistö ja hiiri pysyvät täällä. Muut tietokoneet eivät voi ohjata tätä."
+
+msgid "Looking for computers"
+msgstr "Etsitään tietokoneita"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "Jätä molemmat hakuavaimet tyhjiksi tai käytä samaa molemmilla tietokoneilla."
+
+msgid "Set up Discovery Key"
+msgstr "Aseta hakuavain"
+
+msgid "This computer"
+msgstr "Tämä tietokone"
+
+msgid "Offline"
+msgstr "Ei yhteyttä"
+
+msgid "Receive only"
+msgstr "Vain vastaanotto"
+
+msgid "Connected"
+msgstr "Yhdistetty"
+
+msgid "Waiting for approval"
+msgstr "Odottaa hyväksyntää"
+
+msgid "Nearby"
+msgstr "Lähellä"
+
+msgid "Active"
+msgstr "Käytössä"
+
+msgid "Forget"
+msgstr "Unohda"
+
+msgid "Pair"
+msgstr "Liitä pariksi"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "Poistetaanko tämän tietokoneen pääsy näppäimistöön ja hiireen?"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "Vertaa koodia molemmilla tietokoneilla. Hyväksy vain, jos se on sama. Valitse, saako toinen tietokone ohjata tätä."
+
+msgid "Allow this computer to control mine"
+msgstr "Salli tämän tietokoneen ohjata omaani"
+
+msgid "Forget computer"
+msgstr "Unohda tietokone"
+
+msgid "Codes match"
+msgstr "Koodit täsmäävät"
+
+msgid "Cancel"
+msgstr "Kumoa"
+
+msgid "Retry"
+msgstr "Yritä uudelleen"
+
+msgid "Settings"
+msgstr "Asetukset"
+
+msgid "Computer name"
+msgstr "Tietokoneen nimi"
+
+msgid "Start Keywave at login"
+msgstr "Käynnistä Keywave kirjauduttaessa"
+
+msgid "Language"
+msgstr "Kieli"
+
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+msgid "App, tray and switch overlay"
+msgstr "Ohjelma, kuvake ja ilmoitus"
+
+msgid "Preview"
+msgstr "Kokeile"
+
+msgid "Show input direction in the tray"
+msgstr "Näytä ohjauksen suunta kuvakkeessa"
+
+msgid "Accent"
+msgstr "Korostusväri"
+
+msgid "General"
+msgstr "Yleiset"
+
+msgid "Input"
+msgstr "Syöttö"
+
+msgid "Peers"
+msgstr "Laitteet"
+
+msgid "About"
+msgstr "Tietoja"
+
+msgid "Pair another computer to customize its controls."
+msgstr "Liitä pariksi toinen tietokone, niin voit säätää sen ohjausta."
+
+msgid "Mint"
+msgstr "Minttu"
+
+msgid "Sunset"
+msgstr "Iltarusko"
+
+msgid "Sky"
+msgstr "Taivas"
+
+msgid "Background"
+msgstr "Tausta"
+
+msgid "Dark"
+msgstr "Tumma"
+
+msgid "Light"
+msgstr "Vaalea"
+
+msgid "System"
+msgstr "Järjestelmä"
+
+msgid "Switch overlay"
+msgstr "Vaihdon ilmoitus"
+
+msgid "Glow"
+msgstr "Hehku"
+
+msgid "Legacy"
+msgstr "Perinteinen"
+
+msgid "Active computer"
+msgstr "Aktiivinen tietokone"
+
+msgid "Heartbeat"
+msgstr "Syke"
+
+msgid "Spotlight"
+msgstr "Valokeila"
+
+msgid "Beacon"
+msgstr "Majakka"
+
+msgid "Overlay size"
+msgstr "Ilmoituksen koko"
+
+msgid "Overlay duration"
+msgstr "Ilmoituksen kesto"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "."
+msgstr ","
+
+msgid "Save changes"
+msgstr "Tallenna muutokset"
+
+msgid "Trusted computers"
+msgstr "Luotetut tietokoneet"
+
+msgid "Switching"
+msgstr "Vaihtaminen"
+
+msgid "Both"
+msgstr "Molemmat"
+
+msgid "Keyboard"
+msgstr "Näppäimistö"
+
+msgid "Mouse"
+msgstr "Hiiri"
+
+msgid "None"
+msgstr "Ei mitään"
+
+msgid "Play a sound when switching"
+msgstr "Toista ääni vaihdettaessa"
+
+msgid "Vibe"
+msgstr "Tunnelma"
+
+msgid "%"
+msgstr " %"
+
+msgid "Cycle order"
+msgstr "Järjestys"
+
+msgid "Alphabetical"
+msgstr "Aakkosellinen"
+
+msgid "Move up"
+msgstr "Siirrä ylös"
+
+msgid "Switch directly"
+msgstr "Vaihda suoraan"
+
+msgid "Share clipboard text when switching"
+msgstr "Jaa leikepöydän teksti vaihdettaessa"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "Ota käyttöön molemmilla tietokoneilla. Kopioitu teksti voi sisältää salasanoja."
+
+msgid "Pointer speed on this computer"
+msgstr "Osoittimen nopeus tällä tietokoneella"
+
+msgid "Discovery Key"
+msgstr "Hakuavain"
+
+msgid "Key from another computer"
+msgstr "Toisen tietokoneen avain"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "Sijoita avain tai jätä tyhjäksi"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "Avoimessa haussa kaikki tässä verkossa näkevät tietokoneen nimen. Tilan vaihtaminen katkaisee yhteydet."
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "Avaimen vaihtaminen katkaisee tämän tietokoneen yhteydet. Pariliitokset säilyvät."
+
+msgid "Use open discovery"
+msgstr "Avoin haku"
+
+msgid "Apply key"
+msgstr "Käytä avainta"
+
+msgid "Regenerate"
+msgstr "Luo uusi"
+
+msgid "Generate a new Discovery Key?"
+msgstr "Luodaanko uusi hakuavain?"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "Tämä tietokone on irti, kunnes muut käyttävät uutta avainta. Pariliitokset säilyvät."
+
+msgid "Generate key"
+msgstr "Luo avain"
+
+msgid "Changing key…"
+msgstr "Vaihdetaan avainta…"
+
+msgid "Copy key"
+msgstr "Kopioi avain"
+
+msgid "Change key"
+msgstr "Vaihda avain"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "Avoin haku. Kaikki tässä verkossa näkevät nimen. Pariliitos vaaditaan."
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "Avain vaihdettu. Käytä samaa muilla tietokoneillasi."
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "Jaa avain yksityisesti. Uudet tietokoneet on silti liitettävä pariksi."
+
+msgid "About Keywave"
+msgstr "Tietoja Keywavesta"
+
+msgid "Third-party notices"
+msgstr "Kolmansien osapuolten ilmoitukset"
+
+msgid "Created by {}"
+msgstr "Tekijä: {}"
+
+msgid "Check for update…"
+msgstr "Etsi päivitystä…"
+
+msgid "Checking for updates…"
+msgstr "Etsitään päivityksiä…"
+
+msgid "Keywave is up to date"
+msgstr "Keywave on ajan tasalla"
+
+msgid "Update available"
+msgstr "Päivitys saatavilla"
+
+msgid "Review"
+msgstr "Näytä"
+
+msgid "Dismiss update"
+msgstr "Kätke päivitys"
+
+msgid "Updating Keywave…"
+msgstr "Päivitetään Keywavea…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "Uusi versio ei käynnistynyt. Edellinen versio on käytössä."
+
+msgid "Update failed"
+msgstr "Päivitys epäonnistui"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   U U T T A"
+
+msgid "Installed"
+msgstr "Asennettu"
+
+msgid "Available"
+msgstr "Saatavilla"
+
+msgid "Later"
+msgstr "Myöhemmin"
+
+msgid "Run in background"
+msgstr "Taustalla"
+
+msgid "Done"
+msgstr "Valmis"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywave käynnistyy uudelleen itsestään. Tallentamattomat asetukset menetetään."
+
+msgid "Update & restart"
+msgstr "Päivitä ja käynnistä uudelleen"
+
+msgid "Try again"
+msgstr "Yritä uudelleen"
+
+msgid "You have the latest stable release."
+msgstr "Sinulla on uusin vakaa versio."
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "Päivitystä ladataan ja tarkistetaan. Keywave käynnistyy uudelleen itsestään."
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "GitHubista etsitään uudempaa vakaata versiota."
+
+msgid "What’s new"
+msgstr "Mitä uutta"
+
+msgid "New"
+msgstr "Uutta"
+
+msgid "Fixes"
+msgstr "Korjaukset"
+
+msgid "Improvements"
+msgstr "Parannukset"
+
+msgid "Other changes"
+msgstr "Muut muutokset"
+
+msgid "Release notes on GitHub"
+msgstr "Julkaisutiedot GitHubissa"
+
+msgid "Open this link in your browser."
+msgstr "Avaa tämä linkki selaimessa."
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "Lataus ei läpäissyt SHA-256-tarkistusta. Yritä uudelleen."
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "Saatavilla on vielä uudempi versio. Etsi päivityksiä uudelleen."
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Windows ei voinut vahvistaa Keywaven julkaisijaa."
+
+msgid "The application failed signature verification."
+msgstr "Ohjelman allekirjoitusta ei voitu vahvistaa."
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "Asenna Applen siruille tarkoitettu Keywave ennen päivitystä."
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "PolicyKit ei ole käytettävissä. Asenna päivitys paketinhallinnalla."
+
+msgid "Update this system installation with your package manager."
+msgstr "Päivitä tämä järjestelmäasennus paketinhallinnalla."
+
+msgid "The system package update failed or was cancelled."
+msgstr "Järjestelmäpaketin päivitys epäonnistui tai peruttiin."
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Sijoita koko Keywavesta kopioitu hakuavain."
+
+msgid "This computer already uses that key."
+msgstr "Tämä tietokone käyttää jo tätä avainta."
+
+msgid "is already assigned to another shortcut."
+msgstr "on jo toisen oikotien käytössä."
+
+msgid "Sharing paused."
+msgstr "Jakaminen keskeytetty."
+
+msgid "Changes were not saved."
+msgstr "Muutoksia ei tallennettu."
+
+msgid "Could not update login startup."
+msgstr "Käynnistystä kirjauduttaessa ei voitu muuttaa."
+
+msgid "Could not remember connection time."
+msgstr "Yhteyden aikaa ei voitu tallentaa."
+
+msgid "Update worker stopped."
+msgstr "Päivityspalvelu pysähtyi."
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windows esti syötön. Tarkista, onko aktiivinen ohjelma käynnissä järjestelmänvalvojana."
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "Salli Käyttöapu ja Syötteen tarkkailu kohdassa Tietosuoja ja suojaus ja käynnistä ohjelma uudelleen."
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "Näppäimistöä ei ole saatavilla. Tarkista lukuoikeus kohteeseen /dev/input/event*."
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "Hiirtä ei ole saatavilla. Tarkista lukuoikeus kohteeseen /dev/input/event*."
+
+msgid "Switch cancelled. Returned home."
+msgstr "Vaihto peruttu. Palattiin tähän tietokoneeseen."
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "Vapauta näppäimet ja hiiren painikkeet ennen vaihtoa."
+
+msgid "Unable to generate a Discovery Key."
+msgstr "Hakuavainta ei voitu luoda."
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "Hakuavainta ei voitu tallentaa. Edellinen on yhä käytössä."
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "Yhteys ohjelmaan katkesi. Avaa Keywave uudelleen."
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "Osoittimen nopeuden on oltava 25–300 %."
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "Tietokoneen nimessä on oltava 1–12 merkkiä."
+
+msgid "Choose an overlay size."
+msgstr "Valitse ilmoituksen koko."
+
+msgid "Choose a display duration."
+msgstr "Valitse kesto."
+
+msgid "Volume must be between 0% and 100%."
+msgstr "Äänenvoimakkuuden on oltava 0–100 %."
+
+msgid "Choose another shortcut."
+msgstr "Valitse toinen pikanäppäin."
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "Jaa ainakin näppäimistö tai hiiri."
+
+msgid "Input queue full. Returned home."
+msgstr "Syöttöjono on täynnä. Palattiin tähän tietokoneeseen."
+
+msgid "Input listener stopped. Restart the app."
+msgstr "Syötön kaappaus pysähtyi. Käynnistä ohjelma uudelleen."
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "Lataa uinput-ydinmoduuli komennolla sudo modprobe uinput."
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "Anna käyttäjällesi luku- ja kirjoitusoikeus kohteeseen /dev/uinput ACL:llä tai udev-säännöllä."
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "Liitä näppäimistö oikoteitä varten ja anna lukuoikeus sen event-kbd-laitteeseen kohteessa /dev/input/by-id/."
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "Liitä suhteellinen hiiri ja anna lukuoikeus sen event-mouse-laitteeseen kohteessa /dev/input/by-id/."
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "Yhdistelmälaite. Jaa sekä näppäimistö että hiiri."
+
+msgid "Volume"
+msgstr "Voimakkuus"
+
+msgid "1 connected"
+msgstr "1 yhdistetty"
+
+msgid "{} connected"
+msgstr "{} yhdistetty"
+
+msgid "Clipboard from {}"
+msgstr "Leikepöytä – {}"
+
+msgid "Recover your profile"
+msgstr "Palauta profiili"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywave ei voi lukea tiedostoa profile.json. Voit lopettaa ja korjata sen itse tai aloittaa uudella profiililla."
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "Uusi profiili nollaa tunnisteesi, hakuavaimesi ja asetuksesi. Tietokoneet on liitettävä pariksi uudelleen."
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "Ennen nollausta Keywave tallentaa samaan kansioon yksityisen kopion nimellä profile-backup-….json. Säilytä se turvassa."
+
+msgid "Style"
+msgstr "Tyyli"
+
+msgid "Open profile folder"
+msgstr "Avaa profiilikansio"
+
+msgid "Quit"
+msgstr "Lopeta"
+
+msgid "Create new profile"
+msgstr "Luo uusi profiili"
+
+msgid "Support Keywave"
+msgstr "Tue Keywavea"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave on ilmainen ja avointa lähdekoodia. Jos se tekee työpöydästäsi vähän iloisemman, voit sponsoroida minua GitHubissa. Jokainen apu on tärkeä!"
+
+msgid "Sponsor me on GitHub"
+msgstr "Sponsoroi minua GitHubissa"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "Kiitos mahtaville sponsoreilleni!"
+
+msgid "Thank you!"
+msgstr "Kiitos!"
+
+msgid "One week together!"
+msgstr "Viikko yhdessä!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "Näppäimistösi ja hiiresi ovat surffanneet tietokoneidesi välillä kokonaisen viikon. Aika siistiä, eikö?!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "Ja mikä parasta: Keywave kysyy tätä vain tämän kerran tällä tietokoneella. Lupaan sen!"
+
+msgid "Keep surfing"
+msgstr "Jatka surffausta"

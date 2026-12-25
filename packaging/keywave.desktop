@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Keywave
+GenericName=Keyboard and Mouse Sharing
+Comment=Switch your keyboard and mouse between paired computers on your local network
+Exec=keywave
+Icon=keywave
+Terminal=false
+StartupNotify=false
+Categories=Utility;
+Keywords=keyboard;mouse;sharing;switch;LAN;

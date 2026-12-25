@@ -1,0 +1,315 @@
+//! Read the whole clipboard to send it on request, and save the ones that
+//! arrive. Both can wait on other applications or a disk, so they stay off
+//! the input loop.
+use arboard::{Clipboard, ImageData};
+use keywave::Id;
+use relay_desktop::tr_with;
+use relay_links::{Content, TRANSFER_LIMIT};
+use std::{
+    borrow::Cow,
+    fs::{self, File},
+    io::{self, Cursor, Write},
+    path::{Path, PathBuf},
+    sync::mpsc::{self, Receiver, Sender, SyncSender},
+    thread,
+};
+
+/// Largest image in bytes once unpacked. A small file can hold a huge one.
+const PIXELS: usize = 512 << 20;
+
+enum Job {
+    Read(Vec<Id>),
+    Save {
+        from: String,
+        content: Content,
+        folder: PathBuf,
+    },
+}
+
+pub enum Outcome {
+    Read(Vec<Id>, Result<Content, &'static str>),
+    Saved {
+        from: String,
+        result: io::Result<()>,
+    },
+}
+
+pub struct Share {
+    jobs: Sender<Job>,
+    outcomes: Receiver<Outcome>,
+}
+
+impl Share {
+    /// Every outcome also wakes the loop that collects it.
+    pub fn start(wake: SyncSender<()>) -> Self {
+        let (jobs, work) = mpsc::channel();
+        let (done, outcomes) = mpsc::channel();
+        thread::spawn(move || {
+            // Keep the clipboard owner alive between writes on Linux.
+            let mut board = None;
+            for job in work {
+                if board.is_none() {
+                    board = Clipboard::new().ok();
+                }
+                let outcome = match job {
+                    Job::Read(peers) => {
+                        let read = board.as_mut().map_or(Err(UNAVAILABLE), read);
+                        Outcome::Read(peers, read)
+                    }
+                    Job::Save {
+                        from,
+                        content,
+                        folder,
+                    } => {
+                        let saved = save(&folder, &from, &content);
+                        // A full disk still leaves something to paste.
+                        let paths = saved.as_deref().unwrap_or_default();
+                        if let Some(board) = &mut board {
+                            write(board, &content, paths);
+                        }
+                        let result = saved.map(|_| ());
+                        Outcome::Saved { from, result }
+                    }
+                };
+                if done.send(outcome).is_err() {
+                    break;
+                }
+                let _ = wake.try_send(());
+            }
+        });
+        Self { jobs, outcomes }
+    }
+
+    pub fn read(&self, peers: Vec<Id>) {
+        let _ = self.jobs.send(Job::Read(peers));
+    }
+
+    pub fn save(&self, from: String, content: Content, folder: PathBuf) {
+        let _ = self.jobs.send(Job::Save {
+            from,
+            content,
+            folder,
+        });
+    }
+
+    pub fn outcome(&self) -> Option<Outcome> {
+        self.outcomes.try_recv().ok()
+    }
+}
+
+const UNAVAILABLE: &str = "The clipboard is not available.";
+const EMPTY: &str = "The clipboard is empty.";
+const TOO_LARGE: &str = "The clipboard is larger than 64 MB.";
+const FOLDER: &str = "Folders cannot be sent. Copy the files inside.";
+const UNREADABLE: &str = "Could not read the copied files.";
+const DISCOVERY_KEY: &str = "Discovery Keys cannot be sent.";
+
+fn read(board: &mut Clipboard) -> Result<Content, &'static str> {
+    // File managers also offer names as text and icons as images. Office
+    // applications offer a picture of their text.
+    if let Ok(paths) = board.get().file_list()
+        && !paths.is_empty()
+    {
+        return read_files(&paths);
+    }
+    if let Ok(text) = board.get_text()
+        && !text.is_empty()
+    {
+        if text.contains("kw1_") {
+            return Err(DISCOVERY_KEY);
+        }
+        if text.len() >= TRANSFER_LIMIT {
+            return Err(TOO_LARGE);
+        }
+        return Ok(Content::Text(text.into()));
+    }
+    let image = board.get_image().map_err(|_| EMPTY)?;
+    encode(&image).ok_or(UNAVAILABLE)
+}
+
+fn read_files(paths: &[PathBuf]) -> Result<Content, &'static str> {
+    let mut size = 0;
+    for path in paths {
+        let data = fs::metadata(path).map_err(|_| UNREADABLE)?;
+        if data.is_dir() {
+            return Err(FOLDER);
+        }
+        // Reading a pipe or a device might never end.
+        if !data.is_file() {
+            return Err(UNREADABLE);
+        }
+        size += data.len();
+        if size >= TRANSFER_LIMIT as u64 {
+            return Err(TOO_LARGE);
+        }
+    }
+    let read = |path: &PathBuf| {
+        let name = path.file_name()?.to_string_lossy().into_owned();
+        Some((name, fs::read(path).ok()?))
+    };
+    let files: Option<Vec<_>> = paths.iter().map(read).collect();
+    files.map(Content::Files).ok_or(UNREADABLE)
+}
+
+fn encode(image: &ImageData) -> Option<Content> {
+    let mut file = vec![];
+    let (width, height) = (image.width.try_into().ok()?, image.height.try_into().ok()?);
+    let mut encoder = png::Encoder::new(&mut file, width, height);
+    encoder.set_color(png::ColorType::Rgba);
+    encoder.set_depth(png::BitDepth::Eight);
+    encoder.set_compression(png::Compression::Fast);
+    let mut writer = encoder.write_header().ok()?;
+    writer.write_image_data(&image.bytes).ok()?;
+    writer.finish().ok()?;
+    Some(Content::Image(file))
+}
+
+fn decode(file: &[u8]) -> Option<ImageData<'static>> {
+    let mut reader = png::Decoder::new(Cursor::new(file)).read_info().ok()?;
+    let size = reader.output_buffer_size().filter(|size| *size <= PIXELS)?;
+    let mut bytes = vec![0; size];
+    let info = reader.next_frame(&mut bytes).ok()?;
+    // Keywave writes no other format.
+    if (info.color_type, info.bit_depth) != (png::ColorType::Rgba, png::BitDepth::Eight) {
+        return None;
+    }
+    Some(ImageData {
+        width: info.width as usize,
+        height: info.height as usize,
+        bytes: Cow::Owned(bytes),
+    })
+}
+
+fn write(board: &mut Clipboard, content: &Content, saved: &[PathBuf]) {
+    let _ = match content {
+        Content::Text(text) => board.set_text(text.as_str()),
+        Content::Image(file) => match decode(file) {
+            Some(image) => board.set_image(image),
+            None => return,
+        },
+        Content::Files(_) if saved.is_empty() => return,
+        Content::Files(_) => board.set().file_list(saved),
+    };
+}
+
+fn save(folder: &Path, from: &str, content: &Content) -> io::Result<Vec<PathBuf>> {
+    fs::create_dir_all(folder)?;
+    let named = |extension| {
+        relay_links::file_name(&format!(
+            "{}.{extension}",
+            tr_with("Clipboard from {}", from)
+        ))
+    };
+    match content {
+        Content::Text(text) => Ok(vec![create(folder, &named("txt"), text.as_bytes())?]),
+        Content::Image(file) => Ok(vec![create(folder, &named("png"), file)?]),
+        Content::Files(files) => files
+            .iter()
+            .map(|(name, bytes)| create(folder, name, bytes))
+            .collect(),
+    }
+}
+
+/// Never replace a file. Number the new one instead.
+fn create(folder: &Path, name: &str, bytes: &[u8]) -> io::Result<PathBuf> {
+    let (stem, extension) = match name.rsplit_once('.') {
+        Some((stem, extension)) => (stem, format!(".{extension}")),
+        None => (name, String::new()),
+    };
+    let mut options = File::options();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+    for number in 1.. {
+        let path = folder.join(match number {
+            1 => name.to_owned(),
+            _ => format!("{stem} ({number}){extension}"),
+        });
+        match options.open(&path) {
+            Ok(mut file) => {
+                if let Err(error) = file.write_all(bytes) {
+                    // Don't leave half a file behind.
+                    drop(file);
+                    let _ = fs::remove_file(&path);
+                    return Err(error);
+                }
+                return Ok(path);
+            }
+            Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {}
+            Err(error) => return Err(error),
+        }
+    }
+    unreachable!()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn saved_clipboards_never_replace_a_file_and_stay_private() {
+        let dir = tempfile::tempdir().unwrap();
+        let folder = dir.path().join("Keywave");
+        let text = |text: &str| Content::Text(text.to_owned().into());
+        for (content, names) in [
+            (text("one"), &["Clipboard from Studio.txt"][..]),
+            (text("two"), &["Clipboard from Studio (2).txt"]),
+            (Content::Image(vec![1]), &["Clipboard from Studio.png"]),
+            (
+                Content::Files(vec![("a".into(), vec![1]), ("a".into(), vec![2])]),
+                &["a", "a (2)"],
+            ),
+        ] {
+            let paths = save(&folder, "Studio", &content).unwrap();
+            assert_eq!(
+                paths,
+                names.iter().map(|n| folder.join(n)).collect::<Vec<_>>()
+            );
+            #[cfg(unix)]
+            for path in paths {
+                use std::os::unix::fs::PermissionsExt;
+                assert_eq!(
+                    fs::metadata(path).unwrap().permissions().mode() & 0o777,
+                    0o600
+                );
+            }
+        }
+        let first = folder.join("Clipboard from Studio.txt");
+        assert_eq!(fs::read(first).unwrap(), b"one");
+        let paths = save(&folder, "../a:b", &text("x")).unwrap();
+        assert_eq!(paths[0].parent().unwrap(), folder);
+    }
+
+    #[test]
+    fn copied_files_are_read_whole_and_folders_refused() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("a.txt");
+        fs::write(&file, "hello").unwrap();
+        let expected = Content::Files(vec![("a.txt".into(), b"hello".to_vec())]);
+        assert_eq!(read_files(std::slice::from_ref(&file)), Ok(expected));
+        assert_eq!(read_files(&[file, dir.path().into()]), Err(FOLDER));
+        assert_eq!(read_files(&[dir.path().join("gone")]), Err(UNREADABLE));
+        let large = dir.path().join("large");
+        File::create(&large)
+            .unwrap()
+            .set_len(TRANSFER_LIMIT as u64)
+            .unwrap();
+        assert_eq!(read_files(&[large]), Err(TOO_LARGE));
+    }
+
+    #[test]
+    fn images_survive_the_trip() {
+        let image = ImageData {
+            width: 2,
+            height: 1,
+            bytes: Cow::Owned(vec![255, 0, 0, 255, 0, 255, 0, 128]),
+        };
+        let Some(Content::Image(file)) = encode(&image) else {
+            panic!()
+        };
+        let restored = decode(&file).unwrap();
+        assert_eq!((restored.width, restored.height), (2, 1));
+        assert_eq!(restored.bytes, image.bytes);
+        assert!(decode(b"not a png").is_none());
+    }
+}

@@ -1,0 +1,6 @@
+[toolchain]
+channel = "1.100.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"
+# For popup/.
+targets = ["wasm32-unknown-unknown"]

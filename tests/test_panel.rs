@@ -1,0 +1,244 @@
+//! Exercise the real child-process boundary without opening any network
+//! sockets, installing input hooks or writing a user profile.
+use keywave::{Preferences, Snapshot};
+use std::{
+    io::Write,
+    process::{Command, Stdio},
+    thread,
+    time::{Duration, Instant},
+};
+use ueye::state::WindowControlPosition;
+
+#[test]
+fn settings_button_stays_stable_on_hover_and_click() {
+    check_settings_button(WindowControlPosition::TopRight);
+    check_settings_button(WindowControlPosition::TopLeft);
+}
+
+fn check_settings_button(position: WindowControlPosition) {
+    use iced::{Event, mouse};
+    use keywave::Panel;
+    use ueye::{
+        prelude::*,
+        state::{ViewThread, WindowTitlebar},
+    };
+    use ueye_iced::headless::HeadlessWindow;
+
+    // A light moves along the edge of the window. Leave it out.
+    fn screenshot(window: &mut HeadlessWindow<Desktop>) -> Vec<u8> {
+        let mut image = window.screenshot();
+        let (width, height) = (460, image.len() / 4 / 460);
+        for (i, pixel) in image.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+            let (x, y) = (i % width, i / width);
+            let (x, y) = (x.min(width - 1 - x), y.min(height - 1 - y));
+            if x.min(y) < 4 || x + y < 18 {
+                pixel.fill(0);
+            }
+        }
+        image
+    }
+
+    // Headless windows have no system controls. Lend the desktop caption space.
+    struct Desktop(Panel, WindowTitlebar);
+    impl Program for Desktop {
+        type Message = <Panel as Program>::Message;
+        fn update(&mut self, message: Self::Message) {
+            self.0.update(message);
+        }
+        fn view(&self) -> Element<Self::Message> {
+            ViewThread::current().with_window_titlebar(Some(self.1), || self.0.view())
+        }
+    }
+    let (left, right) = position.insets_for_drag_width_pt(24.);
+    let room = WindowTitlebar {
+        left,
+        right,
+        min_height: 32.,
+        height: 32.,
+    };
+    let state = Snapshot {
+        local: [1; 32],
+        preferences: Preferences::new("Studio".into()),
+        target: [1; 32],
+        announced_name: String::new(),
+        peers: vec![],
+        runtime: Default::default(),
+        notice: None,
+    };
+    let theme = ThemeConfig::from_json(include_str!("../theme.json")).unwrap();
+    let mut window = HeadlessWindow::new(
+        Desktop(Panel::scene(state, false), room),
+        (460., 616.),
+        theme,
+    );
+    let settle = Duration::from_millis(500);
+    window.advance(settle);
+    let rects = window.rects();
+    let bounds = |key: &str| {
+        *rects
+            .iter()
+            .find(|(path, _)| path.last().is_some_and(|k| k == key))
+            .unwrap()
+            .1
+    };
+    let header = bounds("titlebar");
+    let button = bounds("settings");
+    assert_eq!((header.x, header.y, header.width), (0., 0., 460.));
+    let margin = if position.is_left() {
+        12.
+    } else {
+        position.strip_width_pt()
+    };
+    assert!((button.x + button.width - (header.width - margin)).abs() < 0.01);
+    assert_eq!(button.width, button.height);
+    let idle = screenshot(&mut window);
+    window.send(&Event::Mouse(mouse::Event::CursorMoved {
+        position: button.center(),
+    }));
+    window.advance(settle);
+    let hovered = screenshot(&mut window);
+    // Sample the button padding, clear of the gear and the cut corners.
+    let pixel = (button.center().y * header.width + button.x + 6.) as usize * 4;
+    let background = (20. * header.width + 10.) as usize * 4;
+    assert_eq!(&idle[pixel..pixel + 4], &idle[background..background + 4]);
+    assert_ne!(&idle[pixel..pixel + 4], &hovered[pixel..pixel + 4]);
+    let body = (header.height.ceil() * header.width) as usize * 4;
+    // A light moves along the frames further down.
+    let frames = body + (200. * header.width) as usize * 4;
+    assert!(idle[body..frames] == hovered[body..frames]);
+    // tiny-skia draws a quad's shadow outside the damage clip, even on a
+    // partial repaint. A full-frame screenshot alone misses this defect.
+    for layer in window.renderer_mut().layers() {
+        for (quad, _) in &layer.quads {
+            assert_eq!(quad.shadow.color.a, 0.);
+        }
+    }
+    // The clicked icon grows as it leaves. Its replacement only fades in.
+    let icon = |path: &[String]| {
+        path.iter().any(|key| key == "settings") && path.last().is_some_and(|key| key == "icon")
+    };
+    let (_, rest) = rects.iter().find(|(path, _)| icon(path)).unwrap();
+    for back_on_computers in [false, true] {
+        window.send(&Event::Mouse(mouse::Event::ButtonPressed(
+            mouse::Button::Left,
+        )));
+        // Let the pressed background settle before comparing the title bar.
+        window.advance(Duration::from_millis(200));
+        let pressed = screenshot(&mut window);
+        assert_ne!(&pressed[pixel..pixel + 4], &hovered[pixel..pixel + 4]);
+        window.send(&Event::Mouse(mouse::Event::ButtonReleased(
+            mouse::Button::Left,
+        )));
+        assert!(
+            pressed[..body] == screenshot(&mut window)[..body],
+            "the click animation must start on the icon that was pressed"
+        );
+        let mut previous = rest.width;
+        for _ in 0..3 {
+            window.advance(Duration::from_millis(50));
+            let mut glyphs: Vec<_> = window
+                .layer_shown_rects()
+                .into_iter()
+                .filter(|(path, _)| icon(path))
+                .map(|(_, rect)| rect)
+                .collect();
+            glyphs.sort_by(|a, b| a.width.total_cmp(&b.width));
+            assert_eq!(glyphs.len(), 2);
+            assert!((glyphs[0].width - rest.width).abs() < 0.01);
+            assert!(glyphs[1].width > previous);
+            assert!(glyphs[1].center().distance(button.center()) < 0.01);
+            previous = glyphs[1].width;
+        }
+        window.advance(settle);
+        let settled = screenshot(&mut window);
+        assert_eq!(settled[..body] == hovered[..body], back_on_computers);
+    }
+    window.send(&Event::Mouse(mouse::Event::CursorLeft));
+    window.advance(settle);
+    assert!(idle[..frames] == screenshot(&mut window)[..frames]);
+}
+
+#[test]
+#[ignore = "opens the native iced settings window on an interactive desktop"]
+fn panel_exits_when_the_tray_pipe_closes() {
+    let mut panel = Command::new(env!("CARGO_BIN_EXE_keywave"))
+        .arg("--panel")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::null())
+        .spawn()
+        .unwrap();
+    let mut pipe = panel.stdin.take().unwrap();
+    let mut state = Snapshot {
+        local: [1; 32],
+        preferences: Preferences::new("Studio".into()),
+        target: [1; 32],
+        announced_name: String::new(),
+        peers: vec![],
+        runtime: Default::default(),
+        notice: None,
+    };
+    writeln!(pipe, "{}", serde_json::to_string(&state).unwrap()).unwrap();
+    thread::sleep(Duration::from_secs(3));
+    assert!(
+        panel.try_wait().unwrap().is_none(),
+        "panel exited during launch"
+    );
+    state.preferences.name = "Studio II".into();
+    writeln!(pipe, "{}", serde_json::to_string(&state).unwrap()).unwrap();
+    writeln!(pipe, "show").unwrap();
+    thread::sleep(Duration::from_millis(400));
+    drop(pipe);
+    let until = Instant::now() + Duration::from_secs(15);
+    while Instant::now() < until {
+        if let Some(status) = panel.try_wait().unwrap() {
+            assert!(status.success(), "panel failed with {status}");
+            return;
+        }
+        thread::sleep(Duration::from_millis(50));
+    }
+    let _ = panel.kill();
+    let _ = panel.wait();
+    panic!("panel remained open without its tray");
+}
+
+#[cfg(target_os = "macos")]
+#[test]
+fn only_missing_permissions_have_settings_links() {
+    use keywave::Panel;
+    use relay_keyboard::{ACCESSIBILITY, INPUT_MONITORING};
+    use ueye::prelude::ThemeConfig;
+    use ueye_iced::headless::HeadlessWindow;
+
+    for permissions in [
+        vec![ACCESSIBILITY, INPUT_MONITORING],
+        vec![ACCESSIBILITY],
+        vec![INPUT_MONITORING],
+        vec![],
+    ] {
+        let state = Snapshot {
+            local: [1; 32],
+            preferences: Preferences::new("Studio".into()),
+            target: [1; 32],
+            announced_name: String::new(),
+            peers: vec![],
+            runtime: keywave::Runtime {
+                paused: true,
+                input_blocked: true,
+                permissions: permissions.iter().map(|name| name.to_string()).collect(),
+                ..Default::default()
+            },
+            notice: None,
+        };
+        let theme = ThemeConfig::from_json(include_str!("../theme.json")).unwrap();
+        let mut window = HeadlessWindow::new(Panel::scene(state, false), (460., 616.), theme);
+        window.advance(Duration::from_millis(500));
+        let rects = window.rects();
+        let has = |key: &str| {
+            rects
+                .iter()
+                .any(|(path, _)| path.last().is_some_and(|k| k == key))
+        };
+        assert_eq!(has("Accessibility"), permissions.contains(&ACCESSIBILITY));
+        assert_eq!(has("ListenEvent"), permissions.contains(&INPUT_MONITORING));
+    }
+}

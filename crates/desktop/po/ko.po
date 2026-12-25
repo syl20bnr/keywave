@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Keywave 열기"
+
+msgid "This Mac"
+msgstr "이 Mac"
+
+msgid "Setup"
+msgstr "설정"
+
+msgid "Paused"
+msgstr "일시 정지됨"
+
+msgid "Ready"
+msgstr "준비됨"
+
+msgid "Sending to"
+msgstr "제어 중:"
+
+msgid "Finish setup…"
+msgstr "설정 마치기…"
+
+msgid "Review permissions…"
+msgstr "권한 검토…"
+
+msgid "Private discovery"
+msgstr "비공개 검색"
+
+msgid "Set up this Mac to share input"
+msgstr "이 Mac에서 공유 설정하기"
+
+msgid "Sound on switch"
+msgstr "전환 시 소리"
+
+msgid "Show input direction"
+msgstr "제어 방향 표시"
+
+msgid "Settings…"
+msgstr "설정…"
+
+msgid "Sharing paused"
+msgstr "공유 일시 정지됨"
+
+msgid "Joined the Keywave network"
+msgstr "Keywave 네트워크에 참여함"
+
+msgid "Left the Keywave network"
+msgstr "Keywave 네트워크에서 나감"
+
+msgid "Open discovery"
+msgstr "공개 검색"
+
+msgid "Discovery Key enabled"
+msgstr "검색 키 사용 중"
+
+msgid "Resume sharing"
+msgstr "공유 재개"
+
+msgid "Receiving from"
+msgstr "제어하는 컴퓨터:"
+
+msgid "Return to"
+msgstr "돌아가기:"
+
+msgid "Other computers"
+msgstr "다른 컴퓨터"
+
+msgid "Manage computers…"
+msgstr "컴퓨터 관리…"
+
+msgid "Pause sharing"
+msgstr "공유 일시 정지"
+
+msgid "Preview overlay"
+msgstr "알림 미리보기"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "알림을 표시할 수 없음 · 다시 미리보기"
+
+msgid "Quit Keywave"
+msgstr "Keywave 종료"
+
+msgid "All"
+msgstr "모두"
+
+msgid "Selected"
+msgstr "선택"
+
+msgid "Send clipboard"
+msgstr "클립보드 보내기"
+
+msgid "Send clipboard to"
+msgstr "클립보드 받을 컴퓨터"
+
+msgid "All computers"
+msgstr "모든 컴퓨터"
+
+msgid "Press a key…"
+msgstr "키를 누르세요…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "단축키를 클릭한 다음 원하는 키나 조합을 누르세요. Esc를 누르면 취소됩니다."
+
+msgid "Remove shortcut"
+msgstr "단축키 제거"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "이 컴퓨터는 클립보드를 절대 보내지 않습니다. 다른 컴퓨터에서 이 컴퓨터로 보내는 것은 계속 가능합니다."
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{} 키를 누르면 복사한 내용을 신뢰하는 컴퓨터 중 어디로든 보냅니다. 여러 대가 연결되어 있으면 어느 컴퓨터로 보낼지, 모두에게 보낼지 목록에서 묻습니다."
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{} 키를 누르면 복사한 내용을 여기에서 선택한 컴퓨터로만 보냅니다. 그중 여러 대가 연결되어 있으면 어느 컴퓨터로 보낼지, 모두에게 보낼지 목록에서 묻습니다."
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "텍스트, 이미지, 파일이 포함됩니다. 복사한 텍스트에 비밀번호가 있을 수 있습니다."
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "다른 컴퓨터에서 보낸 내용은 여기에서 바로 붙여넣을 수 있습니다. 사본이 이 폴더에도 저장됩니다."
+
+msgid "Save received clipboards in"
+msgstr "받은 클립보드 저장 위치"
+
+msgid "Change folder…"
+msgstr "폴더 변경…"
+
+msgid "Open folder"
+msgstr "폴더 열기"
+
+msgid "Use default"
+msgstr "기본값 사용"
+
+msgid "Could not open the folder."
+msgstr "폴더를 열 수 없습니다."
+
+msgid "Choose a folder for received clipboards."
+msgstr "받은 클립보드를 저장할 폴더를 선택하십시오."
+
+msgid "Clipboard sent"
+msgstr "클립보드를 보냄"
+
+msgid "Clipboard not sent"
+msgstr "클립보드를 보내지 못함"
+
+msgid "Clipboard received"
+msgstr "클립보드를 받음"
+
+msgid "Could not save the clipboard"
+msgstr "클립보드를 저장할 수 없음"
+
+msgid "No computer can receive it now."
+msgstr "지금 받을 수 있는 컴퓨터가 없습니다."
+
+msgid "The previous one is still on its way."
+msgstr "이전 클립보드를 아직 보내는 중입니다."
+
+msgid "The clipboard is not available."
+msgstr "클립보드를 사용할 수 없습니다."
+
+msgid "The clipboard is empty."
+msgstr "클립보드가 비어 있습니다."
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "클립보드가 64MB보다 큽니다."
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "폴더 대신 안의 파일을 복사하십시오."
+
+msgid "Could not read the copied files."
+msgstr "복사한 파일을 읽을 수 없습니다."
+
+msgid "Discovery Keys cannot be sent."
+msgstr "검색 키는 보낼 수 없습니다."
+
+msgid "Accessibility"
+msgstr "손쉬운 사용"
+
+msgid "Input Monitoring"
+msgstr "입력 모니터링"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "Check and resume"
+msgstr "확인 후 재개"
+
+msgid "Allowed"
+msgstr "허용됨"
+
+msgid "Input access granted"
+msgstr "입력 접근 허용됨"
+
+msgid "Allow input sharing"
+msgstr "입력 공유 허용"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "아래 각 설정에서 Keywave를 켜십시오. 목록에 없으면 +를 클릭하고 응용 프로그램에서 선택하십시오."
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "페어링된 컴퓨터의 키보드와 마우스 입력을 받습니다."
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "키보드와 마우스 입력을 페어링된 컴퓨터로 보냅니다."
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "접근 권한이 업데이트되지 않으면 Keywave를 종료하고 다시 여십시오."
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "시스템 설정 → 개인정보 보호 및 보안을 열고 직접 권한을 선택하십시오."
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "공유가 아직 일시 정지되어 있습니다. 두 권한을 모두 켠 다음 Keywave를 종료하고 다시 여십시오."
+
+msgid "Welcome to Keywave"
+msgstr "Keywave에 오신 것을 환영합니다"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "다른 컴퓨터에서 알아볼 수 있는 이름을 선택하십시오."
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "이 네트워크의 사용자는 이름을 볼 수 있습니다. 페어링된 컴퓨터만 입력을 공유할 수 있습니다."
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "다른 컴퓨터에서 Keywave를 열고 양쪽에서 페어링을 선택하십시오."
+
+msgid "Find computers"
+msgstr "컴퓨터 찾기"
+
+msgid "Input access"
+msgstr "입력 접근"
+
+msgid "No missing permissions detected."
+msgstr "누락된 권한이 없습니다."
+
+msgid "Connection diagnostics"
+msgstr "연결 진단"
+
+msgid "Local network"
+msgstr "로컬 네트워크"
+
+msgid "Private IPv4 network detected."
+msgstr "사설 IPv4 네트워크를 찾았습니다."
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "두 컴퓨터를 같은 사설 IPv4 네트워크에 연결하십시오."
+
+msgid "Network status unavailable."
+msgstr "네트워크 상태를 알 수 없습니다."
+
+msgid "Discovery stopped."
+msgstr "검색이 중단되었습니다."
+
+msgid "Private discovery is running."
+msgstr "비공개 검색이 실행 중입니다."
+
+msgid "Open discovery is running."
+msgstr "공개 검색이 실행 중입니다."
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "근처에서 다른 프로토콜 버전을 찾았습니다. 모든 컴퓨터에서 Keywave를 업데이트하십시오."
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "검색 키가 일치하는지 확인하고 사설 네트워크 방화벽에서 Keywave를 허용하십시오. VPN과 게스트 Wi-Fi가 검색을 막을 수 있습니다."
+
+msgid "Retry discovery"
+msgstr "검색 다시 시도"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "다시 연결하면 키보드와 마우스가 이 컴퓨터로 돌아옵니다."
+
+msgid "Last connected"
+msgstr "마지막 연결"
+
+msgid "Just now"
+msgstr "방금"
+
+msgid "{} min"
+msgstr "{}분"
+
+msgid "{} h"
+msgstr "{}시간"
+
+msgid "{} d"
+msgstr "{}일"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "두 컴퓨터에서 페어링을 선택하고 코드를 비교하십시오. 연결되면 다음 컴퓨터 단축키를 사용해 보십시오."
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "키보드 + 마우스 위치"
+
+msgid "KEYBOARD ON"
+msgstr "키보드 위치"
+
+msgid "MOUSE ON"
+msgstr "마우스 위치"
+
+msgid "Next computer"
+msgstr "다음 컴퓨터"
+
+msgid "Return here"
+msgstr "여기로 돌아오기"
+
+msgid "Computers"
+msgstr "컴퓨터"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "키보드와 마우스가 여기에 머무릅니다. 다른 컴퓨터는 이 컴퓨터를 제어할 수 없습니다."
+
+msgid "Looking for computers"
+msgstr "컴퓨터 찾는 중"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "두 컴퓨터의 검색 키를 모두 비워 두거나 같은 키를 사용하십시오."
+
+msgid "Set up Discovery Key"
+msgstr "검색 키 설정"
+
+msgid "This computer"
+msgstr "이 컴퓨터"
+
+msgid "Offline"
+msgstr "오프라인"
+
+msgid "Receive only"
+msgstr "받기 전용"
+
+msgid "Connected"
+msgstr "연결됨"
+
+msgid "Waiting for approval"
+msgstr "승인 대기 중"
+
+msgid "Nearby"
+msgstr "근처"
+
+msgid "Active"
+msgstr "사용 중"
+
+msgid "Forget"
+msgstr "지우기"
+
+msgid "Pair"
+msgstr "페어링"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "이 컴퓨터의 키보드와 마우스 접근을 제거하겠습니까?"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "두 컴퓨터의 코드를 비교하고 일치할 때만 승인하십시오. 상대방이 이 컴퓨터를 제어할 수 있는지도 선택하십시오."
+
+msgid "Allow this computer to control mine"
+msgstr "이 컴퓨터가 내 컴퓨터를 제어하도록 허용"
+
+msgid "Forget computer"
+msgstr "컴퓨터 지우기"
+
+msgid "Codes match"
+msgstr "코드 일치"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Retry"
+msgstr "다시 시도"
+
+msgid "Settings"
+msgstr "설정"
+
+msgid "Computer name"
+msgstr "컴퓨터 이름"
+
+msgid "Start Keywave at login"
+msgstr "로그인 시 Keywave 시작"
+
+msgid "Language"
+msgstr "언어"
+
+msgid "Appearance"
+msgstr "화면 모드"
+
+msgid "App, tray and switch overlay"
+msgstr "앱, 트레이 및 전환 알림"
+
+msgid "Preview"
+msgstr "미리보기"
+
+msgid "Show input direction in the tray"
+msgstr "아이콘에 제어 방향 표시"
+
+msgid "Accent"
+msgstr "강조 색상"
+
+msgid "General"
+msgstr "일반"
+
+msgid "Input"
+msgstr "입력"
+
+msgid "Peers"
+msgstr "기기"
+
+msgid "About"
+msgstr "정보"
+
+msgid "Pair another computer to customize its controls."
+msgstr "다른 컴퓨터를 페어링하면 제어 방식을 설정할 수 있습니다."
+
+msgid "Mint"
+msgstr "민트"
+
+msgid "Sunset"
+msgstr "노을"
+
+msgid "Sky"
+msgstr "하늘"
+
+msgid "Background"
+msgstr "배경"
+
+msgid "Dark"
+msgstr "다크"
+
+msgid "Light"
+msgstr "라이트"
+
+msgid "System"
+msgstr "시스템"
+
+msgid "Switch overlay"
+msgstr "전환 알림"
+
+msgid "Glow"
+msgstr "글로우"
+
+msgid "Legacy"
+msgstr "클래식"
+
+msgid "Active computer"
+msgstr "활성 컴퓨터"
+
+msgid "Heartbeat"
+msgstr "심장 박동"
+
+msgid "Spotlight"
+msgstr "스포트라이트"
+
+msgid "Beacon"
+msgstr "비콘"
+
+msgid "Overlay size"
+msgstr "알림 크기"
+
+msgid "Overlay duration"
+msgstr "알림 표시 시간"
+
+msgid "{} s"
+msgstr "{}초"
+
+msgid "."
+msgstr "."
+
+msgid "Save changes"
+msgstr "변경사항 저장"
+
+msgid "Trusted computers"
+msgstr "신뢰하는 컴퓨터"
+
+msgid "Switching"
+msgstr "전환"
+
+msgid "Both"
+msgstr "모두"
+
+msgid "Keyboard"
+msgstr "키보드"
+
+msgid "Mouse"
+msgstr "마우스"
+
+msgid "None"
+msgstr "없음"
+
+msgid "Play a sound when switching"
+msgstr "전환할 때 소리 재생"
+
+msgid "Vibe"
+msgstr "분위기"
+
+msgid "%"
+msgstr "%"
+
+msgid "Cycle order"
+msgstr "전환 순서"
+
+msgid "Alphabetical"
+msgstr "가나다순"
+
+msgid "Move up"
+msgstr "위로 이동"
+
+msgid "Switch directly"
+msgstr "바로 전환"
+
+msgid "Share clipboard text when switching"
+msgstr "전환할 때 클립보드 텍스트 공유"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "두 컴퓨터 모두에서 켜십시오. 복사한 텍스트에 암호가 있을 수 있습니다."
+
+msgid "Pointer speed on this computer"
+msgstr "이 컴퓨터의 포인터 속도"
+
+msgid "Discovery Key"
+msgstr "검색 키"
+
+msgid "Key from another computer"
+msgstr "다른 컴퓨터의 키"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "키를 붙여넣거나 비워 두기"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "공개 검색을 사용하면 이 네트워크의 누구나 컴퓨터 이름을 볼 수 있습니다. 모드를 변경하면 연결이 끊깁니다."
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "키를 변경하면 이 컴퓨터의 연결이 끊깁니다. 페어링은 유지됩니다."
+
+msgid "Use open discovery"
+msgstr "공개 검색 사용"
+
+msgid "Apply key"
+msgstr "키 적용"
+
+msgid "Regenerate"
+msgstr "다시 생성"
+
+msgid "Generate a new Discovery Key?"
+msgstr "새 검색 키를 생성하겠습니까?"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "다른 컴퓨터가 새 키를 사용할 때까지 이 컴퓨터의 연결이 끊깁니다. 페어링은 유지됩니다."
+
+msgid "Generate key"
+msgstr "키 생성"
+
+msgid "Changing key…"
+msgstr "키 변경 중…"
+
+msgid "Copy key"
+msgstr "키 복사"
+
+msgid "Change key"
+msgstr "키 변경"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "공개 검색. 이 네트워크의 누구나 이름을 볼 수 있습니다. 페어링이 필요합니다."
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "키를 업데이트했습니다. 다른 컴퓨터에서도 같은 키를 사용하십시오."
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "이 키는 비공개로 공유하십시오. 새 컴퓨터는 페어링도 해야 합니다."
+
+msgid "About Keywave"
+msgstr "Keywave에 관하여"
+
+msgid "Third-party notices"
+msgstr "타사 고지 사항"
+
+msgid "Created by {}"
+msgstr "제작: {}"
+
+msgid "Check for update…"
+msgstr "업데이트 확인…"
+
+msgid "Checking for updates…"
+msgstr "업데이트 확인 중…"
+
+msgid "Keywave is up to date"
+msgstr "Keywave가 최신 버전입니다"
+
+msgid "Update available"
+msgstr "업데이트 있음"
+
+msgid "Review"
+msgstr "보기"
+
+msgid "Dismiss update"
+msgstr "업데이트 숨기기"
+
+msgid "Updating Keywave…"
+msgstr "Keywave 업데이트 중…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "새 버전을 시작할 수 없어 이전 버전을 실행 중입니다."
+
+msgid "Update failed"
+msgstr "업데이트 실패"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   업 데 이 트"
+
+msgid "Installed"
+msgstr "설치됨"
+
+msgid "Available"
+msgstr "사용 가능"
+
+msgid "Later"
+msgstr "나중에"
+
+msgid "Run in background"
+msgstr "백그라운드에서 실행"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywave가 자동으로 재시작됩니다. 저장하지 않은 설정은 사라집니다."
+
+msgid "Update & restart"
+msgstr "업데이트 및 재시작"
+
+msgid "Try again"
+msgstr "다시 시도"
+
+msgid "You have the latest stable release."
+msgstr "최신 안정 버전을 사용 중입니다."
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "업데이트를 다운로드하고 확인하는 중입니다. Keywave가 자동으로 재시작됩니다."
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "GitHub에서 새 안정 버전을 찾는 중입니다."
+
+msgid "What’s new"
+msgstr "새로운 기능"
+
+msgid "New"
+msgstr "추가"
+
+msgid "Fixes"
+msgstr "수정"
+
+msgid "Improvements"
+msgstr "개선"
+
+msgid "Other changes"
+msgstr "기타 변경사항"
+
+msgid "Release notes on GitHub"
+msgstr "GitHub 릴리스 노트"
+
+msgid "Open this link in your browser."
+msgstr "브라우저에서 이 링크를 여십시오."
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "다운로드한 파일이 SHA-256 검사를 통과하지 못했습니다. 다시 시도하십시오."
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "더 새로운 버전이 나왔습니다. 업데이트를 다시 확인하십시오."
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Windows에서 Keywave 게시자를 확인할 수 없습니다."
+
+msgid "The application failed signature verification."
+msgstr "앱의 서명을 확인할 수 없습니다."
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "업데이트하기 전에 Apple Silicon용 Keywave를 설치하십시오."
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "PolicyKit을 사용할 수 없습니다. 패키지 관리자로 이 업데이트를 설치하십시오."
+
+msgid "Update this system installation with your package manager."
+msgstr "이 시스템 설치는 패키지 관리자로 업데이트하십시오."
+
+msgid "The system package update failed or was cancelled."
+msgstr "시스템 패키지 업데이트가 실패했거나 취소되었습니다."
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Keywave에서 복사한 검색 키 전체를 붙여넣으십시오."
+
+msgid "This computer already uses that key."
+msgstr "이 컴퓨터는 이미 그 키를 사용합니다."
+
+msgid "is already assigned to another shortcut."
+msgstr "키는 이미 다른 단축키로 지정되어 있습니다."
+
+msgid "Sharing paused."
+msgstr "공유 일시 정지됨."
+
+msgid "Changes were not saved."
+msgstr "변경사항이 저장되지 않았습니다."
+
+msgid "Could not update login startup."
+msgstr "로그인 시 시작을 변경할 수 없습니다."
+
+msgid "Could not remember connection time."
+msgstr "연결 시간을 저장할 수 없습니다."
+
+msgid "Update worker stopped."
+msgstr "업데이트 작업이 중단되었습니다."
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windows가 입력을 차단했습니다. 사용 중인 앱이 관리자 권한으로 실행 중인지 확인하십시오."
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "개인정보 보호 및 보안에서 손쉬운 사용과 입력 모니터링을 허용한 다음 앱을 재시작하십시오."
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "사용할 수 있는 키보드가 없습니다. /dev/input/event* 읽기 권한을 확인하십시오."
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "사용할 수 있는 마우스가 없습니다. /dev/input/event* 읽기 권한을 확인하십시오."
+
+msgid "Switch cancelled. Returned home."
+msgstr "전환을 취소하고 이 컴퓨터로 돌아왔습니다."
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "전환하기 전에 키와 마우스 버튼을 놓으십시오."
+
+msgid "Unable to generate a Discovery Key."
+msgstr "검색 키를 생성할 수 없습니다."
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "검색 키를 저장할 수 없습니다. 이전 키가 계속 사용됩니다."
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "앱과의 연결이 끊겼습니다. Keywave를 다시 여십시오."
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "포인터 속도는 25%에서 300% 사이여야 합니다."
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "컴퓨터 이름은 1~12자여야 합니다."
+
+msgid "Choose an overlay size."
+msgstr "알림 크기를 선택하세요."
+
+msgid "Choose a display duration."
+msgstr "표시 시간을 선택하십시오."
+
+msgid "Volume must be between 0% and 100%."
+msgstr "음량은 0%에서 100% 사이여야 합니다."
+
+msgid "Choose another shortcut."
+msgstr "다른 단축키를 선택하세요."
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "키보드와 마우스 중 하나 이상을 공유하십시오."
+
+msgid "Input queue full. Returned home."
+msgstr "입력 대기열이 가득 차서 이 컴퓨터로 돌아왔습니다."
+
+msgid "Input listener stopped. Restart the app."
+msgstr "입력 감지가 중단되었습니다. 앱을 재시작하십시오."
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "sudo modprobe uinput으로 uinput 커널 모듈을 불러오십시오."
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "장치 ACL이나 udev 규칙으로 사용자에게 /dev/uinput 읽기 및 쓰기 권한을 주십시오."
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "단축키용 키보드를 연결하고 /dev/input/by-id/의 event-kbd 장치 읽기 권한을 주십시오."
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "상대 좌표 마우스를 연결하고 /dev/input/by-id/의 event-mouse 장치 읽기 권한을 주십시오."
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "통합 입력 장치입니다. 키보드와 마우스를 모두 공유하십시오."
+
+msgid "Volume"
+msgstr "음량"
+
+msgid "1 connected"
+msgstr "1대 연결됨"
+
+msgid "{} connected"
+msgstr "{}대 연결됨"
+
+msgid "Clipboard from {}"
+msgstr "{}의 클립보드"
+
+msgid "Recover your profile"
+msgstr "프로필 복구"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywave가 profile.json을 읽을 수 없습니다. 종료하고 직접 복구하거나 새 프로필로 시작할 수 있습니다."
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "새 프로필은 식별 정보, 검색 키, 설정을 재설정합니다. 컴퓨터를 다시 페어링해야 합니다."
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "재설정하기 전에 Keywave가 같은 폴더에 profile-backup-….json이라는 비공개 사본을 저장합니다. 안전하게 보관하십시오."
+
+msgid "Style"
+msgstr "스타일"
+
+msgid "Open profile folder"
+msgstr "프로필 폴더 열기"
+
+msgid "Quit"
+msgstr "종료"
+
+msgid "Create new profile"
+msgstr "새 프로필 생성"
+
+msgid "Support Keywave"
+msgstr "Keywave 후원하기"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave는 무료 오픈 소스입니다. 책상이 조금 더 즐거워졌다면 GitHub에서 저를 후원해 주세요. 작은 도움도 큰 힘이 됩니다!"
+
+msgid "Sponsor me on GitHub"
+msgstr "GitHub에서 후원하기"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "멋진 후원자 여러분, 고맙습니다!"
+
+msgid "Thank you!"
+msgstr "고맙습니다!"
+
+msgid "One week together!"
+msgstr "함께한 지 일주일!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "키보드와 마우스가 일주일 내내 컴퓨터 사이를 서핑했어요. 정말 멋지지 않나요?!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "그리고 가장 좋은 점은 Keywave가 이 컴퓨터에서 부탁하는 건 이번 한 번뿐이라는 거예요. 약속할게요!"
+
+msgid "Keep surfing"
+msgstr "계속 서핑하기"

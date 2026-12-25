@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>com.syl20bnr.keywave</string>
+    <key>CFBundleName</key>
+    <string>Keywave</string>
+    <key>CFBundleDisplayName</key>
+    <string>Keywave</string>
+    <key>CFBundleExecutable</key>
+    <string>Keywave</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>@VERSION@</string>
+    <key>CFBundleVersion</key>
+    <string>@VERSION@</string>
+    <key>CFBundleIconFile</key>
+    <string>Keywave.icns</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Keywave finds nearby computers and connects directly to the ones you pair for keyboard and mouse sharing.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_keywave._tcp</string>
+    </array>
+    <key>NSInputMonitoringUsageDescription</key>
+    <string>Keywave listens for the switch shortcuts and forwards keystrokes when you choose another computer.</string>
+    <key>NSAccessibilityUsageDescription</key>
+    <string>Keywave uses Accessibility to deliver keystrokes from a paired computer to your active app.</string>
+</dict>
+</plist>

@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Buka Keywave"
+
+msgid "This Mac"
+msgstr "Mac Ini"
+
+msgid "Setup"
+msgstr "Penyiapan"
+
+msgid "Paused"
+msgstr "Dijeda"
+
+msgid "Ready"
+msgstr "Siap"
+
+msgid "Sending to"
+msgstr "Mengendalikan"
+
+msgid "Finish setup…"
+msgstr "Selesaikan penyiapan…"
+
+msgid "Review permissions…"
+msgstr "Tinjau izin…"
+
+msgid "Private discovery"
+msgstr "Penemuan pribadi"
+
+msgid "Set up this Mac to share input"
+msgstr "Siapkan berbagi di Mac ini"
+
+msgid "Sound on switch"
+msgstr "Suara saat beralih"
+
+msgid "Show input direction"
+msgstr "Tampilkan arah kendali"
+
+msgid "Settings…"
+msgstr "Pengaturan…"
+
+msgid "Sharing paused"
+msgstr "Berbagi dijeda"
+
+msgid "Joined the Keywave network"
+msgstr "Bergabung ke jaringan Keywave"
+
+msgid "Left the Keywave network"
+msgstr "Keluar dari jaringan Keywave"
+
+msgid "Open discovery"
+msgstr "Penemuan terbuka"
+
+msgid "Discovery Key enabled"
+msgstr "Kunci Penemuan aktif"
+
+msgid "Resume sharing"
+msgstr "Lanjutkan berbagi"
+
+msgid "Receiving from"
+msgstr "Dikendalikan dari"
+
+msgid "Return to"
+msgstr "Kembali ke"
+
+msgid "Other computers"
+msgstr "Komputer lain"
+
+msgid "Manage computers…"
+msgstr "Kelola komputer…"
+
+msgid "Pause sharing"
+msgstr "Jeda berbagi"
+
+msgid "Preview overlay"
+msgstr "Coba pemberitahuan"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "Pemberitahuan tidak tersedia · Coba lagi"
+
+msgid "Quit Keywave"
+msgstr "Keluar dari Keywave"
+
+msgid "All"
+msgstr "Semua"
+
+msgid "Selected"
+msgstr "Dipilih"
+
+msgid "Send clipboard"
+msgstr "Kirim papan klip"
+
+msgid "Send clipboard to"
+msgstr "Kirim papan klip ke"
+
+msgid "All computers"
+msgstr "Semua komputer"
+
+msgid "Press a key…"
+msgstr "Tekan tombol…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "Klik pintasan, lalu tekan tombol atau kombinasi apa pun. Esc membatalkan."
+
+msgid "Remove shortcut"
+msgstr "Hapus pintasan"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "Komputer ini tidak pernah mengirim papan klipnya. Komputer Anda yang lain tetap dapat mengirim papan klipnya ke sini."
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{} mengirim yang Anda salin ke salah satu komputer tepercaya Anda. Jika beberapa terhubung, sebuah daftar menanyakan ke mana, atau ke semuanya."
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{} mengirim yang Anda salin hanya ke komputer yang dicentang di sini. Jika beberapa di antaranya terhubung, sebuah daftar menanyakan ke mana, atau ke semuanya."
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "Ini mencakup teks, gambar, dan file. Teks yang disalin dapat berisi kata sandi."
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "Yang dikirim komputer Anda yang lain siap ditempel di sini. Salinannya juga disimpan di folder ini."
+
+msgid "Save received clipboards in"
+msgstr "Simpan papan klip yang diterima di"
+
+msgid "Change folder…"
+msgstr "Ubah folder…"
+
+msgid "Open folder"
+msgstr "Buka folder"
+
+msgid "Use default"
+msgstr "Gunakan default"
+
+msgid "Could not open the folder."
+msgstr "Folder tidak dapat dibuka."
+
+msgid "Choose a folder for received clipboards."
+msgstr "Pilih folder untuk papan klip yang diterima."
+
+msgid "Clipboard sent"
+msgstr "Papan klip terkirim"
+
+msgid "Clipboard not sent"
+msgstr "Papan klip tidak terkirim"
+
+msgid "Clipboard received"
+msgstr "Papan klip diterima"
+
+msgid "Could not save the clipboard"
+msgstr "Papan klip tidak dapat disimpan"
+
+msgid "No computer can receive it now."
+msgstr "Tidak ada komputer yang bisa menerimanya."
+
+msgid "The previous one is still on its way."
+msgstr "Yang sebelumnya masih dikirim."
+
+msgid "The clipboard is not available."
+msgstr "Papan klip tidak tersedia."
+
+msgid "The clipboard is empty."
+msgstr "Papan klip kosong."
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "Papan klip lebih besar dari 64 MB."
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "Salin file di dalamnya, bukan foldernya."
+
+msgid "Could not read the copied files."
+msgstr "File yang disalin tidak dapat dibaca."
+
+msgid "Discovery Keys cannot be sent."
+msgstr "Kunci Penemuan tidak dapat dikirim."
+
+msgid "Accessibility"
+msgstr "Aksesibilitas"
+
+msgid "Input Monitoring"
+msgstr "Pengawasan Input"
+
+msgid "Open"
+msgstr "Buka"
+
+msgid "Check and resume"
+msgstr "Periksa dan lanjutkan"
+
+msgid "Allowed"
+msgstr "Diizinkan"
+
+msgid "Input access granted"
+msgstr "Akses input diberikan"
+
+msgid "Allow input sharing"
+msgstr "Izinkan berbagi input"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "Aktifkan Keywave di setiap pengaturan di bawah. Jika Keywave tidak ada di daftar, klik + lalu pilih di Aplikasi."
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "Terima papan ketik dan mouse dari komputer yang dipasangkan."
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "Kirim papan ketik dan mouse Anda ke komputer yang dipasangkan."
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "Jika akses tidak diperbarui, keluar dari Keywave lalu buka lagi."
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "Buka Pengaturan Sistem → Privasi & Keamanan lalu pilih izinnya secara manual."
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "Berbagi masih dijeda. Setelah mengaktifkan kedua izin, keluar dari Keywave lalu buka lagi."
+
+msgid "Welcome to Keywave"
+msgstr "Selamat datang di Keywave"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "Pilih nama yang Anda kenali di komputer lain."
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "Orang di jaringan ini dapat melihat namanya. Hanya komputer yang dipasangkan yang dapat berbagi input."
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "Buka Keywave di komputer lain, lalu pilih Pasangkan di keduanya."
+
+msgid "Find computers"
+msgstr "Cari komputer"
+
+msgid "Input access"
+msgstr "Akses input"
+
+msgid "No missing permissions detected."
+msgstr "Tidak ada izin yang kurang."
+
+msgid "Connection diagnostics"
+msgstr "Diagnostik koneksi"
+
+msgid "Local network"
+msgstr "Jaringan lokal"
+
+msgid "Private IPv4 network detected."
+msgstr "Jaringan IPv4 pribadi ditemukan."
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "Hubungkan kedua komputer ke jaringan IPv4 pribadi yang sama."
+
+msgid "Network status unavailable."
+msgstr "Status jaringan tidak tersedia."
+
+msgid "Discovery stopped."
+msgstr "Penemuan berhenti."
+
+msgid "Private discovery is running."
+msgstr "Penemuan pribadi berjalan."
+
+msgid "Open discovery is running."
+msgstr "Penemuan terbuka berjalan."
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "Ada versi protokol lain di sekitar. Perbarui Keywave di semua komputer."
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "Pastikan Kunci Penemuan sama. Izinkan Keywave melalui firewall di jaringan pribadi. VPN dan Wi-Fi tamu dapat memblokir penemuan."
+
+msgid "Retry discovery"
+msgstr "Ulangi penemuan"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "Menghubungkan ulang akan mengembalikan papan ketik dan mouse ke sini."
+
+msgid "Last connected"
+msgstr "Terakhir terhubung"
+
+msgid "Just now"
+msgstr "Baru saja"
+
+msgid "{} min"
+msgstr "{} mnt"
+
+msgid "{} h"
+msgstr "{} jam"
+
+msgid "{} d"
+msgstr "{} hari"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "Pilih Pasangkan di kedua komputer dan bandingkan kodenya. Setelah terhubung, coba pintasan komputer berikutnya."
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "PAPAN KETIK + MOUSE DI"
+
+msgid "KEYBOARD ON"
+msgstr "PAPAN KETIK DI"
+
+msgid "MOUSE ON"
+msgstr "MOUSE DI"
+
+msgid "Next computer"
+msgstr "Komputer berikutnya"
+
+msgid "Return here"
+msgstr "Kembali ke sini"
+
+msgid "Computers"
+msgstr "Komputer"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "Papan ketik dan mouse tetap di sini. Komputer lain tidak dapat mengendalikan komputer ini."
+
+msgid "Looking for computers"
+msgstr "Mencari komputer"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "Kosongkan kedua Kunci Penemuan atau gunakan kunci yang sama di kedua komputer."
+
+msgid "Set up Discovery Key"
+msgstr "Atur Kunci Penemuan"
+
+msgid "This computer"
+msgstr "Komputer ini"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Receive only"
+msgstr "Hanya menerima"
+
+msgid "Connected"
+msgstr "Terhubung"
+
+msgid "Waiting for approval"
+msgstr "Menunggu persetujuan"
+
+msgid "Nearby"
+msgstr "Di sekitar"
+
+msgid "Active"
+msgstr "Aktif"
+
+msgid "Forget"
+msgstr "Lupakan"
+
+msgid "Pair"
+msgstr "Pasangkan"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "Hapus akses papan ketik dan mouse komputer ini?"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "Bandingkan kode di kedua komputer. Setujui hanya jika sama. Pilih apakah komputer lain boleh mengendalikan komputer ini."
+
+msgid "Allow this computer to control mine"
+msgstr "Izinkan komputer ini mengendalikan komputer saya"
+
+msgid "Forget computer"
+msgstr "Lupakan komputer"
+
+msgid "Codes match"
+msgstr "Kode cocok"
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Retry"
+msgstr "Coba lagi"
+
+msgid "Settings"
+msgstr "Pengaturan"
+
+msgid "Computer name"
+msgstr "Nama komputer"
+
+msgid "Start Keywave at login"
+msgstr "Mulai Keywave saat login"
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "Appearance"
+msgstr "Tampilan"
+
+msgid "App, tray and switch overlay"
+msgstr "App, ikon, dan pemberitahuan"
+
+msgid "Preview"
+msgstr "Pratinjau"
+
+msgid "Show input direction in the tray"
+msgstr "Tampilkan arah kendali pada ikon"
+
+msgid "Accent"
+msgstr "Warna aksen"
+
+msgid "General"
+msgstr "Umum"
+
+msgid "Input"
+msgstr "Input"
+
+msgid "Peers"
+msgstr "Perangkat"
+
+msgid "About"
+msgstr "Tentang"
+
+msgid "Pair another computer to customize its controls."
+msgstr "Pasangkan komputer lain untuk menyesuaikan kendalinya."
+
+msgid "Mint"
+msgstr "Mint"
+
+msgid "Sunset"
+msgstr "Senja"
+
+msgid "Sky"
+msgstr "Langit"
+
+msgid "Background"
+msgstr "Latar belakang"
+
+msgid "Dark"
+msgstr "Gelap"
+
+msgid "Light"
+msgstr "Terang"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Switch overlay"
+msgstr "Pemberitahuan peralihan"
+
+msgid "Glow"
+msgstr "Pendar"
+
+msgid "Legacy"
+msgstr "Klasik"
+
+msgid "Active computer"
+msgstr "Komputer aktif"
+
+msgid "Heartbeat"
+msgstr "Detak"
+
+msgid "Spotlight"
+msgstr "Sorotan"
+
+msgid "Beacon"
+msgstr "Suar"
+
+msgid "Overlay size"
+msgstr "Ukuran pemberitahuan"
+
+msgid "Overlay duration"
+msgstr "Durasi pemberitahuan"
+
+msgid "{} s"
+msgstr "{} dtk"
+
+msgid "."
+msgstr ","
+
+msgid "Save changes"
+msgstr "Simpan perubahan"
+
+msgid "Trusted computers"
+msgstr "Komputer tepercaya"
+
+msgid "Switching"
+msgstr "Peralihan"
+
+msgid "Both"
+msgstr "Keduanya"
+
+msgid "Keyboard"
+msgstr "Papan ketik"
+
+msgid "Mouse"
+msgstr "Mouse"
+
+msgid "None"
+msgstr "Tidak ada"
+
+msgid "Play a sound when switching"
+msgstr "Putar suara saat beralih"
+
+msgid "Vibe"
+msgstr "Suasana"
+
+msgid "%"
+msgstr "%"
+
+msgid "Cycle order"
+msgstr "Urutan"
+
+msgid "Alphabetical"
+msgstr "Menurut abjad"
+
+msgid "Move up"
+msgstr "Naikkan"
+
+msgid "Switch directly"
+msgstr "Beralih langsung"
+
+msgid "Share clipboard text when switching"
+msgstr "Bagikan teks papan klip saat beralih"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "Aktifkan di kedua komputer. Teks yang disalin dapat berisi kata sandi."
+
+msgid "Pointer speed on this computer"
+msgstr "Kecepatan penunjuk di komputer ini"
+
+msgid "Discovery Key"
+msgstr "Kunci Penemuan"
+
+msgid "Key from another computer"
+msgstr "Kunci dari komputer lain"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "Tempel kunci atau biarkan kosong"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "Dengan penemuan terbuka, siapa pun di jaringan ini dapat melihat nama komputer Anda. Mengubah mode memutus koneksi."
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "Mengubah kunci memutus koneksi komputer ini. Pasangan tetap tersimpan."
+
+msgid "Use open discovery"
+msgstr "Gunakan penemuan terbuka"
+
+msgid "Apply key"
+msgstr "Terapkan kunci"
+
+msgid "Regenerate"
+msgstr "Buat ulang"
+
+msgid "Generate a new Discovery Key?"
+msgstr "Buat Kunci Penemuan baru?"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "Komputer ini akan terputus sampai komputer lain menggunakan kunci baru. Pasangan tetap tersimpan."
+
+msgid "Generate key"
+msgstr "Buat kunci"
+
+msgid "Changing key…"
+msgstr "Mengubah kunci…"
+
+msgid "Copy key"
+msgstr "Salin kunci"
+
+msgid "Change key"
+msgstr "Ubah kunci"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "Penemuan terbuka. Siapa pun di jaringan ini dapat melihat nama Anda. Tetap harus dipasangkan."
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "Kunci diperbarui. Gunakan kunci yang sama di komputer lain."
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "Bagikan kunci ini secara pribadi. Komputer baru tetap harus dipasangkan."
+
+msgid "About Keywave"
+msgstr "Tentang Keywave"
+
+msgid "Third-party notices"
+msgstr "Pemberitahuan pihak ketiga"
+
+msgid "Created by {}"
+msgstr "Dibuat oleh {}"
+
+msgid "Check for update…"
+msgstr "Periksa pembaruan…"
+
+msgid "Checking for updates…"
+msgstr "Memeriksa pembaruan…"
+
+msgid "Keywave is up to date"
+msgstr "Keywave sudah terbaru"
+
+msgid "Update available"
+msgstr "Pembaruan tersedia"
+
+msgid "Review"
+msgstr "Lihat"
+
+msgid "Dismiss update"
+msgstr "Sembunyikan pembaruan"
+
+msgid "Updating Keywave…"
+msgstr "Memperbarui Keywave…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "Versi baru tidak dapat dimulai. Versi sebelumnya sedang berjalan."
+
+msgid "Update failed"
+msgstr "Pembaruan gagal"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   P E M B A R U A N"
+
+msgid "Installed"
+msgstr "Terinstal"
+
+msgid "Available"
+msgstr "Tersedia"
+
+msgid "Later"
+msgstr "Nanti"
+
+msgid "Run in background"
+msgstr "Jalankan di latar belakang"
+
+msgid "Done"
+msgstr "Selesai"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywave akan dimulai ulang secara otomatis. Pengaturan yang belum disimpan akan hilang."
+
+msgid "Update & restart"
+msgstr "Perbarui dan mulai ulang"
+
+msgid "Try again"
+msgstr "Coba lagi"
+
+msgid "You have the latest stable release."
+msgstr "Anda memiliki rilis stabil terbaru."
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "Mengunduh dan memverifikasi pembaruan. Keywave akan dimulai ulang secara otomatis."
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "Mencari rilis stabil yang lebih baru di GitHub."
+
+msgid "What’s new"
+msgstr "Yang baru"
+
+msgid "New"
+msgstr "Baru"
+
+msgid "Fixes"
+msgstr "Perbaikan"
+
+msgid "Improvements"
+msgstr "Peningkatan"
+
+msgid "Other changes"
+msgstr "Perubahan lain"
+
+msgid "Release notes on GitHub"
+msgstr "Catatan rilis di GitHub"
+
+msgid "Open this link in your browser."
+msgstr "Buka tautan ini di browser Anda."
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "Unduhan gagal dalam pemeriksaan SHA-256. Coba lagi."
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "Ada versi yang lebih baru lagi. Periksa pembaruan lagi."
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Windows tidak dapat memverifikasi penerbit Keywave."
+
+msgid "The application failed signature verification."
+msgstr "Tanda tangan aplikasi tidak dapat diverifikasi."
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "Instal Keywave untuk chip Apple sebelum memperbarui."
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "PolicyKit tidak tersedia. Instal pembaruan ini dengan manajer paket Anda."
+
+msgid "Update this system installation with your package manager."
+msgstr "Perbarui instalasi sistem ini dengan manajer paket Anda."
+
+msgid "The system package update failed or was cancelled."
+msgstr "Pembaruan paket sistem gagal atau dibatalkan."
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Tempel Kunci Penemuan lengkap yang disalin dari Keywave."
+
+msgid "This computer already uses that key."
+msgstr "Komputer ini sudah menggunakan kunci tersebut."
+
+msgid "is already assigned to another shortcut."
+msgstr "sudah digunakan untuk pintasan lain."
+
+msgid "Sharing paused."
+msgstr "Berbagi dijeda."
+
+msgid "Changes were not saved."
+msgstr "Perubahan tidak disimpan."
+
+msgid "Could not update login startup."
+msgstr "Mulai saat login tidak dapat diubah."
+
+msgid "Could not remember connection time."
+msgstr "Waktu koneksi tidak dapat disimpan."
+
+msgid "Update worker stopped."
+msgstr "Layanan pembaruan berhenti."
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windows memblokir input. Periksa apakah app yang aktif berjalan sebagai administrator."
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "Izinkan Aksesibilitas dan Pengawasan Input di Privasi & Keamanan, lalu mulai ulang app."
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "Tidak ada papan ketik. Periksa akses baca ke /dev/input/event*."
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "Tidak ada mouse. Periksa akses baca ke /dev/input/event*."
+
+msgid "Switch cancelled. Returned home."
+msgstr "Peralihan dibatalkan. Kembali ke komputer ini."
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "Lepaskan tombol papan ketik dan mouse sebelum beralih."
+
+msgid "Unable to generate a Discovery Key."
+msgstr "Kunci Penemuan tidak dapat dibuat."
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "Kunci Penemuan tidak dapat disimpan. Kunci sebelumnya masih aktif."
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "Kehilangan kontak dengan app. Buka lagi Keywave."
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "Kecepatan penunjuk harus antara 25% dan 300%."
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "Nama komputer harus terdiri dari 1 hingga 12 karakter."
+
+msgid "Choose an overlay size."
+msgstr "Pilih ukuran pemberitahuan."
+
+msgid "Choose a display duration."
+msgstr "Pilih durasi tampilan."
+
+msgid "Volume must be between 0% and 100%."
+msgstr "Volume harus antara 0% dan 100%."
+
+msgid "Choose another shortcut."
+msgstr "Pilih pintasan lain."
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "Bagikan setidaknya papan ketik atau mouse."
+
+msgid "Input queue full. Returned home."
+msgstr "Antrean input penuh. Kembali ke komputer ini."
+
+msgid "Input listener stopped. Restart the app."
+msgstr "Pemantauan input berhenti. Mulai ulang app."
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "Muat modul kernel uinput dengan sudo modprobe uinput."
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "Beri pengguna Anda akses baca dan tulis ke /dev/uinput dengan ACL atau aturan udev."
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "Hubungkan papan ketik untuk pintasan dan beri akses baca ke perangkat event-kbd di /dev/input/by-id/."
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "Hubungkan mouse relatif dan beri akses baca ke perangkat event-mouse di /dev/input/by-id/."
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "Perangkat gabungan. Bagikan papan ketik dan mouse."
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "1 connected"
+msgstr "1 terhubung"
+
+msgid "{} connected"
+msgstr "{} terhubung"
+
+msgid "Clipboard from {}"
+msgstr "Papan klip dari {}"
+
+msgid "Recover your profile"
+msgstr "Pulihkan profil Anda"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywave tidak dapat membaca profile.json. Anda dapat keluar dan memperbaikinya sendiri atau memulai dengan profil baru."
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "Profil baru mengatur ulang identitas, Kunci Penemuan, dan pengaturan Anda. Anda harus memasangkan komputer lagi."
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "Sebelum mengatur ulang, Keywave menyimpan salinan pribadi bernama profile-backup-….json di folder yang sama. Simpan dengan aman."
+
+msgid "Style"
+msgstr "Gaya"
+
+msgid "Open profile folder"
+msgstr "Buka folder profil"
+
+msgid "Quit"
+msgstr "Keluar"
+
+msgid "Create new profile"
+msgstr "Buat profil baru"
+
+msgid "Support Keywave"
+msgstr "Dukung Keywave"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave gratis dan bersumber terbuka. Jika membuat meja Anda sedikit lebih ceria, Anda bisa mensponsori saya di GitHub. Setiap dukungan berarti!"
+
+msgid "Sponsor me on GitHub"
+msgstr "Sponsori saya di GitHub"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "Terima kasih kepada para sponsor saya yang luar biasa!"
+
+msgid "Thank you!"
+msgstr "Terima kasih!"
+
+msgid "One week together!"
+msgstr "Seminggu bersama!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "Keyboard dan mouse Anda sudah berselancar di antara komputer Anda selama seminggu penuh. Keren, kan?!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "Dan yang terbaik: Keywave hanya akan meminta sekali ini di komputer ini. Janji!"
+
+msgid "Keep surfing"
+msgstr "Lanjut berselancar"

@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: nb\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Åpne Keywave"
+
+msgid "This Mac"
+msgstr "Denne Macen"
+
+msgid "Setup"
+msgstr "Konfigurering"
+
+msgid "Paused"
+msgstr "Satt på pause"
+
+msgid "Ready"
+msgstr "Klar"
+
+msgid "Sending to"
+msgstr "Styrer"
+
+msgid "Finish setup…"
+msgstr "Fullfør konfigureringen…"
+
+msgid "Review permissions…"
+msgstr "Se gjennom tillatelser…"
+
+msgid "Private discovery"
+msgstr "Privat oppdagelse"
+
+msgid "Set up this Mac to share input"
+msgstr "Konfigurer deling på denne Macen"
+
+msgid "Sound on switch"
+msgstr "Lyd ved bytte"
+
+msgid "Show input direction"
+msgstr "Vis styringens retning"
+
+msgid "Settings…"
+msgstr "Innstillinger…"
+
+msgid "Sharing paused"
+msgstr "Deling satt på pause"
+
+msgid "Joined the Keywave network"
+msgstr "Har koblet seg til Keywave-nettverket"
+
+msgid "Left the Keywave network"
+msgstr "Har forlatt Keywave-nettverket"
+
+msgid "Open discovery"
+msgstr "Åpen oppdagelse"
+
+msgid "Discovery Key enabled"
+msgstr "Oppdagelsesnøkkel aktiv"
+
+msgid "Resume sharing"
+msgstr "Gjenoppta deling"
+
+msgid "Receiving from"
+msgstr "Styres av"
+
+msgid "Return to"
+msgstr "Tilbake til"
+
+msgid "Other computers"
+msgstr "Andre datamaskiner"
+
+msgid "Manage computers…"
+msgstr "Administrer datamaskiner…"
+
+msgid "Pause sharing"
+msgstr "Sett deling på pause"
+
+msgid "Preview overlay"
+msgstr "Prøv varselet"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "Varselet er utilgjengelig · Prøv igjen"
+
+msgid "Quit Keywave"
+msgstr "Avslutt Keywave"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Selected"
+msgstr "Valgte"
+
+msgid "Send clipboard"
+msgstr "Send utklippstavle"
+
+msgid "Send clipboard to"
+msgstr "Send utklippstavle til"
+
+msgid "All computers"
+msgstr "Alle datamaskiner"
+
+msgid "Press a key…"
+msgstr "Trykk på en tast…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "Klikk på en snarvei, og trykk på en tast eller kombinasjon. Esc avbryter."
+
+msgid "Remove shortcut"
+msgstr "Fjern snarvei"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "Denne datamaskinen sender aldri utklippstavlen sin. De andre datamaskinene dine kan fortsatt sende sin hit."
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{} sender det du har kopiert, til en av de klarerte datamaskinene dine. Hvis flere er tilkoblet, spør en liste hvilken, eller om alle."
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{} sender det du har kopiert, bare til datamaskinene du krysser av her. Hvis flere av dem er tilkoblet, spør en liste hvilken, eller om alle."
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "Dette omfatter tekst, bilder og filer. Kopiert tekst kan inneholde passord."
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "Det de andre datamaskinene dine sender, er klart til å limes inn her. En kopi lagres også i denne mappen."
+
+msgid "Save received clipboards in"
+msgstr "Arkiver mottatte utklipp i"
+
+msgid "Change folder…"
+msgstr "Bytt mappe…"
+
+msgid "Open folder"
+msgstr "Åpne mappe"
+
+msgid "Use default"
+msgstr "Standard"
+
+msgid "Could not open the folder."
+msgstr "Kunne ikke åpne mappen."
+
+msgid "Choose a folder for received clipboards."
+msgstr "Velg en mappe for mottatte utklipp."
+
+msgid "Clipboard sent"
+msgstr "Utklipp sendt"
+
+msgid "Clipboard not sent"
+msgstr "Utklipp ikke sendt"
+
+msgid "Clipboard received"
+msgstr "Utklipp mottatt"
+
+msgid "Could not save the clipboard"
+msgstr "Kunne ikke arkivere utklippet"
+
+msgid "No computer can receive it now."
+msgstr "Ingen datamaskin kan ta imot det nå."
+
+msgid "The previous one is still on its way."
+msgstr "Det forrige er fortsatt på vei."
+
+msgid "The clipboard is not available."
+msgstr "Utklippstavlen er ikke tilgjengelig."
+
+msgid "The clipboard is empty."
+msgstr "Utklippstavlen er tom."
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "Utklippet er større enn 64 MB."
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "Kopier filene, ikke mappen."
+
+msgid "Could not read the copied files."
+msgstr "Kunne ikke lese filene."
+
+msgid "Discovery Keys cannot be sent."
+msgstr "Oppdagelsesnøkler kan ikke sendes."
+
+msgid "Accessibility"
+msgstr "Tilgjengelighet"
+
+msgid "Input Monitoring"
+msgstr "Inndataovervåkning"
+
+msgid "Open"
+msgstr "Åpne"
+
+msgid "Check and resume"
+msgstr "Kontroller og gjenoppta"
+
+msgid "Allowed"
+msgstr "Tillatt"
+
+msgid "Input access granted"
+msgstr "Tilgang gitt"
+
+msgid "Allow input sharing"
+msgstr "Tillat deling av inndata"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "Slå på Keywave i hver innstilling under. Hvis Keywave ikke står på listen, klikker du på + og velger det i Programmer."
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "Ta imot tastatur og mus fra sammenkoblede datamaskiner."
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "Send tastatur og mus til sammenkoblede datamaskiner."
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "Hvis tilgangen ikke oppdateres, avslutter du Keywave og åpner det igjen."
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "Åpne Systeminnstillinger → Personvern og sikkerhet, og velg tillatelsen selv."
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "Deling er fortsatt satt på pause. Slå på begge tillatelsene, avslutt Keywave og åpne det igjen."
+
+msgid "Welcome to Keywave"
+msgstr "Velkommen til Keywave"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "Velg et navn du kjenner igjen på de andre datamaskinene."
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "Andre på nettverket kan se navnet. Bare sammenkoblede datamaskiner kan dele tastatur og mus."
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "Åpne Keywave på den andre datamaskinen, og velg Koble sammen på begge."
+
+msgid "Find computers"
+msgstr "Finn datamaskiner"
+
+msgid "Input access"
+msgstr "Tilgang til tastatur og mus"
+
+msgid "No missing permissions detected."
+msgstr "Ingen tillatelser mangler."
+
+msgid "Connection diagnostics"
+msgstr "Tilkoblingsdiagnose"
+
+msgid "Local network"
+msgstr "Lokalt nettverk"
+
+msgid "Private IPv4 network detected."
+msgstr "Privat IPv4-nettverk funnet."
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "Koble begge datamaskinene til samme private IPv4-nettverk."
+
+msgid "Network status unavailable."
+msgstr "Nettverksstatus er ikke tilgjengelig."
+
+msgid "Discovery stopped."
+msgstr "Oppdagelse stoppet."
+
+msgid "Private discovery is running."
+msgstr "Privat oppdagelse kjører."
+
+msgid "Open discovery is running."
+msgstr "Åpen oppdagelse kjører."
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "En annen protokollversjon ble funnet i nærheten. Oppdater Keywave på alle datamaskiner."
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "Kontroller at oppdagelsesnøklene er like. Tillat Keywave i brannmuren på private nettverk. VPN og gjestenettverk kan blokkere oppdagelse."
+
+msgid "Retry discovery"
+msgstr "Start oppdagelse på nytt"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "Ved ny tilkobling kommer tastatur og mus tilbake hit."
+
+msgid "Last connected"
+msgstr "Sist tilkoblet"
+
+msgid "Just now"
+msgstr "Akkurat nå"
+
+msgid "{} min"
+msgstr "{} min"
+
+msgid "{} h"
+msgstr "{} t"
+
+msgid "{} d"
+msgstr "{} d"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "Velg Koble sammen på begge datamaskinene og sammenlign kodene. Prøv deretter snarveien til neste datamaskin."
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "TASTATUR + MUS PÅ"
+
+msgid "KEYBOARD ON"
+msgstr "TASTATUR PÅ"
+
+msgid "MOUSE ON"
+msgstr "MUS PÅ"
+
+msgid "Next computer"
+msgstr "Neste datamaskin"
+
+msgid "Return here"
+msgstr "Tilbake hit"
+
+msgid "Computers"
+msgstr "Datamaskiner"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "Tastatur og mus blir her. Andre datamaskiner kan ikke styre denne."
+
+msgid "Looking for computers"
+msgstr "Leter etter datamaskiner"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "La begge oppdagelsesnøklene være tomme, eller bruk den samme på begge datamaskinene."
+
+msgid "Set up Discovery Key"
+msgstr "Konfigurer oppdagelsesnøkkel"
+
+msgid "This computer"
+msgstr "Denne datamaskinen"
+
+msgid "Offline"
+msgstr "Frakoblet"
+
+msgid "Receive only"
+msgstr "Bare mottak"
+
+msgid "Connected"
+msgstr "Tilkoblet"
+
+msgid "Waiting for approval"
+msgstr "Venter på godkjenning"
+
+msgid "Nearby"
+msgstr "I nærheten"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Forget"
+msgstr "Glem"
+
+msgid "Pair"
+msgstr "Koble sammen"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "Fjerne denne datamaskinens tilgang til tastatur og mus?"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "Sammenlign koden på begge datamaskinene. Godkjenn bare hvis den er lik. Velg om den andre datamaskinen kan styre denne."
+
+msgid "Allow this computer to control mine"
+msgstr "La denne datamaskinen styre min"
+
+msgid "Forget computer"
+msgstr "Glem datamaskin"
+
+msgid "Codes match"
+msgstr "Kodene er like"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Retry"
+msgstr "Prøv igjen"
+
+msgid "Settings"
+msgstr "Innstillinger"
+
+msgid "Computer name"
+msgstr "Datamaskinens navn"
+
+msgid "Start Keywave at login"
+msgstr "Start Keywave ved innlogging"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Appearance"
+msgstr "Utseende"
+
+msgid "App, tray and switch overlay"
+msgstr "App, symbol og varsel"
+
+msgid "Preview"
+msgstr "Forhåndsvis"
+
+msgid "Show input direction in the tray"
+msgstr "Vis styringens retning på symbolet"
+
+msgid "Accent"
+msgstr "Uthevingsfarge"
+
+msgid "General"
+msgstr "Generelt"
+
+msgid "Input"
+msgstr "Inndata"
+
+msgid "Peers"
+msgstr "Enheter"
+
+msgid "About"
+msgstr "Om"
+
+msgid "Pair another computer to customize its controls."
+msgstr "Koble sammen en datamaskin til for å tilpasse styringen."
+
+msgid "Mint"
+msgstr "Mint"
+
+msgid "Sunset"
+msgstr "Skumring"
+
+msgid "Sky"
+msgstr "Himmel"
+
+msgid "Background"
+msgstr "Bakgrunn"
+
+msgid "Dark"
+msgstr "Mørk"
+
+msgid "Light"
+msgstr "Lys"
+
+msgid "System"
+msgstr "System"
+
+msgid "Switch overlay"
+msgstr "Varsel ved bytte"
+
+msgid "Glow"
+msgstr "Glød"
+
+msgid "Legacy"
+msgstr "Klassisk"
+
+msgid "Active computer"
+msgstr "Aktiv datamaskin"
+
+msgid "Heartbeat"
+msgstr "Hjerteslag"
+
+msgid "Spotlight"
+msgstr "Søkelys"
+
+msgid "Beacon"
+msgstr "Fyrlykt"
+
+msgid "Overlay size"
+msgstr "Varselets størrelse"
+
+msgid "Overlay duration"
+msgstr "Varselets varighet"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "."
+msgstr ","
+
+msgid "Save changes"
+msgstr "Arkiver endringer"
+
+msgid "Trusted computers"
+msgstr "Godkjente datamaskiner"
+
+msgid "Switching"
+msgstr "Bytte"
+
+msgid "Both"
+msgstr "Begge"
+
+msgid "Keyboard"
+msgstr "Tastatur"
+
+msgid "Mouse"
+msgstr "Mus"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Play a sound when switching"
+msgstr "Spill av en lyd ved bytte"
+
+msgid "Vibe"
+msgstr "Stemning"
+
+msgid "%"
+msgstr " %"
+
+msgid "Cycle order"
+msgstr "Rekkefølge"
+
+msgid "Alphabetical"
+msgstr "Alfabetisk"
+
+msgid "Move up"
+msgstr "Flytt opp"
+
+msgid "Switch directly"
+msgstr "Bytt direkte"
+
+msgid "Share clipboard text when switching"
+msgstr "Del tekst fra utklippstavlen ved bytte"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "Slå på dette på begge datamaskinene. Kopiert tekst kan inneholde passord."
+
+msgid "Pointer speed on this computer"
+msgstr "Pekerens hastighet på denne datamaskinen"
+
+msgid "Discovery Key"
+msgstr "Oppdagelsesnøkkel"
+
+msgid "Key from another computer"
+msgstr "Nøkkel fra en annen datamaskin"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "Lim inn en nøkkel eller la feltet stå tomt"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "Med åpen oppdagelse ser alle på nettverket datamaskinens navn. Bytte av modus bryter tilkoblingene."
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "Bytte av nøkkel kobler fra denne datamaskinen. Sammenkoblinger beholdes."
+
+msgid "Use open discovery"
+msgstr "Åpen oppdagelse"
+
+msgid "Apply key"
+msgstr "Bruk nøkkel"
+
+msgid "Regenerate"
+msgstr "Lag ny"
+
+msgid "Generate a new Discovery Key?"
+msgstr "Lage en ny oppdagelsesnøkkel?"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "Denne datamaskinen er frakoblet til de andre bruker den nye nøkkelen. Sammenkoblinger beholdes."
+
+msgid "Generate key"
+msgstr "Lag nøkkel"
+
+msgid "Changing key…"
+msgstr "Bytter nøkkel…"
+
+msgid "Copy key"
+msgstr "Kopier nøkkel"
+
+msgid "Change key"
+msgstr "Bytt nøkkel"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "Åpen oppdagelse. Alle på nettverket ser navnet. Sammenkobling er påkrevd."
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "Nøkkelen er byttet. Bruk den samme på de andre datamaskinene."
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "Del nøkkelen privat. Nye datamaskiner må fortsatt kobles sammen."
+
+msgid "About Keywave"
+msgstr "Om Keywave"
+
+msgid "Third-party notices"
+msgstr "Merknader fra tredjeparter"
+
+msgid "Created by {}"
+msgstr "Laget av {}"
+
+msgid "Check for update…"
+msgstr "Se etter oppdatering…"
+
+msgid "Checking for updates…"
+msgstr "Ser etter oppdateringer…"
+
+msgid "Keywave is up to date"
+msgstr "Keywave er oppdatert"
+
+msgid "Update available"
+msgstr "Oppdatering tilgjengelig"
+
+msgid "Review"
+msgstr "Vis"
+
+msgid "Dismiss update"
+msgstr "Skjul oppdatering"
+
+msgid "Updating Keywave…"
+msgstr "Oppdaterer Keywave…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "Den nye versjonen kunne ikke starte. Den forrige versjonen kjører."
+
+msgid "Update failed"
+msgstr "Oppdateringen mislyktes"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   N Y H E T E R"
+
+msgid "Installed"
+msgstr "Installert"
+
+msgid "Available"
+msgstr "Tilgjengelig"
+
+msgid "Later"
+msgstr "Senere"
+
+msgid "Run in background"
+msgstr "I bakgrunnen"
+
+msgid "Done"
+msgstr "Ferdig"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywave starter automatisk på nytt. Innstillinger som ikke er arkivert, går tapt."
+
+msgid "Update & restart"
+msgstr "Oppdater og start på nytt"
+
+msgid "Try again"
+msgstr "Prøv igjen"
+
+msgid "You have the latest stable release."
+msgstr "Du har den nyeste stabile versjonen."
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "Laster ned og kontrollerer oppdateringen. Keywave starter automatisk på nytt."
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "Ser etter en nyere stabil versjon på GitHub."
+
+msgid "What’s new"
+msgstr "Nyheter"
+
+msgid "New"
+msgstr "Nytt"
+
+msgid "Fixes"
+msgstr "Rettelser"
+
+msgid "Improvements"
+msgstr "Forbedringer"
+
+msgid "Other changes"
+msgstr "Andre endringer"
+
+msgid "Release notes on GitHub"
+msgstr "Versjonsmerknader på GitHub"
+
+msgid "Open this link in your browser."
+msgstr "Åpne lenken i nettleseren."
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "Filen besto ikke SHA-256-kontrollen. Prøv igjen."
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "Det finnes en enda nyere versjon. Se etter oppdateringer igjen."
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Windows kunne ikke bekrefte utgiveren av Keywave."
+
+msgid "The application failed signature verification."
+msgstr "Appens signatur kunne ikke bekreftes."
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "Installer Keywave for Apple-chiper før du oppdaterer."
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "PolicyKit er ikke tilgjengelig. Installer oppdateringen med pakkebehandleren."
+
+msgid "Update this system installation with your package manager."
+msgstr "Oppdater denne systeminstallasjonen med pakkebehandleren."
+
+msgid "The system package update failed or was cancelled."
+msgstr "Oppdateringen av systempakken mislyktes eller ble avbrutt."
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Lim inn hele oppdagelsesnøkkelen fra Keywave."
+
+msgid "This computer already uses that key."
+msgstr "Denne datamaskinen bruker allerede nøkkelen."
+
+msgid "is already assigned to another shortcut."
+msgstr "brukes allerede til en annen snarvei."
+
+msgid "Sharing paused."
+msgstr "Deling satt på pause."
+
+msgid "Changes were not saved."
+msgstr "Endringene ble ikke arkivert."
+
+msgid "Could not update login startup."
+msgstr "Kunne ikke endre start ved innlogging."
+
+msgid "Could not remember connection time."
+msgstr "Kunne ikke lagre tilkoblingstiden."
+
+msgid "Update worker stopped."
+msgstr "Oppdateringstjenesten stoppet."
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windows blokkerte inndata. Kontroller om den aktive appen kjører som administrator."
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "Tillat Tilgjengelighet og Inndataovervåkning i Personvern og sikkerhet, og start appen på nytt."
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "Ingen tastatur tilgjengelig. Kontroller lesetilgangen til /dev/input/event*."
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "Ingen mus tilgjengelig. Kontroller lesetilgangen til /dev/input/event*."
+
+msgid "Switch cancelled. Returned home."
+msgstr "Byttet ble avbrutt. Tilbake på denne datamaskinen."
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "Slipp taster og museknapper før du bytter."
+
+msgid "Unable to generate a Discovery Key."
+msgstr "Kunne ikke lage en oppdagelsesnøkkel."
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "Kunne ikke lagre oppdagelsesnøkkelen. Den forrige er fortsatt aktiv."
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "Mistet kontakten med appen. Åpne Keywave igjen."
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "Pekerens hastighet må være mellom 25 % og 300 %."
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "Datamaskinens navn må ha 1 til 12 tegn."
+
+msgid "Choose an overlay size."
+msgstr "Velg en størrelse for varselet."
+
+msgid "Choose a display duration."
+msgstr "Velg en varighet."
+
+msgid "Volume must be between 0% and 100%."
+msgstr "Volumet må være mellom 0 % og 100 %."
+
+msgid "Choose another shortcut."
+msgstr "Velg en annen snarvei."
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "Del minst tastaturet eller musen."
+
+msgid "Input queue full. Returned home."
+msgstr "Inndatakøen er full. Tilbake på denne datamaskinen."
+
+msgid "Input listener stopped. Restart the app."
+msgstr "Inndata fanges ikke lenger opp. Start appen på nytt."
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "Last inn kjernemodulen uinput med sudo modprobe uinput."
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "Gi brukeren din lese- og skrivetilgang til /dev/uinput med en ACL eller udev-regel."
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "Koble til et tastatur for snarveier, og gi lesetilgang til event-kbd-enheten i /dev/input/by-id/."
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "Koble til en relativ mus, og gi lesetilgang til event-mouse-enheten i /dev/input/by-id/."
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "Kombinert enhet. Del både tastatur og mus."
+
+msgid "Volume"
+msgstr "Volum"
+
+msgid "1 connected"
+msgstr "1 tilkoblet"
+
+msgid "{} connected"
+msgstr "{} tilkoblet"
+
+msgid "Clipboard from {}"
+msgstr "Utklipp fra {}"
+
+msgid "Recover your profile"
+msgstr "Gjenopprett profilen"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywave kan ikke lese profile.json. Du kan avslutte og reparere den selv eller begynne med en ny profil."
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "En ny profil nullstiller identiteten, oppdagelsesnøkkelen og innstillingene. Du må koble sammen datamaskinene igjen."
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "Før nullstillingen lagrer Keywave en privat kopi som profile-backup-….json i samme mappe. Ta godt vare på den."
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Open profile folder"
+msgstr "Åpne profilmappen"
+
+msgid "Quit"
+msgstr "Avslutt"
+
+msgid "Create new profile"
+msgstr "Lag ny profil"
+
+msgid "Support Keywave"
+msgstr "Støtt Keywave"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave er gratis og åpen kildekode. Hvis det gjør skrivebordet ditt litt gladere, kan du sponse meg på GitHub. Alt hjelper!"
+
+msgid "Sponsor me on GitHub"
+msgstr "Spons meg på GitHub"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "Takk til mine fantastiske sponsorer!"
+
+msgid "Thank you!"
+msgstr "Takk!"
+
+msgid "One week together!"
+msgstr "En uke sammen!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "Tastaturet og musen din har surfet mellom datamaskinene dine i en hel uke. Hvor kult er ikke det?!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "Og det beste: Keywave spør bare denne ene gangen på denne datamaskinen. Lover!"
+
+msgid "Keep surfing"
+msgstr "Surf videre"

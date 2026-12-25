@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Keywave’i Aç"
+
+msgid "This Mac"
+msgstr "Bu Mac"
+
+msgid "Setup"
+msgstr "Kurulum"
+
+msgid "Paused"
+msgstr "Duraklatıldı"
+
+msgid "Ready"
+msgstr "Hazır"
+
+msgid "Sending to"
+msgstr "Denetlenen:"
+
+msgid "Finish setup…"
+msgstr "Kurulumu Tamamla…"
+
+msgid "Review permissions…"
+msgstr "İzinleri Gözden Geçir…"
+
+msgid "Private discovery"
+msgstr "Özel keşif"
+
+msgid "Set up this Mac to share input"
+msgstr "Bu Mac’te paylaşımı ayarlayın"
+
+msgid "Sound on switch"
+msgstr "Geçişte Ses"
+
+msgid "Show input direction"
+msgstr "Denetim Yönünü Göster"
+
+msgid "Settings…"
+msgstr "Ayarlar…"
+
+msgid "Sharing paused"
+msgstr "Paylaşım duraklatıldı"
+
+msgid "Joined the Keywave network"
+msgstr "Keywave ağına katıldı"
+
+msgid "Left the Keywave network"
+msgstr "Keywave ağından ayrıldı"
+
+msgid "Open discovery"
+msgstr "Açık keşif"
+
+msgid "Discovery Key enabled"
+msgstr "Keşif Anahtarı etkin"
+
+msgid "Resume sharing"
+msgstr "Paylaşımı Sürdür"
+
+msgid "Receiving from"
+msgstr "Denetleyen:"
+
+msgid "Return to"
+msgstr "Geri dön:"
+
+msgid "Other computers"
+msgstr "Diğer Bilgisayarlar"
+
+msgid "Manage computers…"
+msgstr "Bilgisayarları Yönet…"
+
+msgid "Pause sharing"
+msgstr "Paylaşımı Duraklat"
+
+msgid "Preview overlay"
+msgstr "Bildirimi Dene"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "Bildirim kullanılamıyor · Yeniden dene"
+
+msgid "Quit Keywave"
+msgstr "Keywave’den Çık"
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "Selected"
+msgstr "Seçili"
+
+msgid "Send clipboard"
+msgstr "Panoyu gönder"
+
+msgid "Send clipboard to"
+msgstr "Panoyu gönder"
+
+msgid "All computers"
+msgstr "Tüm bilgisayarlar"
+
+msgid "Press a key…"
+msgstr "Bir tuşa basın…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "Bir kısayola tıklayın, ardından bir tuşa veya kombinasyona basın. Esc iptal eder."
+
+msgid "Remove shortcut"
+msgstr "Kısayolu kaldır"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "Bu bilgisayar panosunu hiçbir zaman göndermez. Diğer bilgisayarlarınız kendi panolarını yine buraya gönderebilir."
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{}, kopyaladıklarınızı güvenilen bilgisayarlarınızdan herhangi birine gönderir. Birden fazlası bağlıysa bir liste hangisine veya hepsine mi gönderileceğini sorar."
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{}, kopyaladıklarınızı yalnızca burada işaretlediğiniz bilgisayarlara gönderir. Bunlardan birden fazlası bağlıysa bir liste hangisine veya hepsine mi gönderileceğini sorar."
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "Metin, resim ve dosyalar buna dahildir. Kopyalanan metin parola içerebilir."
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "Diğer bilgisayarlarınızın gönderdikleri burada yapıştırılmaya hazırdır. Bir kopyası da bu klasöre kaydedilir."
+
+msgid "Save received clipboards in"
+msgstr "Alınan panoların kaydedileceği yer"
+
+msgid "Change folder…"
+msgstr "Klasörü Değiştir…"
+
+msgid "Open folder"
+msgstr "Klasörü Aç"
+
+msgid "Use default"
+msgstr "Varsayılan"
+
+msgid "Could not open the folder."
+msgstr "Klasör açılamadı."
+
+msgid "Choose a folder for received clipboards."
+msgstr "Alınan panolar için bir klasör seçin."
+
+msgid "Clipboard sent"
+msgstr "Pano gönderildi"
+
+msgid "Clipboard not sent"
+msgstr "Pano gönderilmedi"
+
+msgid "Clipboard received"
+msgstr "Pano alındı"
+
+msgid "Could not save the clipboard"
+msgstr "Pano kaydedilemedi"
+
+msgid "No computer can receive it now."
+msgstr "Şu anda alabilecek bilgisayar yok."
+
+msgid "The previous one is still on its way."
+msgstr "Önceki hâlâ gönderiliyor."
+
+msgid "The clipboard is not available."
+msgstr "Pano kullanılamıyor."
+
+msgid "The clipboard is empty."
+msgstr "Pano boş."
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "Pano 64 MB’den büyük."
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "Klasörü değil, dosyaları kopyalayın."
+
+msgid "Could not read the copied files."
+msgstr "Kopyalanan dosyalar okunamadı."
+
+msgid "Discovery Keys cannot be sent."
+msgstr "Keşif Anahtarları gönderilemez."
+
+msgid "Accessibility"
+msgstr "Erişilebilirlik"
+
+msgid "Input Monitoring"
+msgstr "Giriş İzleme"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Check and resume"
+msgstr "Denetle ve sürdür"
+
+msgid "Allowed"
+msgstr "İzin verildi"
+
+msgid "Input access granted"
+msgstr "Erişim verildi"
+
+msgid "Allow input sharing"
+msgstr "Paylaşıma izin ver"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "Aşağıdaki her ayarda Keywave’i açın. Listede yoksa + düğmesini tıklayıp Uygulamalar’dan seçin."
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "Eşlenmiş bilgisayarların klavyesini ve faresini alın."
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "Klavyenizi ve farenizi eşlenmiş bilgisayarlara gönderin."
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "Erişim güncellenmezse Keywave’den çıkıp yeniden açın."
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "Sistem Ayarları → Gizlilik ve Güvenlik bölümünü açıp izni kendiniz seçin."
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "Paylaşım hâlâ duraklatılmış. İki izni de açtıktan sonra Keywave’den çıkıp yeniden açın."
+
+msgid "Welcome to Keywave"
+msgstr "Keywave’e hoş geldiniz"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "Diğer bilgisayarlarınızda tanıyacağınız bir ad seçin."
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "Bu ağdakiler adı görebilir. Yalnızca eşlenmiş bilgisayarlar klavye ve fareyi paylaşır."
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "Diğer bilgisayarda Keywave’i açın, sonra ikisinde de Eşle’yi seçin."
+
+msgid "Find computers"
+msgstr "Bilgisayarları bul"
+
+msgid "Input access"
+msgstr "Klavye ve fare erişimi"
+
+msgid "No missing permissions detected."
+msgstr "Eksik izin yok."
+
+msgid "Connection diagnostics"
+msgstr "Bağlantı tanılama"
+
+msgid "Local network"
+msgstr "Yerel ağ"
+
+msgid "Private IPv4 network detected."
+msgstr "Özel IPv4 ağı bulundu."
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "İki bilgisayarı da aynı özel IPv4 ağına bağlayın."
+
+msgid "Network status unavailable."
+msgstr "Ağ durumu kullanılamıyor."
+
+msgid "Discovery stopped."
+msgstr "Keşif durdu."
+
+msgid "Private discovery is running."
+msgstr "Özel keşif çalışıyor."
+
+msgid "Open discovery is running."
+msgstr "Açık keşif çalışıyor."
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "Yakında başka bir protokol sürümü bulundu. Keywave’i tüm bilgisayarlarda güncelleyin."
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "Keşif Anahtarlarının aynı olduğunu denetleyin. Özel ağların güvenlik duvarında Keywave’e izin verin. VPN’ler ve konuk Wi-Fi ağları keşfi engelleyebilir."
+
+msgid "Retry discovery"
+msgstr "Keşfi yeniden başlat"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "Yeniden bağlanınca klavye ve fare buraya döner."
+
+msgid "Last connected"
+msgstr "Son bağlantı"
+
+msgid "Just now"
+msgstr "Az önce"
+
+msgid "{} min"
+msgstr "{} dk"
+
+msgid "{} h"
+msgstr "{} sa"
+
+msgid "{} d"
+msgstr "{} gün"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "İki bilgisayarda da Eşle’yi seçip kodları karşılaştırın. Bağlandıktan sonra sıradaki bilgisayar kısayolunu deneyin."
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "KLAVYE + FARE:"
+
+msgid "KEYBOARD ON"
+msgstr "KLAVYE:"
+
+msgid "MOUSE ON"
+msgstr "FARE:"
+
+msgid "Next computer"
+msgstr "Sıradaki bilgisayar"
+
+msgid "Return here"
+msgstr "Buraya dön"
+
+msgid "Computers"
+msgstr "Bilgisayarlar"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "Klavye ve fare burada kalır. Diğer bilgisayarlar bunu denetleyemez."
+
+msgid "Looking for computers"
+msgstr "Bilgisayarlar aranıyor"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "İki Keşif Anahtarını da boş bırakın ya da iki bilgisayarda aynı anahtarı kullanın."
+
+msgid "Set up Discovery Key"
+msgstr "Keşif Anahtarını Ayarla"
+
+msgid "This computer"
+msgstr "Bu bilgisayar"
+
+msgid "Offline"
+msgstr "Çevrimdışı"
+
+msgid "Receive only"
+msgstr "Yalnızca alır"
+
+msgid "Connected"
+msgstr "Bağlı"
+
+msgid "Waiting for approval"
+msgstr "Onay bekliyor"
+
+msgid "Nearby"
+msgstr "Yakında"
+
+msgid "Active"
+msgstr "Etkin"
+
+msgid "Forget"
+msgstr "Unut"
+
+msgid "Pair"
+msgstr "Eşle"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "Bu bilgisayarın klavye ve fare erişimi kaldırılsın mı?"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "Kodu iki bilgisayarda karşılaştırın. Yalnızca aynıysa onaylayın. Diğer bilgisayarın bunu denetleyip denetleyemeyeceğini seçin."
+
+msgid "Allow this computer to control mine"
+msgstr "Bu bilgisayar benimkini denetleyebilsin"
+
+msgid "Forget computer"
+msgstr "Bilgisayarı unut"
+
+msgid "Codes match"
+msgstr "Kodlar aynı"
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Retry"
+msgstr "Yeniden dene"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Computer name"
+msgstr "Bilgisayarın adı"
+
+msgid "Start Keywave at login"
+msgstr "Oturum açılınca Keywave’i başlat"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Appearance"
+msgstr "Görünüm"
+
+msgid "App, tray and switch overlay"
+msgstr "Uygulama, simge ve bildirim"
+
+msgid "Preview"
+msgstr "Dene"
+
+msgid "Show input direction in the tray"
+msgstr "Denetim yönünü simgede göster"
+
+msgid "Accent"
+msgstr "Vurgu rengi"
+
+msgid "General"
+msgstr "Genel"
+
+msgid "Input"
+msgstr "Giriş"
+
+msgid "Peers"
+msgstr "Aygıtlar"
+
+msgid "About"
+msgstr "Hakkında"
+
+msgid "Pair another computer to customize its controls."
+msgstr "Denetimlerini özelleştirmek için başka bir bilgisayar eşleyin."
+
+msgid "Mint"
+msgstr "Nane"
+
+msgid "Sunset"
+msgstr "Gün batımı"
+
+msgid "Sky"
+msgstr "Gökyüzü"
+
+msgid "Background"
+msgstr "Arka plan"
+
+msgid "Dark"
+msgstr "Koyu"
+
+msgid "Light"
+msgstr "Açık"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Switch overlay"
+msgstr "Geçiş bildirimi"
+
+msgid "Glow"
+msgstr "Parıltı"
+
+msgid "Legacy"
+msgstr "Klasik"
+
+msgid "Active computer"
+msgstr "Etkin bilgisayar"
+
+msgid "Heartbeat"
+msgstr "Kalp atışı"
+
+msgid "Spotlight"
+msgstr "Spot ışığı"
+
+msgid "Beacon"
+msgstr "Fener"
+
+msgid "Overlay size"
+msgstr "Bildirim boyutu"
+
+msgid "Overlay duration"
+msgstr "Bildirim süresi"
+
+msgid "{} s"
+msgstr "{} sn"
+
+msgid "."
+msgstr ","
+
+msgid "Save changes"
+msgstr "Değişiklikleri kaydet"
+
+msgid "Trusted computers"
+msgstr "Güvenilen bilgisayarlar"
+
+msgid "Switching"
+msgstr "Geçiş"
+
+msgid "Both"
+msgstr "İkisi de"
+
+msgid "Keyboard"
+msgstr "Klavye"
+
+msgid "Mouse"
+msgstr "Fare"
+
+msgid "None"
+msgstr "Yok"
+
+msgid "Play a sound when switching"
+msgstr "Geçişte ses çal"
+
+msgid "Vibe"
+msgstr "Tarz"
+
+msgid "%"
+msgstr "%"
+
+msgid "Cycle order"
+msgstr "Geçiş sırası"
+
+msgid "Alphabetical"
+msgstr "Alfabetik"
+
+msgid "Move up"
+msgstr "Yukarı taşı"
+
+msgid "Switch directly"
+msgstr "Doğrudan geç"
+
+msgid "Share clipboard text when switching"
+msgstr "Geçişte pano metnini paylaş"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "İki bilgisayarda da açın. Kopyalanan metin parola içerebilir."
+
+msgid "Pointer speed on this computer"
+msgstr "Bu bilgisayarda imleç hızı"
+
+msgid "Discovery Key"
+msgstr "Keşif Anahtarı"
+
+msgid "Key from another computer"
+msgstr "Başka bilgisayarın anahtarı"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "Bir anahtar yapıştırın ya da boş bırakın"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "Açık keşifte bu ağdaki herkes bilgisayarınızın adını görür. Mod değiştirmek bağlantıları keser."
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "Anahtarı değiştirmek bu bilgisayarın bağlantısını keser. Eşlemeler korunur."
+
+msgid "Use open discovery"
+msgstr "Açık keşif"
+
+msgid "Apply key"
+msgstr "Anahtarı uygula"
+
+msgid "Regenerate"
+msgstr "Yeniden oluştur"
+
+msgid "Generate a new Discovery Key?"
+msgstr "Yeni bir Keşif Anahtarı oluşturulsun mu?"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "Diğerleri yeni anahtarı kullanana dek bu bilgisayar bağlı olmaz. Eşlemeler korunur."
+
+msgid "Generate key"
+msgstr "Anahtar oluştur"
+
+msgid "Changing key…"
+msgstr "Anahtar değiştiriliyor…"
+
+msgid "Copy key"
+msgstr "Anahtarı kopyala"
+
+msgid "Change key"
+msgstr "Anahtarı değiştir"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "Açık keşif. Bu ağdaki herkes adı görür. Eşleme gerekir."
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "Anahtar güncellendi. Diğer bilgisayarlarda da aynısını kullanın."
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "Bu anahtarı özel olarak paylaşın. Yeni bilgisayarların yine de eşlenmesi gerekir."
+
+msgid "About Keywave"
+msgstr "Keywave Hakkında"
+
+msgid "Third-party notices"
+msgstr "Üçüncü taraf bildirimleri"
+
+msgid "Created by {}"
+msgstr "Geliştiren: {}"
+
+msgid "Check for update…"
+msgstr "Güncelleme Denetle…"
+
+msgid "Checking for updates…"
+msgstr "Güncellemeler denetleniyor…"
+
+msgid "Keywave is up to date"
+msgstr "Keywave güncel"
+
+msgid "Update available"
+msgstr "Güncelleme var"
+
+msgid "Review"
+msgstr "İncele"
+
+msgid "Dismiss update"
+msgstr "Güncellemeyi gizle"
+
+msgid "Updating Keywave…"
+msgstr "Keywave güncelleniyor…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "Yeni sürüm başlatılamadı. Önceki sürüm çalışıyor."
+
+msgid "Update failed"
+msgstr "Güncelleme başarısız"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   Y E N İ L İ K L E R"
+
+msgid "Installed"
+msgstr "Yüklü"
+
+msgid "Available"
+msgstr "Mevcut"
+
+msgid "Later"
+msgstr "Daha sonra"
+
+msgid "Run in background"
+msgstr "Arka planda"
+
+msgid "Done"
+msgstr "Bitti"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywave otomatik olarak yeniden başlar. Kaydedilmemiş ayarlar kaybolur."
+
+msgid "Update & restart"
+msgstr "Güncelle ve yeniden başlat"
+
+msgid "Try again"
+msgstr "Yeniden dene"
+
+msgid "You have the latest stable release."
+msgstr "En son kararlı sürümü kullanıyorsunuz."
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "Güncelleme indiriliyor ve doğrulanıyor. Keywave otomatik olarak yeniden başlar."
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "GitHub’da daha yeni bir kararlı sürüm aranıyor."
+
+msgid "What’s new"
+msgstr "Yenilikler"
+
+msgid "New"
+msgstr "Yeni"
+
+msgid "Fixes"
+msgstr "Düzeltmeler"
+
+msgid "Improvements"
+msgstr "İyileştirmeler"
+
+msgid "Other changes"
+msgstr "Diğer değişiklikler"
+
+msgid "Release notes on GitHub"
+msgstr "GitHub’daki sürüm notları"
+
+msgid "Open this link in your browser."
+msgstr "Bu bağlantıyı tarayıcınızda açın."
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "İndirme SHA-256 denetimini geçemedi. Yeniden deneyin."
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "Daha da yeni bir sürüm çıktı. Güncellemeleri yeniden denetleyin."
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Windows, Keywave yayıncısını doğrulayamadı."
+
+msgid "The application failed signature verification."
+msgstr "Uygulamanın imzası doğrulanamadı."
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "Güncellemeden önce Apple çipleri için Keywave’i yükleyin."
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "PolicyKit kullanılamıyor. Güncellemeyi paket yöneticinizle yükleyin."
+
+msgid "Update this system installation with your package manager."
+msgstr "Bu sistem kurulumunu paket yöneticinizle güncelleyin."
+
+msgid "The system package update failed or was cancelled."
+msgstr "Sistem paketi güncellemesi başarısız oldu ya da iptal edildi."
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Keywave’den kopyalanan Keşif Anahtarının tamamını yapıştırın."
+
+msgid "This computer already uses that key."
+msgstr "Bu bilgisayar bu anahtarı zaten kullanıyor."
+
+msgid "is already assigned to another shortcut."
+msgstr "zaten başka bir kısayola atanmış."
+
+msgid "Sharing paused."
+msgstr "Paylaşım duraklatıldı."
+
+msgid "Changes were not saved."
+msgstr "Değişiklikler kaydedilmedi."
+
+msgid "Could not update login startup."
+msgstr "Oturum açılınca başlatma değiştirilemedi."
+
+msgid "Could not remember connection time."
+msgstr "Bağlantı zamanı kaydedilemedi."
+
+msgid "Update worker stopped."
+msgstr "Güncelleme hizmeti durdu."
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windows girişi engelledi. Etkin uygulamanın yönetici olarak çalışıp çalışmadığını denetleyin."
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "Gizlilik ve Güvenlik bölümünde Erişilebilirlik ve Giriş İzleme’ye izin verin, sonra uygulamayı yeniden başlatın."
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "Kullanılabilir klavye yok. /dev/input/event* okuma erişimini denetleyin."
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "Kullanılabilir fare yok. /dev/input/event* okuma erişimini denetleyin."
+
+msgid "Switch cancelled. Returned home."
+msgstr "Geçiş iptal edildi. Bu bilgisayara dönüldü."
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "Geçmeden önce tuşları ve fare düğmelerini bırakın."
+
+msgid "Unable to generate a Discovery Key."
+msgstr "Keşif Anahtarı oluşturulamadı."
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "Keşif Anahtarı kaydedilemedi. Önceki anahtar hâlâ etkin."
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "Uygulamayla bağlantı kesildi. Keywave’i yeniden açın."
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "İmleç hızı %25 ile %300 arasında olmalı."
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "Bilgisayarın adı 1–12 karakter olmalı."
+
+msgid "Choose an overlay size."
+msgstr "Bir bildirim boyutu seçin."
+
+msgid "Choose a display duration."
+msgstr "Bir süre seçin."
+
+msgid "Volume must be between 0% and 100%."
+msgstr "Ses düzeyi %0 ile %100 arasında olmalı."
+
+msgid "Choose another shortcut."
+msgstr "Başka bir kısayol seçin."
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "En az klavyeyi ya da fareyi paylaşın."
+
+msgid "Input queue full. Returned home."
+msgstr "Giriş kuyruğu dolu. Bu bilgisayara dönüldü."
+
+msgid "Input listener stopped. Restart the app."
+msgstr "Giriş yakalama durdu. Uygulamayı yeniden başlatın."
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "uinput çekirdek modülünü sudo modprobe uinput ile yükleyin."
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "ACL ya da udev kuralıyla kullanıcınıza /dev/uinput için okuma ve yazma izni verin."
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "Kısayollar için bir klavye bağlayın ve /dev/input/by-id/ altındaki event-kbd aygıtına okuma izni verin."
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "Göreli bir fare bağlayın ve /dev/input/by-id/ altındaki event-mouse aygıtına okuma izni verin."
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "Birleşik aygıt. Hem klavyeyi hem fareyi paylaşın."
+
+msgid "Volume"
+msgstr "Ses düzeyi"
+
+msgid "1 connected"
+msgstr "1 bağlı"
+
+msgid "{} connected"
+msgstr "{} bağlı"
+
+msgid "Clipboard from {}"
+msgstr "Pano – {}"
+
+msgid "Recover your profile"
+msgstr "Profilinizi kurtarın"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywave, profile.json dosyasını okuyamıyor. Çıkıp kendiniz onarabilir ya da yeni bir profille başlayabilirsiniz."
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "Yeni profil kimliğinizi, Keşif Anahtarınızı ve ayarlarınızı sıfırlar. Bilgisayarları yeniden eşlemeniz gerekir."
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "Sıfırlamadan önce Keywave aynı klasöre profile-backup-….json adıyla özel bir kopya kaydeder. Güvenle saklayın."
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Open profile folder"
+msgstr "Profil klasörünü aç"
+
+msgid "Quit"
+msgstr "Çık"
+
+msgid "Create new profile"
+msgstr "Yeni profil oluştur"
+
+msgid "Support Keywave"
+msgstr "Keywave’i destekle"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave ücretsiz ve açık kaynaklıdır. Masanızı biraz daha neşeli yapıyorsa GitHub’da bana sponsor olabilirsiniz. Her katkı değerlidir!"
+
+msgid "Sponsor me on GitHub"
+msgstr "GitHub’da sponsor ol"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "Harika sponsorlarıma teşekkürler!"
+
+msgid "Thank you!"
+msgstr "Teşekkürler!"
+
+msgid "One week together!"
+msgstr "Birlikte bir hafta!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "Klavyeniz ve fareniz tam bir haftadır bilgisayarlarınız arasında sörf yapıyor. Ne kadar havalı, değil mi?!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "En güzeli de şu: Keywave bu bilgisayarda bunu yalnızca bu kez soracak. Söz!"
+
+msgid "Keep surfing"
+msgstr "Sörfe devam"

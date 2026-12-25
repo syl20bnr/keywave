@@ -1,0 +1,133 @@
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: ${{ !github.event.deleted }}
+    name: Package / ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-2025, macos-26, ubuntu-24.04]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+        with:
+          ueye-read-token: ${{ secrets.UEYE_READ_TOKEN }}
+
+      - name: Check the tag against the Keywave version
+        shell: bash
+        run: |
+          id=$(cargo pkgid --locked --package keywave)
+          version=${id##*[@#]}
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Expected tag v$version for this version of Keywave"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          mkdir release
+
+      - name: Generate the macOS app icon
+        if: runner.os == 'macOS'
+        run: |
+          cargo run --locked --package xtask -- icons brand/mark-macos.svg --output-dir dist/icons
+          mkdir dist/Keywave.iconset
+          for size in 16 32 128 256 512; do
+            base="dist/Keywave.iconset/icon_${size}x${size}"
+            cp "dist/icons/mark-macos-$size.png" "$base.png"
+            cp "dist/icons/mark-macos-$((size * 2)).png" "$base@2x.png"
+          done
+          iconutil -c icns dist/Keywave.iconset -o packaging/Keywave.icns
+
+      - name: Build and package Keywave
+        run: cargo run --locked --package xtask -- package
+
+      - name: Create Windows installer and portable executable
+        if: runner.os == 'Windows'
+        env:
+          WINDOWS_PFX_BASE64: ${{ secrets.WINDOWS_PFX_BASE64 }}
+          WINDOWS_PFX_PASSWORD: ${{ secrets.WINDOWS_PFX_PASSWORD }}
+        run: ./packaging/release-windows.ps1
+
+      - name: Create macOS disk image and app archive
+        if: runner.os == 'macOS'
+        env:
+          MACOS_P12_BASE64: ${{ secrets.MACOS_P12_BASE64 }}
+          MACOS_P12_PASSWORD: ${{ secrets.MACOS_P12_PASSWORD }}
+          MACOS_TEAM_ID: ${{ secrets.MACOS_TEAM_ID }}
+          MACOS_APPLE_ID: ${{ secrets.MACOS_APPLE_ID }}
+          MACOS_APP_PASSWORD: ${{ secrets.MACOS_APP_PASSWORD }}
+          MACOS_SELF_SIGNED_P12_BASE64: ${{ secrets.MACOS_SELF_SIGNED_P12_BASE64 }}
+          MACOS_SELF_SIGNED_P12_PASSWORD: ${{ secrets.MACOS_SELF_SIGNED_P12_PASSWORD }}
+        run: bash packaging/release-macos.sh
+
+      - name: Create Arch, Debian and portable Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          tar -czf release/Keywave-linux-x86_64.tar.gz -C dist keywave-linux
+          curl -fsSL --retry 3 -o nfpm.tar.gz \
+            https://github.com/goreleaser/nfpm/releases/download/v2.48.0/nfpm_2.48.0_Linux_x86_64.tar.gz
+          echo "6d7f9a28b2f397934403950fcbba83f598b08d02edbe79a0815b3b4897341750  nfpm.tar.gz" | sha256sum -c -
+          tar -xzf nfpm.tar.gz nfpm
+          ./nfpm package --config packaging/nfpm.yaml --packager archlinux --target release/Keywave-linux-x86_64.pkg.tar.zst
+          ./nfpm package --config packaging/nfpm.yaml --packager deb --target release/Keywave-linux-x86_64.deb
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: keywave-${{ matrix.runner }}
+          path: release/
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    name: Publish GitHub release
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: keywave-*
+          merge-multiple: true
+          path: release/
+
+      - name: Publish packages, checksums and release notes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd release
+          assets=(*)
+          if (( ${#assets[@]} != 7 )); then
+            echo "::error::Expected two Windows, two macOS and three Linux packages"
+            exit 1
+          fi
+          sha256sum -- "${assets[@]}" > SHA256SUMS
+          notes=$(awk -v heading="## ${GITHUB_REF_NAME#v}" '
+            /^## / { show = ($0 == heading); next }
+            show { print }
+          ' ../CHANGELOG.md)
+          options=(--generate-notes)
+          if [[ -n "$notes" ]]; then
+            options=(--notes "$notes")
+          fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag "${options[@]}" "${assets[@]}" SHA256SUMS

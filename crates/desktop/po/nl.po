@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: nl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Open Keywave"
+
+msgid "This Mac"
+msgstr "Deze Mac"
+
+msgid "Setup"
+msgstr "Configuratie"
+
+msgid "Paused"
+msgstr "Gepauzeerd"
+
+msgid "Ready"
+msgstr "Gereed"
+
+msgid "Sending to"
+msgstr "Bedient"
+
+msgid "Finish setup…"
+msgstr "Rond de configuratie af…"
+
+msgid "Review permissions…"
+msgstr "Controleer toegang…"
+
+msgid "Private discovery"
+msgstr "Privédetectie"
+
+msgid "Set up this Mac to share input"
+msgstr "Stel delen in op deze Mac"
+
+msgid "Sound on switch"
+msgstr "Geluid bij wisselen"
+
+msgid "Show input direction"
+msgstr "Toon richting van bediening"
+
+msgid "Settings…"
+msgstr "Instellingen…"
+
+msgid "Sharing paused"
+msgstr "Delen gepauzeerd"
+
+msgid "Joined the Keywave network"
+msgstr "Is nu in het Keywave-netwerk"
+
+msgid "Left the Keywave network"
+msgstr "Heeft het Keywave-netwerk verlaten"
+
+msgid "Open discovery"
+msgstr "Open detectie"
+
+msgid "Discovery Key enabled"
+msgstr "Detectiesleutel actief"
+
+msgid "Resume sharing"
+msgstr "Hervat delen"
+
+msgid "Receiving from"
+msgstr "Bediend door"
+
+msgid "Return to"
+msgstr "Terug naar"
+
+msgid "Other computers"
+msgstr "Andere computers"
+
+msgid "Manage computers…"
+msgstr "Beheer computers…"
+
+msgid "Pause sharing"
+msgstr "Pauzeer delen"
+
+msgid "Preview overlay"
+msgstr "Test de melding"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "Melding niet beschikbaar · Test opnieuw"
+
+msgid "Quit Keywave"
+msgstr "Stop Keywave"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Selected"
+msgstr "Selectie"
+
+msgid "Send clipboard"
+msgstr "Stuur klembord"
+
+msgid "Send clipboard to"
+msgstr "Stuur klembord naar"
+
+msgid "All computers"
+msgstr "Alle computers"
+
+msgid "Press a key…"
+msgstr "Druk op een toets…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "Klik op een sneltoets en druk op een toets of combinatie. Esc annuleert."
+
+msgid "Remove shortcut"
+msgstr "Sneltoets verwijderen"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "Deze computer verstuurt zijn klembord nooit. Je andere computers kunnen dat van hen nog wel hierheen sturen."
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{} stuurt wat je hebt gekopieerd naar een van je vertrouwde computers. Als er meerdere verbonden zijn, vraagt een lijst naar welke, of naar allemaal."
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{} stuurt wat je hebt gekopieerd alleen naar de computers die je hier aanvinkt. Als er meerdere verbonden zijn, vraagt een lijst naar welke, of naar allemaal."
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "Dit omvat tekst, afbeeldingen en bestanden. Gekopieerde tekst kan wachtwoorden bevatten."
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "Wat je andere computers sturen, kun je hier meteen plakken. Er wordt ook een kopie in deze map bewaard."
+
+msgid "Save received clipboards in"
+msgstr "Bewaar ontvangen klemborden in"
+
+msgid "Change folder…"
+msgstr "Wijzig map…"
+
+msgid "Open folder"
+msgstr "Open map"
+
+msgid "Use default"
+msgstr "Standaard"
+
+msgid "Could not open the folder."
+msgstr "De map kan niet worden geopend."
+
+msgid "Choose a folder for received clipboards."
+msgstr "Kies een map voor ontvangen klemborden."
+
+msgid "Clipboard sent"
+msgstr "Klembord verstuurd"
+
+msgid "Clipboard not sent"
+msgstr "Klembord niet verstuurd"
+
+msgid "Clipboard received"
+msgstr "Klembord ontvangen"
+
+msgid "Could not save the clipboard"
+msgstr "Bewaren is mislukt"
+
+msgid "No computer can receive it now."
+msgstr "Geen computer kan het nu ontvangen."
+
+msgid "The previous one is still on its way."
+msgstr "Het vorige is nog onderweg."
+
+msgid "The clipboard is not available."
+msgstr "Het klembord is niet beschikbaar."
+
+msgid "The clipboard is empty."
+msgstr "Het klembord is leeg."
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "Het klembord is groter dan 64 MB."
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "Kopieer de bestanden, niet de map."
+
+msgid "Could not read the copied files."
+msgstr "De bestanden zijn niet leesbaar."
+
+msgid "Discovery Keys cannot be sent."
+msgstr "Detectiesleutels worden niet verstuurd."
+
+msgid "Accessibility"
+msgstr "Toegankelijkheid"
+
+msgid "Input Monitoring"
+msgstr "Invoer vastleggen"
+
+msgid "Open"
+msgstr "Open"
+
+msgid "Check and resume"
+msgstr "Controleer en hervat"
+
+msgid "Allowed"
+msgstr "Toegestaan"
+
+msgid "Input access granted"
+msgstr "Toegang tot invoer verleend"
+
+msgid "Allow input sharing"
+msgstr "Sta delen van invoer toe"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "Zet Keywave aan bij elke instelling hieronder. Staat Keywave er niet bij, klik dan op + en selecteer het in Programma’s."
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "Ontvang toetsenbord en muis van gekoppelde computers."
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "Stuur je toetsenbord en muis naar gekoppelde computers."
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "Wordt de toegang niet bijgewerkt, stop Keywave dan en open het opnieuw."
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "Open Systeeminstellingen → Privacy en beveiliging en selecteer de toegang zelf."
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "Delen is nog gepauzeerd. Zet beide aan, stop Keywave en open het opnieuw."
+
+msgid "Welcome to Keywave"
+msgstr "Welkom bij Keywave"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "Kies een naam die je op je andere computers herkent."
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "Anderen in dit netwerk kunnen de naam zien. Alleen gekoppelde computers delen invoer."
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "Open Keywave op de andere computer en kies op beide Koppel."
+
+msgid "Find computers"
+msgstr "Zoek computers"
+
+msgid "Input access"
+msgstr "Toegang tot invoer"
+
+msgid "No missing permissions detected."
+msgstr "Er ontbreekt geen toegang."
+
+msgid "Connection diagnostics"
+msgstr "Verbindingsdiagnose"
+
+msgid "Local network"
+msgstr "Lokaal netwerk"
+
+msgid "Private IPv4 network detected."
+msgstr "Privé-IPv4-netwerk gevonden."
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "Verbind beide computers met hetzelfde privé-IPv4-netwerk."
+
+msgid "Network status unavailable."
+msgstr "Netwerkstatus niet beschikbaar."
+
+msgid "Discovery stopped."
+msgstr "Detectie gestopt."
+
+msgid "Private discovery is running."
+msgstr "Privédetectie is actief."
+
+msgid "Open discovery is running."
+msgstr "Open detectie is actief."
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "In de buurt is een andere protocolversie gevonden. Werk Keywave op elke computer bij."
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "Controleer of de detectiesleutels gelijk zijn. Sta Keywave toe in de firewall voor privénetwerken. VPN’s en wifi voor gasten kunnen detectie blokkeren."
+
+msgid "Retry discovery"
+msgstr "Herstart detectie"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "Bij opnieuw verbinden komen toetsenbord en muis terug."
+
+msgid "Last connected"
+msgstr "Laatst verbonden"
+
+msgid "Just now"
+msgstr "Zojuist"
+
+msgid "{} min"
+msgstr "{} min"
+
+msgid "{} h"
+msgstr "{} u"
+
+msgid "{} d"
+msgstr "{} d"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "Kies op beide computers Koppel en vergelijk de codes. Probeer na het verbinden de sneltoets voor de volgende computer."
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "TOETSENBORD + MUIS OP"
+
+msgid "KEYBOARD ON"
+msgstr "TOETSENBORD OP"
+
+msgid "MOUSE ON"
+msgstr "MUIS OP"
+
+msgid "Next computer"
+msgstr "Volgende computer"
+
+msgid "Return here"
+msgstr "Terug naar hier"
+
+msgid "Computers"
+msgstr "Computers"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "Toetsenbord en muis blijven hier. Andere computers kunnen deze niet bedienen."
+
+msgid "Looking for computers"
+msgstr "Computers zoeken"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "Laat beide detectiesleutels leeg of gebruik op beide computers dezelfde."
+
+msgid "Set up Discovery Key"
+msgstr "Stel detectiesleutel in"
+
+msgid "This computer"
+msgstr "Deze computer"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Receive only"
+msgstr "Alleen ontvangen"
+
+msgid "Connected"
+msgstr "Verbonden"
+
+msgid "Waiting for approval"
+msgstr "Wacht op goedkeuring"
+
+msgid "Nearby"
+msgstr "In de buurt"
+
+msgid "Active"
+msgstr "Actief"
+
+msgid "Forget"
+msgstr "Vergeet"
+
+msgid "Pair"
+msgstr "Koppel"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "Toegang tot toetsenbord en muis van deze computer intrekken?"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "Vergelijk deze code op beide computers. Keur alleen goed als hij gelijk is. Kies of de andere computer deze mag bedienen."
+
+msgid "Allow this computer to control mine"
+msgstr "Deze computer mag de mijne bedienen"
+
+msgid "Forget computer"
+msgstr "Vergeet computer"
+
+msgid "Codes match"
+msgstr "Codes zijn gelijk"
+
+msgid "Cancel"
+msgstr "Annuleer"
+
+msgid "Retry"
+msgstr "Opnieuw"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Computer name"
+msgstr "Computernaam"
+
+msgid "Start Keywave at login"
+msgstr "Start Keywave bij inloggen"
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Appearance"
+msgstr "Weergave"
+
+msgid "App, tray and switch overlay"
+msgstr "App, symbool en melding"
+
+msgid "Preview"
+msgstr "Voorbeeld"
+
+msgid "Show input direction in the tray"
+msgstr "Toon richting van bediening in het symbool"
+
+msgid "Accent"
+msgstr "Accentkleur"
+
+msgid "General"
+msgstr "Algemeen"
+
+msgid "Input"
+msgstr "Invoer"
+
+msgid "Peers"
+msgstr "Apparaten"
+
+msgid "About"
+msgstr "Info"
+
+msgid "Pair another computer to customize its controls."
+msgstr "Koppel nog een computer om de bediening aan te passen."
+
+msgid "Mint"
+msgstr "Munt"
+
+msgid "Sunset"
+msgstr "Avond"
+
+msgid "Sky"
+msgstr "Lucht"
+
+msgid "Background"
+msgstr "Achtergrond"
+
+msgid "Dark"
+msgstr "Donker"
+
+msgid "Light"
+msgstr "Licht"
+
+msgid "System"
+msgstr "Systeem"
+
+msgid "Switch overlay"
+msgstr "Melding bij wisselen"
+
+msgid "Glow"
+msgstr "Gloed"
+
+msgid "Legacy"
+msgstr "Klassiek"
+
+msgid "Active computer"
+msgstr "Actieve computer"
+
+msgid "Heartbeat"
+msgstr "Hartslag"
+
+msgid "Spotlight"
+msgstr "Schijnwerper"
+
+msgid "Beacon"
+msgstr "Baken"
+
+msgid "Overlay size"
+msgstr "Grootte van de melding"
+
+msgid "Overlay duration"
+msgstr "Duur van de melding"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "."
+msgstr ","
+
+msgid "Save changes"
+msgstr "Bewaar wijzigingen"
+
+msgid "Trusted computers"
+msgstr "Vertrouwde computers"
+
+msgid "Switching"
+msgstr "Wisselen"
+
+msgid "Both"
+msgstr "Beide"
+
+msgid "Keyboard"
+msgstr "Toetsenbord"
+
+msgid "Mouse"
+msgstr "Muis"
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Play a sound when switching"
+msgstr "Speel een geluid af bij wisselen"
+
+msgid "Vibe"
+msgstr "Sfeer"
+
+msgid "%"
+msgstr "%"
+
+msgid "Cycle order"
+msgstr "Volgorde"
+
+msgid "Alphabetical"
+msgstr "Alfabetisch"
+
+msgid "Move up"
+msgstr "Omhoog"
+
+msgid "Switch directly"
+msgstr "Direct wisselen"
+
+msgid "Share clipboard text when switching"
+msgstr "Deel klembordtekst bij wisselen"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "Zet dit op beide computers aan. Gekopieerde tekst kan wachtwoorden bevatten."
+
+msgid "Pointer speed on this computer"
+msgstr "Aanwijzersnelheid op deze computer"
+
+msgid "Discovery Key"
+msgstr "Detectiesleutel"
+
+msgid "Key from another computer"
+msgstr "Sleutel van een andere computer"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "Plak een sleutel of laat leeg"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "Met open detectie ziet iedereen in dit netwerk de naam van je computer. Wisselen van modus verbreekt verbindingen."
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "Een andere sleutel verbreekt de verbinding van deze computer. Koppelingen blijven bewaard."
+
+msgid "Use open discovery"
+msgstr "Open detectie"
+
+msgid "Apply key"
+msgstr "Pas sleutel toe"
+
+msgid "Regenerate"
+msgstr "Vernieuw"
+
+msgid "Generate a new Discovery Key?"
+msgstr "Nieuwe detectiesleutel maken?"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "Deze computer blijft losgekoppeld tot de andere de nieuwe sleutel gebruiken. Koppelingen blijven bewaard."
+
+msgid "Generate key"
+msgstr "Maak sleutel"
+
+msgid "Changing key…"
+msgstr "Sleutel wijzigen…"
+
+msgid "Copy key"
+msgstr "Kopieer sleutel"
+
+msgid "Change key"
+msgstr "Wijzig sleutel"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "Open detectie. Iedereen in dit netwerk ziet je naam. Koppelen is vereist."
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "Sleutel bijgewerkt. Gebruik dezelfde op je andere computers."
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "Deel deze sleutel privé. Nieuwe computers moeten nog worden gekoppeld."
+
+msgid "About Keywave"
+msgstr "Over Keywave"
+
+msgid "Third-party notices"
+msgstr "Kennisgevingen van derden"
+
+msgid "Created by {}"
+msgstr "Gemaakt door {}"
+
+msgid "Check for update…"
+msgstr "Zoek naar update…"
+
+msgid "Checking for updates…"
+msgstr "Zoeken naar updates…"
+
+msgid "Keywave is up to date"
+msgstr "Keywave is up-to-date"
+
+msgid "Update available"
+msgstr "Update beschikbaar"
+
+msgid "Review"
+msgstr "Bekijk"
+
+msgid "Dismiss update"
+msgstr "Verberg update"
+
+msgid "Updating Keywave…"
+msgstr "Keywave bijwerken…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "De nieuwe versie kan niet starten. De vorige versie draait."
+
+msgid "Update failed"
+msgstr "Update mislukt"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   U P D A T E S"
+
+msgid "Installed"
+msgstr "Geïnstalleerd"
+
+msgid "Available"
+msgstr "Beschikbaar"
+
+msgid "Later"
+msgstr "Later"
+
+msgid "Run in background"
+msgstr "Op de achtergrond"
+
+msgid "Done"
+msgstr "Gereed"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywave start automatisch opnieuw. Niet-bewaarde instellingen gaan verloren."
+
+msgid "Update & restart"
+msgstr "Werk bij en herstart"
+
+msgid "Try again"
+msgstr "Probeer opnieuw"
+
+msgid "You have the latest stable release."
+msgstr "Je hebt de nieuwste stabiele versie."
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "De update wordt geladen en gecontroleerd. Keywave start automatisch opnieuw."
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "Op GitHub wordt naar een nieuwere stabiele versie gezocht."
+
+msgid "What’s new"
+msgstr "Wat is er nieuw"
+
+msgid "New"
+msgstr "Nieuw"
+
+msgid "Fixes"
+msgstr "Oplossingen"
+
+msgid "Improvements"
+msgstr "Verbeteringen"
+
+msgid "Other changes"
+msgstr "Andere wijzigingen"
+
+msgid "Release notes on GitHub"
+msgstr "Releasenotes op GitHub"
+
+msgid "Open this link in your browser."
+msgstr "Open deze link in je browser."
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "De SHA-256-controle van de download is mislukt. Probeer het opnieuw."
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "Er is een nog nieuwere versie. Zoek opnieuw naar updates."
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Windows kan de uitgever van Keywave niet verifiëren."
+
+msgid "The application failed signature verification."
+msgstr "De handtekening van de app kan niet worden geverifieerd."
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "Installeer eerst de Keywave-app voor Apple-chips."
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "PolicyKit is niet beschikbaar. Installeer deze update met je pakketbeheerder."
+
+msgid "Update this system installation with your package manager."
+msgstr "Werk deze systeeminstallatie bij met je pakketbeheerder."
+
+msgid "The system package update failed or was cancelled."
+msgstr "Het bijwerken van het systeempakket is mislukt of geannuleerd."
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Plak de volledige detectiesleutel uit Keywave."
+
+msgid "This computer already uses that key."
+msgstr "Deze computer gebruikt die sleutel al."
+
+msgid "is already assigned to another shortcut."
+msgstr "is al toegewezen aan een andere sneltoets."
+
+msgid "Sharing paused."
+msgstr "Delen gepauzeerd."
+
+msgid "Changes were not saved."
+msgstr "De wijzigingen zijn niet bewaard."
+
+msgid "Could not update login startup."
+msgstr "Starten bij inloggen kan niet worden gewijzigd."
+
+msgid "Could not remember connection time."
+msgstr "De verbindingstijd kan niet worden bewaard."
+
+msgid "Update worker stopped."
+msgstr "De updatedienst is gestopt."
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windows heeft de invoer geblokkeerd. Controleer of de actieve app als administrator draait."
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "Sta Toegankelijkheid en Invoer vastleggen toe in Privacy en beveiliging en herstart de app."
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "Geen toetsenbord beschikbaar. Controleer de leestoegang tot /dev/input/event*."
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "Geen muis beschikbaar. Controleer de leestoegang tot /dev/input/event*."
+
+msgid "Switch cancelled. Returned home."
+msgstr "Wisselen geannuleerd. Terug op deze computer."
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "Laat toetsen en muisknoppen los voordat je wisselt."
+
+msgid "Unable to generate a Discovery Key."
+msgstr "Er kan geen detectiesleutel worden gemaakt."
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "De detectiesleutel kan niet worden bewaard. De vorige blijft actief."
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "Contact met de app verloren. Open Keywave opnieuw."
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "De aanwijzersnelheid moet tussen 25% en 300% liggen."
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "De computernaam moet 1 tot 12 tekens lang zijn."
+
+msgid "Choose an overlay size."
+msgstr "Kies een grootte voor de melding."
+
+msgid "Choose a display duration."
+msgstr "Kies een weergaveduur."
+
+msgid "Volume must be between 0% and 100%."
+msgstr "Het volume moet tussen 0% en 100% liggen."
+
+msgid "Choose another shortcut."
+msgstr "Kies een andere sneltoets."
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "Deel ten minste het toetsenbord of de muis."
+
+msgid "Input queue full. Returned home."
+msgstr "Invoerwachtrij vol. Terug op deze computer."
+
+msgid "Input listener stopped. Restart the app."
+msgstr "Het vastleggen van invoer is gestopt. Herstart de app."
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "Laad de kernelmodule uinput met sudo modprobe uinput."
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "Geef je gebruiker lees- en schrijftoegang tot /dev/uinput met een ACL of udev-regel."
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "Sluit een toetsenbord aan voor de sneltoetsen en geef leestoegang tot het event-kbd-apparaat in /dev/input/by-id/."
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "Sluit een relatieve muis aan en geef leestoegang tot het event-mouse-apparaat in /dev/input/by-id/."
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "Gecombineerd invoerapparaat. Deel zowel het toetsenbord als de muis."
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "1 connected"
+msgstr "1 verbonden"
+
+msgid "{} connected"
+msgstr "{} verbonden"
+
+msgid "Clipboard from {}"
+msgstr "Klembord van {}"
+
+msgid "Recover your profile"
+msgstr "Herstel je profiel"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywave kan profile.json niet lezen. Je kunt stoppen en het zelf herstellen of met een nieuw profiel beginnen."
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "Een nieuw profiel wist je identiteit, detectiesleutel en instellingen. Je moet je computers opnieuw koppelen."
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "Keywave bewaart eerst een privékopie als profile-backup-….json in dezelfde map. Bewaar die goed."
+
+msgid "Style"
+msgstr "Stijl"
+
+msgid "Open profile folder"
+msgstr "Open profielmap"
+
+msgid "Quit"
+msgstr "Stop"
+
+msgid "Create new profile"
+msgstr "Maak nieuw profiel"
+
+msgid "Support Keywave"
+msgstr "Keywave steunen"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave is gratis en open source. Maakt het je bureau een beetje vrolijker, dan kun je me sponsoren op GitHub. Alle beetjes helpen!"
+
+msgid "Sponsor me on GitHub"
+msgstr "Sponsor me op GitHub"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "Dank aan mijn geweldige sponsors!"
+
+msgid "Thank you!"
+msgstr "Bedankt!"
+
+msgid "One week together!"
+msgstr "Een week samen!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "Je toetsenbord en muis surfen al een hele week tussen je computers. Hoe gaaf is dat?!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "En het mooiste: dit is de enige keer dat Keywave het op deze computer vraagt. Beloofd!"
+
+msgid "Keep surfing"
+msgstr "Verder surfen"

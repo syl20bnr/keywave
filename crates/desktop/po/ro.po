@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: ro\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Deschide Keywave"
+
+msgid "This Mac"
+msgstr "Acest Mac"
+
+msgid "Setup"
+msgstr "Configurare"
+
+msgid "Paused"
+msgstr "În pauză"
+
+msgid "Ready"
+msgstr "Gata"
+
+msgid "Sending to"
+msgstr "Controlează"
+
+msgid "Finish setup…"
+msgstr "Finalizează configurarea…"
+
+msgid "Review permissions…"
+msgstr "Verifică permisiunile…"
+
+msgid "Private discovery"
+msgstr "Descoperire privată"
+
+msgid "Set up this Mac to share input"
+msgstr "Configurează partajarea pe acest Mac"
+
+msgid "Sound on switch"
+msgstr "Sunet la comutare"
+
+msgid "Show input direction"
+msgstr "Arată direcția controlului"
+
+msgid "Settings…"
+msgstr "Configurări…"
+
+msgid "Sharing paused"
+msgstr "Partajare în pauză"
+
+msgid "Joined the Keywave network"
+msgstr "A intrat în rețeaua Keywave"
+
+msgid "Left the Keywave network"
+msgstr "A ieșit din rețeaua Keywave"
+
+msgid "Open discovery"
+msgstr "Descoperire deschisă"
+
+msgid "Discovery Key enabled"
+msgstr "Cheie de descoperire activă"
+
+msgid "Resume sharing"
+msgstr "Reia partajarea"
+
+msgid "Receiving from"
+msgstr "Controlat de"
+
+msgid "Return to"
+msgstr "Înapoi la"
+
+msgid "Other computers"
+msgstr "Alte computere"
+
+msgid "Manage computers…"
+msgstr "Gestionează computerele…"
+
+msgid "Pause sharing"
+msgstr "Pune partajarea în pauză"
+
+msgid "Preview overlay"
+msgstr "Testează notificarea"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "Notificare indisponibilă · Testează din nou"
+
+msgid "Quit Keywave"
+msgstr "Închide Keywave"
+
+msgid "All"
+msgstr "Toate"
+
+msgid "Selected"
+msgstr "Selectate"
+
+msgid "Send clipboard"
+msgstr "Trimite clipboardul"
+
+msgid "Send clipboard to"
+msgstr "Trimite clipboardul la"
+
+msgid "All computers"
+msgstr "Toate computerele"
+
+msgid "Press a key…"
+msgstr "Apăsați o tastă…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "Faceți clic pe o scurtătură, apoi apăsați o tastă sau o combinație. Esc anulează."
+
+msgid "Remove shortcut"
+msgstr "Eliminați scurtătura"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "Acest computer nu își trimite niciodată clipboardul. Celelalte computere ale dvs. îl pot trimite în continuare pe al lor aici."
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{} trimite ce ați copiat către oricare dintre computerele de încredere. Dacă sunt conectate mai multe, o listă întreabă către care sau către toate."
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{} trimite ce ați copiat numai către computerele bifate aici. Dacă sunt conectate mai multe dintre ele, o listă întreabă către care sau către toate."
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "Sunt incluse text, imagini și fișiere. Textul copiat poate conține parole."
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "Ce trimit celelalte computere este gata de lipit aici. O copie este salvată și în acest dosar."
+
+msgid "Save received clipboards in"
+msgstr "Salvează clipboardurile primite în"
+
+msgid "Change folder…"
+msgstr "Schimbă dosarul…"
+
+msgid "Open folder"
+msgstr "Deschide dosarul"
+
+msgid "Use default"
+msgstr "Implicit"
+
+msgid "Could not open the folder."
+msgstr "Dosarul nu a putut fi deschis."
+
+msgid "Choose a folder for received clipboards."
+msgstr "Alege un dosar pentru clipboardurile primite."
+
+msgid "Clipboard sent"
+msgstr "Clipboard trimis"
+
+msgid "Clipboard not sent"
+msgstr "Clipboardul nu a fost trimis"
+
+msgid "Clipboard received"
+msgstr "Clipboard primit"
+
+msgid "Could not save the clipboard"
+msgstr "Clipboardul nu a putut fi salvat"
+
+msgid "No computer can receive it now."
+msgstr "Niciun computer nu îl poate primi acum."
+
+msgid "The previous one is still on its way."
+msgstr "Cel anterior se trimite încă."
+
+msgid "The clipboard is not available."
+msgstr "Clipboardul nu este disponibil."
+
+msgid "The clipboard is empty."
+msgstr "Clipboardul este gol."
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "Clipboardul depășește 64 MB."
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "Copiază fișierele, nu dosarul."
+
+msgid "Could not read the copied files."
+msgstr "Fișierele nu au putut fi citite."
+
+msgid "Discovery Keys cannot be sent."
+msgstr "Cheile de descoperire nu se trimit."
+
+msgid "Accessibility"
+msgstr "Accesibilitate"
+
+msgid "Input Monitoring"
+msgstr "Monitorizare intrare"
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "Check and resume"
+msgstr "Verifică și reia"
+
+msgid "Allowed"
+msgstr "Permis"
+
+msgid "Input access granted"
+msgstr "Acces acordat"
+
+msgid "Allow input sharing"
+msgstr "Permite partajarea"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "Activează Keywave în fiecare configurare de mai jos. Dacă Keywave nu apare în listă, apasă + și selectează-l din Aplicații."
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "Primește tastatura și mausul computerelor asociate."
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "Trimite tastatura și mausul către computerele asociate."
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "Dacă accesul nu se actualizează, închide Keywave și deschide-l din nou."
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "Deschide Configurări sistem → Intimitate și securitate și selectează permisiunea manual."
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "Partajarea este încă în pauză. Activează ambele permisiuni, închide Keywave și deschide-l din nou."
+
+msgid "Welcome to Keywave"
+msgstr "Bun venit la Keywave"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "Alege un nume pe care îl recunoști pe celelalte computere."
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "Cei din această rețea pot vedea numele. Doar computerele asociate partajează tastatura și mausul."
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "Deschide Keywave pe celălalt computer, apoi alege Asociază pe ambele."
+
+msgid "Find computers"
+msgstr "Caută computere"
+
+msgid "Input access"
+msgstr "Acces la tastatură și maus"
+
+msgid "No missing permissions detected."
+msgstr "Nu lipsește nicio permisiune."
+
+msgid "Connection diagnostics"
+msgstr "Diagnosticarea conexiunii"
+
+msgid "Local network"
+msgstr "Rețea locală"
+
+msgid "Private IPv4 network detected."
+msgstr "Rețea IPv4 privată detectată."
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "Conectează ambele computere la aceeași rețea IPv4 privată."
+
+msgid "Network status unavailable."
+msgstr "Starea rețelei nu este disponibilă."
+
+msgid "Discovery stopped."
+msgstr "Descoperire oprită."
+
+msgid "Private discovery is running."
+msgstr "Descoperirea privată este activă."
+
+msgid "Open discovery is running."
+msgstr "Descoperirea deschisă este activă."
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "În apropiere există o altă versiune a protocolului. Actualizează Keywave pe toate computerele."
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "Verifică dacă cheile de descoperire sunt identice. Permite Keywave în firewallul rețelelor private. VPN-urile și rețelele Wi-Fi pentru oaspeți pot bloca descoperirea."
+
+msgid "Retry discovery"
+msgstr "Repornește descoperirea"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "La reconectare, tastatura și mausul revin aici."
+
+msgid "Last connected"
+msgstr "Ultima conectare"
+
+msgid "Just now"
+msgstr "Chiar acum"
+
+msgid "{} min"
+msgstr "{} min"
+
+msgid "{} h"
+msgstr "{} h"
+
+msgid "{} d"
+msgstr "{} z"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "Alege Asociază pe ambele computere și compară codurile. După conectare, încearcă scurtătura pentru computerul următor."
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "TASTATURĂ + MAUS PE"
+
+msgid "KEYBOARD ON"
+msgstr "TASTATURĂ PE"
+
+msgid "MOUSE ON"
+msgstr "MAUS PE"
+
+msgid "Next computer"
+msgstr "Computerul următor"
+
+msgid "Return here"
+msgstr "Înapoi aici"
+
+msgid "Computers"
+msgstr "Computere"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "Tastatura și mausul rămân aici. Celelalte computere nu îl pot controla pe acesta."
+
+msgid "Looking for computers"
+msgstr "Se caută computere"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "Lasă ambele chei de descoperire goale sau folosește aceeași cheie pe ambele computere."
+
+msgid "Set up Discovery Key"
+msgstr "Configurează cheia de descoperire"
+
+msgid "This computer"
+msgstr "Acest computer"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Receive only"
+msgstr "Doar primește"
+
+msgid "Connected"
+msgstr "Conectat"
+
+msgid "Waiting for approval"
+msgstr "Așteaptă aprobarea"
+
+msgid "Nearby"
+msgstr "În apropiere"
+
+msgid "Active"
+msgstr "Activ"
+
+msgid "Forget"
+msgstr "Uită"
+
+msgid "Pair"
+msgstr "Asociază"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "Elimini accesul acestui computer la tastatură și maus?"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "Compară codul pe ambele computere. Aprobă doar dacă este identic. Alege dacă celălalt computer îl poate controla pe acesta."
+
+msgid "Allow this computer to control mine"
+msgstr "Permite acestui computer să îl controleze pe al meu"
+
+msgid "Forget computer"
+msgstr "Uită computerul"
+
+msgid "Codes match"
+msgstr "Codurile coincid"
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Retry"
+msgstr "Reîncearcă"
+
+msgid "Settings"
+msgstr "Configurări"
+
+msgid "Computer name"
+msgstr "Numele computerului"
+
+msgid "Start Keywave at login"
+msgstr "Pornește Keywave la autentificare"
+
+msgid "Language"
+msgstr "Limbă"
+
+msgid "Appearance"
+msgstr "Aspect"
+
+msgid "App, tray and switch overlay"
+msgstr "Aplicație, simbol și notificare"
+
+msgid "Preview"
+msgstr "Testează"
+
+msgid "Show input direction in the tray"
+msgstr "Arată direcția controlului pe simbol"
+
+msgid "Accent"
+msgstr "Culoare de accent"
+
+msgid "General"
+msgstr "General"
+
+msgid "Input"
+msgstr "Intrare"
+
+msgid "Peers"
+msgstr "Dispozitive"
+
+msgid "About"
+msgstr "Despre"
+
+msgid "Pair another computer to customize its controls."
+msgstr "Asociază alt computer pentru a-i personaliza controlul."
+
+msgid "Mint"
+msgstr "Mentă"
+
+msgid "Sunset"
+msgstr "Apus"
+
+msgid "Sky"
+msgstr "Cer"
+
+msgid "Background"
+msgstr "Fundal"
+
+msgid "Dark"
+msgstr "Întunecat"
+
+msgid "Light"
+msgstr "Luminos"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Switch overlay"
+msgstr "Notificare la comutare"
+
+msgid "Glow"
+msgstr "Strălucire"
+
+msgid "Legacy"
+msgstr "Clasic"
+
+msgid "Active computer"
+msgstr "Computer activ"
+
+msgid "Heartbeat"
+msgstr "Puls"
+
+msgid "Spotlight"
+msgstr "Reflector"
+
+msgid "Beacon"
+msgstr "Far"
+
+msgid "Overlay size"
+msgstr "Dimensiunea notificării"
+
+msgid "Overlay duration"
+msgstr "Durata notificării"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "."
+msgstr ","
+
+msgid "Save changes"
+msgstr "Salvează modificările"
+
+msgid "Trusted computers"
+msgstr "Computere de încredere"
+
+msgid "Switching"
+msgstr "Comutare"
+
+msgid "Both"
+msgstr "Ambele"
+
+msgid "Keyboard"
+msgstr "Tastatură"
+
+msgid "Mouse"
+msgstr "Maus"
+
+msgid "None"
+msgstr "Niciunul"
+
+msgid "Play a sound when switching"
+msgstr "Redă un sunet la comutare"
+
+msgid "Vibe"
+msgstr "Atmosferă"
+
+msgid "%"
+msgstr "%"
+
+msgid "Cycle order"
+msgstr "Ordine"
+
+msgid "Alphabetical"
+msgstr "Alfabetică"
+
+msgid "Move up"
+msgstr "Mută mai sus"
+
+msgid "Switch directly"
+msgstr "Comută direct"
+
+msgid "Share clipboard text when switching"
+msgstr "Partajează textul din clipboard la comutare"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "Activează pe ambele computere. Textul copiat poate conține parole."
+
+msgid "Pointer speed on this computer"
+msgstr "Viteza cursorului pe acest computer"
+
+msgid "Discovery Key"
+msgstr "Cheie de descoperire"
+
+msgid "Key from another computer"
+msgstr "Cheie de pe alt computer"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "Lipește o cheie sau lasă gol"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "Cu descoperirea deschisă, oricine din această rețea vede numele computerului. Schimbarea modului întrerupe conexiunile."
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "Schimbarea cheii deconectează acest computer. Asocierile se păstrează."
+
+msgid "Use open discovery"
+msgstr "Descoperire deschisă"
+
+msgid "Apply key"
+msgstr "Aplică cheia"
+
+msgid "Regenerate"
+msgstr "Regenerează"
+
+msgid "Generate a new Discovery Key?"
+msgstr "Generezi o nouă cheie de descoperire?"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "Acest computer rămâne deconectat până când celelalte folosesc noua cheie. Asocierile se păstrează."
+
+msgid "Generate key"
+msgstr "Generează cheia"
+
+msgid "Changing key…"
+msgstr "Se schimbă cheia…"
+
+msgid "Copy key"
+msgstr "Copiază cheia"
+
+msgid "Change key"
+msgstr "Schimbă cheia"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "Descoperire deschisă. Oricine din această rețea vede numele. Asocierea este obligatorie."
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "Cheie actualizată. Folosește aceeași cheie pe celelalte computere."
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "Distribuie cheia în privat. Computerele noi trebuie totuși asociate."
+
+msgid "About Keywave"
+msgstr "Despre Keywave"
+
+msgid "Third-party notices"
+msgstr "Notificări privind terții"
+
+msgid "Created by {}"
+msgstr "Creat de {}"
+
+msgid "Check for update…"
+msgstr "Caută actualizări…"
+
+msgid "Checking for updates…"
+msgstr "Se caută actualizări…"
+
+msgid "Keywave is up to date"
+msgstr "Keywave este la zi"
+
+msgid "Update available"
+msgstr "Actualizare disponibilă"
+
+msgid "Review"
+msgstr "Vezi"
+
+msgid "Dismiss update"
+msgstr "Ascunde actualizarea"
+
+msgid "Updating Keywave…"
+msgstr "Se actualizează Keywave…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "Noua versiune nu a putut porni. Rulează versiunea anterioară."
+
+msgid "Update failed"
+msgstr "Actualizarea a eșuat"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   N O U T Ă Ț I"
+
+msgid "Installed"
+msgstr "Instalată"
+
+msgid "Available"
+msgstr "Disponibilă"
+
+msgid "Later"
+msgstr "Mai târziu"
+
+msgid "Run in background"
+msgstr "În fundal"
+
+msgid "Done"
+msgstr "Gata"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywave va reporni automat. Configurările nesalvate se vor pierde."
+
+msgid "Update & restart"
+msgstr "Actualizează și repornește"
+
+msgid "Try again"
+msgstr "Încearcă din nou"
+
+msgid "You have the latest stable release."
+msgstr "Ai cea mai recentă versiune stabilă."
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "Se descarcă și se verifică actualizarea. Keywave va reporni automat."
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "Se caută pe GitHub o versiune stabilă mai nouă."
+
+msgid "What’s new"
+msgstr "Noutăți"
+
+msgid "New"
+msgstr "Nou"
+
+msgid "Fixes"
+msgstr "Remedieri"
+
+msgid "Improvements"
+msgstr "Îmbunătățiri"
+
+msgid "Other changes"
+msgstr "Alte modificări"
+
+msgid "Release notes on GitHub"
+msgstr "Note de versiune pe GitHub"
+
+msgid "Open this link in your browser."
+msgstr "Deschide acest link în browser."
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "Descărcarea nu a trecut verificarea SHA-256. Încearcă din nou."
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "A apărut o versiune și mai nouă. Caută din nou actualizări."
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Windows nu a putut verifica editorul Keywave."
+
+msgid "The application failed signature verification."
+msgstr "Verificarea semnăturii aplicației a eșuat."
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "Instalează Keywave pentru cipuri Apple înainte de actualizare."
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "PolicyKit nu este disponibil. Instalează actualizarea cu managerul de pachete."
+
+msgid "Update this system installation with your package manager."
+msgstr "Actualizează această instalare de sistem cu managerul de pachete."
+
+msgid "The system package update failed or was cancelled."
+msgstr "Actualizarea pachetului de sistem a eșuat sau a fost anulată."
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Lipește cheia de descoperire completă copiată din Keywave."
+
+msgid "This computer already uses that key."
+msgstr "Acest computer folosește deja această cheie."
+
+msgid "is already assigned to another shortcut."
+msgstr "este deja folosită pentru altă scurtătură."
+
+msgid "Sharing paused."
+msgstr "Partajare în pauză."
+
+msgid "Changes were not saved."
+msgstr "Modificările nu au fost salvate."
+
+msgid "Could not update login startup."
+msgstr "Pornirea la autentificare nu a putut fi modificată."
+
+msgid "Could not remember connection time."
+msgstr "Ora conectării nu a putut fi salvată."
+
+msgid "Update worker stopped."
+msgstr "Serviciul de actualizare s-a oprit."
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windows a blocat intrarea. Verifică dacă aplicația activă rulează ca administrator."
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "Permite Accesibilitate și Monitorizare intrare în Intimitate și securitate, apoi repornește aplicația."
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "Nicio tastatură disponibilă. Verifică accesul de citire la /dev/input/event*."
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "Niciun maus disponibil. Verifică accesul de citire la /dev/input/event*."
+
+msgid "Switch cancelled. Returned home."
+msgstr "Comutare anulată. Înapoi pe acest computer."
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "Eliberează tastele și butoanele mausului înainte de comutare."
+
+msgid "Unable to generate a Discovery Key."
+msgstr "Nu s-a putut genera o cheie de descoperire."
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "Cheia de descoperire nu a putut fi salvată. Cea anterioară este încă activă."
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "S-a pierdut contactul cu aplicația. Deschide din nou Keywave."
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "Viteza cursorului trebuie să fie între 25% și 300%."
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "Numele computerului trebuie să aibă între 1 și 12 caractere."
+
+msgid "Choose an overlay size."
+msgstr "Alege o dimensiune pentru notificare."
+
+msgid "Choose a display duration."
+msgstr "Alege o durată."
+
+msgid "Volume must be between 0% and 100%."
+msgstr "Volumul trebuie să fie între 0% și 100%."
+
+msgid "Choose another shortcut."
+msgstr "Alegeți altă scurtătură."
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "Partajează cel puțin tastatura sau mausul."
+
+msgid "Input queue full. Returned home."
+msgstr "Coada de intrare este plină. Înapoi pe acest computer."
+
+msgid "Input listener stopped. Restart the app."
+msgstr "Captura s-a oprit. Repornește aplicația."
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "Încarcă modulul uinput cu sudo modprobe uinput."
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "Acordă utilizatorului tău acces de citire și scriere la /dev/uinput cu o regulă ACL sau udev."
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "Conectează o tastatură pentru scurtături și permite citirea dispozitivului ei event-kbd din /dev/input/by-id/."
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "Conectează un maus relativ și permite citirea dispozitivului lui event-mouse din /dev/input/by-id/."
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "Dispozitiv combinat. Partajează atât tastatura, cât și mausul."
+
+msgid "Volume"
+msgstr "Volum"
+
+msgid "1 connected"
+msgstr "1 conectat"
+
+msgid "{} connected"
+msgstr "Conectate: {}"
+
+msgid "Clipboard from {}"
+msgstr "Clipboard de la {}"
+
+msgid "Recover your profile"
+msgstr "Recuperează profilul"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywave nu poate citi profile.json. Poți închide și îl poți repara sau poți începe cu un profil nou."
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "Un profil nou resetează identitatea, cheia de descoperire și configurările. Va trebui să asociezi din nou computerele."
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "Înainte de resetare, Keywave salvează o copie privată ca profile-backup-….json în același dosar. Păstreaz-o în siguranță."
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Open profile folder"
+msgstr "Deschide dosarul profilului"
+
+msgid "Quit"
+msgstr "Închide"
+
+msgid "Create new profile"
+msgstr "Creează un profil nou"
+
+msgid "Support Keywave"
+msgstr "Susține Keywave"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave este gratuit și open source. Dacă îți face biroul puțin mai vesel, mă poți sponsoriza pe GitHub. Orice ajutor contează!"
+
+msgid "Sponsor me on GitHub"
+msgstr "Sponsorizează-mă pe GitHub"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "Mulțumesc sponsorilor mei minunați!"
+
+msgid "Thank you!"
+msgstr "Mulțumesc!"
+
+msgid "One week together!"
+msgstr "O săptămână împreună!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "Tastatura și mouse-ul tău fac surf între computerele tale de o săptămână întreagă. Ce tare, nu?!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "Și partea cea mai bună: Keywave întreabă doar de data aceasta pe acest computer. Promit!"
+
+msgid "Keep surfing"
+msgstr "Continuă să faci surf"

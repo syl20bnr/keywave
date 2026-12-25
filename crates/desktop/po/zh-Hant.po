@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: zh-Hant\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "打開 Keywave"
+
+msgid "This Mac"
+msgstr "這部 Mac"
+
+msgid "Setup"
+msgstr "設定"
+
+msgid "Paused"
+msgstr "已暫停"
+
+msgid "Ready"
+msgstr "就緒"
+
+msgid "Sending to"
+msgstr "正在控制"
+
+msgid "Finish setup…"
+msgstr "完成設定…"
+
+msgid "Review permissions…"
+msgstr "檢查權限…"
+
+msgid "Private discovery"
+msgstr "私密探索"
+
+msgid "Set up this Mac to share input"
+msgstr "在這部 Mac 上設定共享"
+
+msgid "Sound on switch"
+msgstr "切換時播放聲音"
+
+msgid "Show input direction"
+msgstr "顯示控制方向"
+
+msgid "Settings…"
+msgstr "設定…"
+
+msgid "Sharing paused"
+msgstr "共享已暫停"
+
+msgid "Joined the Keywave network"
+msgstr "已加入 Keywave 網路"
+
+msgid "Left the Keywave network"
+msgstr "已離開 Keywave 網路"
+
+msgid "Open discovery"
+msgstr "開放探索"
+
+msgid "Discovery Key enabled"
+msgstr "探索金鑰已啟用"
+
+msgid "Resume sharing"
+msgstr "繼續共享"
+
+msgid "Receiving from"
+msgstr "控制來自"
+
+msgid "Return to"
+msgstr "返回"
+
+msgid "Other computers"
+msgstr "其他電腦"
+
+msgid "Manage computers…"
+msgstr "管理電腦…"
+
+msgid "Pause sharing"
+msgstr "暫停共享"
+
+msgid "Preview overlay"
+msgstr "預覽提示"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "無法顯示提示 · 重試預覽"
+
+msgid "Quit Keywave"
+msgstr "結束 Keywave"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Selected"
+msgstr "所選"
+
+msgid "Send clipboard"
+msgstr "傳送剪貼簿"
+
+msgid "Send clipboard to"
+msgstr "剪貼簿傳送到"
+
+msgid "All computers"
+msgstr "所有電腦"
+
+msgid "Press a key…"
+msgstr "請按鍵…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "按一下快速鍵，然後按任意鍵或組合鍵。按 Esc 取消。"
+
+msgid "Remove shortcut"
+msgstr "移除快速鍵"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "這部電腦從不傳送自己的剪貼簿。你的其他電腦仍可將它們的剪貼簿傳送到這裡。"
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{} 會將你拷貝的內容傳送到任一部受信任的電腦。如果連接了多部，會出現清單詢問傳送到哪一部或全部。"
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{} 只會將你拷貝的內容傳送到在此勾選的電腦。如果其中連接了多部，會出現清單詢問傳送到哪一部或全部。"
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "包括文字、圖片和檔案。拷貝的文字可能包含密碼。"
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "其他電腦傳來的內容可以直接在這裡貼上，同時會在此檔案夾中儲存一份副本。"
+
+msgid "Save received clipboards in"
+msgstr "收到的剪貼簿儲存到"
+
+msgid "Change folder…"
+msgstr "更改檔案夾…"
+
+msgid "Open folder"
+msgstr "打開檔案夾"
+
+msgid "Use default"
+msgstr "使用預設"
+
+msgid "Could not open the folder."
+msgstr "無法打開檔案夾。"
+
+msgid "Choose a folder for received clipboards."
+msgstr "請選擇儲存剪貼簿的檔案夾。"
+
+msgid "Clipboard sent"
+msgstr "剪貼簿已傳送"
+
+msgid "Clipboard not sent"
+msgstr "剪貼簿未傳送"
+
+msgid "Clipboard received"
+msgstr "已收到剪貼簿"
+
+msgid "Could not save the clipboard"
+msgstr "無法儲存剪貼簿"
+
+msgid "No computer can receive it now."
+msgstr "目前沒有電腦可以接收。"
+
+msgid "The previous one is still on its way."
+msgstr "上一次傳送尚未完成。"
+
+msgid "The clipboard is not available."
+msgstr "無法使用剪貼簿。"
+
+msgid "The clipboard is empty."
+msgstr "剪貼簿是空的。"
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "剪貼簿超過 64 MB。"
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "無法傳送檔案夾，請拷貝其中的檔案。"
+
+msgid "Could not read the copied files."
+msgstr "無法讀取拷貝的檔案。"
+
+msgid "Discovery Keys cannot be sent."
+msgstr "不能傳送探索金鑰。"
+
+msgid "Accessibility"
+msgstr "輔助使用"
+
+msgid "Input Monitoring"
+msgstr "輸入監控"
+
+msgid "Open"
+msgstr "打開"
+
+msgid "Check and resume"
+msgstr "檢查並繼續"
+
+msgid "Allowed"
+msgstr "已允許"
+
+msgid "Input access granted"
+msgstr "已取得輸入權限"
+
+msgid "Allow input sharing"
+msgstr "允許共享輸入"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "在下方每個設定中開啟 Keywave。如果列表中沒有 Keywave，請按一下 +，再從「應用程式」選取它。"
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "接收已配對電腦的鍵盤和滑鼠輸入。"
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "將你的鍵盤和滑鼠輸入傳送到已配對電腦。"
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "如果權限沒有更新，請結束並重新打開 Keywave。"
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "打開「系統設定」→「隱私權與安全性」，然後手動選取權限。"
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "共享仍處於暫停狀態。啟用兩項權限後，請結束並重新打開 Keywave。"
+
+msgid "Welcome to Keywave"
+msgstr "歡迎使用 Keywave"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "取一個在其他電腦上容易辨認的名稱。"
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "此網路上的人可以看到該名稱。只有配對的電腦才能共享輸入。"
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "在另一部電腦上打開 Keywave，然後在兩部電腦上選擇「配對」。"
+
+msgid "Find computers"
+msgstr "尋找電腦"
+
+msgid "Input access"
+msgstr "輸入權限"
+
+msgid "No missing permissions detected."
+msgstr "沒有缺少的權限。"
+
+msgid "Connection diagnostics"
+msgstr "連線診斷"
+
+msgid "Local network"
+msgstr "區域網路"
+
+msgid "Private IPv4 network detected."
+msgstr "已偵測到私人 IPv4 網路。"
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "請將兩部電腦連接到同一個私人 IPv4 網路。"
+
+msgid "Network status unavailable."
+msgstr "無法取得網路狀態。"
+
+msgid "Discovery stopped."
+msgstr "探索已停止。"
+
+msgid "Private discovery is running."
+msgstr "私密探索正在執行。"
+
+msgid "Open discovery is running."
+msgstr "開放探索正在執行。"
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "附近有其他通訊協定版本。請更新每部電腦上的 Keywave。"
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "請確認探索金鑰一致，並在私人網路的防火牆中允許 Keywave。VPN 和訪客 Wi-Fi 可能會阻擋探索。"
+
+msgid "Retry discovery"
+msgstr "重新探索"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "重新連線會讓鍵盤和滑鼠回到本機。"
+
+msgid "Last connected"
+msgstr "上次連線"
+
+msgid "Just now"
+msgstr "剛剛"
+
+msgid "{} min"
+msgstr "{} 分鐘"
+
+msgid "{} h"
+msgstr "{} 小時"
+
+msgid "{} d"
+msgstr "{} 天"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "在兩部電腦上選擇「配對」並比對代碼。連線後，試試「下一部電腦」快速鍵。"
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "鍵盤 + 滑鼠位於"
+
+msgid "KEYBOARD ON"
+msgstr "鍵盤位於"
+
+msgid "MOUSE ON"
+msgstr "滑鼠位於"
+
+msgid "Next computer"
+msgstr "下一部電腦"
+
+msgid "Return here"
+msgstr "返回本機"
+
+msgid "Computers"
+msgstr "電腦"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "鍵盤和滑鼠留在本機。其他電腦無法控制這部電腦。"
+
+msgid "Looking for computers"
+msgstr "正在尋找電腦"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "將兩部電腦的探索金鑰都留空，或使用相同的金鑰。"
+
+msgid "Set up Discovery Key"
+msgstr "設定探索金鑰"
+
+msgid "This computer"
+msgstr "本機"
+
+msgid "Offline"
+msgstr "離線"
+
+msgid "Receive only"
+msgstr "僅接收"
+
+msgid "Connected"
+msgstr "已連線"
+
+msgid "Waiting for approval"
+msgstr "等待核准"
+
+msgid "Nearby"
+msgstr "附近"
+
+msgid "Active"
+msgstr "使用中"
+
+msgid "Forget"
+msgstr "忘記"
+
+msgid "Pair"
+msgstr "配對"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "要移除這部電腦的鍵盤和滑鼠權限嗎？"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "比對兩部電腦上的代碼，一致時才核准。然後選擇是否允許對方控制這部電腦。"
+
+msgid "Allow this computer to control mine"
+msgstr "允許這部電腦控制我的電腦"
+
+msgid "Forget computer"
+msgstr "忘記電腦"
+
+msgid "Codes match"
+msgstr "代碼一致"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Retry"
+msgstr "重試"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Computer name"
+msgstr "電腦名稱"
+
+msgid "Start Keywave at login"
+msgstr "登入時啟動 Keywave"
+
+msgid "Language"
+msgstr "語言"
+
+msgid "Appearance"
+msgstr "外觀"
+
+msgid "App, tray and switch overlay"
+msgstr "App、系統匣圖像和切換提示"
+
+msgid "Preview"
+msgstr "預覽"
+
+msgid "Show input direction in the tray"
+msgstr "在圖像上顯示控制方向"
+
+msgid "Accent"
+msgstr "強調顏色"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Input"
+msgstr "輸入"
+
+msgid "Peers"
+msgstr "裝置"
+
+msgid "About"
+msgstr "關於"
+
+msgid "Pair another computer to customize its controls."
+msgstr "配對另一部電腦即可自訂其控制方式。"
+
+msgid "Mint"
+msgstr "薄荷"
+
+msgid "Sunset"
+msgstr "落日"
+
+msgid "Sky"
+msgstr "天空"
+
+msgid "Background"
+msgstr "背景"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Light"
+msgstr "淺色"
+
+msgid "System"
+msgstr "系統"
+
+msgid "Switch overlay"
+msgstr "切換提示"
+
+msgid "Glow"
+msgstr "輝光"
+
+msgid "Legacy"
+msgstr "經典"
+
+msgid "Active computer"
+msgstr "目前的電腦"
+
+msgid "Heartbeat"
+msgstr "心跳"
+
+msgid "Spotlight"
+msgstr "聚光燈"
+
+msgid "Beacon"
+msgstr "信標"
+
+msgid "Overlay size"
+msgstr "提示大小"
+
+msgid "Overlay duration"
+msgstr "提示顯示時間"
+
+msgid "{} s"
+msgstr "{} 秒"
+
+msgid "."
+msgstr "."
+
+msgid "Save changes"
+msgstr "儲存更動"
+
+msgid "Trusted computers"
+msgstr "信任的電腦"
+
+msgid "Switching"
+msgstr "切換"
+
+msgid "Both"
+msgstr "兩者"
+
+msgid "Keyboard"
+msgstr "鍵盤"
+
+msgid "Mouse"
+msgstr "滑鼠"
+
+msgid "None"
+msgstr "無"
+
+msgid "Play a sound when switching"
+msgstr "切換時播放聲音"
+
+msgid "Vibe"
+msgstr "音色"
+
+msgid "%"
+msgstr "%"
+
+msgid "Cycle order"
+msgstr "切換順序"
+
+msgid "Alphabetical"
+msgstr "依字母順序"
+
+msgid "Move up"
+msgstr "上移"
+
+msgid "Switch directly"
+msgstr "直接切換"
+
+msgid "Share clipboard text when switching"
+msgstr "切換時共享剪貼簿文字"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "請在兩部電腦上都啟用。拷貝的文字可能包含密碼。"
+
+msgid "Pointer speed on this computer"
+msgstr "這部電腦上的指標速度"
+
+msgid "Discovery Key"
+msgstr "探索金鑰"
+
+msgid "Key from another computer"
+msgstr "來自另一部電腦的金鑰"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "貼上金鑰，留空則使用開放探索"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "使用開放探索時，此網路上的任何人都能看到你的電腦名稱。更改模式會中斷連線。"
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "更改金鑰會中斷這部電腦的連線。配對會保留。"
+
+msgid "Use open discovery"
+msgstr "使用開放探索"
+
+msgid "Apply key"
+msgstr "套用金鑰"
+
+msgid "Regenerate"
+msgstr "重新產生"
+
+msgid "Generate a new Discovery Key?"
+msgstr "要產生新的探索金鑰嗎？"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "在其他電腦使用新金鑰之前，這部電腦會保持離線。配對會保留。"
+
+msgid "Generate key"
+msgstr "產生金鑰"
+
+msgid "Changing key…"
+msgstr "正在更改金鑰…"
+
+msgid "Copy key"
+msgstr "拷貝金鑰"
+
+msgid "Change key"
+msgstr "更改金鑰"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "開放探索。此網路上的任何人都能看到你的名稱，但必須配對。"
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "金鑰已更新。請在其他電腦上使用相同的金鑰。"
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "請私下分享此金鑰。新電腦仍需配對。"
+
+msgid "About Keywave"
+msgstr "關於 Keywave"
+
+msgid "Third-party notices"
+msgstr "第三方聲明"
+
+msgid "Created by {}"
+msgstr "作者：{}"
+
+msgid "Check for update…"
+msgstr "檢查更新項目…"
+
+msgid "Checking for updates…"
+msgstr "正在檢查更新項目…"
+
+msgid "Keywave is up to date"
+msgstr "Keywave 已是最新版本"
+
+msgid "Update available"
+msgstr "有可用的更新項目"
+
+msgid "Review"
+msgstr "檢視"
+
+msgid "Dismiss update"
+msgstr "隱藏更新項目"
+
+msgid "Updating Keywave…"
+msgstr "正在更新 Keywave…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "新版本無法啟動，正在執行先前的版本。"
+
+msgid "Update failed"
+msgstr "更新失敗"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   更 新"
+
+msgid "Installed"
+msgstr "已安裝"
+
+msgid "Available"
+msgstr "可用"
+
+msgid "Later"
+msgstr "稍後"
+
+msgid "Run in background"
+msgstr "在背景執行"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywave 將自動重新啟動。未儲存的設定會遺失。"
+
+msgid "Update & restart"
+msgstr "更新並重新啟動"
+
+msgid "Try again"
+msgstr "重試"
+
+msgid "You have the latest stable release."
+msgstr "你使用的是最新穩定版。"
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "正在下載並驗證更新項目。Keywave 將自動重新啟動。"
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "正在 GitHub 上尋找較新的穩定版。"
+
+msgid "What’s new"
+msgstr "新內容"
+
+msgid "New"
+msgstr "新功能"
+
+msgid "Fixes"
+msgstr "修正"
+
+msgid "Improvements"
+msgstr "改進"
+
+msgid "Other changes"
+msgstr "其他更動"
+
+msgid "Release notes on GitHub"
+msgstr "GitHub 上的版本說明"
+
+msgid "Open this link in your browser."
+msgstr "請在瀏覽器中打開此連結。"
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "下載檔案未通過 SHA-256 檢查，請重試。"
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "又有新版本推出，請重新檢查更新項目。"
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Windows 無法驗證 Keywave 的發行者。"
+
+msgid "The application failed signature verification."
+msgstr "App 未通過簽章驗證。"
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "更新前請安裝適用於 Apple 晶片的 Keywave。"
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "無法使用 PolicyKit。請用套件管理程式安裝此更新項目。"
+
+msgid "Update this system installation with your package manager."
+msgstr "請用套件管理程式更新此系統安裝。"
+
+msgid "The system package update failed or was cancelled."
+msgstr "系統套件更新失敗或已取消。"
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "請貼上從 Keywave 拷貝的完整探索金鑰。"
+
+msgid "This computer already uses that key."
+msgstr "這部電腦已在使用該金鑰。"
+
+msgid "is already assigned to another shortcut."
+msgstr "已指定給其他快速鍵。"
+
+msgid "Sharing paused."
+msgstr "共享已暫停。"
+
+msgid "Changes were not saved."
+msgstr "更動未儲存。"
+
+msgid "Could not update login startup."
+msgstr "無法更改登入時啟動。"
+
+msgid "Could not remember connection time."
+msgstr "無法記錄連線時間。"
+
+msgid "Update worker stopped."
+msgstr "更新服務已停止。"
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windows 阻擋了輸入。請檢查目前的 App 是否以系統管理員身分執行。"
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "請在「隱私權與安全性」中允許「輔助使用」和「輸入監控」，然後重新啟動 App。"
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "沒有可用的鍵盤。請檢查 /dev/input/event* 的讀取權限。"
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "沒有可用的滑鼠。請檢查 /dev/input/event* 的讀取權限。"
+
+msgid "Switch cancelled. Returned home."
+msgstr "切換已取消，已返回本機。"
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "切換前請放開所有按鍵和滑鼠按鈕。"
+
+msgid "Unable to generate a Discovery Key."
+msgstr "無法產生探索金鑰。"
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "無法儲存探索金鑰。先前的金鑰仍然有效。"
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "與 App 失去聯繫。請重新打開 Keywave。"
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "指標速度必須介於 25% 到 300%。"
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "電腦名稱須為 1 到 12 個字元。"
+
+msgid "Choose an overlay size."
+msgstr "請選擇提示大小。"
+
+msgid "Choose a display duration."
+msgstr "請選擇顯示時間。"
+
+msgid "Volume must be between 0% and 100%."
+msgstr "音量必須介於 0% 到 100%。"
+
+msgid "Choose another shortcut."
+msgstr "請選擇其他快速鍵。"
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "請至少共享鍵盤或滑鼠。"
+
+msgid "Input queue full. Returned home."
+msgstr "輸入佇列已滿，已返回本機。"
+
+msgid "Input listener stopped. Restart the app."
+msgstr "輸入監聽已停止。請重新啟動 App。"
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "請用 sudo modprobe uinput 載入 uinput 核心模組。"
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "請用裝置 ACL 或 udev 規則授予使用者對 /dev/uinput 的讀寫權限。"
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "請連接用於快速鍵的鍵盤，並授予對 /dev/input/by-id/ 下 event-kbd 裝置的讀取權限。"
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "請連接相對定位滑鼠，並授予對 /dev/input/by-id/ 下 event-mouse 裝置的讀取權限。"
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "這是組合輸入裝置。請同時共享鍵盤和滑鼠。"
+
+msgid "Volume"
+msgstr "音量"
+
+msgid "1 connected"
+msgstr "1 部已連線"
+
+msgid "{} connected"
+msgstr "{} 部已連線"
+
+msgid "Clipboard from {}"
+msgstr "來自 {} 的剪貼簿"
+
+msgid "Recover your profile"
+msgstr "復原描述檔"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywave 無法讀取 profile.json。你可以結束並自行修復，或使用新的描述檔。"
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "新描述檔會重置你的身分、探索金鑰和設定。你需要重新配對電腦。"
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "重置前，Keywave 會在同一檔案夾中儲存名為 profile-backup-….json 的私密副本。請妥善保管。"
+
+msgid "Style"
+msgstr "樣式"
+
+msgid "Open profile folder"
+msgstr "打開描述檔檔案夾"
+
+msgid "Quit"
+msgstr "結束"
+
+msgid "Create new profile"
+msgstr "製作新描述檔"
+
+msgid "Support Keywave"
+msgstr "支持 Keywave"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave 免費且開放原始碼。如果它讓您的桌面多了一點快樂，歡迎在 GitHub 上贊助我。每一份支持都很重要！"
+
+msgid "Sponsor me on GitHub"
+msgstr "在 GitHub 上贊助我"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "感謝我了不起的贊助者！"
+
+msgid "Thank you!"
+msgstr "謝謝！"
+
+msgid "One week together!"
+msgstr "一起一週啦！"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "您的鍵盤和滑鼠已經在電腦之間衝浪整整一週了。是不是很酷？！"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "最棒的是：Keywave 在這台電腦上只會問這一次。我保證！"
+
+msgid "Keep surfing"
+msgstr "繼續衝浪"

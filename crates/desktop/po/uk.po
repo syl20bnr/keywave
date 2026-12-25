@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Відкрити Keywave"
+
+msgid "This Mac"
+msgstr "Цей Mac"
+
+msgid "Setup"
+msgstr "Налаштування"
+
+msgid "Paused"
+msgstr "Призупинено"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "Sending to"
+msgstr "Керує:"
+
+msgid "Finish setup…"
+msgstr "Завершити налаштування…"
+
+msgid "Review permissions…"
+msgstr "Переглянути дозволи…"
+
+msgid "Private discovery"
+msgstr "Приватне виявлення"
+
+msgid "Set up this Mac to share input"
+msgstr "Налаштуйте спільне керування на цьому Mac"
+
+msgid "Sound on switch"
+msgstr "Звук під час перемикання"
+
+msgid "Show input direction"
+msgstr "Показувати напрямок керування"
+
+msgid "Settings…"
+msgstr "Параметри…"
+
+msgid "Sharing paused"
+msgstr "Керування призупинено"
+
+msgid "Joined the Keywave network"
+msgstr "Приєднався до мережі Keywave"
+
+msgid "Left the Keywave network"
+msgstr "Залишив мережу Keywave"
+
+msgid "Open discovery"
+msgstr "Відкрите виявлення"
+
+msgid "Discovery Key enabled"
+msgstr "Ключ виявлення ввімкнено"
+
+msgid "Resume sharing"
+msgstr "Відновити керування"
+
+msgid "Receiving from"
+msgstr "Керується з:"
+
+msgid "Return to"
+msgstr "Повернутися до:"
+
+msgid "Other computers"
+msgstr "Інші комп’ютери"
+
+msgid "Manage computers…"
+msgstr "Керувати комп’ютерами…"
+
+msgid "Pause sharing"
+msgstr "Призупинити керування"
+
+msgid "Preview overlay"
+msgstr "Випробувати сповіщення"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "Сповіщення недоступне · Спробувати знову"
+
+msgid "Quit Keywave"
+msgstr "Завершити Keywave"
+
+msgid "All"
+msgstr "Усі"
+
+msgid "Selected"
+msgstr "Вибрані"
+
+msgid "Send clipboard"
+msgstr "Надіслати буфер обміну"
+
+msgid "Send clipboard to"
+msgstr "Надіслати буфер обміну на"
+
+msgid "All computers"
+msgstr "Усі комп’ютери"
+
+msgid "Press a key…"
+msgstr "Натисніть клавішу…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "Клацніть сполучення й натисніть будь-яку клавішу або комбінацію. Esc скасовує."
+
+msgid "Remove shortcut"
+msgstr "Видалити сполучення"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "Цей комп’ютер ніколи не надсилає свій буфер обміну. Інші ваші комп’ютери й далі можуть надсилати сюди свій."
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{} надсилає скопійоване на будь-який із довірених комп’ютерів. Якщо підключено кілька, список запитає, на який чи на всі."
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{} надсилає скопійоване лише на позначені тут комп’ютери. Якщо підключено кілька з них, список запитає, на який чи на всі."
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "Це стосується тексту, зображень і файлів. Скопійований текст може містити паролі."
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "Те, що надсилають інші ваші комп’ютери, можна одразу вставити тут. Копія також зберігається в цій папці."
+
+msgid "Save received clipboards in"
+msgstr "Зберігати отримані буфери обміну в"
+
+msgid "Change folder…"
+msgstr "Змінити папку…"
+
+msgid "Open folder"
+msgstr "Відкрити папку"
+
+msgid "Use default"
+msgstr "Типова"
+
+msgid "Could not open the folder."
+msgstr "Не вдалося відкрити папку."
+
+msgid "Choose a folder for received clipboards."
+msgstr "Виберіть папку для отриманих буферів обміну."
+
+msgid "Clipboard sent"
+msgstr "Буфер обміну надіслано"
+
+msgid "Clipboard not sent"
+msgstr "Буфер обміну не надіслано"
+
+msgid "Clipboard received"
+msgstr "Буфер обміну отримано"
+
+msgid "Could not save the clipboard"
+msgstr "Не вдалося зберегти буфер обміну"
+
+msgid "No computer can receive it now."
+msgstr "Жоден комп’ютер не може його прийняти."
+
+msgid "The previous one is still on its way."
+msgstr "Попередній ще надсилається."
+
+msgid "The clipboard is not available."
+msgstr "Буфер обміну недоступний."
+
+msgid "The clipboard is empty."
+msgstr "Буфер обміну порожній."
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "Буфер обміну більший за 64 МБ."
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "Копіюйте файли, а не папку."
+
+msgid "Could not read the copied files."
+msgstr "Не вдалося прочитати файли."
+
+msgid "Discovery Keys cannot be sent."
+msgstr "Ключі виявлення не надсилаються."
+
+msgid "Accessibility"
+msgstr "Доступність"
+
+msgid "Input Monitoring"
+msgstr "Контроль вводу"
+
+msgid "Open"
+msgstr "Відкрити"
+
+msgid "Check and resume"
+msgstr "Перевірити й відновити"
+
+msgid "Allowed"
+msgstr "Дозволено"
+
+msgid "Input access granted"
+msgstr "Доступ надано"
+
+msgid "Allow input sharing"
+msgstr "Дозволити спільне керування"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "Увімкніть Keywave у кожному параметрі нижче. Якщо його немає в списку, натисніть + і виберіть його в Програмах."
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "Отримувати клавіатуру й мишу з комп’ютерів у парі."
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "Надсилати клавіатуру й мишу на комп’ютери в парі."
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "Якщо доступ не оновиться, завершіть Keywave і відкрийте знову."
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "Відкрийте Системні параметри → Приватність і безпека та виберіть дозвіл вручну."
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "Керування ще призупинено. Увімкніть обидва дозволи, завершіть Keywave і відкрийте знову."
+
+msgid "Welcome to Keywave"
+msgstr "Вітаємо в Keywave"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "Виберіть назву, яку впізнаєте на інших комп’ютерах."
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "Люди в цій мережі можуть бачити назву. Клавіатуру й мишу ділять лише комп’ютери в парі."
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "Відкрийте Keywave на іншому комп’ютері й виберіть «Створити пару» на обох."
+
+msgid "Find computers"
+msgstr "Знайти комп’ютери"
+
+msgid "Input access"
+msgstr "Доступ до клавіатури й миші"
+
+msgid "No missing permissions detected."
+msgstr "Усі дозволи надано."
+
+msgid "Connection diagnostics"
+msgstr "Діагностика з’єднання"
+
+msgid "Local network"
+msgstr "Локальна мережа"
+
+msgid "Private IPv4 network detected."
+msgstr "Знайдено приватну мережу IPv4."
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "Під’єднайте обидва комп’ютери до однієї приватної мережі IPv4."
+
+msgid "Network status unavailable."
+msgstr "Стан мережі недоступний."
+
+msgid "Discovery stopped."
+msgstr "Виявлення зупинено."
+
+msgid "Private discovery is running."
+msgstr "Приватне виявлення працює."
+
+msgid "Open discovery is running."
+msgstr "Відкрите виявлення працює."
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "Поруч знайдено іншу версію протоколу. Оновіть Keywave на всіх комп’ютерах."
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "Перевірте, чи збігаються ключі виявлення. Дозвольте Keywave у брандмауері для приватних мереж. VPN і гостьовий Wi-Fi можуть блокувати виявлення."
+
+msgid "Retry discovery"
+msgstr "Перезапустити виявлення"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "Після повторного з’єднання клавіатура й миша повернуться сюди."
+
+msgid "Last connected"
+msgstr "Останнє з’єднання"
+
+msgid "Just now"
+msgstr "Щойно"
+
+msgid "{} min"
+msgstr "{} хв"
+
+msgid "{} h"
+msgstr "{} год"
+
+msgid "{} d"
+msgstr "{} д"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "Виберіть «Створити пару» на обох комп’ютерах і порівняйте коди. Потім випробуйте клавішу наступного комп’ютера."
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "КЛАВІАТУРА + МИША НА"
+
+msgid "KEYBOARD ON"
+msgstr "КЛАВІАТУРА НА"
+
+msgid "MOUSE ON"
+msgstr "МИША НА"
+
+msgid "Next computer"
+msgstr "Наступний комп’ютер"
+
+msgid "Return here"
+msgstr "Повернутися сюди"
+
+msgid "Computers"
+msgstr "Комп’ютери"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "Клавіатура й миша залишаються тут. Інші комп’ютери не можуть керувати цим."
+
+msgid "Looking for computers"
+msgstr "Пошук комп’ютерів"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "Залиште обидва ключі виявлення порожніми або використайте однаковий на обох комп’ютерах."
+
+msgid "Set up Discovery Key"
+msgstr "Налаштувати ключ виявлення"
+
+msgid "This computer"
+msgstr "Цей комп’ютер"
+
+msgid "Offline"
+msgstr "Не в мережі"
+
+msgid "Receive only"
+msgstr "Лише приймання"
+
+msgid "Connected"
+msgstr "Під’єднано"
+
+msgid "Waiting for approval"
+msgstr "Очікує схвалення"
+
+msgid "Nearby"
+msgstr "Поруч"
+
+msgid "Active"
+msgstr "Активний"
+
+msgid "Forget"
+msgstr "Забути"
+
+msgid "Pair"
+msgstr "Створити пару"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "Скасувати доступ цього комп’ютера до клавіатури й миші?"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "Порівняйте код на обох комп’ютерах. Схвалюйте, лише якщо він збігається. Виберіть, чи може інший комп’ютер керувати цим."
+
+msgid "Allow this computer to control mine"
+msgstr "Дозволити цьому комп’ютеру керувати моїм"
+
+msgid "Forget computer"
+msgstr "Забути комп’ютер"
+
+msgid "Codes match"
+msgstr "Коди збігаються"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Retry"
+msgstr "Повторити"
+
+msgid "Settings"
+msgstr "Параметри"
+
+msgid "Computer name"
+msgstr "Назва комп’ютера"
+
+msgid "Start Keywave at login"
+msgstr "Запускати Keywave під час входу"
+
+msgid "Language"
+msgstr "Мова"
+
+msgid "Appearance"
+msgstr "Вигляд"
+
+msgid "App, tray and switch overlay"
+msgstr "Програма, іконка та сповіщення"
+
+msgid "Preview"
+msgstr "Випробувати"
+
+msgid "Show input direction in the tray"
+msgstr "Показувати напрямок керування на іконці"
+
+msgid "Accent"
+msgstr "Колір акценту"
+
+msgid "General"
+msgstr "Загальні"
+
+msgid "Input"
+msgstr "Ввід"
+
+msgid "Peers"
+msgstr "Пристрої"
+
+msgid "About"
+msgstr "Інфо"
+
+msgid "Pair another computer to customize its controls."
+msgstr "Створіть пару з іншим комп’ютером, щоб налаштувати його керування."
+
+msgid "Mint"
+msgstr "М’ята"
+
+msgid "Sunset"
+msgstr "Захід"
+
+msgid "Sky"
+msgstr "Небо"
+
+msgid "Background"
+msgstr "Тло"
+
+msgid "Dark"
+msgstr "Темне"
+
+msgid "Light"
+msgstr "Світле"
+
+msgid "System"
+msgstr "Система"
+
+msgid "Switch overlay"
+msgstr "Сповіщення про перемикання"
+
+msgid "Glow"
+msgstr "Сяйво"
+
+msgid "Legacy"
+msgstr "Класичне"
+
+msgid "Active computer"
+msgstr "Активний комп’ютер"
+
+msgid "Heartbeat"
+msgstr "Пульс"
+
+msgid "Spotlight"
+msgstr "Прожектор"
+
+msgid "Beacon"
+msgstr "Маяк"
+
+msgid "Overlay size"
+msgstr "Розмір сповіщення"
+
+msgid "Overlay duration"
+msgstr "Тривалість сповіщення"
+
+msgid "{} s"
+msgstr "{} с"
+
+msgid "."
+msgstr ","
+
+msgid "Save changes"
+msgstr "Зберегти зміни"
+
+msgid "Trusted computers"
+msgstr "Довірені комп’ютери"
+
+msgid "Switching"
+msgstr "Перемикання"
+
+msgid "Both"
+msgstr "Обидва"
+
+msgid "Keyboard"
+msgstr "Клавіатура"
+
+msgid "Mouse"
+msgstr "Миша"
+
+msgid "None"
+msgstr "Немає"
+
+msgid "Play a sound when switching"
+msgstr "Відтворювати звук під час перемикання"
+
+msgid "Vibe"
+msgstr "Настрій"
+
+msgid "%"
+msgstr "%"
+
+msgid "Cycle order"
+msgstr "Порядок"
+
+msgid "Alphabetical"
+msgstr "За абеткою"
+
+msgid "Move up"
+msgstr "Вгору"
+
+msgid "Switch directly"
+msgstr "Перемкнути напряму"
+
+msgid "Share clipboard text when switching"
+msgstr "Передавати текст буфера обміну під час перемикання"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "Увімкніть на обох комп’ютерах. Скопійований текст може містити паролі."
+
+msgid "Pointer speed on this computer"
+msgstr "Швидкість вказівника на цьому комп’ютері"
+
+msgid "Discovery Key"
+msgstr "Ключ виявлення"
+
+msgid "Key from another computer"
+msgstr "Ключ з іншого комп’ютера"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "Вставте ключ або залиште порожнім"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "За відкритого виявлення всі в цій мережі бачать назву комп’ютера. Зміна режиму розриває з’єднання."
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "Зміна ключа від’єднує цей комп’ютер. Пари зберігаються."
+
+msgid "Use open discovery"
+msgstr "Відкрите виявлення"
+
+msgid "Apply key"
+msgstr "Застосувати ключ"
+
+msgid "Regenerate"
+msgstr "Створити новий"
+
+msgid "Generate a new Discovery Key?"
+msgstr "Створити новий ключ виявлення?"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "Цей комп’ютер буде від’єднано, доки інші не використають новий ключ. Пари зберігаються."
+
+msgid "Generate key"
+msgstr "Створити ключ"
+
+msgid "Changing key…"
+msgstr "Зміна ключа…"
+
+msgid "Copy key"
+msgstr "Скопіювати ключ"
+
+msgid "Change key"
+msgstr "Змінити ключ"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "Відкрите виявлення. Назву бачать усі в цій мережі. Потрібно створити пару."
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "Ключ оновлено. Використайте його на інших комп’ютерах."
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "Передавайте ключ приватно. Для нових комп’ютерів усе одно потрібна пара."
+
+msgid "About Keywave"
+msgstr "Про Keywave"
+
+msgid "Third-party notices"
+msgstr "Сповіщення про сторонні компоненти"
+
+msgid "Created by {}"
+msgstr "Автор: {}"
+
+msgid "Check for update…"
+msgstr "Перевірити оновлення…"
+
+msgid "Checking for updates…"
+msgstr "Перевірка оновлень…"
+
+msgid "Keywave is up to date"
+msgstr "Keywave оновлено"
+
+msgid "Update available"
+msgstr "Доступне оновлення"
+
+msgid "Review"
+msgstr "Переглянути"
+
+msgid "Dismiss update"
+msgstr "Сховати оновлення"
+
+msgid "Updating Keywave…"
+msgstr "Оновлення Keywave…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "Нова версія не запустилася. Працює попередня."
+
+msgid "Update failed"
+msgstr "Не вдалося оновити"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   О Н О В Л Е Н Н Я"
+
+msgid "Installed"
+msgstr "Установлено"
+
+msgid "Available"
+msgstr "Доступно"
+
+msgid "Later"
+msgstr "Пізніше"
+
+msgid "Run in background"
+msgstr "У фоні"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywave перезапуститься автоматично. Незбережені параметри буде втрачено."
+
+msgid "Update & restart"
+msgstr "Оновити й перезапустити"
+
+msgid "Try again"
+msgstr "Спробувати знову"
+
+msgid "You have the latest stable release."
+msgstr "У вас остання стабільна версія."
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "Завантаження та перевірка оновлення. Keywave перезапуститься автоматично."
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "Пошук новішої стабільної версії на GitHub."
+
+msgid "What’s new"
+msgstr "Що нового"
+
+msgid "New"
+msgstr "Нове"
+
+msgid "Fixes"
+msgstr "Виправлення"
+
+msgid "Improvements"
+msgstr "Покращення"
+
+msgid "Other changes"
+msgstr "Інші зміни"
+
+msgid "Release notes on GitHub"
+msgstr "Примітки до випуску на GitHub"
+
+msgid "Open this link in your browser."
+msgstr "Відкрийте це посилання в браузері."
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "Файл не пройшов перевірку SHA-256. Спробуйте знову."
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "Вийшла ще новіша версія. Перевірте оновлення знову."
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Windows не вдалося перевірити видавця Keywave."
+
+msgid "The application failed signature verification."
+msgstr "Не вдалося перевірити підпис програми."
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "Перед оновленням установіть Keywave для чипів Apple."
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "PolicyKit недоступний. Установіть оновлення менеджером пакетів."
+
+msgid "Update this system installation with your package manager."
+msgstr "Оновіть цю системну інсталяцію менеджером пакетів."
+
+msgid "The system package update failed or was cancelled."
+msgstr "Оновлення системного пакета не вдалося або скасовано."
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Вставте повний ключ виявлення, скопійований з Keywave."
+
+msgid "This computer already uses that key."
+msgstr "Цей комп’ютер уже використовує цей ключ."
+
+msgid "is already assigned to another shortcut."
+msgstr "уже призначено для іншої дії."
+
+msgid "Sharing paused."
+msgstr "Керування призупинено."
+
+msgid "Changes were not saved."
+msgstr "Зміни не збережено."
+
+msgid "Could not update login startup."
+msgstr "Не вдалося змінити запуск під час входу."
+
+msgid "Could not remember connection time."
+msgstr "Не вдалося зберегти час з’єднання."
+
+msgid "Update worker stopped."
+msgstr "Служба оновлення зупинилася."
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windows заблокувала ввід. Перевірте, чи активна програма працює від імені адміністратора."
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "Дозвольте «Доступність» і «Контроль вводу» в розділі «Приватність і безпека» та перезапустіть програму."
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "Немає доступної клавіатури. Перевірте право читання /dev/input/event*."
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "Немає доступної миші. Перевірте право читання /dev/input/event*."
+
+msgid "Switch cancelled. Returned home."
+msgstr "Перемикання скасовано. Повернення на цей комп’ютер."
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "Перед перемиканням відпустіть клавіші та кнопки миші."
+
+msgid "Unable to generate a Discovery Key."
+msgstr "Не вдалося створити ключ виявлення."
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "Не вдалося зберегти ключ виявлення. Попередній досі активний."
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "Втрачено зв’язок із програмою. Відкрийте Keywave знову."
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "Швидкість вказівника має бути від 25% до 300%."
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "Назва комп’ютера має містити від 1 до 12 символів."
+
+msgid "Choose an overlay size."
+msgstr "Виберіть розмір сповіщення."
+
+msgid "Choose a display duration."
+msgstr "Виберіть тривалість."
+
+msgid "Volume must be between 0% and 100%."
+msgstr "Гучність має бути від 0% до 100%."
+
+msgid "Choose another shortcut."
+msgstr "Виберіть інше сполучення."
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "Надайте доступ принаймні до клавіатури або миші."
+
+msgid "Input queue full. Returned home."
+msgstr "Черга вводу заповнена. Повернення на цей комп’ютер."
+
+msgid "Input listener stopped. Restart the app."
+msgstr "Захоплення вводу зупинилося. Перезапустіть програму."
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "Завантажте модуль uinput командою sudo modprobe uinput."
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "Надайте своєму користувачеві право читання й запису /dev/uinput через ACL або правило udev."
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "Під’єднайте клавіатуру для клавіш керування й надайте право читання її пристрою event-kbd у /dev/input/by-id/."
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "Під’єднайте відносну мишу й надайте право читання її пристрою event-mouse у /dev/input/by-id/."
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "Комбінований пристрій. Увімкніть і клавіатуру, і мишу."
+
+msgid "Volume"
+msgstr "Гучність"
+
+msgid "1 connected"
+msgstr "Під’єднано: 1"
+
+msgid "{} connected"
+msgstr "Під’єднано: {}"
+
+msgid "Clipboard from {}"
+msgstr "Буфер обміну з {}"
+
+msgid "Recover your profile"
+msgstr "Відновити профіль"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywave не може прочитати profile.json. Можна вийти й виправити його або почати з новим профілем."
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "Новий профіль скидає ідентифікатор, ключ виявлення й параметри. Пари доведеться створити знову."
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "Перед скиданням Keywave зберігає приватну копію profile-backup-….json у тій самій папці. Бережіть її."
+
+msgid "Style"
+msgstr "Стиль"
+
+msgid "Open profile folder"
+msgstr "Відкрити папку профілю"
+
+msgid "Quit"
+msgstr "Вийти"
+
+msgid "Create new profile"
+msgstr "Створити новий профіль"
+
+msgid "Support Keywave"
+msgstr "Підтримати Keywave"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave безкоштовний і має відкритий код. Якщо з ним ваш робочий стіл став трохи веселішим, ви можете стати моїм спонсором на GitHub. Важливий кожен внесок!"
+
+msgid "Sponsor me on GitHub"
+msgstr "Стати спонсором на GitHub"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "Дякую моїм чудовим спонсорам!"
+
+msgid "Thank you!"
+msgstr "Дякую!"
+
+msgid "One week together!"
+msgstr "Тиждень разом!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "Ваші клавіатура й миша вже цілий тиждень ковзають хвилями між комп’ютерами. Хіба не круто?!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "І найкраще: Keywave запитує про це на цьому комп’ютері лише один раз. Обіцяю!"
+
+msgid "Keep surfing"
+msgstr "Далі по хвилях"

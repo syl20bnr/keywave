@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-14.56 -14.56 149.13 149.13" role="img" aria-labelledby="title">
+  <title id="title">Keywave: the letter K over a glowing sound wave, in the shape of a macOS icon</title>
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#8b95a6"/>
+      <stop offset=".5" stop-color="#4a5262"/>
+      <stop offset="1" stop-color="#2b313d"/>
+    </linearGradient>
+    <radialGradient id="shimmer" cx="18" cy="112" r="92" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff5a6b"/>
+      <stop offset=".45" stop-color="#e22538" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#e22538" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#343b49"/>
+      <stop offset=".55" stop-color="#1b1f29"/>
+      <stop offset="1" stop-color="#0e1016"/>
+    </linearGradient>
+    <radialGradient id="light" cx="60" cy="60" r="56" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 15) scale(1 .75)">
+      <stop stop-color="#e22538" stop-opacity=".85"/>
+      <stop offset=".55" stop-color="#e22538" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#e22538" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="letter" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#dfe4ec"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="3.6"/>
+    </filter>
+    <filter id="shade" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <path id="left" d="M5 60C5.6 60 10.1 60.4 11 60C11.9 59.6 13.4 55.4 14 56C14.6 56.6 16.3 67 17 66C17.7 65 20.1 44.7 21 46C21.9 47.3 24.6 80.5 25.5 79C26.4 77.5 29.4 29.7 30.5 31C31.6 32.3 34.9 91.1 36 92C37.1 92.9 39.6 42.2 42 40C44.4 37.8 56.8 69.6 60 70C63.2 70.4 72 42.2 74 44C76 45.8 78.9 89.6 80 88C81.1 86.4 84 27.8 85 28C86 28.2 89 88.5 90 90C91 91.5 94 44.5 95 43C96 41.5 98.7 74.1 99.5 75C100.3 75.9 102.8 53.2 103.5 52C104.2 50.8 106.3 62.2 107 63C107.7 63.8 109.2 60.3 110 60C110.8 59.7 114.5 60 115 60"/>
+    <path id="right" d="M5 60C5.7 60 10.9 59.7 12 60C13.1 60.3 15.2 63.7 16 63C16.8 62.3 19.2 52.4 20 53C20.8 53.6 23.1 69.6 24 69C24.9 68.4 27.6 46.3 28.5 47C29.4 47.7 32.4 75.9 33.5 76C34.6 76.1 37.8 48.8 40 48C42.2 47.2 52.8 67.8 56 68C59.2 68.2 69.4 49.5 72 50C74.6 50.5 80.5 73.4 82 73C83.5 72.6 86.5 46.2 87.5 46C88.5 45.8 91.5 70.5 92.5 71C93.5 71.5 96.1 51.5 97 51C97.9 50.5 100.6 65.3 101.5 66C102.4 66.7 105.2 58.6 106 58C106.8 57.4 108.1 59.8 109 60C109.9 60.2 114.4 60 115 60"/>
+    <path id="k" d="M40 31H54V53L69 31H86L66 60L86 89H69L54 67V89H40Z"/>
+    <clipPath id="card"><path d="M27.0 1.6H93.0A25.4 25.4 0 0 1 118.4 27.0V93.0A25.4 25.4 0 0 1 93.0 118.4H27.0A25.4 25.4 0 0 1 1.6 93.0V27.0A25.4 25.4 0 0 1 27.0 1.6Z"/></clipPath>
+  </defs>
+  <path fill="url(#rim)" d="M27 0H93A27 27 0 0 1 120 27V93A27 27 0 0 1 93 120H27A27 27 0 0 1 0 93V27A27 27 0 0 1 27 0Z"/>
+  <path fill="url(#shimmer)" d="M27 0H93A27 27 0 0 1 120 27V93A27 27 0 0 1 93 120H27A27 27 0 0 1 0 93V27A27 27 0 0 1 27 0Z"/>
+  <path fill="url(#glass)" d="M27.0 1.6H93.0A25.4 25.4 0 0 1 118.4 27.0V93.0A25.4 25.4 0 0 1 93.0 118.4H27.0A25.4 25.4 0 0 1 1.6 93.0V27.0A25.4 25.4 0 0 1 27.0 1.6Z"/>
+  <g clip-path="url(#card)">
+    <rect width="120" height="120" fill="url(#light)"/>
+    <path fill="#e22538" fill-opacity=".2" stroke="#e22538" stroke-opacity=".45" stroke-width=".8" d="M5 60C5.8 59.3 11.5 54.9 13 53C14.5 51.1 18.4 43.7 20 41C21.6 38.3 27.2 27.8 29 26C30.8 24.2 35.9 22.5 38 23C40.1 23.5 47.8 30 50 31C52.2 32 57.8 33.3 60 33C62.2 32.7 69.6 29.1 72 28C74.4 26.9 82 21.9 84 22C86 22.1 90.4 26.9 92 29C93.6 31.1 98.5 40.6 100 43C101.5 45.4 105.5 51.3 107 53C108.5 54.7 114.2 59.3 115 60C114.2 60.7 108.5 65.3 107 67C105.5 68.7 101.5 74.6 100 77C98.5 79.4 93.6 88.9 92 91C90.4 93.1 86 97.9 84 98C82 98.1 74.4 93.1 72 92C69.6 90.9 62.2 87.3 60 87C57.8 86.7 52.2 88 50 89C47.8 90 40.1 96.5 38 97C35.9 97.5 30.8 95.8 29 94C27.2 92.2 21.6 81.7 20 79C18.4 76.3 14.5 68.9 13 67C11.5 65.1 5.8 60.7 5 60Z"/>
+    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <g stroke="#e22538" stroke-width="4.5" filter="url(#glow)">
+        <use href="#left"/>
+        <use href="#right"/>
+      </g>
+      <use href="#right" stroke="#e22538" stroke-width="1.5"/>
+      <use href="#left" stroke="#e22538" stroke-width="3.6"/>
+      <use href="#left" stroke="#fff" stroke-width="1.7"/>
+    </g>
+    <use href="#k" fill="#0e1016" stroke="#0e1016" stroke-width="5" opacity=".7" filter="url(#shade)"/>
+  </g>
+  <use href="#k" fill="url(#letter)"/>
+</svg>

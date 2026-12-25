@@ -1,0 +1,26 @@
+[package]
+name = "relay-links"
+version = "1.2.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+base64 = "0.22"
+flume = { version = "0.12", default-features = false, features = ["async"] }
+futures-util = { version = "0.3", features = ["sink"] }
+getrandom = "0.4"
+hex = "0.4"
+hkdf = "0.13"
+hmac = "0.13"
+mdns-sd = "0.23.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+snow = "0.10.3"
+tokio = { version = "1", features = ["rt", "net", "time", "sync", "macros"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+x25519-dalek = "3"
+zeroize = "1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"

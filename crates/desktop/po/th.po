@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: th\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "เปิด Keywave"
+
+msgid "This Mac"
+msgstr "Mac เครื่องนี้"
+
+msgid "Setup"
+msgstr "การตั้งค่าเริ่มต้น"
+
+msgid "Paused"
+msgstr "พักอยู่"
+
+msgid "Ready"
+msgstr "พร้อม"
+
+msgid "Sending to"
+msgstr "กำลังควบคุม"
+
+msgid "Finish setup…"
+msgstr "ตั้งค่าให้เสร็จ…"
+
+msgid "Review permissions…"
+msgstr "ตรวจสอบสิทธิ์…"
+
+msgid "Private discovery"
+msgstr "การค้นหาแบบส่วนตัว"
+
+msgid "Set up this Mac to share input"
+msgstr "ตั้งค่าการแชร์บน Mac เครื่องนี้"
+
+msgid "Sound on switch"
+msgstr "เสียงเมื่อสลับ"
+
+msgid "Show input direction"
+msgstr "แสดงทิศทางการควบคุม"
+
+msgid "Settings…"
+msgstr "การตั้งค่า…"
+
+msgid "Sharing paused"
+msgstr "พักการแชร์อยู่"
+
+msgid "Joined the Keywave network"
+msgstr "เข้าร่วมเครือข่าย Keywave แล้ว"
+
+msgid "Left the Keywave network"
+msgstr "ออกจากเครือข่าย Keywave แล้ว"
+
+msgid "Open discovery"
+msgstr "การค้นหาแบบเปิด"
+
+msgid "Discovery Key enabled"
+msgstr "ใช้กุญแจค้นหาอยู่"
+
+msgid "Resume sharing"
+msgstr "แชร์ต่อ"
+
+msgid "Receiving from"
+msgstr "ควบคุมจาก"
+
+msgid "Return to"
+msgstr "กลับไปที่"
+
+msgid "Other computers"
+msgstr "คอมพิวเตอร์เครื่องอื่น"
+
+msgid "Manage computers…"
+msgstr "จัดการคอมพิวเตอร์…"
+
+msgid "Pause sharing"
+msgstr "พักการแชร์"
+
+msgid "Preview overlay"
+msgstr "ดูตัวอย่างการแจ้ง"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "แสดงการแจ้งไม่ได้ · ลองอีกครั้ง"
+
+msgid "Quit Keywave"
+msgstr "ออกจาก Keywave"
+
+msgid "All"
+msgstr "ทั้งหมด"
+
+msgid "Selected"
+msgstr "ที่เลือก"
+
+msgid "Send clipboard"
+msgstr "ส่งคลิปบอร์ด"
+
+msgid "Send clipboard to"
+msgstr "ส่งคลิปบอร์ดไปที่"
+
+msgid "All computers"
+msgstr "คอมพิวเตอร์ทุกเครื่อง"
+
+msgid "Press a key…"
+msgstr "กดปุ่ม…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "คลิกปุ่มลัด แล้วกดปุ่มหรือชุดปุ่มใดก็ได้ กด Esc เพื่อยกเลิก"
+
+msgid "Remove shortcut"
+msgstr "ลบปุ่มลัด"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "คอมพิวเตอร์เครื่องนี้จะไม่ส่งคลิปบอร์ดของตัวเอง เครื่องอื่นของคุณยังส่งคลิปบอร์ดมาที่นี่ได้"
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{} ส่งสิ่งที่คุณคัดลอกไปยังคอมพิวเตอร์ที่เชื่อถือเครื่องใดก็ได้ หากเชื่อมต่ออยู่หลายเครื่อง จะมีรายการถามว่าจะส่งไปเครื่องไหนหรือทุกเครื่อง"
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{} ส่งสิ่งที่คุณคัดลอกไปยังคอมพิวเตอร์ที่เลือกไว้ที่นี่เท่านั้น หากเชื่อมต่ออยู่หลายเครื่อง จะมีรายการถามว่าจะส่งไปเครื่องไหนหรือทุกเครื่อง"
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "รวมถึงข้อความ รูปภาพ และไฟล์ ข้อความที่คัดลอกอาจมีรหัสผ่าน"
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "สิ่งที่คอมพิวเตอร์เครื่องอื่นของคุณส่งมาพร้อมวางที่นี่ได้ทันที และบันทึกสำเนาไว้ในโฟลเดอร์นี้ด้วย"
+
+msgid "Save received clipboards in"
+msgstr "บันทึกคลิปบอร์ดที่ได้รับไว้ใน"
+
+msgid "Change folder…"
+msgstr "เปลี่ยนโฟลเดอร์…"
+
+msgid "Open folder"
+msgstr "เปิดโฟลเดอร์"
+
+msgid "Use default"
+msgstr "ใช้ค่าเริ่มต้น"
+
+msgid "Could not open the folder."
+msgstr "เปิดโฟลเดอร์ไม่ได้"
+
+msgid "Choose a folder for received clipboards."
+msgstr "เลือกโฟลเดอร์สำหรับคลิปบอร์ดที่ได้รับ"
+
+msgid "Clipboard sent"
+msgstr "ส่งคลิปบอร์ดแล้ว"
+
+msgid "Clipboard not sent"
+msgstr "ไม่ได้ส่งคลิปบอร์ด"
+
+msgid "Clipboard received"
+msgstr "ได้รับคลิปบอร์ดแล้ว"
+
+msgid "Could not save the clipboard"
+msgstr "บันทึกคลิปบอร์ดไม่ได้"
+
+msgid "No computer can receive it now."
+msgstr "ตอนนี้ไม่มีเครื่องใดรับได้"
+
+msgid "The previous one is still on its way."
+msgstr "รายการก่อนหน้ายังส่งไม่เสร็จ"
+
+msgid "The clipboard is not available."
+msgstr "ใช้คลิปบอร์ดไม่ได้"
+
+msgid "The clipboard is empty."
+msgstr "คลิปบอร์ดว่างเปล่า"
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "คลิปบอร์ดมีขนาดเกิน 64 MB"
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "ให้คัดลอกไฟล์ ไม่ใช่โฟลเดอร์"
+
+msgid "Could not read the copied files."
+msgstr "อ่านไฟล์ที่คัดลอกไม่ได้"
+
+msgid "Discovery Keys cannot be sent."
+msgstr "ส่งกุญแจค้นหาไม่ได้"
+
+msgid "Accessibility"
+msgstr "การช่วยการเข้าถึง"
+
+msgid "Input Monitoring"
+msgstr "การตรวจสอบสัญญาณเข้า"
+
+msgid "Open"
+msgstr "เปิด"
+
+msgid "Check and resume"
+msgstr "ตรวจสอบแล้วแชร์ต่อ"
+
+msgid "Allowed"
+msgstr "อนุญาตแล้ว"
+
+msgid "Input access granted"
+msgstr "ได้รับสิทธิ์แล้ว"
+
+msgid "Allow input sharing"
+msgstr "อนุญาตการแชร์"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "เปิด Keywave ในการตั้งค่าแต่ละรายการด้านล่าง หากไม่มี Keywave ในรายการ ให้คลิก + แล้วเลือกจากแอปพลิเคชัน"
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "รับแป้นพิมพ์และเมาส์จากคอมพิวเตอร์ที่จับคู่ไว้"
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "ส่งแป้นพิมพ์และเมาส์ของคุณไปยังคอมพิวเตอร์ที่จับคู่ไว้"
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "หากสิทธิ์ไม่อัปเดต ให้ออกจาก Keywave แล้วเปิดใหม่"
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "เปิดการตั้งค่าระบบ → ความเป็นส่วนตัวและความปลอดภัย แล้วเลือกสิทธิ์ด้วยตนเอง"
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "การแชร์ยังพักอยู่ หลังจากเปิดสิทธิ์ทั้งสองแล้ว ให้ออกจาก Keywave แล้วเปิดใหม่"
+
+msgid "Welcome to Keywave"
+msgstr "ยินดีต้อนรับสู่ Keywave"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "เลือกชื่อที่คุณจำได้บนคอมพิวเตอร์เครื่องอื่น"
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "คนในเครือข่ายนี้เห็นชื่อได้ เฉพาะคอมพิวเตอร์ที่จับคู่ไว้เท่านั้นที่แชร์แป้นพิมพ์และเมาส์ได้"
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "เปิด Keywave บนคอมพิวเตอร์อีกเครื่อง แล้วเลือกจับคู่บนทั้งสองเครื่อง"
+
+msgid "Find computers"
+msgstr "ค้นหาคอมพิวเตอร์"
+
+msgid "Input access"
+msgstr "สิทธิ์ใช้แป้นพิมพ์และเมาส์"
+
+msgid "No missing permissions detected."
+msgstr "ไม่มีสิทธิ์ที่ขาดอยู่"
+
+msgid "Connection diagnostics"
+msgstr "วินิจฉัยการเชื่อมต่อ"
+
+msgid "Local network"
+msgstr "เครือข่ายท้องถิ่น"
+
+msgid "Private IPv4 network detected."
+msgstr "พบเครือข่าย IPv4 ส่วนตัว"
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "เชื่อมต่อทั้งสองเครื่องกับเครือข่าย IPv4 ส่วนตัวเดียวกัน"
+
+msgid "Network status unavailable."
+msgstr "ไม่ทราบสถานะเครือข่าย"
+
+msgid "Discovery stopped."
+msgstr "หยุดการค้นหาแล้ว"
+
+msgid "Private discovery is running."
+msgstr "การค้นหาแบบส่วนตัวทำงานอยู่"
+
+msgid "Open discovery is running."
+msgstr "การค้นหาแบบเปิดทำงานอยู่"
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "พบโปรโตคอลเวอร์ชั่นอื่นในบริเวณใกล้เคียง โปรดอัปเดต Keywave บนทุกเครื่อง"
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "ตรวจสอบว่ากุญแจค้นหาตรงกัน และอนุญาต Keywave ในไฟร์วอลล์ของเครือข่ายส่วนตัว VPN และ Wi-Fi สำหรับแขกอาจปิดกั้นการค้นหา"
+
+msgid "Retry discovery"
+msgstr "ค้นหาใหม่"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "เมื่อเชื่อมต่อใหม่ แป้นพิมพ์และเมาส์จะกลับมาที่นี่"
+
+msgid "Last connected"
+msgstr "เชื่อมต่อล่าสุด"
+
+msgid "Just now"
+msgstr "เมื่อครู่นี้"
+
+msgid "{} min"
+msgstr "{} นาที"
+
+msgid "{} h"
+msgstr "{} ชม."
+
+msgid "{} d"
+msgstr "{} วัน"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "เลือกจับคู่บนทั้งสองเครื่องแล้วเปรียบเทียบรหัส เมื่อเชื่อมต่อแล้ว ให้ลองปุ่มลัดคอมพิวเตอร์เครื่องถัดไป"
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "แป้นพิมพ์ + เมาส์อยู่ที่"
+
+msgid "KEYBOARD ON"
+msgstr "แป้นพิมพ์อยู่ที่"
+
+msgid "MOUSE ON"
+msgstr "เมาส์อยู่ที่"
+
+msgid "Next computer"
+msgstr "เครื่องถัดไป"
+
+msgid "Return here"
+msgstr "กลับมาที่นี่"
+
+msgid "Computers"
+msgstr "คอมพิวเตอร์"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "แป้นพิมพ์และเมาส์อยู่ที่นี่ เครื่องอื่นควบคุมเครื่องนี้ไม่ได้"
+
+msgid "Looking for computers"
+msgstr "กำลังค้นหาคอมพิวเตอร์"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "เว้นกุญแจค้นหาทั้งสองเครื่องให้ว่าง หรือใช้กุญแจเดียวกันบนทั้งสองเครื่อง"
+
+msgid "Set up Discovery Key"
+msgstr "ตั้งค่ากุญแจค้นหา"
+
+msgid "This computer"
+msgstr "เครื่องนี้"
+
+msgid "Offline"
+msgstr "ออฟไลน์"
+
+msgid "Receive only"
+msgstr "รับอย่างเดียว"
+
+msgid "Connected"
+msgstr "เชื่อมต่อแล้ว"
+
+msgid "Waiting for approval"
+msgstr "รอการอนุมัติ"
+
+msgid "Nearby"
+msgstr "อยู่ใกล้เคียง"
+
+msgid "Active"
+msgstr "ใช้งานอยู่"
+
+msgid "Forget"
+msgstr "ลืม"
+
+msgid "Pair"
+msgstr "จับคู่"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "เอาสิทธิ์ใช้แป้นพิมพ์และเมาส์ของเครื่องนี้ออกหรือไม่"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "เปรียบเทียบรหัสบนทั้งสองเครื่อง อนุมัติเมื่อตรงกันเท่านั้น แล้วเลือกว่าจะให้อีกเครื่องควบคุมเครื่องนี้หรือไม่"
+
+msgid "Allow this computer to control mine"
+msgstr "อนุญาตให้คอมพิวเตอร์นี้ควบคุมเครื่องของฉัน"
+
+msgid "Forget computer"
+msgstr "ลืมคอมพิวเตอร์"
+
+msgid "Codes match"
+msgstr "รหัสตรงกัน"
+
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgid "Retry"
+msgstr "ลองใหม่"
+
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+msgid "Computer name"
+msgstr "ชื่อคอมพิวเตอร์"
+
+msgid "Start Keywave at login"
+msgstr "เปิด Keywave เมื่อเข้าสู่ระบบ"
+
+msgid "Language"
+msgstr "ภาษา"
+
+msgid "Appearance"
+msgstr "ลักษณะที่ปรากฏ"
+
+msgid "App, tray and switch overlay"
+msgstr "แอป ไอคอน และการแจ้ง"
+
+msgid "Preview"
+msgstr "ดูตัวอย่าง"
+
+msgid "Show input direction in the tray"
+msgstr "แสดงทิศทางการควบคุมบนไอคอน"
+
+msgid "Accent"
+msgstr "สีเน้น"
+
+msgid "General"
+msgstr "ทั่วไป"
+
+msgid "Input"
+msgstr "อินพุต"
+
+msgid "Peers"
+msgstr "อุปกรณ์"
+
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+msgid "Pair another computer to customize its controls."
+msgstr "จับคู่คอมพิวเตอร์อีกเครื่องเพื่อปรับแต่งการควบคุม"
+
+msgid "Mint"
+msgstr "มิ้นต์"
+
+msgid "Sunset"
+msgstr "ยามเย็น"
+
+msgid "Sky"
+msgstr "ท้องฟ้า"
+
+msgid "Background"
+msgstr "พื้นหลัง"
+
+msgid "Dark"
+msgstr "มืด"
+
+msgid "Light"
+msgstr "สว่าง"
+
+msgid "System"
+msgstr "ระบบ"
+
+msgid "Switch overlay"
+msgstr "การแจ้งเมื่อสลับ"
+
+msgid "Glow"
+msgstr "เรืองแสง"
+
+msgid "Legacy"
+msgstr "แบบเดิม"
+
+msgid "Active computer"
+msgstr "คอมพิวเตอร์ที่ใช้งาน"
+
+msgid "Heartbeat"
+msgstr "จังหวะหัวใจ"
+
+msgid "Spotlight"
+msgstr "สปอตไลต์"
+
+msgid "Beacon"
+msgstr "สัญญาณไฟ"
+
+msgid "Overlay size"
+msgstr "ขนาดการแจ้งเตือน"
+
+msgid "Overlay duration"
+msgstr "ระยะเวลาที่แสดง"
+
+msgid "{} s"
+msgstr "{} วิ"
+
+msgid "."
+msgstr "."
+
+msgid "Save changes"
+msgstr "บันทึกการเปลี่ยนแปลง"
+
+msgid "Trusted computers"
+msgstr "คอมพิวเตอร์ที่เชื่อถือ"
+
+msgid "Switching"
+msgstr "การสลับ"
+
+msgid "Both"
+msgstr "ทั้งคู่"
+
+msgid "Keyboard"
+msgstr "แป้นพิมพ์"
+
+msgid "Mouse"
+msgstr "เมาส์"
+
+msgid "None"
+msgstr "ไม่มี"
+
+msgid "Play a sound when switching"
+msgstr "เล่นเสียงเมื่อสลับ"
+
+msgid "Vibe"
+msgstr "แนวเสียง"
+
+msgid "%"
+msgstr "%"
+
+msgid "Cycle order"
+msgstr "ลำดับการสลับ"
+
+msgid "Alphabetical"
+msgstr "ตามตัวอักษร"
+
+msgid "Move up"
+msgstr "เลื่อนขึ้น"
+
+msgid "Switch directly"
+msgstr "สลับโดยตรง"
+
+msgid "Share clipboard text when switching"
+msgstr "แชร์ข้อความในคลิปบอร์ดเมื่อสลับ"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "เปิดใช้บนทั้งสองเครื่อง ข้อความที่คัดลอกอาจมีรหัสผ่าน"
+
+msgid "Pointer speed on this computer"
+msgstr "ความเร็วตัวชี้บนเครื่องนี้"
+
+msgid "Discovery Key"
+msgstr "กุญแจค้นหา"
+
+msgid "Key from another computer"
+msgstr "กุญแจจากคอมพิวเตอร์อีกเครื่อง"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "วางกุญแจหรือเว้นว่างไว้"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "เมื่อใช้การค้นหาแบบเปิด ทุกคนในเครือข่ายนี้จะเห็นชื่อคอมพิวเตอร์ของคุณ การเปลี่ยนโหมดจะตัดการเชื่อมต่อ"
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "การเปลี่ยนกุญแจจะตัดการเชื่อมต่อเครื่องนี้ การจับคู่ยังคงอยู่"
+
+msgid "Use open discovery"
+msgstr "ใช้การค้นหาแบบเปิด"
+
+msgid "Apply key"
+msgstr "ใช้กุญแจนี้"
+
+msgid "Regenerate"
+msgstr "สร้างใหม่"
+
+msgid "Generate a new Discovery Key?"
+msgstr "สร้างกุญแจค้นหาใหม่หรือไม่"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "เครื่องนี้จะถูกตัดการเชื่อมต่อจนกว่าเครื่องอื่นจะใช้กุญแจใหม่ การจับคู่ยังคงอยู่"
+
+msgid "Generate key"
+msgstr "สร้างกุญแจ"
+
+msgid "Changing key…"
+msgstr "กำลังเปลี่ยนกุญแจ…"
+
+msgid "Copy key"
+msgstr "คัดลอกกุญแจ"
+
+msgid "Change key"
+msgstr "เปลี่ยนกุญแจ"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "การค้นหาแบบเปิด ทุกคนในเครือข่ายนี้เห็นชื่อของคุณได้ แต่ต้องจับคู่ก่อน"
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "อัปเดตกุญแจแล้ว ให้ใช้กุญแจเดียวกันบนเครื่องอื่น"
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "แชร์กุญแจนี้เป็นการส่วนตัว เครื่องใหม่ยังต้องจับคู่"
+
+msgid "About Keywave"
+msgstr "เกี่ยวกับ Keywave"
+
+msgid "Third-party notices"
+msgstr "ประกาศเกี่ยวกับซอฟต์แวร์ของบุคคลที่สาม"
+
+msgid "Created by {}"
+msgstr "สร้างโดย {}"
+
+msgid "Check for update…"
+msgstr "ตรวจสอบอัปเดต…"
+
+msgid "Checking for updates…"
+msgstr "กำลังตรวจสอบอัปเดต…"
+
+msgid "Keywave is up to date"
+msgstr "Keywave เป็นเวอร์ชั่นล่าสุดแล้ว"
+
+msgid "Update available"
+msgstr "มีอัปเดต"
+
+msgid "Review"
+msgstr "ดู"
+
+msgid "Dismiss update"
+msgstr "ซ่อนอัปเดต"
+
+msgid "Updating Keywave…"
+msgstr "กำลังอัปเดต Keywave…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "เปิดเวอร์ชั่นใหม่ไม่ได้ กำลังใช้เวอร์ชั่นก่อนหน้า"
+
+msgid "Update failed"
+msgstr "อัปเดตไม่สำเร็จ"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   อั ป เ ด ต"
+
+msgid "Installed"
+msgstr "ติดตั้งแล้ว"
+
+msgid "Available"
+msgstr "พร้อมใช้"
+
+msgid "Later"
+msgstr "ภายหลัง"
+
+msgid "Run in background"
+msgstr "ทำงานในพื้นหลัง"
+
+msgid "Done"
+msgstr "เสร็จสิ้น"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywave จะเริ่มใหม่โดยอัตโนมัติ การตั้งค่าที่ยังไม่ได้บันทึกจะหายไป"
+
+msgid "Update & restart"
+msgstr "อัปเดตแล้วเริ่มใหม่"
+
+msgid "Try again"
+msgstr "ลองอีกครั้ง"
+
+msgid "You have the latest stable release."
+msgstr "คุณใช้เวอร์ชั่นเสถียรล่าสุดอยู่"
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "กำลังดาวน์โหลดและตรวจสอบอัปเดต Keywave จะเริ่มใหม่โดยอัตโนมัติ"
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "กำลังค้นหาเวอร์ชั่นเสถียรที่ใหม่กว่าบน GitHub"
+
+msgid "What’s new"
+msgstr "มีอะไรใหม่"
+
+msgid "New"
+msgstr "ใหม่"
+
+msgid "Fixes"
+msgstr "การแก้ไข"
+
+msgid "Improvements"
+msgstr "การปรับปรุง"
+
+msgid "Other changes"
+msgstr "การเปลี่ยนแปลงอื่นๆ"
+
+msgid "Release notes on GitHub"
+msgstr "บันทึกประจำรุ่นบน GitHub"
+
+msgid "Open this link in your browser."
+msgstr "เปิดลิงก์นี้ในเบราว์เซอร์ของคุณ"
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "ไฟล์ที่ดาวน์โหลดไม่ผ่านการตรวจสอบ SHA-256 โปรดลองอีกครั้ง"
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "มีเวอร์ชั่นใหม่กว่านี้แล้ว โปรดตรวจสอบอัปเดตอีกครั้ง"
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Windows ตรวจสอบผู้เผยแพร่ Keywave ไม่ได้"
+
+msgid "The application failed signature verification."
+msgstr "ตรวจสอบลายเซ็นของแอปไม่สำเร็จ"
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "ติดตั้ง Keywave สำหรับ Apple silicon ก่อนอัปเดต"
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "ใช้ PolicyKit ไม่ได้ ให้ติดตั้งอัปเดตนี้ด้วยตัวจัดการแพ็คเกจ"
+
+msgid "Update this system installation with your package manager."
+msgstr "อัปเดตการติดตั้งในระบบนี้ด้วยตัวจัดการแพ็คเกจ"
+
+msgid "The system package update failed or was cancelled."
+msgstr "การอัปเดตแพ็คเกจระบบล้มเหลวหรือถูกยกเลิก"
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "วางกุญแจค้นหาทั้งหมดที่คัดลอกจาก Keywave"
+
+msgid "This computer already uses that key."
+msgstr "เครื่องนี้ใช้กุญแจนั้นอยู่แล้ว"
+
+msgid "is already assigned to another shortcut."
+msgstr "ถูกกำหนดให้ปุ่มลัดอื่นแล้ว"
+
+msgid "Sharing paused."
+msgstr "พักการแชร์อยู่"
+
+msgid "Changes were not saved."
+msgstr "ไม่ได้บันทึกการเปลี่ยนแปลง"
+
+msgid "Could not update login startup."
+msgstr "เปลี่ยนการเปิดเมื่อเข้าสู่ระบบไม่ได้"
+
+msgid "Could not remember connection time."
+msgstr "บันทึกเวลาเชื่อมต่อไม่ได้"
+
+msgid "Update worker stopped."
+msgstr "บริการอัปเดตหยุดทำงาน"
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windows ปิดกั้นอินพุต ตรวจสอบว่าแอปที่ใช้อยู่ทำงานในฐานะผู้ดูแลระบบหรือไม่"
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "อนุญาตการช่วยการเข้าถึงและการตรวจสอบสัญญาณเข้าในความเป็นส่วนตัวและความปลอดภัย แล้วเริ่มแอปใหม่"
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "ไม่มีแป้นพิมพ์ ตรวจสอบสิทธิ์การอ่าน /dev/input/event*"
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "ไม่มีเมาส์ ตรวจสอบสิทธิ์การอ่าน /dev/input/event*"
+
+msgid "Switch cancelled. Returned home."
+msgstr "ยกเลิกการสลับ กลับมาที่เครื่องนี้แล้ว"
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "ปล่อยปุ่มบนแป้นพิมพ์และเมาส์ก่อนสลับ"
+
+msgid "Unable to generate a Discovery Key."
+msgstr "สร้างกุญแจค้นหาไม่ได้"
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "บันทึกกุญแจค้นหาไม่ได้ กุญแจก่อนหน้ายังใช้อยู่"
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "ขาดการติดต่อกับแอป โปรดเปิด Keywave ใหม่"
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "ความเร็วตัวชี้ต้องอยู่ระหว่าง 25% ถึง 300%"
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "ชื่อคอมพิวเตอร์ต้องมี 1 ถึง 12 อักขระ"
+
+msgid "Choose an overlay size."
+msgstr "เลือกขนาดการแจ้งเตือน"
+
+msgid "Choose a display duration."
+msgstr "เลือกระยะเวลาที่แสดง"
+
+msgid "Volume must be between 0% and 100%."
+msgstr "ระดับเสียงต้องอยู่ระหว่าง 0% ถึง 100%"
+
+msgid "Choose another shortcut."
+msgstr "เลือกปุ่มลัดอื่น"
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "แชร์แป้นพิมพ์หรือเมาส์อย่างน้อยหนึ่งอย่าง"
+
+msgid "Input queue full. Returned home."
+msgstr "คิวอินพุตเต็ม กลับมาที่เครื่องนี้แล้ว"
+
+msgid "Input listener stopped. Restart the app."
+msgstr "หยุดรับอินพุตแล้ว โปรดเริ่มแอปใหม่"
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "โหลดเคอร์เนลโมดูล uinput ด้วย sudo modprobe uinput"
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "ให้สิทธิ์อ่านและเขียน /dev/uinput แก่ผู้ใช้ของคุณด้วย ACL หรือกฎ udev"
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "เชื่อมต่อแป้นพิมพ์สำหรับปุ่มลัด และให้สิทธิ์อ่านอุปกรณ์ event-kbd ใน /dev/input/by-id/"
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "เชื่อมต่อเมาส์แบบสัมพัทธ์ และให้สิทธิ์อ่านอุปกรณ์ event-mouse ใน /dev/input/by-id/"
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "อุปกรณ์แบบรวม ให้แชร์ทั้งแป้นพิมพ์และเมาส์"
+
+msgid "Volume"
+msgstr "ระดับเสียง"
+
+msgid "1 connected"
+msgstr "เชื่อมต่อแล้ว 1 เครื่อง"
+
+msgid "{} connected"
+msgstr "เชื่อมต่อแล้ว {} เครื่อง"
+
+msgid "Clipboard from {}"
+msgstr "คลิปบอร์ดจาก {}"
+
+msgid "Recover your profile"
+msgstr "กู้คืนโปรไฟล์ของคุณ"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywave อ่าน profile.json ไม่ได้ คุณสามารถออกแล้วซ่อมเอง หรือเริ่มด้วยโปรไฟล์ใหม่"
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "โปรไฟล์ใหม่จะรีเซ็ตตัวตน กุญแจค้นหา และการตั้งค่าของคุณ คุณจะต้องจับคู่คอมพิวเตอร์ใหม่"
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "ก่อนรีเซ็ต Keywave จะบันทึกสำเนาส่วนตัวชื่อ profile-backup-….json ไว้ในโฟลเดอร์เดียวกัน โปรดเก็บไว้ให้ปลอดภัย"
+
+msgid "Style"
+msgstr "สไตล์"
+
+msgid "Open profile folder"
+msgstr "เปิดโฟลเดอร์โปรไฟล์"
+
+msgid "Quit"
+msgstr "ออก"
+
+msgid "Create new profile"
+msgstr "สร้างโปรไฟล์ใหม่"
+
+msgid "Support Keywave"
+msgstr "สนับสนุน Keywave"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave ใช้ฟรีและเป็นโอเพนซอร์ส หากช่วยให้โต๊ะทำงานของคุณสดใสขึ้นอีกนิด คุณสามารถเป็นสปอนเซอร์ให้ฉันบน GitHub ได้ ทุกการสนับสนุนมีความหมาย!"
+
+msgid "Sponsor me on GitHub"
+msgstr "เป็นสปอนเซอร์บน GitHub"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "ขอบคุณสปอนเซอร์ที่ยอดเยี่ยมทุกคน!"
+
+msgid "Thank you!"
+msgstr "ขอบคุณ!"
+
+msgid "One week together!"
+msgstr "ครบหนึ่งสัปดาห์ด้วยกัน!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "คีย์บอร์ดและเมาส์ของคุณโต้คลื่นไปมาระหว่างคอมพิวเตอร์มาตลอดทั้งสัปดาห์ เจ๋งใช่ไหมล่ะ?!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "และที่ดีที่สุดคือ Keywave จะถามบนคอมพิวเตอร์เครื่องนี้แค่ครั้งนี้ครั้งเดียว สัญญา!"
+
+msgid "Keep surfing"
+msgstr "โต้คลื่นต่อ"

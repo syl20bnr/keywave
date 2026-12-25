@@ -1,0 +1,7 @@
+[
+  {"action":"assert","role":"Label","name":"Update available"},
+  {"action":"assert","role":"Label","name":"v1.2.0"},
+  {"action":"assert","role":"Label","name":"v1.3.0"},
+  {"action":"assert","role":"Button","name":"Update & restart","disabled":false},
+  {"action":"assert","role":"Button","name":"Later"}
+]

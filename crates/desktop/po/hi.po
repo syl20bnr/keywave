@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: hi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Keywave खोलें"
+
+msgid "This Mac"
+msgstr "यह Mac"
+
+msgid "Setup"
+msgstr "सेटअप"
+
+msgid "Paused"
+msgstr "रुका हुआ"
+
+msgid "Ready"
+msgstr "तैयार"
+
+msgid "Sending to"
+msgstr "नियंत्रित:"
+
+msgid "Finish setup…"
+msgstr "सेटअप पूरा करें…"
+
+msgid "Review permissions…"
+msgstr "अनुमतियाँ देखें…"
+
+msgid "Private discovery"
+msgstr "निजी खोज"
+
+msgid "Set up this Mac to share input"
+msgstr "इस Mac पर शेयरिंग सेटअप करें"
+
+msgid "Sound on switch"
+msgstr "बदलने पर ध्वनि"
+
+msgid "Show input direction"
+msgstr "नियंत्रण की दिशा दिखाएँ"
+
+msgid "Settings…"
+msgstr "सेटिंग…"
+
+msgid "Sharing paused"
+msgstr "शेयरिंग रुकी हुई है"
+
+msgid "Joined the Keywave network"
+msgstr "Keywave नेटवर्क से जुड़ा"
+
+msgid "Left the Keywave network"
+msgstr "Keywave नेटवर्क से हटा"
+
+msgid "Open discovery"
+msgstr "खुली खोज"
+
+msgid "Discovery Key enabled"
+msgstr "खोज कुंजी चालू"
+
+msgid "Resume sharing"
+msgstr "शेयरिंग फिर शुरू करें"
+
+msgid "Receiving from"
+msgstr "नियंत्रक:"
+
+msgid "Return to"
+msgstr "वापस जाएँ:"
+
+msgid "Other computers"
+msgstr "दूसरे कंप्यूटर"
+
+msgid "Manage computers…"
+msgstr "कंप्यूटर प्रबंधित करें…"
+
+msgid "Pause sharing"
+msgstr "शेयरिंग रोकें"
+
+msgid "Preview overlay"
+msgstr "सूचना का प्रीव्यू"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "सूचना उपलब्ध नहीं · फिर कोशिश करें"
+
+msgid "Quit Keywave"
+msgstr "Keywave बंद करें"
+
+msgid "All"
+msgstr "सभी"
+
+msgid "Selected"
+msgstr "चुने हुए"
+
+msgid "Send clipboard"
+msgstr "क्लिपबोर्ड भेजें"
+
+msgid "Send clipboard to"
+msgstr "क्लिपबोर्ड यहाँ भेजें"
+
+msgid "All computers"
+msgstr "सभी कंप्यूटर"
+
+msgid "Press a key…"
+msgstr "कोई कुंजी दबाएँ…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "किसी शॉर्टकट पर क्लिक करें, फिर कोई भी कुंजी या संयोजन दबाएँ। Esc से रद्द होता है।"
+
+msgid "Remove shortcut"
+msgstr "शॉर्टकट हटाएँ"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "यह कंप्यूटर अपना क्लिपबोर्ड कभी नहीं भेजता। आपके दूसरे कंप्यूटर अब भी अपना क्लिपबोर्ड यहाँ भेज सकते हैं।"
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{} आपकी कॉपी की हुई सामग्री आपके किसी भी विश्वसनीय कंप्यूटर को भेजता है। कई जुड़े हों तो एक सूची पूछती है कि किसे भेजना है, या सभी को।"
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{} आपकी कॉपी की हुई सामग्री केवल यहाँ चुने गए कंप्यूटरों को भेजता है। उनमें से कई जुड़े हों तो एक सूची पूछती है कि किसे भेजना है, या सभी को।"
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "इसमें टेक्स्ट, चित्र और फ़ाइलें शामिल हैं। कॉपी किए गए टेक्स्ट में पासवर्ड हो सकते हैं।"
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "आपके दूसरे कंप्यूटर जो भेजते हैं, वह यहाँ पेस्ट करने के लिए तैयार रहता है। एक प्रति इस फ़ोल्डर में भी सहेजी जाती है।"
+
+msgid "Save received clipboards in"
+msgstr "मिले क्लिपबोर्ड यहाँ सहेजें"
+
+msgid "Change folder…"
+msgstr "फ़ोल्डर बदलें…"
+
+msgid "Open folder"
+msgstr "फ़ोल्डर खोलें"
+
+msgid "Use default"
+msgstr "डिफ़ॉल्ट"
+
+msgid "Could not open the folder."
+msgstr "फ़ोल्डर नहीं खुल सका।"
+
+msgid "Choose a folder for received clipboards."
+msgstr "मिले क्लिपबोर्ड के लिए फ़ोल्डर चुनें।"
+
+msgid "Clipboard sent"
+msgstr "क्लिपबोर्ड भेजा गया"
+
+msgid "Clipboard not sent"
+msgstr "क्लिपबोर्ड नहीं भेजा गया"
+
+msgid "Clipboard received"
+msgstr "क्लिपबोर्ड मिला"
+
+msgid "Could not save the clipboard"
+msgstr "क्लिपबोर्ड सहेजा नहीं जा सका"
+
+msgid "No computer can receive it now."
+msgstr "अभी कोई कंप्यूटर इसे नहीं ले सकता।"
+
+msgid "The previous one is still on its way."
+msgstr "पिछला अभी भेजा जा रहा है।"
+
+msgid "The clipboard is not available."
+msgstr "क्लिपबोर्ड उपलब्ध नहीं है।"
+
+msgid "The clipboard is empty."
+msgstr "क्लिपबोर्ड ख़ाली है।"
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "क्लिपबोर्ड 64 MB से बड़ा है।"
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "फ़ोल्डर नहीं, अंदर की फ़ाइलें कॉपी करें।"
+
+msgid "Could not read the copied files."
+msgstr "कॉपी की गई फ़ाइलें पढ़ी नहीं जा सकीं।"
+
+msgid "Discovery Keys cannot be sent."
+msgstr "खोज कुंजी नहीं भेजी जा सकती।"
+
+msgid "Accessibility"
+msgstr "ऐक्सेसिबिलिटी"
+
+msgid "Input Monitoring"
+msgstr "इनपुट मॉनिटरिंग"
+
+msgid "Open"
+msgstr "खोलें"
+
+msgid "Check and resume"
+msgstr "जाँचें और फिर शुरू करें"
+
+msgid "Allowed"
+msgstr "अनुमति है"
+
+msgid "Input access granted"
+msgstr "इनपुट ऐक्सेस मिल गया"
+
+msgid "Allow input sharing"
+msgstr "इनपुट शेयरिंग की अनुमति दें"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "नीचे की हर सेटिंग में Keywave चालू करें। अगर Keywave सूची में न हो, तो + पर क्लिक करके उसे ऐप्लिकेशन में चुनें।"
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "पेयर किए गए कंप्यूटर से कीबोर्ड और माउस इनपुट पाएँ।"
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "अपना कीबोर्ड और माउस इनपुट पेयर किए गए कंप्यूटर पर भेजें।"
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "अगर ऐक्सेस अपडेट न हो, तो Keywave बंद करके फिर खोलें।"
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "सिस्टम सेटिंग → गोपनीयता और सुरक्षा खोलें और अनुमति ख़ुद चुनें।"
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "शेयरिंग अब भी रुकी हुई है। दोनों अनुमतियाँ चालू करने के बाद Keywave बंद करके फिर खोलें।"
+
+msgid "Welcome to Keywave"
+msgstr "Keywave में आपका स्वागत है"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "ऐसा नाम चुनें जिसे आप दूसरे कंप्यूटर पर पहचान सकें।"
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "इस नेटवर्क के लोग नाम देख सकते हैं। केवल पेयर किए गए कंप्यूटर इनपुट शेयर कर सकते हैं।"
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "दूसरे कंप्यूटर पर Keywave खोलें, फिर दोनों पर “पेयर करें” चुनें।"
+
+msgid "Find computers"
+msgstr "कंप्यूटर खोजें"
+
+msgid "Input access"
+msgstr "इनपुट ऐक्सेस"
+
+msgid "No missing permissions detected."
+msgstr "कोई अनुमति बाक़ी नहीं है।"
+
+msgid "Connection diagnostics"
+msgstr "कनेक्शन की जाँच"
+
+msgid "Local network"
+msgstr "स्थानीय नेटवर्क"
+
+msgid "Private IPv4 network detected."
+msgstr "निजी IPv4 नेटवर्क मिला।"
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "दोनों कंप्यूटर को एक ही निजी IPv4 नेटवर्क से जोड़ें।"
+
+msgid "Network status unavailable."
+msgstr "नेटवर्क की स्थिति उपलब्ध नहीं।"
+
+msgid "Discovery stopped."
+msgstr "खोज रुक गई।"
+
+msgid "Private discovery is running."
+msgstr "निजी खोज चल रही है।"
+
+msgid "Open discovery is running."
+msgstr "खुली खोज चल रही है।"
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "आस-पास प्रोटोकॉल का दूसरा संस्करण मिला। हर कंप्यूटर पर Keywave अपडेट करें।"
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "देखें कि खोज कुंजियाँ एक जैसी हैं। निजी नेटवर्क के फ़ायरवॉल में Keywave को अनुमति दें। VPN और अतिथि Wi-Fi खोज को रोक सकते हैं।"
+
+msgid "Retry discovery"
+msgstr "फिर से खोजें"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "फिर कनेक्ट करने पर कीबोर्ड और माउस यहाँ लौट आते हैं।"
+
+msgid "Last connected"
+msgstr "पिछला कनेक्शन"
+
+msgid "Just now"
+msgstr "अभी-अभी"
+
+msgid "{} min"
+msgstr "{} मि॰"
+
+msgid "{} h"
+msgstr "{} घं॰"
+
+msgid "{} d"
+msgstr "{} दिन"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "दोनों कंप्यूटर पर “पेयर करें” चुनें और कोड मिलाएँ। कनेक्ट होने के बाद अगले कंप्यूटर का शॉर्टकट आज़माएँ।"
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "कीबोर्ड + माउस यहाँ:"
+
+msgid "KEYBOARD ON"
+msgstr "कीबोर्ड यहाँ:"
+
+msgid "MOUSE ON"
+msgstr "माउस यहाँ:"
+
+msgid "Next computer"
+msgstr "अगला कंप्यूटर"
+
+msgid "Return here"
+msgstr "यहाँ लौटें"
+
+msgid "Computers"
+msgstr "कंप्यूटर"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "कीबोर्ड और माउस यहीं रहेंगे। दूसरे कंप्यूटर इसे नियंत्रित नहीं कर सकते।"
+
+msgid "Looking for computers"
+msgstr "कंप्यूटर खोजे जा रहे हैं"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "दोनों खोज कुंजियाँ ख़ाली छोड़ें या दोनों कंप्यूटर पर एक ही कुंजी का उपयोग करें।"
+
+msgid "Set up Discovery Key"
+msgstr "खोज कुंजी सेट करें"
+
+msgid "This computer"
+msgstr "यह कंप्यूटर"
+
+msgid "Offline"
+msgstr "ऑफ़लाइन"
+
+msgid "Receive only"
+msgstr "केवल पाता है"
+
+msgid "Connected"
+msgstr "कनेक्टेड"
+
+msgid "Waiting for approval"
+msgstr "स्वीकृति की प्रतीक्षा"
+
+msgid "Nearby"
+msgstr "आस-पास"
+
+msgid "Active"
+msgstr "सक्रिय"
+
+msgid "Forget"
+msgstr "भूल जाएँ"
+
+msgid "Pair"
+msgstr "पेयर करें"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "इस कंप्यूटर का कीबोर्ड और माउस ऐक्सेस हटाएँ?"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "दोनों कंप्यूटर पर कोड मिलाएँ। एक जैसा होने पर ही स्वीकृति दें। चुनें कि दूसरा कंप्यूटर इसे नियंत्रित कर सकता है या नहीं।"
+
+msgid "Allow this computer to control mine"
+msgstr "इस कंप्यूटर को मेरा कंप्यूटर नियंत्रित करने दें"
+
+msgid "Forget computer"
+msgstr "कंप्यूटर भूल जाएँ"
+
+msgid "Codes match"
+msgstr "कोड एक जैसे हैं"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Retry"
+msgstr "फिर कोशिश करें"
+
+msgid "Settings"
+msgstr "सेटिंग"
+
+msgid "Computer name"
+msgstr "कंप्यूटर का नाम"
+
+msgid "Start Keywave at login"
+msgstr "लॉगिन पर Keywave शुरू करें"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Appearance"
+msgstr "दिखावट"
+
+msgid "App, tray and switch overlay"
+msgstr "ऐप, आइकॉन और सूचना"
+
+msgid "Preview"
+msgstr "प्रीव्यू"
+
+msgid "Show input direction in the tray"
+msgstr "आइकॉन पर नियंत्रण की दिशा दिखाएँ"
+
+msgid "Accent"
+msgstr "ऐक्सेंट रंग"
+
+msgid "General"
+msgstr "सामान्य"
+
+msgid "Input"
+msgstr "इनपुट"
+
+msgid "Peers"
+msgstr "डिवाइस"
+
+msgid "About"
+msgstr "परिचय"
+
+msgid "Pair another computer to customize its controls."
+msgstr "नियंत्रण बदलने के लिए दूसरा कंप्यूटर पेयर करें।"
+
+msgid "Mint"
+msgstr "पुदीना"
+
+msgid "Sunset"
+msgstr "सूर्यास्त"
+
+msgid "Sky"
+msgstr "आसमान"
+
+msgid "Background"
+msgstr "पृष्ठभूमि"
+
+msgid "Dark"
+msgstr "गहरा"
+
+msgid "Light"
+msgstr "हल्का"
+
+msgid "System"
+msgstr "सिस्टम"
+
+msgid "Switch overlay"
+msgstr "स्विच की सूचना"
+
+msgid "Glow"
+msgstr "चमक"
+
+msgid "Legacy"
+msgstr "पुराना"
+
+msgid "Active computer"
+msgstr "सक्रिय कंप्यूटर"
+
+msgid "Heartbeat"
+msgstr "धड़कन"
+
+msgid "Spotlight"
+msgstr "स्पॉटलाइट"
+
+msgid "Beacon"
+msgstr "बीकन"
+
+msgid "Overlay size"
+msgstr "सूचना का आकार"
+
+msgid "Overlay duration"
+msgstr "सूचना की अवधि"
+
+msgid "{} s"
+msgstr "{} से॰"
+
+msgid "."
+msgstr "."
+
+msgid "Save changes"
+msgstr "बदलाव सहेजें"
+
+msgid "Trusted computers"
+msgstr "विश्वसनीय कंप्यूटर"
+
+msgid "Switching"
+msgstr "बदलना"
+
+msgid "Both"
+msgstr "दोनों"
+
+msgid "Keyboard"
+msgstr "कीबोर्ड"
+
+msgid "Mouse"
+msgstr "माउस"
+
+msgid "None"
+msgstr "कोई नहीं"
+
+msgid "Play a sound when switching"
+msgstr "बदलने पर ध्वनि चलाएँ"
+
+msgid "Vibe"
+msgstr "अंदाज़"
+
+msgid "%"
+msgstr "%"
+
+msgid "Cycle order"
+msgstr "क्रम"
+
+msgid "Alphabetical"
+msgstr "वर्णक्रम"
+
+msgid "Move up"
+msgstr "ऊपर ले जाएँ"
+
+msgid "Switch directly"
+msgstr "सीधे बदलें"
+
+msgid "Share clipboard text when switching"
+msgstr "बदलने पर क्लिपबोर्ड का टेक्स्ट शेयर करें"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "इसे दोनों कंप्यूटर पर चालू करें। कॉपी किए गए टेक्स्ट में पासवर्ड हो सकते हैं।"
+
+msgid "Pointer speed on this computer"
+msgstr "इस कंप्यूटर पर पॉइंटर की गति"
+
+msgid "Discovery Key"
+msgstr "खोज कुंजी"
+
+msgid "Key from another computer"
+msgstr "दूसरे कंप्यूटर की कुंजी"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "कुंजी पेस्ट करें या ख़ाली छोड़ें"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "खुली खोज में इस नेटवर्क पर कोई भी आपके कंप्यूटर का नाम देख सकता है। मोड बदलने पर कनेक्शन टूट जाते हैं।"
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "कुंजी बदलने पर यह कंप्यूटर डिस्कनेक्ट हो जाता है। पेयरिंग बनी रहती है।"
+
+msgid "Use open discovery"
+msgstr "खुली खोज का उपयोग करें"
+
+msgid "Apply key"
+msgstr "कुंजी लागू करें"
+
+msgid "Regenerate"
+msgstr "फिर से बनाएँ"
+
+msgid "Generate a new Discovery Key?"
+msgstr "नई खोज कुंजी बनाएँ?"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "जब तक दूसरे कंप्यूटर नई कुंजी का उपयोग नहीं करते, यह कंप्यूटर डिस्कनेक्ट रहेगा। पेयरिंग बनी रहती है।"
+
+msgid "Generate key"
+msgstr "कुंजी बनाएँ"
+
+msgid "Changing key…"
+msgstr "कुंजी बदली जा रही है…"
+
+msgid "Copy key"
+msgstr "कुंजी कॉपी करें"
+
+msgid "Change key"
+msgstr "कुंजी बदलें"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "खुली खोज। इस नेटवर्क पर कोई भी आपका नाम देख सकता है। पेयर करना ज़रूरी है।"
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "कुंजी अपडेट हो गई। दूसरे कंप्यूटर पर भी यही कुंजी इस्तेमाल करें।"
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "यह कुंजी निजी तौर पर शेयर करें। नए कंप्यूटर को फिर भी पेयर करना होगा।"
+
+msgid "About Keywave"
+msgstr "Keywave का परिचय"
+
+msgid "Third-party notices"
+msgstr "तृतीय-पक्ष सूचनाएँ"
+
+msgid "Created by {}"
+msgstr "निर्माता: {}"
+
+msgid "Check for update…"
+msgstr "अपडेट देखें…"
+
+msgid "Checking for updates…"
+msgstr "अपडेट देखे जा रहे हैं…"
+
+msgid "Keywave is up to date"
+msgstr "Keywave अप-टू-डेट है"
+
+msgid "Update available"
+msgstr "अपडेट उपलब्ध"
+
+msgid "Review"
+msgstr "देखें"
+
+msgid "Dismiss update"
+msgstr "अपडेट छिपाएँ"
+
+msgid "Updating Keywave…"
+msgstr "Keywave अपडेट हो रहा है…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "नया संस्करण शुरू नहीं हो सका। पिछला संस्करण चल रहा है।"
+
+msgid "Update failed"
+msgstr "अपडेट विफल"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   अपडेट"
+
+msgid "Installed"
+msgstr "इंस्टॉल किया गया"
+
+msgid "Available"
+msgstr "उपलब्ध"
+
+msgid "Later"
+msgstr "बाद में"
+
+msgid "Run in background"
+msgstr "पृष्ठभूमि में चलाएँ"
+
+msgid "Done"
+msgstr "पूर्ण"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywave अपने आप फिर शुरू होगा। न सहेजी गई सेटिंग मिट जाएँगी।"
+
+msgid "Update & restart"
+msgstr "अपडेट करके फिर शुरू करें"
+
+msgid "Try again"
+msgstr "फिर कोशिश करें"
+
+msgid "You have the latest stable release."
+msgstr "आपके पास नवीनतम स्थिर संस्करण है।"
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "अपडेट डाउनलोड करके जाँचा जा रहा है। Keywave अपने आप फिर शुरू होगा।"
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "GitHub पर नया स्थिर संस्करण खोजा जा रहा है।"
+
+msgid "What’s new"
+msgstr "नया क्या है"
+
+msgid "New"
+msgstr "नया"
+
+msgid "Fixes"
+msgstr "सुधार"
+
+msgid "Improvements"
+msgstr "बेहतरी"
+
+msgid "Other changes"
+msgstr "अन्य बदलाव"
+
+msgid "Release notes on GitHub"
+msgstr "GitHub पर रिलीज़ नोट"
+
+msgid "Open this link in your browser."
+msgstr "यह लिंक अपने ब्राउज़र में खोलें।"
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "डाउनलोड SHA-256 जाँच में विफल रहा। फिर कोशिश करें।"
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "इससे भी नया संस्करण आ गया है। अपडेट फिर से देखें।"
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Windows, Keywave के प्रकाशक की पुष्टि नहीं कर सका।"
+
+msgid "The application failed signature verification."
+msgstr "ऐप के हस्ताक्षर की पुष्टि नहीं हो सकी।"
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "अपडेट से पहले Apple silicon के लिए Keywave इंस्टॉल करें।"
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "PolicyKit उपलब्ध नहीं है। यह अपडेट अपने पैकेज मैनेजर से इंस्टॉल करें।"
+
+msgid "Update this system installation with your package manager."
+msgstr "इस सिस्टम इंस्टॉलेशन को अपने पैकेज मैनेजर से अपडेट करें।"
+
+msgid "The system package update failed or was cancelled."
+msgstr "सिस्टम पैकेज का अपडेट विफल रहा या रद्द किया गया।"
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Keywave से कॉपी की गई पूरी खोज कुंजी पेस्ट करें।"
+
+msgid "This computer already uses that key."
+msgstr "यह कंप्यूटर पहले से इसी कुंजी का उपयोग करता है।"
+
+msgid "is already assigned to another shortcut."
+msgstr "पहले से दूसरे शॉर्टकट के लिए तय है।"
+
+msgid "Sharing paused."
+msgstr "शेयरिंग रुकी हुई है।"
+
+msgid "Changes were not saved."
+msgstr "बदलाव सहेजे नहीं गए।"
+
+msgid "Could not update login startup."
+msgstr "लॉगिन पर शुरू होना बदला नहीं जा सका।"
+
+msgid "Could not remember connection time."
+msgstr "कनेक्शन का समय सहेजा नहीं जा सका।"
+
+msgid "Update worker stopped."
+msgstr "अपडेट सेवा रुक गई।"
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windows ने इनपुट रोक दिया। देखें कि सक्रिय ऐप ऐडमिनिस्ट्रेटर के रूप में तो नहीं चल रहा।"
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "गोपनीयता और सुरक्षा में ऐक्सेसिबिलिटी और इनपुट मॉनिटरिंग की अनुमति दें, फिर ऐप दोबारा शुरू करें।"
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "कोई कीबोर्ड उपलब्ध नहीं। /dev/input/event* पढ़ने की अनुमति जाँचें।"
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "कोई माउस उपलब्ध नहीं। /dev/input/event* पढ़ने की अनुमति जाँचें।"
+
+msgid "Switch cancelled. Returned home."
+msgstr "बदलना रद्द हुआ। इस कंप्यूटर पर वापस।"
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "बदलने से पहले कुंजियाँ और माउस बटन छोड़ें।"
+
+msgid "Unable to generate a Discovery Key."
+msgstr "खोज कुंजी नहीं बनाई जा सकी।"
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "खोज कुंजी सहेजी नहीं जा सकी। पिछली कुंजी अब भी सक्रिय है।"
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "ऐप से संपर्क टूट गया। Keywave फिर खोलें।"
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "पॉइंटर की गति 25% और 300% के बीच होनी चाहिए।"
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "कंप्यूटर का नाम 1 से 12 वर्णों का होना चाहिए।"
+
+msgid "Choose an overlay size."
+msgstr "सूचना का आकार चुनें।"
+
+msgid "Choose a display duration."
+msgstr "दिखाने की अवधि चुनें।"
+
+msgid "Volume must be between 0% and 100%."
+msgstr "वॉल्यूम 0% और 100% के बीच होना चाहिए।"
+
+msgid "Choose another shortcut."
+msgstr "कोई दूसरा शॉर्टकट चुनें।"
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "कीबोर्ड या माउस में से कम से कम एक शेयर करें।"
+
+msgid "Input queue full. Returned home."
+msgstr "इनपुट कतार भर गई। इस कंप्यूटर पर वापस।"
+
+msgid "Input listener stopped. Restart the app."
+msgstr "इनपुट लेना रुक गया। ऐप दोबारा शुरू करें।"
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "sudo modprobe uinput से uinput कर्नेल मॉड्यूल लोड करें।"
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "डिवाइस ACL या udev नियम से अपने यूज़र को /dev/uinput पढ़ने और लिखने की अनुमति दें।"
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "शॉर्टकट के लिए कीबोर्ड जोड़ें और /dev/input/by-id/ में उसके event-kbd डिवाइस को पढ़ने की अनुमति दें।"
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "रिलेटिव माउस जोड़ें और /dev/input/by-id/ में उसके event-mouse डिवाइस को पढ़ने की अनुमति दें।"
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "संयुक्त इनपुट डिवाइस। कीबोर्ड और माउस दोनों शेयर करें।"
+
+msgid "Volume"
+msgstr "वॉल्यूम"
+
+msgid "1 connected"
+msgstr "1 कनेक्टेड"
+
+msgid "{} connected"
+msgstr "{} कनेक्टेड"
+
+msgid "Clipboard from {}"
+msgstr "{} का क्लिपबोर्ड"
+
+msgid "Recover your profile"
+msgstr "अपनी प्रोफ़ाइल वापस पाएँ"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywave, profile.json नहीं पढ़ सकता। आप बंद करके इसे ख़ुद ठीक कर सकते हैं या नई प्रोफ़ाइल से शुरू कर सकते हैं।"
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "नई प्रोफ़ाइल आपकी पहचान, खोज कुंजी और सेटिंग रीसेट कर देती है। आपको कंप्यूटर फिर से पेयर करने होंगे।"
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "रीसेट से पहले Keywave उसी फ़ोल्डर में profile-backup-….json नाम से निजी कॉपी सहेजता है। इसे सुरक्षित रखें।"
+
+msgid "Style"
+msgstr "शैली"
+
+msgid "Open profile folder"
+msgstr "प्रोफ़ाइल फ़ोल्डर खोलें"
+
+msgid "Quit"
+msgstr "बंद करें"
+
+msgid "Create new profile"
+msgstr "नई प्रोफ़ाइल बनाएँ"
+
+msgid "Support Keywave"
+msgstr "Keywave का समर्थन करें"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave मुफ़्त और ओपन सोर्स है। अगर इससे आपकी डेस्क थोड़ी और खुशनुमा बनती है, तो आप GitHub पर मुझे स्पॉन्सर कर सकते हैं। हर मदद मायने रखती है!"
+
+msgid "Sponsor me on GitHub"
+msgstr "GitHub पर मुझे स्पॉन्सर करें"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "मेरे शानदार स्पॉन्सर्स का धन्यवाद!"
+
+msgid "Thank you!"
+msgstr "धन्यवाद!"
+
+msgid "One week together!"
+msgstr "एक हफ़्ता साथ-साथ!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "आपका कीबोर्ड और माउस पूरे एक हफ़्ते से आपके कंप्यूटरों के बीच सर्फ़िंग कर रहे हैं। कितना बढ़िया है, है न?!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "और सबसे अच्छी बात: Keywave इस कंप्यूटर पर यह सिर्फ़ इसी बार पूछेगा। वादा!"
+
+msgid "Keep surfing"
+msgstr "सर्फ़िंग जारी रखें"

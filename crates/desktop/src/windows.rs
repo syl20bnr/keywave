@@ -1,0 +1,545 @@
+use std::{
+    io,
+    ptr::{copy_nonoverlapping, null, null_mut},
+};
+
+use tiny_skia::{FilterQuality, Pixmap, PixmapPaint, Transform};
+use windows_sys::{
+    Win32::{
+        Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, SIZE, WPARAM},
+        Graphics::Gdi::*,
+        UI::{
+            HiDpi::*,
+            Shell::{DefSubclassProc, SetWindowSubclass},
+            WindowsAndMessaging::*,
+        },
+    },
+    core::w,
+};
+
+use crate::TICK;
+
+pub fn tray_icon_size() -> u32 {
+    // SAFETY: These queries take no borrowed data and run on the DPI-aware tray thread.
+    unsafe { GetSystemMetricsForDpi(SM_CXSMICON, GetDpiForSystem()).max(16) as u32 }
+}
+
+pub fn run(mut step: impl FnMut() -> Result<bool, String>) -> Result<(), String> {
+    // SAFETY: the tray, its message queue and all HWNDs live on this thread.
+    unsafe {
+        SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+        let mut message = MSG::default();
+        while step()? {
+            MsgWaitForMultipleObjectsEx(
+                0,
+                null(),
+                TICK.as_millis() as u32,
+                QS_ALLINPUT,
+                MWMO_INPUTAVAILABLE,
+            );
+            while PeekMessageW(&mut message, null_mut(), 0, 0, PM_REMOVE) != 0 {
+                if message.message == WM_QUIT {
+                    return Ok(());
+                }
+                TranslateMessage(&message);
+                DispatchMessageW(&message);
+            }
+        }
+    }
+    Ok(())
+}
+
+pub struct Overlay {
+    panels: Vec<Panel>,
+    alpha: u8,
+}
+
+impl Overlay {
+    /// Show an image in the middle of every monitor, at a size in percent.
+    pub fn show(image: Pixmap, percent: u32) -> Result<Self, String> {
+        unsafe extern "system" fn collect(
+            _: HMONITOR,
+            _: HDC,
+            rect: *mut RECT,
+            data: LPARAM,
+        ) -> i32 {
+            // SAFETY: synchronous callback with our vector and an OS-owned rect.
+            unsafe { (*(data as *mut Vec<RECT>)).push(*rect) };
+            1
+        }
+
+        let mut screens: Vec<RECT> = Vec::new();
+        // SAFETY: the vector outlives every callback and is exclusively borrowed.
+        unsafe {
+            EnumDisplayMonitors(
+                null_mut(),
+                null(),
+                Some(collect),
+                (&raw mut screens) as LPARAM,
+            );
+        }
+        let panels = screens
+            .iter()
+            .map(|rect| Panel::new(rect, &image, percent, None, false))
+            .collect::<io::Result<_>>()
+            .map_err(|e| e.to_string())?;
+        Ok(Self { panels, alpha: 0 })
+    }
+
+    pub fn notification(image: Pixmap, icon: &tray_icon::TrayIcon) -> Result<Self, String> {
+        Self::near_tray(image, icon, false)
+    }
+
+    pub fn update_notice(image: Pixmap, icon: &tray_icon::TrayIcon) -> Result<Self, String> {
+        Self::near_tray(image, icon, true)
+    }
+
+    fn near_tray(
+        image: Pixmap,
+        icon: &tray_icon::TrayIcon,
+        dismissible: bool,
+    ) -> Result<Self, String> {
+        let anchor = icon
+            .rect()
+            .filter(|r| r.size.width > 0 && r.size.height > 0)
+            .map(|r| POINT {
+                x: r.position.x as i32 + r.size.width as i32 / 2,
+                y: r.position.y as i32 + r.size.height as i32 / 2,
+            });
+        let mut info = MONITORINFO {
+            cbSize: size_of::<MONITORINFO>() as u32,
+            ..Default::default()
+        };
+        // SAFETY: the OS fills our stack-allocated monitor information synchronously.
+        unsafe {
+            let monitor = MonitorFromPoint(anchor.unwrap_or_default(), MONITOR_DEFAULTTOPRIMARY);
+            if GetMonitorInfoW(monitor, &mut info) == 0 {
+                return Err(io::Error::last_os_error().to_string());
+            }
+        }
+        // Explorer may hide the icon in the overflow drawer.
+        let work = info.rcWork;
+        let anchor = anchor.unwrap_or(POINT {
+            x: if work.left > info.rcMonitor.left {
+                work.left
+            } else {
+                work.right
+            },
+            y: if work.top > info.rcMonitor.top {
+                work.top
+            } else {
+                work.bottom
+            },
+        });
+        let panel =
+            Panel::new(&work, &image, 100, Some(anchor), dismissible).map_err(|e| e.to_string())?;
+        Ok(Self {
+            panels: vec![panel],
+            alpha: 0,
+        })
+    }
+
+    pub fn dismissed(&self) -> bool {
+        // SAFETY: the tray thread owns each live window. Its user data is a
+        // flag set only by the update notice's subclass, never a Rust pointer.
+        self.panels
+            .iter()
+            .any(|panel| unsafe { GetWindowLongPtrW(panel.hwnd, GWLP_USERDATA) != 0 })
+    }
+
+    /// Replace the artwork with a frame of the same size.
+    pub fn draw(&mut self, image: &Pixmap) -> Result<(), String> {
+        for panel in &self.panels {
+            panel.paint(image);
+            // The next opacity change presents a panel that is still hidden.
+            if self.alpha > 0 {
+                panel.present(self.alpha).map_err(|e| e.to_string())?;
+            }
+        }
+        Ok(())
+    }
+
+    pub fn update(&mut self, alpha: u8) -> Result<(), String> {
+        if alpha != self.alpha {
+            for panel in &self.panels {
+                panel.present(alpha).map_err(|e| e.to_string())?;
+            }
+            self.alpha = alpha;
+        }
+        Ok(())
+    }
+}
+
+unsafe extern "system" fn notice_proc(
+    hwnd: HWND,
+    message: u32,
+    w: WPARAM,
+    l: LPARAM,
+    _: usize,
+    _: usize,
+) -> LRESULT {
+    match message {
+        // STATIC controls otherwise decline mouse hits. Accept the click
+        // without taking focus from the app the user is typing in.
+        WM_NCHITTEST => HTCLIENT as LRESULT,
+        WM_MOUSEACTIVATE => MA_NOACTIVATE as LRESULT,
+        WM_LBUTTONDOWN => {
+            // SAFETY: the subclass is installed only on our own live window.
+            unsafe { SetWindowLongPtrW(hwnd, GWLP_USERDATA, 1) };
+            0
+        }
+        // SAFETY: forward untouched messages to the next subclass.
+        _ => unsafe { DefSubclassProc(hwnd, message, w, l) },
+    }
+}
+
+struct Panel {
+    hwnd: HWND,
+    dc: HDC,
+    bitmap: HBITMAP,
+    /// The bitmap's memory, `size` pixels of four bytes.
+    pixels: *mut u8,
+    scale: f32,
+    origin: POINT,
+    size: SIZE,
+}
+
+impl Panel {
+    fn new(
+        rect: &RECT,
+        image: &Pixmap,
+        percent: u32,
+        anchor: Option<POINT>,
+        dismissible: bool,
+    ) -> io::Result<Self> {
+        let mut panel = Self {
+            hwnd: null_mut(),
+            dc: null_mut(),
+            bitmap: null_mut(),
+            pixels: null_mut(),
+            scale: 1.,
+            origin: POINT::default(),
+            size: SIZE::default(),
+        };
+        let mut style = WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOPMOST | WS_EX_TOOLWINDOW;
+        if !dismissible {
+            style |= WS_EX_TRANSPARENT;
+        }
+        // SAFETY: all handles are owned by panel and checked before use.
+        // Start inside this monitor to obtain its per-window DPI.
+        unsafe {
+            panel.hwnd = CreateWindowExW(
+                style,
+                w!("STATIC"),
+                null(),
+                WS_POPUP,
+                rect.left,
+                rect.top,
+                1,
+                1,
+                null_mut(),
+                null_mut(),
+                null_mut(),
+                null(),
+            );
+            if panel.hwnd.is_null() {
+                return Err(io::Error::last_os_error());
+            }
+            if dismissible && SetWindowSubclass(panel.hwnd, Some(notice_proc), 1, 0) == 0 {
+                return Err(io::Error::last_os_error());
+            }
+            // The images have two pixels per point.
+            let scale = GetDpiForWindow(panel.hwnd).max(96) as f32 / 192.0;
+            // A large size never leaves the monitor.
+            let fit = ((rect.right - rect.left) as f32 / image.width() as f32)
+                .min((rect.bottom - rect.top) as f32 / image.height() as f32);
+            let scale = (scale * percent as f32 / 100.).min(fit.max(scale));
+            panel.scale = scale;
+            let width = (image.width() as f32 * scale).round() as i32;
+            let height = (image.height() as f32 * scale).round() as i32;
+            panel.origin = if let Some(anchor) = anchor {
+                notification_origin(rect, anchor, width, height)
+            } else {
+                POINT {
+                    x: rect.left + (rect.right - rect.left - width) / 2,
+                    y: rect.top + (rect.bottom - rect.top - height) / 2,
+                }
+            };
+            panel.size = SIZE {
+                cx: width,
+                cy: height,
+            };
+            panel.dc = CreateCompatibleDC(null_mut());
+            if panel.dc.is_null() {
+                return Err(io::Error::last_os_error());
+            }
+            let info = BITMAPINFO {
+                bmiHeader: BITMAPINFOHEADER {
+                    biSize: size_of::<BITMAPINFOHEADER>() as u32,
+                    biWidth: width,
+                    // A negative height stores rows top-to-bottom.
+                    biHeight: -height,
+                    biPlanes: 1,
+                    biBitCount: 32,
+                    biCompression: BI_RGB,
+                    ..Default::default()
+                },
+                ..Default::default()
+            };
+            let mut pixels = null_mut();
+            panel.bitmap =
+                CreateDIBSection(panel.dc, &info, DIB_RGB_COLORS, &mut pixels, null_mut(), 0);
+            if panel.bitmap.is_null()
+                || pixels.is_null()
+                || SelectObject(panel.dc, panel.bitmap).is_null()
+            {
+                return Err(io::Error::last_os_error());
+            }
+
+            panel.pixels = pixels.cast();
+        }
+        panel.paint(image);
+        Ok(panel)
+    }
+
+    fn paint(&self, image: &Pixmap) {
+        let mut scaled = Pixmap::new(self.size.cx as u32, self.size.cy as u32).unwrap();
+        let filter = PixmapPaint {
+            quality: FilterQuality::Bilinear,
+            ..Default::default()
+        };
+        scaled.draw_pixmap(
+            0,
+            0,
+            image.as_ref(),
+            &filter,
+            Transform::from_scale(self.scale, self.scale),
+            None,
+        );
+        // UpdateLayeredWindow expects premultiplied BGRA, packed 32bpp.
+        for pixel in scaled.data_mut().as_chunks_mut::<4>().0 {
+            pixel.swap(0, 2);
+        }
+        // SAFETY: `new` checked the bitmap, which holds `size` pixels and lives
+        // as long as the panel. Flushing ends any GDI work on it first.
+        unsafe {
+            GdiFlush();
+            copy_nonoverlapping(scaled.data().as_ptr(), self.pixels, scaled.data().len());
+        }
+    }
+
+    fn present(&self, alpha: u8) -> io::Result<()> {
+        let blend = BLENDFUNCTION {
+            BlendOp: AC_SRC_OVER as u8,
+            BlendFlags: 0,
+            SourceConstantAlpha: alpha,
+            AlphaFormat: AC_SRC_ALPHA as u8,
+        };
+        // SAFETY: the DC and its selected bitmap outlive this synchronous call.
+        unsafe {
+            if UpdateLayeredWindow(
+                self.hwnd,
+                null_mut(),
+                &self.origin,
+                &self.size,
+                self.dc,
+                &POINT::default(),
+                0,
+                &blend,
+                ULW_ALPHA,
+            ) == 0
+            {
+                return Err(io::Error::last_os_error());
+            }
+            ShowWindow(self.hwnd, SW_SHOWNOACTIVATE);
+        }
+        Ok(())
+    }
+}
+
+fn notification_origin(work: &RECT, anchor: POINT, width: i32, height: i32) -> POINT {
+    POINT {
+        x: (anchor.x - width / 2)
+            .min(work.right - width)
+            .max(work.left),
+        y: (anchor.y - height / 2)
+            .min(work.bottom - height)
+            .max(work.top),
+    }
+}
+
+impl Drop for Panel {
+    fn drop(&mut self) {
+        // SAFETY: this struct uniquely owns each non-null handle, including on
+        // construction failure. Drop the DC first to deselect the bitmap.
+        unsafe {
+            if !self.hwnd.is_null() {
+                DestroyWindow(self.hwnd);
+            }
+            if !self.dc.is_null() {
+                DeleteDC(self.dc);
+            }
+            if !self.bitmap.is_null() {
+                DeleteObject(self.bitmap);
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Flash, Shell, State, TimedOverlay};
+
+    #[test]
+    fn only_the_update_notice_accepts_a_click_without_activation() {
+        let image = Pixmap::new(80, 40).unwrap();
+        for dismissible in [false, true] {
+            let panel = Panel::new(
+                &RECT::default(),
+                &image,
+                100,
+                Some(POINT::default()),
+                dismissible,
+            )
+            .unwrap();
+            let hwnd = panel.hwnd;
+            let overlay = Overlay {
+                panels: vec![panel],
+                alpha: 0,
+            };
+            assert!(!overlay.dismissed());
+            // SAFETY: send messages synchronously to our own hidden window.
+            unsafe {
+                let style = GetWindowLongW(hwnd, GWL_EXSTYLE) as u32;
+                assert_ne!(style & WS_EX_NOACTIVATE, 0);
+                assert_eq!(style & WS_EX_TRANSPARENT == 0, dismissible);
+                if dismissible {
+                    assert_eq!(SendMessageW(hwnd, WM_NCHITTEST, 0, 0), HTCLIENT as LRESULT);
+                    assert_eq!(
+                        SendMessageW(hwnd, WM_MOUSEACTIVATE, 0, 0),
+                        MA_NOACTIVATE as LRESULT
+                    );
+                }
+                SendMessageW(hwnd, WM_LBUTTONDOWN, 0, 0);
+            }
+            assert_eq!(overlay.dismissed(), dismissible);
+        }
+    }
+
+    #[test]
+    fn notification_stays_in_the_tray_monitors_work_area() {
+        let work = RECT {
+            left: -1920,
+            top: -100,
+            right: 0,
+            bottom: 920,
+        };
+        for (x, y, expected) in [
+            (-20, 940, (-320, 800)),
+            (-500, -120, (-660, -100)),
+            (-1940, 600, (-1920, 540)),
+            (20, 100, (-320, 40)),
+        ] {
+            let origin = notification_origin(&work, POINT { x, y }, 320, 120);
+            assert_eq!((origin.x, origin.y), expected);
+        }
+    }
+
+    #[test]
+    #[ignore = "shows a real Windows tray and a temporary overlay on each monitor"]
+    fn windows_feedback_smoke() {
+        let mut shell = None;
+        let mut switched = false;
+        run(|| {
+            if shell.is_none() {
+                let tray = Shell::new(&std::env::temp_dir().join("keywave-smoke"))?;
+                let splash = tray.flash.as_ref().expect("startup splash");
+                assert_eq!(splash.duration, std::time::Duration::from_secs(2));
+                shell = Some(tray);
+            }
+            let shell = shell.as_mut().unwrap();
+            // Let the splash expire on idle ticks, then exercise a normal switch.
+            let switch = !switched && shell.flash.is_none();
+            shell.update(switch.then(|| State {
+                picker: None,
+                notices: vec![],
+                exit: false,
+                status: crate::Status {
+                    language: Default::default(),
+                    update_status: None,
+                    update_notice: None,
+                    accent: [98, 245, 202],
+                    light: false,
+                    tray_light: false,
+                    local: "Desk".into(),
+                    target: "Studio".into(),
+                    sending: Some([1; 32]),
+                    paused: false,
+                    receiving: None,
+                    show_focus: true,
+                    next: relay_keyboard::Shortcut::function(8).unwrap(),
+                    home: relay_keyboard::Shortcut::function(9).unwrap(),
+                    open_discovery: true,
+                    devices: vec![crate::Device {
+                        id: [1; 32],
+                        name: "Studio".into(),
+                        os: Some("macos".into()),
+                        shortcut: None,
+                        availability: crate::Availability::Connected,
+                    }],
+                },
+                flash: Some(Flash {
+                    name: "Studio".into(),
+                    accent: [98, 245, 202],
+                    light: false,
+                    duration_ms: 800,
+                    sound: None,
+                    vibe: Default::default(),
+                    look: crate::Look::Legacy,
+                    highlight: Default::default(),
+                    size: 130,
+                    row: crate::Row {
+                        computers: vec![("Studio".into(), None), ("Zenith".into(), None)],
+                        from: 0,
+                        to: 1,
+                    },
+                }),
+            }))?;
+            if switch {
+                let (_, notice) = shell
+                    .notifications
+                    .visible
+                    .as_ref()
+                    .expect("join notification");
+                assert_eq!(notice.overlay.panels.len(), 1);
+                let panel = &notice.overlay.panels[0];
+                // SAFETY: shell owns the visible notification for this tick.
+                unsafe {
+                    assert_ne!(GetForegroundWindow(), panel.hwnd);
+                    assert_ne!(IsWindowVisible(panel.hwnd), 0);
+                }
+            }
+            let Some(flash @ TimedOverlay { overlay, .. }) = &shell.flash else {
+                assert!(!switch, "missing switch overlay");
+                return Ok(!switched || shell.notifications.visible.is_some());
+            };
+            switched |= switch;
+            let ending = flash.start.elapsed() > flash.duration / 2;
+            assert!(!overlay.panels.is_empty());
+            for panel in &overlay.panels {
+                // SAFETY: shell keeps all panel handles alive until this tick ends.
+                unsafe {
+                    assert_ne!(GetForegroundWindow(), panel.hwnd);
+                    // The fade starts from a hidden window. It ends with a
+                    // clear one.
+                    let visible = IsWindowVisible(panel.hwnd) != 0;
+                    assert!(ending || visible == (overlay.alpha > 0));
+                }
+            }
+            Ok(true)
+        })
+        .unwrap();
+        assert!(switched);
+    }
+}

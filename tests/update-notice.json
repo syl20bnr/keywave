@@ -1,0 +1,7 @@
+[
+  {"action":"assert","role":"Label","name":"Update available"},
+  {"action":"assert","role":"Label","name":"Keywave v1.3.0"},
+  {"action":"assert","role":"Button","name":"Review","disabled":false},
+  {"action":"assert","role":"Button","name":"Dismiss update","disabled":false},
+  {"action":"assert","role":"Label","name":"KEYBOARD + MOUSE ON"}
+]

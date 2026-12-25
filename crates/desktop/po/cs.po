@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: cs\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Otevřít Keywave"
+
+msgid "This Mac"
+msgstr "Tento Mac"
+
+msgid "Setup"
+msgstr "Nastavení"
+
+msgid "Paused"
+msgstr "Pozastaveno"
+
+msgid "Ready"
+msgstr "Připraveno"
+
+msgid "Sending to"
+msgstr "Ovládá:"
+
+msgid "Finish setup…"
+msgstr "Dokončit nastavení…"
+
+msgid "Review permissions…"
+msgstr "Zkontrolovat oprávnění…"
+
+msgid "Private discovery"
+msgstr "Soukromé vyhledávání"
+
+msgid "Set up this Mac to share input"
+msgstr "Nastavte sdílení na tomto Macu"
+
+msgid "Sound on switch"
+msgstr "Zvuk při přepnutí"
+
+msgid "Show input direction"
+msgstr "Zobrazovat směr ovládání"
+
+msgid "Settings…"
+msgstr "Nastavení…"
+
+msgid "Sharing paused"
+msgstr "Sdílení pozastaveno"
+
+msgid "Joined the Keywave network"
+msgstr "Připojil se k síti Keywave"
+
+msgid "Left the Keywave network"
+msgstr "Opustil síť Keywave"
+
+msgid "Open discovery"
+msgstr "Otevřené vyhledávání"
+
+msgid "Discovery Key enabled"
+msgstr "Klíč vyhledávání zapnut"
+
+msgid "Resume sharing"
+msgstr "Obnovit sdílení"
+
+msgid "Receiving from"
+msgstr "Ovládán z:"
+
+msgid "Return to"
+msgstr "Zpět na:"
+
+msgid "Other computers"
+msgstr "Další počítače"
+
+msgid "Manage computers…"
+msgstr "Spravovat počítače…"
+
+msgid "Pause sharing"
+msgstr "Pozastavit sdílení"
+
+msgid "Preview overlay"
+msgstr "Vyzkoušet oznámení"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "Oznámení není dostupné · Zkusit znovu"
+
+msgid "Quit Keywave"
+msgstr "Ukončit Keywave"
+
+msgid "All"
+msgstr "Všechny"
+
+msgid "Selected"
+msgstr "Vybrané"
+
+msgid "Send clipboard"
+msgstr "Odeslat schránku"
+
+msgid "Send clipboard to"
+msgstr "Odeslat schránku na"
+
+msgid "All computers"
+msgstr "Všechny počítače"
+
+msgid "Press a key…"
+msgstr "Stiskněte klávesu…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "Klikněte na zkratku a stiskněte klávesu nebo kombinaci. Esc akci zruší."
+
+msgid "Remove shortcut"
+msgstr "Odebrat zkratku"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "Tento počítač svou schránku nikdy neodesílá. Vaše ostatní počítače sem mohou dál posílat svou."
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{} odešle zkopírovaný obsah na kterýkoli z vašich důvěryhodných počítačů. Je-li jich připojeno více, seznam se zeptá, na který, nebo zda na všechny."
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{} odešle zkopírovaný obsah jen na počítače zaškrtnuté zde. Je-li jich připojeno více, seznam se zeptá, na který, nebo zda na všechny."
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "Patří sem text, obrázky a soubory. Zkopírovaný text může obsahovat hesla."
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "Co pošlou vaše ostatní počítače, můžete zde hned vložit. Kopie se také uloží do této složky."
+
+msgid "Save received clipboards in"
+msgstr "Ukládat přijaté schránky do"
+
+msgid "Change folder…"
+msgstr "Změnit složku…"
+
+msgid "Open folder"
+msgstr "Otevřít složku"
+
+msgid "Use default"
+msgstr "Výchozí"
+
+msgid "Could not open the folder."
+msgstr "Složku nelze otevřít."
+
+msgid "Choose a folder for received clipboards."
+msgstr "Vyberte složku pro přijaté schránky."
+
+msgid "Clipboard sent"
+msgstr "Schránka odeslána"
+
+msgid "Clipboard not sent"
+msgstr "Schránka neodeslána"
+
+msgid "Clipboard received"
+msgstr "Schránka přijata"
+
+msgid "Could not save the clipboard"
+msgstr "Schránku nelze uložit"
+
+msgid "No computer can receive it now."
+msgstr "Žádný počítač ji teď nemůže přijmout."
+
+msgid "The previous one is still on its way."
+msgstr "Předchozí se ještě odesílá."
+
+msgid "The clipboard is not available."
+msgstr "Schránka není dostupná."
+
+msgid "The clipboard is empty."
+msgstr "Schránka je prázdná."
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "Schránka přesahuje 64 MB."
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "Zkopírujte soubory, ne složku."
+
+msgid "Could not read the copied files."
+msgstr "Zkopírované soubory nelze přečíst."
+
+msgid "Discovery Keys cannot be sent."
+msgstr "Klíče vyhledávání nelze odesílat."
+
+msgid "Accessibility"
+msgstr "Zpřístupnění"
+
+msgid "Input Monitoring"
+msgstr "Monitorování vstupu"
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Check and resume"
+msgstr "Zkontrolovat a pokračovat"
+
+msgid "Allowed"
+msgstr "Povoleno"
+
+msgid "Input access granted"
+msgstr "Přístup povolen"
+
+msgid "Allow input sharing"
+msgstr "Povolit sdílení vstupu"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "Zapněte Keywave v každém nastavení níže. Pokud v seznamu není, klikněte na + a vyberte ho v Aplikacích."
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "Přijímat klávesnici a myš ze spárovaných počítačů."
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "Posílat klávesnici a myš do spárovaných počítačů."
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "Pokud se přístup neaktualizuje, ukončete Keywave a znovu ho otevřete."
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "Otevřete Nastavení systému → Soukromí a zabezpečení a vyberte oprávnění ručně."
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "Sdílení je stále pozastaveno. Zapněte obě oprávnění, ukončete Keywave a znovu ho otevřete."
+
+msgid "Welcome to Keywave"
+msgstr "Vítejte v Keywave"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "Vyberte název, který na ostatních počítačích poznáte."
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "Lidé v této síti mohou název vidět. Klávesnici a myš sdílejí jen spárované počítače."
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "Otevřete Keywave na druhém počítači a na obou zvolte Spárovat."
+
+msgid "Find computers"
+msgstr "Najít počítače"
+
+msgid "Input access"
+msgstr "Přístup ke klávesnici a myši"
+
+msgid "No missing permissions detected."
+msgstr "Žádné oprávnění nechybí."
+
+msgid "Connection diagnostics"
+msgstr "Diagnostika připojení"
+
+msgid "Local network"
+msgstr "Místní síť"
+
+msgid "Private IPv4 network detected."
+msgstr "Nalezena soukromá síť IPv4."
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "Připojte oba počítače ke stejné soukromé síti IPv4."
+
+msgid "Network status unavailable."
+msgstr "Stav sítě není dostupný."
+
+msgid "Discovery stopped."
+msgstr "Vyhledávání zastaveno."
+
+msgid "Private discovery is running."
+msgstr "Soukromé vyhledávání běží."
+
+msgid "Open discovery is running."
+msgstr "Otevřené vyhledávání běží."
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "V okolí byla nalezena jiná verze protokolu. Aktualizujte Keywave na všech počítačích."
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "Zkontrolujte, že se klíče vyhledávání shodují. Povolte Keywave ve firewallu soukromých sítí. VPN a Wi-Fi pro hosty mohou vyhledávání blokovat."
+
+msgid "Retry discovery"
+msgstr "Spustit vyhledávání znovu"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "Po opětovném připojení se klávesnice a myš vrátí sem."
+
+msgid "Last connected"
+msgstr "Naposledy připojeno"
+
+msgid "Just now"
+msgstr "Právě teď"
+
+msgid "{} min"
+msgstr "{} min"
+
+msgid "{} h"
+msgstr "{} h"
+
+msgid "{} d"
+msgstr "{} d"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "Na obou počítačích zvolte Spárovat a porovnejte kódy. Po připojení vyzkoušejte zkratku pro další počítač."
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "KLÁVESNICE + MYŠ NA"
+
+msgid "KEYBOARD ON"
+msgstr "KLÁVESNICE NA"
+
+msgid "MOUSE ON"
+msgstr "MYŠ NA"
+
+msgid "Next computer"
+msgstr "Další počítač"
+
+msgid "Return here"
+msgstr "Zpět sem"
+
+msgid "Computers"
+msgstr "Počítače"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "Klávesnice a myš zůstávají zde. Ostatní počítače tento nemohou ovládat."
+
+msgid "Looking for computers"
+msgstr "Hledání počítačů"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "Nechte oba klíče vyhledávání prázdné nebo na obou počítačích použijte stejný."
+
+msgid "Set up Discovery Key"
+msgstr "Nastavit klíč vyhledávání"
+
+msgid "This computer"
+msgstr "Tento počítač"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Receive only"
+msgstr "Pouze příjem"
+
+msgid "Connected"
+msgstr "Připojeno"
+
+msgid "Waiting for approval"
+msgstr "Čeká na schválení"
+
+msgid "Nearby"
+msgstr "V okolí"
+
+msgid "Active"
+msgstr "Aktivní"
+
+msgid "Forget"
+msgstr "Zapomenout"
+
+msgid "Pair"
+msgstr "Spárovat"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "Odebrat tomuto počítači přístup ke klávesnici a myši?"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "Porovnejte kód na obou počítačích. Schvalte jen shodný. Zvolte, zda druhý počítač smí ovládat tento."
+
+msgid "Allow this computer to control mine"
+msgstr "Povolit tomuto počítači ovládat můj"
+
+msgid "Forget computer"
+msgstr "Zapomenout počítač"
+
+msgid "Codes match"
+msgstr "Kódy se shodují"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Retry"
+msgstr "Zkusit znovu"
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Computer name"
+msgstr "Název počítače"
+
+msgid "Start Keywave at login"
+msgstr "Spouštět Keywave při přihlášení"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Appearance"
+msgstr "Vzhled"
+
+msgid "App, tray and switch overlay"
+msgstr "Aplikace, ikona a oznámení"
+
+msgid "Preview"
+msgstr "Náhled"
+
+msgid "Show input direction in the tray"
+msgstr "Zobrazovat směr ovládání na ikoně"
+
+msgid "Accent"
+msgstr "Barva zvýraznění"
+
+msgid "General"
+msgstr "Obecné"
+
+msgid "Input"
+msgstr "Vstup"
+
+msgid "Peers"
+msgstr "Zařízení"
+
+msgid "About"
+msgstr "O aplikaci"
+
+msgid "Pair another computer to customize its controls."
+msgstr "Spárujte další počítač a upravte jeho ovládání."
+
+msgid "Mint"
+msgstr "Máta"
+
+msgid "Sunset"
+msgstr "Západ"
+
+msgid "Sky"
+msgstr "Nebe"
+
+msgid "Background"
+msgstr "Pozadí"
+
+msgid "Dark"
+msgstr "Tmavé"
+
+msgid "Light"
+msgstr "Světlé"
+
+msgid "System"
+msgstr "Systém"
+
+msgid "Switch overlay"
+msgstr "Oznámení o přepnutí"
+
+msgid "Glow"
+msgstr "Záře"
+
+msgid "Legacy"
+msgstr "Původní"
+
+msgid "Active computer"
+msgstr "Aktivní počítač"
+
+msgid "Heartbeat"
+msgstr "Tep"
+
+msgid "Spotlight"
+msgstr "Reflektor"
+
+msgid "Beacon"
+msgstr "Maják"
+
+msgid "Overlay size"
+msgstr "Velikost oznámení"
+
+msgid "Overlay duration"
+msgstr "Doba zobrazení"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "."
+msgstr ","
+
+msgid "Save changes"
+msgstr "Uložit změny"
+
+msgid "Trusted computers"
+msgstr "Důvěryhodné počítače"
+
+msgid "Switching"
+msgstr "Přepínání"
+
+msgid "Both"
+msgstr "Obojí"
+
+msgid "Keyboard"
+msgstr "Klávesnice"
+
+msgid "Mouse"
+msgstr "Myš"
+
+msgid "None"
+msgstr "Žádné"
+
+msgid "Play a sound when switching"
+msgstr "Při přepnutí přehrát zvuk"
+
+msgid "Vibe"
+msgstr "Nálada"
+
+msgid "%"
+msgstr " %"
+
+msgid "Cycle order"
+msgstr "Pořadí"
+
+msgid "Alphabetical"
+msgstr "Abecedně"
+
+msgid "Move up"
+msgstr "Nahoru"
+
+msgid "Switch directly"
+msgstr "Přepnout přímo"
+
+msgid "Share clipboard text when switching"
+msgstr "Při přepnutí sdílet text schránky"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "Zapněte na obou počítačích. Zkopírovaný text může obsahovat hesla."
+
+msgid "Pointer speed on this computer"
+msgstr "Rychlost ukazatele na tomto počítači"
+
+msgid "Discovery Key"
+msgstr "Klíč vyhledávání"
+
+msgid "Key from another computer"
+msgstr "Klíč z jiného počítače"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "Vložte klíč nebo nechte prázdné"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "Při otevřeném vyhledávání vidí název počítače každý v této síti. Změna režimu přeruší připojení."
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "Změna klíče tento počítač odpojí. Spárování zůstanou uložena."
+
+msgid "Use open discovery"
+msgstr "Otevřené vyhledávání"
+
+msgid "Apply key"
+msgstr "Použít klíč"
+
+msgid "Regenerate"
+msgstr "Vygenerovat znovu"
+
+msgid "Generate a new Discovery Key?"
+msgstr "Vygenerovat nový klíč vyhledávání?"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "Tento počítač zůstane odpojen, dokud ostatní nepoužijí nový klíč. Spárování zůstanou uložena."
+
+msgid "Generate key"
+msgstr "Vygenerovat klíč"
+
+msgid "Changing key…"
+msgstr "Klíč se mění…"
+
+msgid "Copy key"
+msgstr "Kopírovat klíč"
+
+msgid "Change key"
+msgstr "Změnit klíč"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "Otevřené vyhledávání. Název vidí každý v této síti. Spárování je nutné."
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "Klíč změněn. Použijte stejný na ostatních počítačích."
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "Klíč sdílejte soukromě. Nové počítače je stále nutné spárovat."
+
+msgid "About Keywave"
+msgstr "O aplikaci Keywave"
+
+msgid "Third-party notices"
+msgstr "Oznámení třetích stran"
+
+msgid "Created by {}"
+msgstr "Autor: {}"
+
+msgid "Check for update…"
+msgstr "Vyhledat aktualizace…"
+
+msgid "Checking for updates…"
+msgstr "Hledání aktualizací…"
+
+msgid "Keywave is up to date"
+msgstr "Keywave je aktuální"
+
+msgid "Update available"
+msgstr "Dostupná aktualizace"
+
+msgid "Review"
+msgstr "Zobrazit"
+
+msgid "Dismiss update"
+msgstr "Skrýt aktualizaci"
+
+msgid "Updating Keywave…"
+msgstr "Aktualizace Keywave…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "Novou verzi nelze spustit. Běží předchozí verze."
+
+msgid "Update failed"
+msgstr "Aktualizace se nezdařila"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   N O V I N K Y"
+
+msgid "Installed"
+msgstr "Nainstalovaná"
+
+msgid "Available"
+msgstr "Dostupná"
+
+msgid "Later"
+msgstr "Později"
+
+msgid "Run in background"
+msgstr "Na pozadí"
+
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywave se automaticky restartuje. Neuložená nastavení se ztratí."
+
+msgid "Update & restart"
+msgstr "Aktualizovat a restartovat"
+
+msgid "Try again"
+msgstr "Zkusit znovu"
+
+msgid "You have the latest stable release."
+msgstr "Máte nejnovější stabilní verzi."
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "Aktualizace se stahuje a ověřuje. Keywave se automaticky restartuje."
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "Na GitHubu se hledá novější stabilní verze."
+
+msgid "What’s new"
+msgstr "Co je nového"
+
+msgid "New"
+msgstr "Nové"
+
+msgid "Fixes"
+msgstr "Opravy"
+
+msgid "Improvements"
+msgstr "Vylepšení"
+
+msgid "Other changes"
+msgstr "Další změny"
+
+msgid "Release notes on GitHub"
+msgstr "Poznámky k verzi na GitHubu"
+
+msgid "Open this link in your browser."
+msgstr "Otevřete tento odkaz v prohlížeči."
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "Stažený soubor neprošel kontrolou SHA-256. Zkuste to znovu."
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "Vyšla ještě novější verze. Vyhledejte aktualizace znovu."
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Windows nemohl ověřit vydavatele Keywave."
+
+msgid "The application failed signature verification."
+msgstr "Ověření podpisu aplikace se nezdařilo."
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "Před aktualizací nainstalujte Keywave pro čipy Apple."
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "PolicyKit není dostupný. Nainstalujte aktualizaci správcem balíčků."
+
+msgid "Update this system installation with your package manager."
+msgstr "Aktualizujte tuto systémovou instalaci správcem balíčků."
+
+msgid "The system package update failed or was cancelled."
+msgstr "Aktualizace systémového balíčku selhala nebo byla zrušena."
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Vložte celý klíč vyhledávání zkopírovaný z Keywave."
+
+msgid "This computer already uses that key."
+msgstr "Tento počítač už klíč používá."
+
+msgid "is already assigned to another shortcut."
+msgstr "už je přiřazeno jiné zkratce."
+
+msgid "Sharing paused."
+msgstr "Sdílení pozastaveno."
+
+msgid "Changes were not saved."
+msgstr "Změny nebyly uloženy."
+
+msgid "Could not update login startup."
+msgstr "Spouštění při přihlášení nelze změnit."
+
+msgid "Could not remember connection time."
+msgstr "Čas připojení nelze uložit."
+
+msgid "Update worker stopped."
+msgstr "Aktualizační služba se zastavila."
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windows zablokoval vstup. Zkontrolujte, zda aktivní aplikace neběží jako správce."
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "V části Soukromí a zabezpečení povolte Zpřístupnění a Monitorování vstupu a restartujte aplikaci."
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "Není dostupná klávesnice. Zkontrolujte právo čtení /dev/input/event*."
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "Není dostupná myš. Zkontrolujte právo čtení /dev/input/event*."
+
+msgid "Switch cancelled. Returned home."
+msgstr "Přepnutí zrušeno. Zpět na tomto počítači."
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "Před přepnutím uvolněte klávesy a tlačítka myši."
+
+msgid "Unable to generate a Discovery Key."
+msgstr "Klíč vyhledávání nelze vygenerovat."
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "Klíč vyhledávání nelze uložit. Předchozí je stále aktivní."
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "Spojení s aplikací ztraceno. Otevřete Keywave znovu."
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "Rychlost ukazatele musí být mezi 25 % a 300 %."
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "Název počítače musí mít 1 až 12 znaků."
+
+msgid "Choose an overlay size."
+msgstr "Vyberte velikost oznámení."
+
+msgid "Choose a display duration."
+msgstr "Zvolte dobu zobrazení."
+
+msgid "Volume must be between 0% and 100%."
+msgstr "Hlasitost musí být mezi 0 % a 100 %."
+
+msgid "Choose another shortcut."
+msgstr "Zvolte jinou zkratku."
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "Sdílejte alespoň klávesnici nebo myš."
+
+msgid "Input queue full. Returned home."
+msgstr "Fronta vstupu je plná. Zpět na tomto počítači."
+
+msgid "Input listener stopped. Restart the app."
+msgstr "Zachytávání vstupu se zastavilo. Restartujte aplikaci."
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "Načtěte modul jádra uinput příkazem sudo modprobe uinput."
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "Udělte svému uživateli čtení a zápis do /dev/uinput pomocí ACL nebo pravidla udev."
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "Připojte klávesnici pro zkratky a povolte čtení jejího zařízení event-kbd v /dev/input/by-id/."
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "Připojte relativní myš a povolte čtení jejího zařízení event-mouse v /dev/input/by-id/."
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "Kombinované zařízení. Sdílejte klávesnici i myš."
+
+msgid "Volume"
+msgstr "Hlasitost"
+
+msgid "1 connected"
+msgstr "Připojeno: 1"
+
+msgid "{} connected"
+msgstr "Připojeno: {}"
+
+msgid "Clipboard from {}"
+msgstr "Schránka z {}"
+
+msgid "Recover your profile"
+msgstr "Obnovit profil"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywave nemůže přečíst profile.json. Můžete skončit a opravit ho nebo začít s novým profilem."
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "Nový profil resetuje identitu, klíč vyhledávání a nastavení. Počítače bude nutné znovu spárovat."
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "Před resetem Keywave uloží soukromou kopii jako profile-backup-….json do stejné složky. Dobře ji uschovejte."
+
+msgid "Style"
+msgstr "Styl"
+
+msgid "Open profile folder"
+msgstr "Otevřít složku profilu"
+
+msgid "Quit"
+msgstr "Ukončit"
+
+msgid "Create new profile"
+msgstr "Vytvořit nový profil"
+
+msgid "Support Keywave"
+msgstr "Podpořit Keywave"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave je zdarma a s otevřeným kódem. Pokud vám dělá stůl o trochu veselejší, můžete mě sponzorovat na GitHubu. Pomůže každá částka!"
+
+msgid "Sponsor me on GitHub"
+msgstr "Sponzorovat na GitHubu"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "Děkuji svým úžasným sponzorům!"
+
+msgid "Thank you!"
+msgstr "Děkuji!"
+
+msgid "One week together!"
+msgstr "Týden spolu!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "Vaše klávesnice a myš už celý týden surfují mezi vašimi počítači. No není to skvělé?!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "A to nejlepší: Keywave se na tomto počítači ptá jen tentokrát. Slibuji!"
+
+msgid "Keep surfing"
+msgstr "Surfovat dál"

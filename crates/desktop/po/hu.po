@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Keywave megnyitása"
+
+msgid "This Mac"
+msgstr "Ez a Mac"
+
+msgid "Setup"
+msgstr "Beállítás"
+
+msgid "Paused"
+msgstr "Szünetel"
+
+msgid "Ready"
+msgstr "Kész"
+
+msgid "Sending to"
+msgstr "Vezérelt gép:"
+
+msgid "Finish setup…"
+msgstr "Beállítás befejezése…"
+
+msgid "Review permissions…"
+msgstr "Engedélyek áttekintése…"
+
+msgid "Private discovery"
+msgstr "Privát felderítés"
+
+msgid "Set up this Mac to share input"
+msgstr "Megosztás beállítása ezen a Macen"
+
+msgid "Sound on switch"
+msgstr "Hang váltáskor"
+
+msgid "Show input direction"
+msgstr "Vezérlés irányának mutatása"
+
+msgid "Settings…"
+msgstr "Beállítások…"
+
+msgid "Sharing paused"
+msgstr "A megosztás szünetel"
+
+msgid "Joined the Keywave network"
+msgstr "Csatlakozott a Keywave-hálózathoz"
+
+msgid "Left the Keywave network"
+msgstr "Elhagyta a Keywave-hálózatot"
+
+msgid "Open discovery"
+msgstr "Nyílt felderítés"
+
+msgid "Discovery Key enabled"
+msgstr "Felderítési kulcs bekapcsolva"
+
+msgid "Resume sharing"
+msgstr "Megosztás folytatása"
+
+msgid "Receiving from"
+msgstr "Vezérlő gép:"
+
+msgid "Return to"
+msgstr "Vissza ide:"
+
+msgid "Other computers"
+msgstr "További számítógépek"
+
+msgid "Manage computers…"
+msgstr "Számítógépek kezelése…"
+
+msgid "Pause sharing"
+msgstr "Megosztás szüneteltetése"
+
+msgid "Preview overlay"
+msgstr "Értesítés kipróbálása"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "Az értesítés nem érhető el · Újra"
+
+msgid "Quit Keywave"
+msgstr "Kilépés a Keywave-ből"
+
+msgid "All"
+msgstr "Összes"
+
+msgid "Selected"
+msgstr "Kijelöltek"
+
+msgid "Send clipboard"
+msgstr "Vágólap küldése"
+
+msgid "Send clipboard to"
+msgstr "Vágólap küldése ide:"
+
+msgid "All computers"
+msgstr "Összes számítógép"
+
+msgid "Press a key…"
+msgstr "Nyomjon le egy billentyűt…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "Kattintson egy gyorsbillentyűre, majd nyomjon le egy billentyűt vagy kombinációt. Az Esc megszakítja."
+
+msgid "Remove shortcut"
+msgstr "Gyorsbillentyű törlése"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "Ez a számítógép soha nem küldi el a vágólapját. A többi számítógépe továbbra is elküldheti ide a sajátját."
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "A(z) {} elküldi a másolt tartalmat bármelyik megbízható számítógépére. Ha több is csatlakozik, egy lista megkérdezi, melyikre, vagy hogy mindegyikre-e."
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "A(z) {} csak az itt bejelölt számítógépekre küldi el a másolt tartalmat. Ha ezek közül több is csatlakozik, egy lista megkérdezi, melyikre, vagy hogy mindegyikre-e."
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "Ide tartoznak a szövegek, képek és fájlok. A másolt szöveg jelszavakat is tartalmazhat."
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "Amit a többi számítógépe küld, itt azonnal beilleszthető. Másolat is készül ebbe a mappába."
+
+msgid "Save received clipboards in"
+msgstr "A fogadott vágólapok mentési helye"
+
+msgid "Change folder…"
+msgstr "Mappa módosítása…"
+
+msgid "Open folder"
+msgstr "Mappa megnyitása"
+
+msgid "Use default"
+msgstr "Alapértelmezett"
+
+msgid "Could not open the folder."
+msgstr "A mappa nem nyitható meg."
+
+msgid "Choose a folder for received clipboards."
+msgstr "Válasszon mappát a fogadott vágólapoknak."
+
+msgid "Clipboard sent"
+msgstr "Vágólap elküldve"
+
+msgid "Clipboard not sent"
+msgstr "A vágólap nem lett elküldve"
+
+msgid "Clipboard received"
+msgstr "Vágólap fogadva"
+
+msgid "Could not save the clipboard"
+msgstr "A vágólap nem menthető"
+
+msgid "No computer can receive it now."
+msgstr "Most egyik gép sem tudja fogadni."
+
+msgid "The previous one is still on its way."
+msgstr "Az előző küldése még tart."
+
+msgid "The clipboard is not available."
+msgstr "A vágólap nem érhető el."
+
+msgid "The clipboard is empty."
+msgstr "A vágólap üres."
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "A vágólap nagyobb 64 MB-nál."
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "A fájlokat másolja, ne a mappát."
+
+msgid "Could not read the copied files."
+msgstr "A másolt fájlok nem olvashatók."
+
+msgid "Discovery Keys cannot be sent."
+msgstr "Felderítési kulcs nem küldhető."
+
+msgid "Accessibility"
+msgstr "Kisegítő lehetőségek"
+
+msgid "Input Monitoring"
+msgstr "Bemenet figyelése"
+
+msgid "Open"
+msgstr "Megnyitás"
+
+msgid "Check and resume"
+msgstr "Ellenőrzés és folytatás"
+
+msgid "Allowed"
+msgstr "Engedélyezve"
+
+msgid "Input access granted"
+msgstr "Hozzáférés megadva"
+
+msgid "Allow input sharing"
+msgstr "Megosztás engedélyezése"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "Kapcsolja be a Keywave-et az összes lenti beállításnál. Ha nincs a listán, kattintson a + gombra, és válassza ki az Alkalmazásokból."
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "Billentyűzet és egér fogadása a párosított számítógépekről."
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "Billentyűzet és egér küldése a párosított számítógépekre."
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "Ha a hozzáférés nem frissül, lépjen ki a Keywave-ből, és nyissa meg újra."
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "Nyissa meg a Rendszerbeállítások → Adatvédelem és biztonság részt, és válassza ki az engedélyt."
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "A megosztás még szünetel. Kapcsolja be mindkét engedélyt, lépjen ki a Keywave-ből, és nyissa meg újra."
+
+msgid "Welcome to Keywave"
+msgstr "Üdvözli a Keywave"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "Válasszon olyan nevet, amelyet a többi gépén felismer."
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "A hálózaton mások is láthatják a nevet. Csak a párosított gépek osztják meg a billentyűzetet és az egeret."
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "Nyissa meg a Keywave-et a másik gépen, majd mindkettőn válassza a Párosítás gombot."
+
+msgid "Find computers"
+msgstr "Számítógépek keresése"
+
+msgid "Input access"
+msgstr "Billentyűzet- és egérhozzáférés"
+
+msgid "No missing permissions detected."
+msgstr "Nem hiányzik engedély."
+
+msgid "Connection diagnostics"
+msgstr "Kapcsolat diagnosztikája"
+
+msgid "Local network"
+msgstr "Helyi hálózat"
+
+msgid "Private IPv4 network detected."
+msgstr "Privát IPv4-hálózat található."
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "Csatlakoztassa mindkét gépet ugyanahhoz a privát IPv4-hálózathoz."
+
+msgid "Network status unavailable."
+msgstr "A hálózat állapota nem érhető el."
+
+msgid "Discovery stopped."
+msgstr "A felderítés leállt."
+
+msgid "Private discovery is running."
+msgstr "A privát felderítés fut."
+
+msgid "Open discovery is running."
+msgstr "A nyílt felderítés fut."
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "A közelben más protokollverzió található. Frissítse a Keywave-et minden számítógépen."
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "Ellenőrizze, hogy a felderítési kulcsok egyeznek-e. Engedélyezze a Keywave-et a privát hálózatok tűzfalán. A VPN és a vendég Wi-Fi blokkolhatja a felderítést."
+
+msgid "Retry discovery"
+msgstr "Felderítés újraindítása"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "Újracsatlakozáskor a billentyűzet és az egér visszatér ide."
+
+msgid "Last connected"
+msgstr "Utolsó kapcsolat"
+
+msgid "Just now"
+msgstr "Az imént"
+
+msgid "{} min"
+msgstr "{} perc"
+
+msgid "{} h"
+msgstr "{} óra"
+
+msgid "{} d"
+msgstr "{} nap"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "Mindkét gépen válassza a Párosítás gombot, és hasonlítsa össze a kódokat. Ezután próbálja ki a következő számítógép gyorsbillentyűjét."
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "BILLENTYŰZET + EGÉR:"
+
+msgid "KEYBOARD ON"
+msgstr "BILLENTYŰZET:"
+
+msgid "MOUSE ON"
+msgstr "EGÉR:"
+
+msgid "Next computer"
+msgstr "Következő számítógép"
+
+msgid "Return here"
+msgstr "Vissza ide"
+
+msgid "Computers"
+msgstr "Számítógépek"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "A billentyűzet és az egér itt marad. Más gépek nem vezérelhetik ezt."
+
+msgid "Looking for computers"
+msgstr "Számítógépek keresése"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "Hagyja üresen mindkét felderítési kulcsot, vagy használja ugyanazt mindkét gépen."
+
+msgid "Set up Discovery Key"
+msgstr "Felderítési kulcs beállítása"
+
+msgid "This computer"
+msgstr "Ez a számítógép"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Receive only"
+msgstr "Csak fogadás"
+
+msgid "Connected"
+msgstr "Csatlakozva"
+
+msgid "Waiting for approval"
+msgstr "Jóváhagyásra vár"
+
+msgid "Nearby"
+msgstr "A közelben"
+
+msgid "Active"
+msgstr "Aktív"
+
+msgid "Forget"
+msgstr "Elfelejtés"
+
+msgid "Pair"
+msgstr "Párosítás"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "Eltávolítja a számítógép billentyűzet- és egérhozzáférését?"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "Hasonlítsa össze a kódot mindkét gépen. Csak egyezés esetén hagyja jóvá. Döntse el, hogy a másik gép vezérelheti-e ezt."
+
+msgid "Allow this computer to control mine"
+msgstr "Ez a számítógép vezérelheti az enyémet"
+
+msgid "Forget computer"
+msgstr "Számítógép elfelejtése"
+
+msgid "Codes match"
+msgstr "A kódok egyeznek"
+
+msgid "Cancel"
+msgstr "Mégsem"
+
+msgid "Retry"
+msgstr "Újra"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Computer name"
+msgstr "Számítógép neve"
+
+msgid "Start Keywave at login"
+msgstr "Keywave indítása bejelentkezéskor"
+
+msgid "Language"
+msgstr "Nyelv"
+
+msgid "Appearance"
+msgstr "Megjelenés"
+
+msgid "App, tray and switch overlay"
+msgstr "Alkalmazás, ikon és értesítés"
+
+msgid "Preview"
+msgstr "Kipróbálás"
+
+msgid "Show input direction in the tray"
+msgstr "Vezérlés irányának mutatása az ikonon"
+
+msgid "Accent"
+msgstr "Kiemelőszín"
+
+msgid "General"
+msgstr "Általános"
+
+msgid "Input"
+msgstr "Bevitel"
+
+msgid "Peers"
+msgstr "Eszközök"
+
+msgid "About"
+msgstr "Névjegy"
+
+msgid "Pair another computer to customize its controls."
+msgstr "Párosítson egy másik gépet a vezérlés testreszabásához."
+
+msgid "Mint"
+msgstr "Menta"
+
+msgid "Sunset"
+msgstr "Alkony"
+
+msgid "Sky"
+msgstr "Ég"
+
+msgid "Background"
+msgstr "Háttér"
+
+msgid "Dark"
+msgstr "Sötét"
+
+msgid "Light"
+msgstr "Világos"
+
+msgid "System"
+msgstr "Rendszer"
+
+msgid "Switch overlay"
+msgstr "Váltási értesítés"
+
+msgid "Glow"
+msgstr "Ragyogás"
+
+msgid "Legacy"
+msgstr "Klasszikus"
+
+msgid "Active computer"
+msgstr "Aktív számítógép"
+
+msgid "Heartbeat"
+msgstr "Szívverés"
+
+msgid "Spotlight"
+msgstr "Reflektor"
+
+msgid "Beacon"
+msgstr "Jelzőfény"
+
+msgid "Overlay size"
+msgstr "Értesítés mérete"
+
+msgid "Overlay duration"
+msgstr "Értesítés időtartama"
+
+msgid "{} s"
+msgstr "{} mp"
+
+msgid "."
+msgstr ","
+
+msgid "Save changes"
+msgstr "Módosítások mentése"
+
+msgid "Trusted computers"
+msgstr "Megbízható számítógépek"
+
+msgid "Switching"
+msgstr "Váltás"
+
+msgid "Both"
+msgstr "Mindkettő"
+
+msgid "Keyboard"
+msgstr "Billentyűzet"
+
+msgid "Mouse"
+msgstr "Egér"
+
+msgid "None"
+msgstr "Nincs"
+
+msgid "Play a sound when switching"
+msgstr "Hang lejátszása váltáskor"
+
+msgid "Vibe"
+msgstr "Hangulat"
+
+msgid "%"
+msgstr "%"
+
+msgid "Cycle order"
+msgstr "Sorrend"
+
+msgid "Alphabetical"
+msgstr "Betűrend"
+
+msgid "Move up"
+msgstr "Mozgatás fel"
+
+msgid "Switch directly"
+msgstr "Közvetlen váltás"
+
+msgid "Share clipboard text when switching"
+msgstr "Vágólap szövegének megosztása váltáskor"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "Mindkét gépen kapcsolja be. A másolt szöveg jelszavakat is tartalmazhat."
+
+msgid "Pointer speed on this computer"
+msgstr "Mutató sebessége ezen a gépen"
+
+msgid "Discovery Key"
+msgstr "Felderítési kulcs"
+
+msgid "Key from another computer"
+msgstr "Másik számítógép kulcsa"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "Illesszen be kulcsot, vagy hagyja üresen"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "Nyílt felderítésnél a hálózaton bárki látja a számítógép nevét. A módváltás bontja a kapcsolatokat."
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "A kulcs cseréje leválasztja ezt a gépet. A párosítások megmaradnak."
+
+msgid "Use open discovery"
+msgstr "Nyílt felderítés"
+
+msgid "Apply key"
+msgstr "Kulcs alkalmazása"
+
+msgid "Regenerate"
+msgstr "Új létrehozása"
+
+msgid "Generate a new Discovery Key?"
+msgstr "Új felderítési kulcsot hoz létre?"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "Ez a gép leválasztva marad, amíg a többi nem használja az új kulcsot. A párosítások megmaradnak."
+
+msgid "Generate key"
+msgstr "Kulcs létrehozása"
+
+msgid "Changing key…"
+msgstr "Kulcs cseréje…"
+
+msgid "Copy key"
+msgstr "Kulcs másolása"
+
+msgid "Change key"
+msgstr "Kulcs cseréje"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "Nyílt felderítés. A nevet bárki láthatja a hálózaton. Párosítás szükséges."
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "A kulcs frissült. Használja ugyanezt a többi gépen."
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "A kulcsot privát módon ossza meg. Az új gépeket így is párosítani kell."
+
+msgid "About Keywave"
+msgstr "A Keywave névjegye"
+
+msgid "Third-party notices"
+msgstr "Harmadik felek közleményei"
+
+msgid "Created by {}"
+msgstr "Készítette: {}"
+
+msgid "Check for update…"
+msgstr "Frissítés keresése…"
+
+msgid "Checking for updates…"
+msgstr "Frissítések keresése…"
+
+msgid "Keywave is up to date"
+msgstr "A Keywave naprakész"
+
+msgid "Update available"
+msgstr "Frissítés érhető el"
+
+msgid "Review"
+msgstr "Megtekintés"
+
+msgid "Dismiss update"
+msgstr "Frissítés elrejtése"
+
+msgid "Updating Keywave…"
+msgstr "Keywave frissítése…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "Az új verzió nem indult el. Az előző verzió fut."
+
+msgid "Update failed"
+msgstr "A frissítés nem sikerült"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   Ú J D O N S Á G O K"
+
+msgid "Installed"
+msgstr "Telepítve"
+
+msgid "Available"
+msgstr "Elérhető"
+
+msgid "Later"
+msgstr "Később"
+
+msgid "Run in background"
+msgstr "Háttérben"
+
+msgid "Done"
+msgstr "Kész"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "A Keywave automatikusan újraindul. A nem mentett beállítások elvesznek."
+
+msgid "Update & restart"
+msgstr "Frissítés és újraindítás"
+
+msgid "Try again"
+msgstr "Újra"
+
+msgid "You have the latest stable release."
+msgstr "A legújabb stabil verziót használja."
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "A frissítés letöltése és ellenőrzése. A Keywave automatikusan újraindul."
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "Újabb stabil verzió keresése a GitHubon."
+
+msgid "What’s new"
+msgstr "Újdonságok"
+
+msgid "New"
+msgstr "Új"
+
+msgid "Fixes"
+msgstr "Javítások"
+
+msgid "Improvements"
+msgstr "Fejlesztések"
+
+msgid "Other changes"
+msgstr "Egyéb változások"
+
+msgid "Release notes on GitHub"
+msgstr "Kiadási megjegyzések a GitHubon"
+
+msgid "Open this link in your browser."
+msgstr "Nyissa meg ezt a hivatkozást a böngészőben."
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "A letöltés SHA-256-ellenőrzése nem sikerült. Próbálja újra."
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "Még újabb verzió jelent meg. Keressen újra frissítéseket."
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "A Windows nem tudta ellenőrizni a Keywave kiadóját."
+
+msgid "The application failed signature verification."
+msgstr "Az alkalmazás aláírásának ellenőrzése nem sikerült."
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "Frissítés előtt telepítse az Apple-chipekhez készült Keywave-et."
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "A PolicyKit nem érhető el. Telepítse a frissítést a csomagkezelővel."
+
+msgid "Update this system installation with your package manager."
+msgstr "Frissítse ezt a rendszertelepítést a csomagkezelővel."
+
+msgid "The system package update failed or was cancelled."
+msgstr "A rendszercsomag frissítése nem sikerült, vagy megszakították."
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Illessze be a Keywave-ből másolt teljes felderítési kulcsot."
+
+msgid "This computer already uses that key."
+msgstr "Ez a gép már ezt a kulcsot használja."
+
+msgid "is already assigned to another shortcut."
+msgstr "már egy másik gyorsbillentyűhöz tartozik."
+
+msgid "Sharing paused."
+msgstr "A megosztás szünetel."
+
+msgid "Changes were not saved."
+msgstr "A módosítások nem lettek mentve."
+
+msgid "Could not update login startup."
+msgstr "A bejelentkezéskori indítás nem módosítható."
+
+msgid "Could not remember connection time."
+msgstr "A kapcsolat ideje nem menthető."
+
+msgid "Update worker stopped."
+msgstr "A frissítési szolgáltatás leállt."
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "A Windows blokkolta a bevitelt. Ellenőrizze, hogy az aktív alkalmazás rendszergazdaként fut-e."
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "Engedélyezze a Kisegítő lehetőségeket és a Bemenet figyelését az Adatvédelem és biztonság részben, majd indítsa újra az alkalmazást."
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "Nincs elérhető billentyűzet. Ellenőrizze a /dev/input/event* olvasási jogát."
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "Nincs elérhető egér. Ellenőrizze a /dev/input/event* olvasási jogát."
+
+msgid "Switch cancelled. Returned home."
+msgstr "Váltás megszakítva. Vissza ezen a gépen."
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "Váltás előtt engedje fel a billentyűket és az egérgombokat."
+
+msgid "Unable to generate a Discovery Key."
+msgstr "Nem hozható létre felderítési kulcs."
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "A felderítési kulcs nem menthető. Az előző továbbra is aktív."
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "Megszakadt a kapcsolat az alkalmazással. Nyissa meg újra a Keywave-et."
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "A mutató sebessége 25% és 300% között lehet."
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "A számítógép neve 1–12 karakter hosszú lehet."
+
+msgid "Choose an overlay size."
+msgstr "Válassz méretet az értesítéshez."
+
+msgid "Choose a display duration."
+msgstr "Válasszon időtartamot."
+
+msgid "Volume must be between 0% and 100%."
+msgstr "A hangerő 0% és 100% között lehet."
+
+msgid "Choose another shortcut."
+msgstr "Válasszon másik gyorsbillentyűt."
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "Ossza meg legalább a billentyűzetet vagy az egeret."
+
+msgid "Input queue full. Returned home."
+msgstr "A beviteli sor megtelt. Vissza ezen a gépen."
+
+msgid "Input listener stopped. Restart the app."
+msgstr "A bevitel figyelése leállt. Indítsa újra az alkalmazást."
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "Töltse be az uinput kernelmodult: sudo modprobe uinput."
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "Adjon olvasási és írási jogot a felhasználójának a /dev/uinput eszközhöz ACL-lel vagy udev-szabállyal."
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "Csatlakoztasson billentyűzetet a gyorsbillentyűkhöz, és adjon olvasási jogot az event-kbd eszközéhez itt: /dev/input/by-id/."
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "Csatlakoztasson relatív egeret, és adjon olvasási jogot az event-mouse eszközéhez itt: /dev/input/by-id/."
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "Kombinált eszköz. A billentyűzetet és az egeret is ossza meg."
+
+msgid "Volume"
+msgstr "Hangerő"
+
+msgid "1 connected"
+msgstr "1 csatlakozva"
+
+msgid "{} connected"
+msgstr "{} csatlakozva"
+
+msgid "Clipboard from {}"
+msgstr "Vágólap – {}"
+
+msgid "Recover your profile"
+msgstr "Profil helyreállítása"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "A Keywave nem tudja olvasni a profile.json fájlt. Kiléphet és kijavíthatja, vagy új profillal kezdhet."
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "Az új profil visszaállítja az azonosítóját, a felderítési kulcsot és a beállításokat. A gépeket újra párosítani kell."
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "A visszaállítás előtt a Keywave privát másolatot ment profile-backup-….json néven ugyanabba a mappába. Őrizze meg biztonságosan."
+
+msgid "Style"
+msgstr "Stílus"
+
+msgid "Open profile folder"
+msgstr "Profilmappa megnyitása"
+
+msgid "Quit"
+msgstr "Kilépés"
+
+msgid "Create new profile"
+msgstr "Új profil létrehozása"
+
+msgid "Support Keywave"
+msgstr "A Keywave támogatása"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "A Keywave ingyenes és nyílt forráskódú. Ha egy kicsit vidámabbá teszi az asztalodat, támogathatsz a GitHubon. Minden segítség számít!"
+
+msgid "Sponsor me on GitHub"
+msgstr "Támogass a GitHubon"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "Köszönöm nagyszerű támogatóimnak!"
+
+msgid "Thank you!"
+msgstr "Köszönöm!"
+
+msgid "One week together!"
+msgstr "Egy hét együtt!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "A billentyűzeted és az egered már egy teljes hete szörfözik a számítógépeid között. Hát nem szuper?!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "És a legjobb: a Keywave ezen a számítógépen csak most az egyszer kéri ezt. Ígérem!"
+
+msgid "Keep surfing"
+msgstr "Szörfözz tovább"

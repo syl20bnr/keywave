@@ -1,0 +1,44 @@
+name: Set up Keywave
+description: Install the pinned Rust toolchain, native headers and locked dependencies.
+inputs:
+  ueye-read-token:
+    description: Read-only token for private Ueye sources.
+    required: false
+runs:
+  using: composite
+  steps:
+    - name: Install Rust from rust-toolchain.toml
+      shell: bash
+      run: rustup toolchain install --no-self-update
+
+    - name: Install Linux window system headers
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y pkg-config libwayland-dev libxkbcommon-dev libxkbcommon-x11-dev
+
+    # For private Ueye builds set UEYE_READ_TOKEN to a fine-grained token
+    # with read-only Contents access to tracel-ai/ueye. The helper lives
+    # only for this fetch, before any project code or build scripts run.
+    - name: Fetch locked dependencies
+      env:
+        UEYE_READ_TOKEN: ${{ inputs.ueye-read-token }}
+        CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+        GIT_TERMINAL_PROMPT: "0"
+        GIT_CONFIG_COUNT: "3"
+        GIT_CONFIG_KEY_0: credential.helper
+        GIT_CONFIG_VALUE_0: ""
+        GIT_CONFIG_KEY_1: credential.useHttpPath
+        GIT_CONFIG_VALUE_1: "true"
+        GIT_CONFIG_KEY_2: credential.https://github.com/tracel-ai/ueye.helper
+        GIT_CONFIG_VALUE_2: >-
+          !read_ueye() {
+            if [ "$1" = get ] && [ -n "$UEYE_READ_TOKEN" ]; then
+              printf "username=x-access-token\npassword=%s\n" "$UEYE_READ_TOKEN";
+            fi;
+          }; read_ueye
+      shell: bash
+      run: |
+        cargo fetch --locked --target host-tuple
+        cargo fetch --locked --manifest-path popup/Cargo.toml

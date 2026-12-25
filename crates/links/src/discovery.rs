@@ -1,0 +1,226 @@
+use super::{Alias, Delivery, Event, Hub, LinkError, wire};
+use hmac::{Hmac, KeyInit, Mac};
+use mdns_sd::{IfKind, ServiceDaemon, ServiceEvent, ServiceInfo};
+use sha2::Sha256;
+use std::{
+    collections::{HashMap, HashSet},
+    net::{IpAddr, Ipv4Addr, SocketAddr},
+    sync::Arc,
+    time::Duration,
+};
+use tokio::{
+    net::{TcpListener, TcpStream},
+    sync::oneshot,
+    task::JoinSet,
+    time::{self, timeout},
+};
+
+const VERSION: &str = "3";
+const SERVICE: &str = "_keywave._tcp.local.";
+const MAX_CONNECTIONS: usize = 32;
+
+pub(super) struct Discovery {
+    daemon: ServiceDaemon,
+    fullname: String,
+    events: mdns_sd::Receiver<ServiceEvent>,
+    listener: TcpListener,
+}
+
+impl Drop for Discovery {
+    fn drop(&mut self) {
+        let _ = self.daemon.unregister(&self.fullname);
+        let _ = self.daemon.shutdown();
+    }
+}
+
+impl Discovery {
+    pub(super) fn new(hub: &Hub) -> Result<Self, LinkError> {
+        let listener = std::net::TcpListener::bind((Ipv4Addr::UNSPECIFIED, 0))?;
+        listener.set_nonblocking(true)?;
+        let listener = TcpListener::from_std(listener)?;
+        let port = listener.local_addr()?.port();
+        let instance = format!("keywave-{}", hex::encode(hub.alias));
+        let proof = hex::encode(advertisement(hub, hub.alias, port).finalize().into_bytes());
+        let info = ServiceInfo::new(
+            SERVICE,
+            &instance,
+            &format!("{instance}.local."),
+            "",
+            port,
+            &[("proof", proof.as_str()), ("protocol", VERSION)][..],
+        )?
+        .enable_addr_auto();
+        let daemon = ServiceDaemon::new()?;
+        let setup = || {
+            daemon.disable_interface(IfKind::IPv6)?;
+            daemon.register(info.clone())?;
+            daemon.browse(SERVICE)
+        };
+        let events = setup().inspect_err(|_| {
+            let _ = daemon.shutdown();
+        })?;
+        Ok(Self {
+            daemon,
+            fullname: info.get_fullname().to_owned(),
+            events,
+            listener,
+        })
+    }
+
+    pub(super) async fn run(self, hub: Arc<Hub>, mut stop: oneshot::Receiver<()>) {
+        let mut retry = time::interval(Duration::from_secs(2));
+        retry.set_missed_tick_behavior(time::MissedTickBehavior::Skip);
+        let mut found = HashMap::<String, (Alias, Vec<SocketAddr>)>::new();
+        let mut active = HashSet::new();
+        let mut outgoing = JoinSet::new();
+        let mut incoming = JoinSet::new();
+        let mut browsing = true;
+        let mut warned = false;
+        loop {
+            tokio::select! {
+                _ = &mut stop => break,
+                event = self.events.recv_async(), if browsing => match event {
+                    Ok(ServiceEvent::ServiceResolved(info)) => {
+                        // A version is only a diagnostic hint, never proof of identity.
+                        if !warned && info.get_property_val_str("protocol").is_some_and(|v| v != VERSION) {
+                            warned = hub.events.try_send(Delivery::State(Event::Incompatible)).is_ok();
+                        }
+                        if found.len() >= MAX_CONNECTIONS && !found.contains_key(&info.fullname) {
+                            continue;
+                        }
+                        let Some(alias) = info.get_property_val_str("proof").and_then(|tag| {
+                            verify_advertisement(&hub, &info.fullname, info.port, tag)
+                        }) else {
+                            continue;
+                        };
+                        if alias <= hub.alias || info.port < 1024 {
+                            continue;
+                        }
+                        let addresses = info.get_addresses_v4().into_iter()
+                            .map(|ip| SocketAddr::from((ip, info.port)))
+                            .filter(|addr| is_lan(addr.ip()))
+                            .take(8)
+                            .collect();
+                        found.insert(info.fullname, (alias, addresses));
+                    }
+                    Ok(ServiceEvent::ServiceRemoved(_, fullname)) => { found.remove(&fullname); }
+                    Ok(_) => {}
+                    Err(_) => {
+                        browsing = false;
+                        let _ = hub.events.try_send(Delivery::State(Event::Error("LAN discovery stopped".into())));
+                    }
+                },
+                accepted = self.listener.accept(), if incoming.len() < MAX_CONNECTIONS => {
+                    match accepted {
+                        Ok((socket, addr)) if is_lan(addr.ip()) => {
+                            incoming.spawn(wire::connect(hub.clone(), socket, None));
+                        }
+                        Ok(_) => {}
+                        Err(error) => {
+                            let _ = hub.events.try_send(Delivery::State(Event::Error(format!("LAN listener: {error}"))));
+                            time::sleep(Duration::from_secs(1)).await;
+                        }
+                    }
+                }
+                _ = incoming.join_next(), if !incoming.is_empty() => {}
+                result = outgoing.join_next(), if !outgoing.is_empty() => {
+                    if let Some(Ok(alias)) = result {
+                        active.remove(&alias);
+                    }
+                }
+                _ = retry.tick() => {
+                    for (alias, addresses) in found.values() {
+                        if active.len() < MAX_CONNECTIONS && active.insert(*alias) {
+                            outgoing.spawn(dial(hub.clone(), *alias, addresses.clone()));
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+async fn dial(hub: Arc<Hub>, alias: Alias, addresses: Vec<SocketAddr>) -> Alias {
+    for addr in addresses {
+        if let Ok(Ok(socket)) = timeout(Duration::from_secs(1), TcpStream::connect(addr)).await
+            && wire::connect(hub.clone(), socket, Some(alias))
+                .await
+                .is_ok()
+        {
+            break;
+        }
+    }
+    alias
+}
+
+// This filter keeps different groups from connecting or consuming discovery
+// slots. Only the subsequent Noise handshake authenticates a peer.
+fn advertisement(hub: &Hub, alias: Alias, port: u16) -> Hmac<Sha256> {
+    let mut mac = Hmac::<Sha256>::new_from_slice(hub.mdns_key.as_ref()).expect("32-byte HMAC key");
+    mac.update(&alias);
+    mac.update(&port.to_be_bytes());
+    mac
+}
+
+fn verify_advertisement(hub: &Hub, fullname: &str, port: u16, tag: &str) -> Option<Alias> {
+    let encoded = fullname
+        .strip_prefix("keywave-")?
+        .strip_suffix(SERVICE)?
+        .strip_suffix('.')?;
+    let mut alias = [0; 16];
+    let mut proof = [0; 32];
+    hex::decode_to_slice(encoded, &mut alias).ok()?;
+    hex::decode_to_slice(tag, &mut proof).ok()?;
+    advertisement(hub, alias, port).verify_slice(&proof).ok()?;
+    Some(alias)
+}
+
+fn is_lan(ip: IpAddr) -> bool {
+    matches!(ip, IpAddr::V4(ip) if ip.is_private() || ip.is_link_local())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{DiscoveryKey, Mesh, generate_secret};
+
+    #[test]
+    fn announcements_are_ephemeral_and_bound_to_the_alias_port_and_group() {
+        let key = DiscoveryKey::generate().unwrap();
+        let secret = generate_secret().unwrap();
+        let node = |k: &DiscoveryKey| Mesh::new(secret, "Desk".into(), vec![], k).unwrap().0;
+        let first = node(&key);
+        let second = node(&key);
+        let public = node(&DiscoveryKey::open());
+        let public_peer = node(&DiscoveryKey::open());
+        let stranger = node(&DiscoveryKey::generate().unwrap());
+        assert_eq!(first.id(), second.id());
+        assert_ne!(first.hub.alias, second.hub.alias);
+        let alias = first.hub.alias;
+        let name = |alias| format!("keywave-{}.{SERVICE}", hex::encode(alias));
+        let tag = hex::encode(
+            advertisement(&first.hub, alias, 4321)
+                .finalize()
+                .into_bytes(),
+        );
+        let public_tag = hex::encode(
+            advertisement(&public.hub, alias, 4321)
+                .finalize()
+                .into_bytes(),
+        );
+        assert_eq!(
+            verify_advertisement(&public_peer.hub, &name(alias), 4321, &public_tag),
+            Some(alias)
+        );
+        assert!(verify_advertisement(&first.hub, &name(alias), 4321, &public_tag).is_none());
+        assert!(verify_advertisement(&public.hub, &name(alias), 4321, &tag).is_none());
+        assert_eq!(
+            verify_advertisement(&second.hub, &name(alias), 4321, &tag),
+            Some(alias)
+        );
+        assert!(verify_advertisement(&stranger.hub, &name(alias), 4321, &tag).is_none());
+        assert!(verify_advertisement(&second.hub, &name(second.hub.alias), 4321, &tag).is_none());
+        assert!(verify_advertisement(&second.hub, &name(alias), 4322, &tag).is_none());
+        assert!(verify_advertisement(&second.hub, &name(alias), 4321, "invalid").is_none());
+    }
+}

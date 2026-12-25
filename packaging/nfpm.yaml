@@ -1,0 +1,39 @@
+name: keywave
+arch: amd64
+version: ${VERSION}
+release: 1
+section: utils
+license: MIT
+maintainer: &maintainer syl20bnr <syl20bnr@users.noreply.github.com>
+homepage: https://github.com/syl20bnr/keywave
+description: Share a keyboard and mouse across computers on the local network.
+archlinux:
+  packager: *maintainer
+
+contents:
+  - src: dist/keywave-linux/bin/keywave
+    dst: /usr/bin/keywave
+    file_info:
+      mode: 0755
+  - src: dist/keywave-linux/share/applications/keywave.desktop
+    dst: /usr/share/applications/keywave.desktop
+  - src: dist/keywave-linux/share/icons/hicolor/scalable/apps/keywave.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/keywave.svg
+  - src: dist/keywave-linux/share/licenses/keywave/LICENSE
+    dst: /usr/share/licenses/keywave/LICENSE
+  - src: dist/keywave-linux/share/licenses/keywave/THIRD-PARTY-NOTICES.txt
+    dst: /usr/share/licenses/keywave/THIRD-PARTY-NOTICES.txt
+
+overrides:
+  archlinux:
+    depends:
+      - glibc
+      - gcc-libs
+      - wayland
+      - libxkbcommon
+  deb:
+    depends:
+      - libc6 (>= 2.39)
+      - libgcc-s1
+      - libwayland-client0
+      - libxkbcommon0

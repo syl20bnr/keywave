@@ -1,0 +1,7 @@
+schema_version = 2
+framework = "iced"
+package = "keywave"
+theme = "theme.json"
+xtask = "xtask/Cargo.toml"
+scenes = "scenes/Cargo.toml"
+integrated = true

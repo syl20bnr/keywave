@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: el\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Άνοιγμα Keywave"
+
+msgid "This Mac"
+msgstr "Αυτό το Mac"
+
+msgid "Setup"
+msgstr "Διαμόρφωση"
+
+msgid "Paused"
+msgstr "Σε παύση"
+
+msgid "Ready"
+msgstr "Έτοιμο"
+
+msgid "Sending to"
+msgstr "Ελέγχει:"
+
+msgid "Finish setup…"
+msgstr "Ολοκλήρωση διαμόρφωσης…"
+
+msgid "Review permissions…"
+msgstr "Έλεγχος αδειών…"
+
+msgid "Private discovery"
+msgstr "Ιδιωτικός εντοπισμός"
+
+msgid "Set up this Mac to share input"
+msgstr "Διαμορφώστε την κοινή χρήση σε αυτό το Mac"
+
+msgid "Sound on switch"
+msgstr "Ήχος κατά την εναλλαγή"
+
+msgid "Show input direction"
+msgstr "Εμφάνιση κατεύθυνσης ελέγχου"
+
+msgid "Settings…"
+msgstr "Ρυθμίσεις…"
+
+msgid "Sharing paused"
+msgstr "Κοινή χρήση σε παύση"
+
+msgid "Joined the Keywave network"
+msgstr "Μπήκε στο δίκτυο Keywave"
+
+msgid "Left the Keywave network"
+msgstr "Βγήκε από το δίκτυο Keywave"
+
+msgid "Open discovery"
+msgstr "Ανοικτός εντοπισμός"
+
+msgid "Discovery Key enabled"
+msgstr "Κλειδί εντοπισμού ενεργό"
+
+msgid "Resume sharing"
+msgstr "Συνέχιση κοινής χρήσης"
+
+msgid "Receiving from"
+msgstr "Ελέγχεται από:"
+
+msgid "Return to"
+msgstr "Επιστροφή σε:"
+
+msgid "Other computers"
+msgstr "Άλλοι υπολογιστές"
+
+msgid "Manage computers…"
+msgstr "Διαχείριση υπολογιστών…"
+
+msgid "Pause sharing"
+msgstr "Παύση κοινής χρήσης"
+
+msgid "Preview overlay"
+msgstr "Δοκιμή ειδοποίησης"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "Η ειδοποίηση δεν είναι διαθέσιμη · Δοκιμή ξανά"
+
+msgid "Quit Keywave"
+msgstr "Τερματισμός Keywave"
+
+msgid "All"
+msgstr "Όλοι"
+
+msgid "Selected"
+msgstr "Επιλεγμένοι"
+
+msgid "Send clipboard"
+msgstr "Αποστολή προχείρου"
+
+msgid "Send clipboard to"
+msgstr "Αποστολή προχείρου σε"
+
+msgid "All computers"
+msgstr "Όλοι οι υπολογιστές"
+
+msgid "Press a key…"
+msgstr "Πατήστε ένα πλήκτρο…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "Κάντε κλικ σε μια συντόμευση και πατήστε ένα πλήκτρο ή συνδυασμό. Το Esc ακυρώνει."
+
+msgid "Remove shortcut"
+msgstr "Κατάργηση συντόμευσης"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "Αυτός ο υπολογιστής δεν στέλνει ποτέ το πρόχειρό του. Οι άλλοι υπολογιστές σας μπορούν ακόμα να στέλνουν εδώ το δικό τους."
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "Το {} στέλνει ό,τι αντιγράψατε σε οποιονδήποτε από τους αξιόπιστους υπολογιστές σας. Αν είναι συνδεδεμένοι πολλοί, μια λίστα ρωτά σε ποιον ή σε όλους."
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "Το {} στέλνει ό,τι αντιγράψατε μόνο στους υπολογιστές που επιλέγετε εδώ. Αν είναι συνδεδεμένοι πολλοί από αυτούς, μια λίστα ρωτά σε ποιον ή σε όλους."
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "Περιλαμβάνει κείμενο, εικόνες και αρχεία. Το κείμενο που αντιγράφετε μπορεί να περιέχει κωδικούς πρόσβασης."
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "Ό,τι στέλνουν οι άλλοι υπολογιστές σας είναι έτοιμο για επικόλληση εδώ. Ένα αντίγραφο αποθηκεύεται και σε αυτόν τον φάκελο."
+
+msgid "Save received clipboards in"
+msgstr "Αποθήκευση ληφθέντων προχείρων σε"
+
+msgid "Change folder…"
+msgstr "Αλλαγή φακέλου…"
+
+msgid "Open folder"
+msgstr "Άνοιγμα φακέλου"
+
+msgid "Use default"
+msgstr "Προεπιλογή"
+
+msgid "Could not open the folder."
+msgstr "Δεν ήταν δυνατό το άνοιγμα του φακέλου."
+
+msgid "Choose a folder for received clipboards."
+msgstr "Επιλέξτε φάκελο για τα ληφθέντα πρόχειρα."
+
+msgid "Clipboard sent"
+msgstr "Το πρόχειρο στάλθηκε"
+
+msgid "Clipboard not sent"
+msgstr "Το πρόχειρο δεν στάλθηκε"
+
+msgid "Clipboard received"
+msgstr "Λήφθηκε πρόχειρο"
+
+msgid "Could not save the clipboard"
+msgstr "Το πρόχειρο δεν αποθηκεύτηκε"
+
+msgid "No computer can receive it now."
+msgstr "Κανένας υπολογιστής δεν μπορεί να το λάβει."
+
+msgid "The previous one is still on its way."
+msgstr "Το προηγούμενο στέλνεται ακόμη."
+
+msgid "The clipboard is not available."
+msgstr "Το πρόχειρο δεν είναι διαθέσιμο."
+
+msgid "The clipboard is empty."
+msgstr "Το πρόχειρο είναι κενό."
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "Το πρόχειρο υπερβαίνει τα 64 MB."
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "Αντιγράψτε τα αρχεία, όχι τον φάκελο."
+
+msgid "Could not read the copied files."
+msgstr "Δεν ήταν δυνατή η ανάγνωση των αρχείων."
+
+msgid "Discovery Keys cannot be sent."
+msgstr "Τα κλειδιά εντοπισμού δεν στέλνονται."
+
+msgid "Accessibility"
+msgstr "Προσβασιμότητα"
+
+msgid "Input Monitoring"
+msgstr "Παρακολούθηση εισόδου"
+
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgid "Check and resume"
+msgstr "Έλεγχος και συνέχιση"
+
+msgid "Allowed"
+msgstr "Επιτρέπεται"
+
+msgid "Input access granted"
+msgstr "Η πρόσβαση δόθηκε"
+
+msgid "Allow input sharing"
+msgstr "Να επιτρέπεται η κοινή χρήση"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "Ενεργοποιήστε το Keywave σε κάθε ρύθμιση παρακάτω. Αν δεν υπάρχει στη λίστα, κάντε κλικ στο + και επιλέξτε το στις Εφαρμογές."
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "Λήψη πληκτρολογίου και ποντικιού από συζευγμένους υπολογιστές."
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "Αποστολή πληκτρολογίου και ποντικιού σε συζευγμένους υπολογιστές."
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "Αν η πρόσβαση δεν ενημερωθεί, κλείστε το Keywave και ανοίξτε το ξανά."
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "Ανοίξτε Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια και επιλέξτε την άδεια μόνοι σας."
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "Η κοινή χρήση είναι ακόμη σε παύση. Ενεργοποιήστε και τις δύο άδειες, κλείστε το Keywave και ανοίξτε το ξανά."
+
+msgid "Welcome to Keywave"
+msgstr "Καλώς ορίσατε στο Keywave"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "Επιλέξτε ένα όνομα που θα αναγνωρίζετε στους άλλους υπολογιστές σας."
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "Όσοι είναι σε αυτό το δίκτυο μπορούν να δουν το όνομα. Μόνο συζευγμένοι υπολογιστές μοιράζονται πληκτρολόγιο και ποντίκι."
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "Ανοίξτε το Keywave στον άλλο υπολογιστή και επιλέξτε Σύζευξη και στους δύο."
+
+msgid "Find computers"
+msgstr "Εύρεση υπολογιστών"
+
+msgid "Input access"
+msgstr "Πρόσβαση σε πληκτρολόγιο και ποντίκι"
+
+msgid "No missing permissions detected."
+msgstr "Δεν λείπει καμία άδεια."
+
+msgid "Connection diagnostics"
+msgstr "Διάγνωση σύνδεσης"
+
+msgid "Local network"
+msgstr "Τοπικό δίκτυο"
+
+msgid "Private IPv4 network detected."
+msgstr "Βρέθηκε ιδιωτικό δίκτυο IPv4."
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "Συνδέστε και τους δύο υπολογιστές στο ίδιο ιδιωτικό δίκτυο IPv4."
+
+msgid "Network status unavailable."
+msgstr "Η κατάσταση δικτύου δεν είναι διαθέσιμη."
+
+msgid "Discovery stopped."
+msgstr "Ο εντοπισμός σταμάτησε."
+
+msgid "Private discovery is running."
+msgstr "Ο ιδιωτικός εντοπισμός εκτελείται."
+
+msgid "Open discovery is running."
+msgstr "Ο ανοικτός εντοπισμός εκτελείται."
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "Βρέθηκε κοντά άλλη έκδοση πρωτοκόλλου. Ενημερώστε το Keywave σε όλους τους υπολογιστές."
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "Ελέγξτε ότι τα κλειδιά εντοπισμού είναι ίδια. Επιτρέψτε το Keywave στο τείχος προστασίας ιδιωτικών δικτύων. Τα VPN και τα Wi-Fi επισκεπτών μπορεί να εμποδίζουν τον εντοπισμό."
+
+msgid "Retry discovery"
+msgstr "Επανεκκίνηση εντοπισμού"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "Με την επανασύνδεση, το πληκτρολόγιο και το ποντίκι επιστρέφουν εδώ."
+
+msgid "Last connected"
+msgstr "Τελευταία σύνδεση"
+
+msgid "Just now"
+msgstr "Μόλις τώρα"
+
+msgid "{} min"
+msgstr "{} λ."
+
+msgid "{} h"
+msgstr "{} ώ."
+
+msgid "{} d"
+msgstr "{} ημ."
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "Επιλέξτε Σύζευξη και στους δύο υπολογιστές και συγκρίνετε τους κωδικούς. Μετά δοκιμάστε τη συντόμευση για τον επόμενο υπολογιστή."
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "ΠΛΗΚΤΡΟΛΟΓΙΟ + ΠΟΝΤΙΚΙ:"
+
+msgid "KEYBOARD ON"
+msgstr "ΠΛΗΚΤΡΟΛΟΓΙΟ:"
+
+msgid "MOUSE ON"
+msgstr "ΠΟΝΤΙΚΙ:"
+
+msgid "Next computer"
+msgstr "Επόμενος υπολογιστής"
+
+msgid "Return here"
+msgstr "Επιστροφή εδώ"
+
+msgid "Computers"
+msgstr "Υπολογιστές"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "Το πληκτρολόγιο και το ποντίκι μένουν εδώ. Άλλοι υπολογιστές δεν μπορούν να ελέγξουν αυτόν."
+
+msgid "Looking for computers"
+msgstr "Αναζήτηση υπολογιστών"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "Αφήστε κενά και τα δύο κλειδιά εντοπισμού ή χρησιμοποιήστε το ίδιο και στους δύο υπολογιστές."
+
+msgid "Set up Discovery Key"
+msgstr "Ορισμός κλειδιού εντοπισμού"
+
+msgid "This computer"
+msgstr "Αυτός ο υπολογιστής"
+
+msgid "Offline"
+msgstr "Εκτός σύνδεσης"
+
+msgid "Receive only"
+msgstr "Μόνο λήψη"
+
+msgid "Connected"
+msgstr "Συνδεδεμένος"
+
+msgid "Waiting for approval"
+msgstr "Αναμονή έγκρισης"
+
+msgid "Nearby"
+msgstr "Κοντά"
+
+msgid "Active"
+msgstr "Ενεργός"
+
+msgid "Forget"
+msgstr "Διαγραφή"
+
+msgid "Pair"
+msgstr "Σύζευξη"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "Αφαίρεση πρόσβασης αυτού του υπολογιστή στο πληκτρολόγιο και το ποντίκι;"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "Συγκρίνετε τον κωδικό και στους δύο υπολογιστές. Εγκρίνετε μόνο αν είναι ίδιος. Επιλέξτε αν ο άλλος υπολογιστής μπορεί να ελέγχει αυτόν."
+
+msgid "Allow this computer to control mine"
+msgstr "Να μπορεί αυτός ο υπολογιστής να ελέγχει τον δικό μου"
+
+msgid "Forget computer"
+msgstr "Διαγραφή υπολογιστή"
+
+msgid "Codes match"
+msgstr "Οι κωδικοί είναι ίδιοι"
+
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Retry"
+msgstr "Ξανά"
+
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+msgid "Computer name"
+msgstr "Όνομα υπολογιστή"
+
+msgid "Start Keywave at login"
+msgstr "Εκκίνηση Keywave κατά τη σύνδεση"
+
+msgid "Language"
+msgstr "Γλώσσα"
+
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+msgid "App, tray and switch overlay"
+msgstr "Εφαρμογή, εικονίδιο και ειδοποίηση"
+
+msgid "Preview"
+msgstr "Δοκιμή"
+
+msgid "Show input direction in the tray"
+msgstr "Εμφάνιση κατεύθυνσης ελέγχου στο εικονίδιο"
+
+msgid "Accent"
+msgstr "Χρώμα έμφασης"
+
+msgid "General"
+msgstr "Γενικά"
+
+msgid "Input"
+msgstr "Είσοδος"
+
+msgid "Peers"
+msgstr "Συσκευές"
+
+msgid "About"
+msgstr "Σχετικά"
+
+msgid "Pair another computer to customize its controls."
+msgstr "Κάντε σύζευξη άλλου υπολογιστή για να προσαρμόσετε τον έλεγχό του."
+
+msgid "Mint"
+msgstr "Μέντα"
+
+msgid "Sunset"
+msgstr "Δύση"
+
+msgid "Sky"
+msgstr "Ουρανός"
+
+msgid "Background"
+msgstr "Φόντο"
+
+msgid "Dark"
+msgstr "Σκούρο"
+
+msgid "Light"
+msgstr "Ανοιχτό"
+
+msgid "System"
+msgstr "Σύστημα"
+
+msgid "Switch overlay"
+msgstr "Ειδοποίηση αλλαγής"
+
+msgid "Glow"
+msgstr "Λάμψη"
+
+msgid "Legacy"
+msgstr "Κλασική"
+
+msgid "Active computer"
+msgstr "Ενεργός υπολογιστής"
+
+msgid "Heartbeat"
+msgstr "Παλμός"
+
+msgid "Spotlight"
+msgstr "Προβολέας"
+
+msgid "Beacon"
+msgstr "Φάρος"
+
+msgid "Overlay size"
+msgstr "Μέγεθος ειδοποίησης"
+
+msgid "Overlay duration"
+msgstr "Διάρκεια ειδοποίησης"
+
+msgid "{} s"
+msgstr "{} δ."
+
+msgid "."
+msgstr ","
+
+msgid "Save changes"
+msgstr "Αποθήκευση αλλαγών"
+
+msgid "Trusted computers"
+msgstr "Αξιόπιστοι υπολογιστές"
+
+msgid "Switching"
+msgstr "Εναλλαγή"
+
+msgid "Both"
+msgstr "Και τα δύο"
+
+msgid "Keyboard"
+msgstr "Πληκτρολόγιο"
+
+msgid "Mouse"
+msgstr "Ποντίκι"
+
+msgid "None"
+msgstr "Κανένας"
+
+msgid "Play a sound when switching"
+msgstr "Ήχος κατά την εναλλαγή"
+
+msgid "Vibe"
+msgstr "Ύφος"
+
+msgid "%"
+msgstr "%"
+
+msgid "Cycle order"
+msgstr "Σειρά"
+
+msgid "Alphabetical"
+msgstr "Αλφαβητική"
+
+msgid "Move up"
+msgstr "Πάνω"
+
+msgid "Switch directly"
+msgstr "Απευθείας εναλλαγή"
+
+msgid "Share clipboard text when switching"
+msgstr "Κοινή χρήση κειμένου προχείρου κατά την εναλλαγή"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "Ενεργοποιήστε το και στους δύο υπολογιστές. Το κείμενο που αντιγράψατε μπορεί να περιέχει συνθηματικά."
+
+msgid "Pointer speed on this computer"
+msgstr "Ταχύτητα δείκτη σε αυτόν τον υπολογιστή"
+
+msgid "Discovery Key"
+msgstr "Κλειδί εντοπισμού"
+
+msgid "Key from another computer"
+msgstr "Κλειδί από άλλον υπολογιστή"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "Επικολλήστε κλειδί ή αφήστε κενό"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "Με τον ανοικτό εντοπισμό, όλοι σε αυτό το δίκτυο βλέπουν το όνομα του υπολογιστή. Η αλλαγή λειτουργίας διακόπτει τις συνδέσεις."
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "Η αλλαγή κλειδιού αποσυνδέει αυτόν τον υπολογιστή. Οι συζεύξεις διατηρούνται."
+
+msgid "Use open discovery"
+msgstr "Ανοικτός εντοπισμός"
+
+msgid "Apply key"
+msgstr "Εφαρμογή κλειδιού"
+
+msgid "Regenerate"
+msgstr "Νέο κλειδί"
+
+msgid "Generate a new Discovery Key?"
+msgstr "Δημιουργία νέου κλειδιού εντοπισμού;"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "Αυτός ο υπολογιστής θα μείνει αποσυνδεδεμένος μέχρι οι άλλοι να χρησιμοποιήσουν το νέο κλειδί. Οι συζεύξεις διατηρούνται."
+
+msgid "Generate key"
+msgstr "Δημιουργία κλειδιού"
+
+msgid "Changing key…"
+msgstr "Αλλαγή κλειδιού…"
+
+msgid "Copy key"
+msgstr "Αντιγραφή κλειδιού"
+
+msgid "Change key"
+msgstr "Αλλαγή κλειδιού"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "Ανοικτός εντοπισμός. Όλοι σε αυτό το δίκτυο βλέπουν το όνομα. Απαιτείται σύζευξη."
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "Το κλειδί άλλαξε. Χρησιμοποιήστε το ίδιο στους άλλους υπολογιστές."
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "Μοιραστείτε το κλειδί ιδιωτικά. Οι νέοι υπολογιστές χρειάζονται πάντα σύζευξη."
+
+msgid "About Keywave"
+msgstr "Πληροφορίες για το Keywave"
+
+msgid "Third-party notices"
+msgstr "Ειδοποιήσεις τρίτων"
+
+msgid "Created by {}"
+msgstr "Δημιουργία: {}"
+
+msgid "Check for update…"
+msgstr "Έλεγχος για ενημέρωση…"
+
+msgid "Checking for updates…"
+msgstr "Έλεγχος για ενημερώσεις…"
+
+msgid "Keywave is up to date"
+msgstr "Το Keywave είναι ενημερωμένο"
+
+msgid "Update available"
+msgstr "Διαθέσιμη ενημέρωση"
+
+msgid "Review"
+msgstr "Προβολή"
+
+msgid "Dismiss update"
+msgstr "Απόκρυψη ενημέρωσης"
+
+msgid "Updating Keywave…"
+msgstr "Ενημέρωση Keywave…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "Η νέα έκδοση δεν ξεκίνησε. Εκτελείται η προηγούμενη."
+
+msgid "Update failed"
+msgstr "Η ενημέρωση απέτυχε"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   Τ Ι   Ν Ε Ο"
+
+msgid "Installed"
+msgstr "Εγκατεστημένη"
+
+msgid "Available"
+msgstr "Διαθέσιμη"
+
+msgid "Later"
+msgstr "Αργότερα"
+
+msgid "Run in background"
+msgstr "Στο παρασκήνιο"
+
+msgid "Done"
+msgstr "Τέλος"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Το Keywave θα επανεκκινηθεί αυτόματα. Οι μη αποθηκευμένες ρυθμίσεις θα χαθούν."
+
+msgid "Update & restart"
+msgstr "Ενημέρωση και επανεκκίνηση"
+
+msgid "Try again"
+msgstr "Δοκιμή ξανά"
+
+msgid "You have the latest stable release."
+msgstr "Έχετε την τελευταία σταθερή έκδοση."
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "Λήψη και έλεγχος της ενημέρωσης. Το Keywave θα επανεκκινηθεί αυτόματα."
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "Αναζήτηση νεότερης σταθερής έκδοσης στο GitHub."
+
+msgid "What’s new"
+msgstr "Τι νέο υπάρχει"
+
+msgid "New"
+msgstr "Νέα"
+
+msgid "Fixes"
+msgstr "Διορθώσεις"
+
+msgid "Improvements"
+msgstr "Βελτιώσεις"
+
+msgid "Other changes"
+msgstr "Άλλες αλλαγές"
+
+msgid "Release notes on GitHub"
+msgstr "Σημειώσεις έκδοσης στο GitHub"
+
+msgid "Open this link in your browser."
+msgstr "Ανοίξτε αυτόν τον σύνδεσμο στο πρόγραμμα περιήγησης."
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "Η λήψη απέτυχε στον έλεγχο SHA-256. Δοκιμάστε ξανά."
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "Κυκλοφόρησε ακόμη νεότερη έκδοση. Ελέγξτε ξανά για ενημερώσεις."
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Τα Windows δεν μπόρεσαν να επαληθεύσουν τον εκδότη του Keywave."
+
+msgid "The application failed signature verification."
+msgstr "Η επαλήθευση υπογραφής της εφαρμογής απέτυχε."
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "Εγκαταστήστε το Keywave για chip της Apple πριν από την ενημέρωση."
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "Το PolicyKit δεν είναι διαθέσιμο. Εγκαταστήστε την ενημέρωση με τον διαχειριστή πακέτων."
+
+msgid "Update this system installation with your package manager."
+msgstr "Ενημερώστε αυτή την εγκατάσταση συστήματος με τον διαχειριστή πακέτων."
+
+msgid "The system package update failed or was cancelled."
+msgstr "Η ενημέρωση του πακέτου συστήματος απέτυχε ή ακυρώθηκε."
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Επικολλήστε ολόκληρο το κλειδί εντοπισμού από το Keywave."
+
+msgid "This computer already uses that key."
+msgstr "Αυτός ο υπολογιστής χρησιμοποιεί ήδη αυτό το κλειδί."
+
+msgid "is already assigned to another shortcut."
+msgstr "χρησιμοποιείται ήδη σε άλλη συντόμευση."
+
+msgid "Sharing paused."
+msgstr "Κοινή χρήση σε παύση."
+
+msgid "Changes were not saved."
+msgstr "Οι αλλαγές δεν αποθηκεύτηκαν."
+
+msgid "Could not update login startup."
+msgstr "Η εκκίνηση κατά τη σύνδεση δεν άλλαξε."
+
+msgid "Could not remember connection time."
+msgstr "Η ώρα σύνδεσης δεν αποθηκεύτηκε."
+
+msgid "Update worker stopped."
+msgstr "Η υπηρεσία ενημέρωσης σταμάτησε."
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Τα Windows απέκλεισαν την είσοδο. Ελέγξτε αν η ενεργή εφαρμογή εκτελείται ως διαχειριστής."
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "Επιτρέψτε Προσβασιμότητα και Παρακολούθηση εισόδου στο Απόρρητο και ασφάλεια και επανεκκινήστε την εφαρμογή."
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "Δεν υπάρχει διαθέσιμο πληκτρολόγιο. Ελέγξτε την πρόσβαση ανάγνωσης στο /dev/input/event*."
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "Δεν υπάρχει διαθέσιμο ποντίκι. Ελέγξτε την πρόσβαση ανάγνωσης στο /dev/input/event*."
+
+msgid "Switch cancelled. Returned home."
+msgstr "Η εναλλαγή ακυρώθηκε. Επιστροφή σε αυτόν τον υπολογιστή."
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "Αφήστε τα πλήκτρα και τα κουμπιά του ποντικιού πριν από την εναλλαγή."
+
+msgid "Unable to generate a Discovery Key."
+msgstr "Δεν ήταν δυνατή η δημιουργία κλειδιού εντοπισμού."
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "Το κλειδί εντοπισμού δεν αποθηκεύτηκε. Το προηγούμενο είναι ακόμη ενεργό."
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "Χάθηκε η επαφή με την εφαρμογή. Ανοίξτε ξανά το Keywave."
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "Η ταχύτητα δείκτη πρέπει να είναι από 25% έως 300%."
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "Το όνομα υπολογιστή πρέπει να έχει 1 έως 12 χαρακτήρες."
+
+msgid "Choose an overlay size."
+msgstr "Επιλέξτε μέγεθος ειδοποίησης."
+
+msgid "Choose a display duration."
+msgstr "Επιλέξτε διάρκεια."
+
+msgid "Volume must be between 0% and 100%."
+msgstr "Η ένταση πρέπει να είναι από 0% έως 100%."
+
+msgid "Choose another shortcut."
+msgstr "Επιλέξτε άλλη συντόμευση."
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "Μοιραστείτε τουλάχιστον το πληκτρολόγιο ή το ποντίκι."
+
+msgid "Input queue full. Returned home."
+msgstr "Η ουρά εισόδου γέμισε. Επιστροφή σε αυτόν τον υπολογιστή."
+
+msgid "Input listener stopped. Restart the app."
+msgstr "Η καταγραφή εισόδου σταμάτησε. Επανεκκινήστε την εφαρμογή."
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "Φορτώστε το uinput με sudo modprobe uinput."
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "Δώστε στον χρήστη σας πρόσβαση ανάγνωσης και εγγραφής στο /dev/uinput με ACL ή κανόνα udev."
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "Συνδέστε πληκτρολόγιο για τις συντομεύσεις και δώστε πρόσβαση ανάγνωσης στη συσκευή event-kbd του στο /dev/input/by-id/."
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "Συνδέστε σχετικό ποντίκι και δώστε πρόσβαση ανάγνωσης στη συσκευή event-mouse του στο /dev/input/by-id/."
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "Συνδυασμένη συσκευή. Μοιραστείτε και το πληκτρολόγιο και το ποντίκι."
+
+msgid "Volume"
+msgstr "Ένταση"
+
+msgid "1 connected"
+msgstr "1 συνδεδεμένος"
+
+msgid "{} connected"
+msgstr "{} συνδεδεμένοι"
+
+msgid "Clipboard from {}"
+msgstr "Πρόχειρο από {}"
+
+msgid "Recover your profile"
+msgstr "Ανάκτηση προφίλ"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Το Keywave δεν μπορεί να διαβάσει το profile.json. Μπορείτε να κλείσετε και να το διορθώσετε ή να ξεκινήσετε με νέο προφίλ."
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "Το νέο προφίλ επαναφέρει την ταυτότητα, το κλειδί εντοπισμού και τις ρυθμίσεις. Θα χρειαστεί νέα σύζευξη των υπολογιστών."
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "Πριν από την επαναφορά, το Keywave αποθηκεύει ιδιωτικό αντίγραφο ως profile-backup-….json στον ίδιο φάκελο. Φυλάξτε το με ασφάλεια."
+
+msgid "Style"
+msgstr "Στιλ"
+
+msgid "Open profile folder"
+msgstr "Άνοιγμα φακέλου προφίλ"
+
+msgid "Quit"
+msgstr "Τερματισμός"
+
+msgid "Create new profile"
+msgstr "Δημιουργία νέου προφίλ"
+
+msgid "Support Keywave"
+msgstr "Στήριξη του Keywave"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Το Keywave είναι δωρεάν και ανοιχτού κώδικα. Αν κάνει το γραφείο σας λίγο πιο χαρούμενο, μπορείτε να με στηρίξετε ως χορηγός στο GitHub. Κάθε βοήθεια μετράει!"
+
+msgid "Sponsor me on GitHub"
+msgstr "Γίνετε χορηγός στο GitHub"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "Ευχαριστώ τους υπέροχους χορηγούς μου!"
+
+msgid "Thank you!"
+msgstr "Ευχαριστώ!"
+
+msgid "One week together!"
+msgstr "Μία εβδομάδα μαζί!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "Το πληκτρολόγιο και το ποντίκι σας σερφάρουν ανάμεσα στους υπολογιστές σας μια ολόκληρη εβδομάδα. Τέλειο, έτσι;!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "Και το καλύτερο: είναι η μόνη φορά που το Keywave θα το ζητήσει σε αυτόν τον υπολογιστή. Υπόσχομαι!"
+
+msgid "Keep surfing"
+msgstr "Συνεχίστε το σερφ"

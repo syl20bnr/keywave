@@ -1,0 +1,10 @@
+[
+  {"action":"assert","role":"Label","name":"F8"},
+  {"action":"assert","role":"Label","name":"Next computer"},
+  {"action":"assert","role":"Label","name":"F9"},
+  {"action":"assert","role":"Label","name":"Return here"},
+  {"action":"click","role":"Button","name":"Pair"},
+  {"action":"assert","role":"Button","name":"Codes match"},
+  {"action":"click","role":"Button","name":"Cancel"},
+  {"action":"assert","role":"Label","name":"Nearby"}
+]

@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Keywaveを開く"
+
+msgid "This Mac"
+msgstr "このMac"
+
+msgid "Setup"
+msgstr "設定"
+
+msgid "Paused"
+msgstr "一時停止中"
+
+msgid "Ready"
+msgstr "準備完了"
+
+msgid "Sending to"
+msgstr "操作中:"
+
+msgid "Finish setup…"
+msgstr "設定を完了…"
+
+msgid "Review permissions…"
+msgstr "アクセス権を確認…"
+
+msgid "Private discovery"
+msgstr "非公開の検出"
+
+msgid "Set up this Mac to share input"
+msgstr "このMacで共有を設定"
+
+msgid "Sound on switch"
+msgstr "切り替え時のサウンド"
+
+msgid "Show input direction"
+msgstr "操作の方向を表示"
+
+msgid "Settings…"
+msgstr "設定…"
+
+msgid "Sharing paused"
+msgstr "共有を一時停止中"
+
+msgid "Joined the Keywave network"
+msgstr "Keywaveネットワークに参加しました"
+
+msgid "Left the Keywave network"
+msgstr "Keywaveネットワークから離れました"
+
+msgid "Open discovery"
+msgstr "公開の検出"
+
+msgid "Discovery Key enabled"
+msgstr "検出キーが有効"
+
+msgid "Resume sharing"
+msgstr "共有を再開"
+
+msgid "Receiving from"
+msgstr "操作元:"
+
+msgid "Return to"
+msgstr "戻る:"
+
+msgid "Other computers"
+msgstr "ほかのコンピュータ"
+
+msgid "Manage computers…"
+msgstr "コンピュータを管理…"
+
+msgid "Pause sharing"
+msgstr "共有を一時停止"
+
+msgid "Preview overlay"
+msgstr "通知をプレビュー"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "通知を表示できません · もう一度プレビュー"
+
+msgid "Quit Keywave"
+msgstr "Keywaveを終了"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "Selected"
+msgstr "選択"
+
+msgid "Send clipboard"
+msgstr "クリップボードを送信"
+
+msgid "Send clipboard to"
+msgstr "クリップボードの送信先"
+
+msgid "All computers"
+msgstr "すべてのコンピュータ"
+
+msgid "Press a key…"
+msgstr "キーを押してください…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "ショートカットをクリックし、キーまたは組み合わせを押します。Esc でキャンセルします。"
+
+msgid "Remove shortcut"
+msgstr "ショートカットを削除"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "このコンピュータはクリップボードを送信しません。ほかのコンピュータからここへ送ることはできます。"
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{} を押すと、コピーした内容を信頼済みのコンピュータに送ります。複数接続されている場合は、どれに送るか、すべてに送るかをリストで選びます。"
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{} を押すと、コピーした内容をここで選んだコンピュータだけに送ります。そのうち複数が接続されている場合は、どれに送るか、すべてに送るかをリストで選びます。"
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "テキスト、画像、ファイルが対象です。コピーしたテキストにパスワードが含まれることがあります。"
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "ほかのコンピュータから届いた内容は、ここですぐに貼り付けられます。コピーはこのフォルダにも保存されます。"
+
+msgid "Save received clipboards in"
+msgstr "受信したクリップボードの保存先"
+
+msgid "Change folder…"
+msgstr "フォルダを変更…"
+
+msgid "Open folder"
+msgstr "フォルダを開く"
+
+msgid "Use default"
+msgstr "デフォルトを使用"
+
+msgid "Could not open the folder."
+msgstr "フォルダを開けませんでした。"
+
+msgid "Choose a folder for received clipboards."
+msgstr "受信したクリップボードを保存するフォルダを選択してください。"
+
+msgid "Clipboard sent"
+msgstr "クリップボードを送信しました"
+
+msgid "Clipboard not sent"
+msgstr "クリップボードを送信できませんでした"
+
+msgid "Clipboard received"
+msgstr "クリップボードを受信しました"
+
+msgid "Could not save the clipboard"
+msgstr "クリップボードを保存できませんでした"
+
+msgid "No computer can receive it now."
+msgstr "受信できるコンピュータがありません。"
+
+msgid "The previous one is still on its way."
+msgstr "前の送信がまだ終わっていません。"
+
+msgid "The clipboard is not available."
+msgstr "クリップボードを利用できません。"
+
+msgid "The clipboard is empty."
+msgstr "クリップボードは空です。"
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "クリップボードが64 MBを超えています。"
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "フォルダではなく中のファイルをコピーしてください。"
+
+msgid "Could not read the copied files."
+msgstr "コピーしたファイルを読み込めませんでした。"
+
+msgid "Discovery Keys cannot be sent."
+msgstr "検出キーは送信できません。"
+
+msgid "Accessibility"
+msgstr "アクセシビリティ"
+
+msgid "Input Monitoring"
+msgstr "入力監視"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Check and resume"
+msgstr "確認して再開"
+
+msgid "Allowed"
+msgstr "許可済み"
+
+msgid "Input access granted"
+msgstr "入力へのアクセスを許可済み"
+
+msgid "Allow input sharing"
+msgstr "入力の共有を許可"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "以下の各設定でKeywaveをオンにしてください。一覧にない場合は＋をクリックし、「アプリケーション」からKeywaveを選択してください。"
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "ペアリングしたコンピュータのキーボードとマウスの入力を受信します。"
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "キーボードとマウスの入力をペアリングしたコンピュータに送信します。"
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "アクセス権が更新されない場合は、Keywaveを終了して開き直してください。"
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "「システム設定」→「プライバシーとセキュリティ」を開き、手動でアクセス権を選択してください。"
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "共有はまだ一時停止中です。両方のアクセス権を有効にしてから、Keywaveを終了して開き直してください。"
+
+msgid "Welcome to Keywave"
+msgstr "Keywaveへようこそ"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "ほかのコンピュータで見分けやすい名前を選んでください。"
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "このネットワークの利用者には名前が見えます。入力を共有できるのはペアリングしたコンピュータだけです。"
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "もう1台のコンピュータでKeywaveを開き、両方で「ペアリング」を選択してください。"
+
+msgid "Find computers"
+msgstr "コンピュータを探す"
+
+msgid "Input access"
+msgstr "入力へのアクセス"
+
+msgid "No missing permissions detected."
+msgstr "不足しているアクセス権はありません。"
+
+msgid "Connection diagnostics"
+msgstr "接続の診断"
+
+msgid "Local network"
+msgstr "ローカルネットワーク"
+
+msgid "Private IPv4 network detected."
+msgstr "プライベートIPv4ネットワークを検出しました。"
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "両方のコンピュータを同じプライベートIPv4ネットワークに接続してください。"
+
+msgid "Network status unavailable."
+msgstr "ネットワークの状態を取得できません。"
+
+msgid "Discovery stopped."
+msgstr "検出を停止しました。"
+
+msgid "Private discovery is running."
+msgstr "非公開の検出を実行中です。"
+
+msgid "Open discovery is running."
+msgstr "公開の検出を実行中です。"
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "近くで別のバージョンのプロトコルが見つかりました。すべてのコンピュータでKeywaveをアップデートしてください。"
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "検出キーが一致していることを確認し、プライベートネットワークのファイアウォールでKeywaveを許可してください。VPNやゲスト用Wi-Fiは検出を妨げることがあります。"
+
+msgid "Retry discovery"
+msgstr "検出をやり直す"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "再接続するとキーボードとマウスがこのコンピュータに戻ります。"
+
+msgid "Last connected"
+msgstr "最後の接続"
+
+msgid "Just now"
+msgstr "たった今"
+
+msgid "{} min"
+msgstr "{}分"
+
+msgid "{} h"
+msgstr "{}時間"
+
+msgid "{} d"
+msgstr "{}日"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "両方のコンピュータで「ペアリング」を選択し、コードを比較してください。接続したら「次のコンピュータ」のショートカットを試してください。"
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "キーボードとマウスの操作先"
+
+msgid "KEYBOARD ON"
+msgstr "キーボードの操作先"
+
+msgid "MOUSE ON"
+msgstr "マウスの操作先"
+
+msgid "Next computer"
+msgstr "次のコンピュータ"
+
+msgid "Return here"
+msgstr "ここに戻る"
+
+msgid "Computers"
+msgstr "コンピュータ"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "キーボードとマウスはここにとどまります。ほかのコンピュータからは操作できません。"
+
+msgid "Looking for computers"
+msgstr "コンピュータを探しています"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "両方のコンピュータで検出キーを空にするか、同じキーを使用してください。"
+
+msgid "Set up Discovery Key"
+msgstr "検出キーを設定"
+
+msgid "This computer"
+msgstr "このコンピュータ"
+
+msgid "Offline"
+msgstr "オフライン"
+
+msgid "Receive only"
+msgstr "受信のみ"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Waiting for approval"
+msgstr "承認待ち"
+
+msgid "Nearby"
+msgstr "近く"
+
+msgid "Active"
+msgstr "使用中"
+
+msgid "Forget"
+msgstr "登録解除"
+
+msgid "Pair"
+msgstr "ペアリング"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "このコンピュータのキーボードとマウスへのアクセスを取り消しますか？"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "両方のコンピュータのコードを比較し、一致する場合だけ承認してください。相手がこのコンピュータを操作できるかどうかも選択してください。"
+
+msgid "Allow this computer to control mine"
+msgstr "このコンピュータに自分のコンピュータの操作を許可"
+
+msgid "Forget computer"
+msgstr "コンピュータを登録解除"
+
+msgid "Codes match"
+msgstr "コードが一致"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Retry"
+msgstr "再試行"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Computer name"
+msgstr "コンピュータ名"
+
+msgid "Start Keywave at login"
+msgstr "ログイン時にKeywaveを起動"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Appearance"
+msgstr "外観"
+
+msgid "App, tray and switch overlay"
+msgstr "アプリ、トレイ、切り替え通知"
+
+msgid "Preview"
+msgstr "プレビュー"
+
+msgid "Show input direction in the tray"
+msgstr "アイコンに操作の方向を表示"
+
+msgid "Accent"
+msgstr "アクセントカラー"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Input"
+msgstr "入力"
+
+msgid "Peers"
+msgstr "機器"
+
+msgid "About"
+msgstr "情報"
+
+msgid "Pair another computer to customize its controls."
+msgstr "別のコンピュータをペアリングすると、操作方法を設定できます。"
+
+msgid "Mint"
+msgstr "ミント"
+
+msgid "Sunset"
+msgstr "サンセット"
+
+msgid "Sky"
+msgstr "スカイ"
+
+msgid "Background"
+msgstr "背景"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "System"
+msgstr "システム"
+
+msgid "Switch overlay"
+msgstr "切り替え通知"
+
+msgid "Glow"
+msgstr "グロー"
+
+msgid "Legacy"
+msgstr "クラシック"
+
+msgid "Active computer"
+msgstr "使用中のコンピューター"
+
+msgid "Heartbeat"
+msgstr "鼓動"
+
+msgid "Spotlight"
+msgstr "スポットライト"
+
+msgid "Beacon"
+msgstr "ビーコン"
+
+msgid "Overlay size"
+msgstr "通知の大きさ"
+
+msgid "Overlay duration"
+msgstr "通知の表示時間"
+
+msgid "{} s"
+msgstr "{}秒"
+
+msgid "."
+msgstr "."
+
+msgid "Save changes"
+msgstr "変更を保存"
+
+msgid "Trusted computers"
+msgstr "信頼済みコンピュータ"
+
+msgid "Switching"
+msgstr "切り替え"
+
+msgid "Both"
+msgstr "両方"
+
+msgid "Keyboard"
+msgstr "キーボード"
+
+msgid "Mouse"
+msgstr "マウス"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Play a sound when switching"
+msgstr "切り替え時にサウンドを鳴らす"
+
+msgid "Vibe"
+msgstr "サウンドの種類"
+
+msgid "%"
+msgstr "%"
+
+msgid "Cycle order"
+msgstr "切り替えの順番"
+
+msgid "Alphabetical"
+msgstr "アルファベット順"
+
+msgid "Move up"
+msgstr "上に移動"
+
+msgid "Switch directly"
+msgstr "直接切り替え"
+
+msgid "Share clipboard text when switching"
+msgstr "切り替え時にクリップボードのテキストを共有"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "両方のコンピュータで有効にしてください。コピーしたテキストにパスワードが含まれることがあります。"
+
+msgid "Pointer speed on this computer"
+msgstr "このコンピュータでのポインタの速さ"
+
+msgid "Discovery Key"
+msgstr "検出キー"
+
+msgid "Key from another computer"
+msgstr "別のコンピュータのキー"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "キーをペースト（空欄で公開の検出）"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "公開の検出では、このネットワークの誰にでもコンピュータ名が見えます。モードを変更すると接続が切れます。"
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "キーを変更するとこのコンピュータの接続が切れます。ペアリングは保存されたままです。"
+
+msgid "Use open discovery"
+msgstr "公開の検出を使用"
+
+msgid "Apply key"
+msgstr "キーを適用"
+
+msgid "Regenerate"
+msgstr "再生成"
+
+msgid "Generate a new Discovery Key?"
+msgstr "新しい検出キーを生成しますか？"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "ほかのコンピュータで新しいキーを使うまで、このコンピュータの接続は切れたままです。ペアリングは保存されます。"
+
+msgid "Generate key"
+msgstr "キーを生成"
+
+msgid "Changing key…"
+msgstr "キーを変更中…"
+
+msgid "Copy key"
+msgstr "キーをコピー"
+
+msgid "Change key"
+msgstr "キーを変更"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "公開の検出。このネットワークの誰にでも名前が見えます。ペアリングは必要です。"
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "キーを更新しました。ほかのコンピュータでも同じキーを使用してください。"
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "このキーは非公開で共有してください。新しいコンピュータにはペアリングも必要です。"
+
+msgid "About Keywave"
+msgstr "Keywaveについて"
+
+msgid "Third-party notices"
+msgstr "サードパーティに関する通知"
+
+msgid "Created by {}"
+msgstr "作成者: {}"
+
+msgid "Check for update…"
+msgstr "アップデートを確認…"
+
+msgid "Checking for updates…"
+msgstr "アップデートを確認中…"
+
+msgid "Keywave is up to date"
+msgstr "Keywaveは最新です"
+
+msgid "Update available"
+msgstr "アップデートがあります"
+
+msgid "Review"
+msgstr "確認"
+
+msgid "Dismiss update"
+msgstr "アップデートを隠す"
+
+msgid "Updating Keywave…"
+msgstr "Keywaveをアップデート中…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "新しいバージョンを起動できませんでした。以前のバージョンを実行中です。"
+
+msgid "Update failed"
+msgstr "アップデートできませんでした"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   ア ッ プ デ ー ト"
+
+msgid "Installed"
+msgstr "インストール済み"
+
+msgid "Available"
+msgstr "入手可能"
+
+msgid "Later"
+msgstr "あとで"
+
+msgid "Run in background"
+msgstr "バックグラウンドで実行"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywaveは自動的に再起動します。保存していない設定は失われます。"
+
+msgid "Update & restart"
+msgstr "アップデートして再起動"
+
+msgid "Try again"
+msgstr "やり直す"
+
+msgid "You have the latest stable release."
+msgstr "最新の安定版を使用しています。"
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "アップデートをダウンロードして検証中です。Keywaveは自動的に再起動します。"
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "GitHubで新しい安定版を探しています。"
+
+msgid "What’s new"
+msgstr "新着情報"
+
+msgid "New"
+msgstr "新機能"
+
+msgid "Fixes"
+msgstr "修正"
+
+msgid "Improvements"
+msgstr "改善"
+
+msgid "Other changes"
+msgstr "その他の変更"
+
+msgid "Release notes on GitHub"
+msgstr "GitHubのリリースノート"
+
+msgid "Open this link in your browser."
+msgstr "このリンクをブラウザで開いてください。"
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "ダウンロードしたファイルがSHA-256の検証に失敗しました。もう一度お試しください。"
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "さらに新しいバージョンが公開されました。アップデートをもう一度確認してください。"
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "WindowsがKeywaveの発行元を確認できませんでした。"
+
+msgid "The application failed signature verification."
+msgstr "アプリの署名を検証できませんでした。"
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "アップデートの前にAppleシリコン用のKeywaveをインストールしてください。"
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "PolicyKitを利用できません。パッケージマネージャでこのアップデートをインストールしてください。"
+
+msgid "Update this system installation with your package manager."
+msgstr "このシステムへのインストールはパッケージマネージャでアップデートしてください。"
+
+msgid "The system package update failed or was cancelled."
+msgstr "システムパッケージのアップデートに失敗したか、キャンセルされました。"
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Keywaveからコピーした検出キー全体をペーストしてください。"
+
+msgid "This computer already uses that key."
+msgstr "このコンピュータはすでにこのキーを使用しています。"
+
+msgid "is already assigned to another shortcut."
+msgstr "は別のショートカットに割り当て済みです。"
+
+msgid "Sharing paused."
+msgstr "共有を一時停止中です。"
+
+msgid "Changes were not saved."
+msgstr "変更は保存されませんでした。"
+
+msgid "Could not update login startup."
+msgstr "ログイン時の起動を変更できませんでした。"
+
+msgid "Could not remember connection time."
+msgstr "接続時刻を保存できませんでした。"
+
+msgid "Update worker stopped."
+msgstr "アップデートの処理が停止しました。"
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windowsが入力をブロックしました。使用中のアプリが管理者として実行されていないか確認してください。"
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "「プライバシーとセキュリティ」で「アクセシビリティ」と「入力監視」を許可し、アプリを再起動してください。"
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "キーボードがありません。/dev/input/event*の読み取り権限を確認してください。"
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "マウスがありません。/dev/input/event*の読み取り権限を確認してください。"
+
+msgid "Switch cancelled. Returned home."
+msgstr "切り替えをキャンセルし、このコンピュータに戻りました。"
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "切り替える前にキーとマウスボタンを放してください。"
+
+msgid "Unable to generate a Discovery Key."
+msgstr "検出キーを生成できませんでした。"
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "検出キーを保存できませんでした。以前のキーが有効なままです。"
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "アプリとの接続が切れました。Keywaveを開き直してください。"
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "ポインタの速さは25%から300%の間で指定してください。"
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "コンピュータ名は1〜12文字にしてください。"
+
+msgid "Choose an overlay size."
+msgstr "通知の大きさを選択してください。"
+
+msgid "Choose a display duration."
+msgstr "表示時間を選択してください。"
+
+msgid "Volume must be between 0% and 100%."
+msgstr "音量は0%から100%の間で指定してください。"
+
+msgid "Choose another shortcut."
+msgstr "別のショートカットを選んでください。"
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "キーボードとマウスの少なくとも一方を共有してください。"
+
+msgid "Input queue full. Returned home."
+msgstr "入力キューがいっぱいになり、このコンピュータに戻りました。"
+
+msgid "Input listener stopped. Restart the app."
+msgstr "入力の監視が停止しました。アプリを再起動してください。"
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "sudo modprobe uinputでuinputカーネルモジュールを読み込んでください。"
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "デバイスのACLまたはudevルールで、/dev/uinputの読み書き権限をユーザに与えてください。"
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "ショートカット用のキーボードを接続し、/dev/input/by-id/のevent-kbdデバイスの読み取りを許可してください。"
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "相対座標のマウスを接続し、/dev/input/by-id/のevent-mouseデバイスの読み取りを許可してください。"
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "一体型の入力デバイスです。キーボードとマウスの両方を共有してください。"
+
+msgid "Volume"
+msgstr "音量"
+
+msgid "1 connected"
+msgstr "1台接続済み"
+
+msgid "{} connected"
+msgstr "{}台接続済み"
+
+msgid "Clipboard from {}"
+msgstr "{}のクリップボード"
+
+msgid "Recover your profile"
+msgstr "プロファイルを復旧"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywaveはprofile.jsonを読み込めません。終了して自分で修復するか、新しいプロファイルで始めることができます。"
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "新しいプロファイルでは識別情報、検出キー、設定がリセットされます。コンピュータをもう一度ペアリングする必要があります。"
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "リセットの前に、同じフォルダにprofile-backup-….jsonという非公開のコピーを保存します。大切に保管してください。"
+
+msgid "Style"
+msgstr "スタイル"
+
+msgid "Open profile folder"
+msgstr "プロファイルのフォルダを開く"
+
+msgid "Quit"
+msgstr "終了"
+
+msgid "Create new profile"
+msgstr "新しいプロファイルを作成"
+
+msgid "Support Keywave"
+msgstr "Keywave を支援"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave は無料のオープンソースです。デスクが少し楽しくなったら、GitHub でスポンサーになっていただけるとうれしいです。どんな支援も力になります！"
+
+msgid "Sponsor me on GitHub"
+msgstr "GitHub でスポンサーになる"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "すばらしいスポンサーの皆さん、ありがとう！"
+
+msgid "Thank you!"
+msgstr "ありがとう！"
+
+msgid "One week together!"
+msgstr "一緒に1週間！"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "キーボードとマウスがコンピューターの間を波乗りして、まるまる1週間。最高ですよね？！"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "しかも、このコンピューターで Keywave がお願いするのは今回だけ。約束します！"
+
+msgid "Keep surfing"
+msgstr "波乗りを続ける"

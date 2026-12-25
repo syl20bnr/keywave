@@ -1,0 +1,67 @@
+[package]
+name = "keywave"
+version = "1.2.0"
+license = "MIT"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[workspace]
+members = ["scenes", "xtask", "crates/*"]
+# The page of the switch popup, which crates/desktop/build.rs compiles.
+exclude = ["popup"]
+default-members = ["."]
+resolver = "3"
+
+[workspace.dependencies]
+anyhow = "1"
+strum = { version = "0.28", features = ["derive"] }
+tracel-xtask = { version = "5.3", default-features = false }
+
+[dependencies]
+anyhow.workspace = true
+arboard = { version = "3.7", default-features = false, features = ["image-data", "wayland-data-control"] }
+directories = "6"
+hostname = "0.4"
+iced_graphics = "0.14"
+if-addrs = "0.15"
+open = "5"
+png = "0.18"
+relay-links = { path = "crates/links" }
+relay-keyboard = { path = "crates/keyboard" }
+relay-desktop = { path = "crates/desktop" }
+semver = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+ueye = { default-features = false, features = ["iced-minimal", "iced-font-sans", "config", "native-folder-picker"], git = "https://github.com/tracel-ai/ueye", tag = "v0.22.26", version = "=0.22.26" }
+ureq = { version = "3.6", default-features = false, features = ["rustls"] }
+zeroize = "1"
+
+[dev-dependencies]
+iced = { version = "0.14", default-features = false }
+ueye-iced = { default-features = false, git = "https://github.com/tracel-ai/ueye", tag = "v0.22.26", version = "=0.22.26" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Registry"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"
+
+# The switch popup draws a frame on every tick while its sound plays.
+[profile.dev.package]
+relay-desktop = { opt-level = 3 }
+tiny-skia = { opt-level = 3 }
+tiny-skia-path = { opt-level = 3 }
+
+[profile.release.package]
+relay-desktop = { opt-level = 3 }
+tiny-skia = { opt-level = 3 }
+tiny-skia-path = { opt-level = 3 }

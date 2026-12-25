@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Mở Keywave"
+
+msgid "This Mac"
+msgstr "Máy Mac này"
+
+msgid "Setup"
+msgstr "Thiết lập"
+
+msgid "Paused"
+msgstr "Đã tạm dừng"
+
+msgid "Ready"
+msgstr "Sẵn sàng"
+
+msgid "Sending to"
+msgstr "Đang điều khiển"
+
+msgid "Finish setup…"
+msgstr "Hoàn tất thiết lập…"
+
+msgid "Review permissions…"
+msgstr "Xem lại quyền…"
+
+msgid "Private discovery"
+msgstr "Dò tìm riêng tư"
+
+msgid "Set up this Mac to share input"
+msgstr "Thiết lập chia sẻ trên máy Mac này"
+
+msgid "Sound on switch"
+msgstr "Âm thanh khi chuyển"
+
+msgid "Show input direction"
+msgstr "Hiển thị hướng điều khiển"
+
+msgid "Settings…"
+msgstr "Cài đặt…"
+
+msgid "Sharing paused"
+msgstr "Đã tạm dừng chia sẻ"
+
+msgid "Joined the Keywave network"
+msgstr "Đã vào mạng Keywave"
+
+msgid "Left the Keywave network"
+msgstr "Đã rời mạng Keywave"
+
+msgid "Open discovery"
+msgstr "Dò tìm mở"
+
+msgid "Discovery Key enabled"
+msgstr "Đã bật khóa dò tìm"
+
+msgid "Resume sharing"
+msgstr "Tiếp tục chia sẻ"
+
+msgid "Receiving from"
+msgstr "Được điều khiển từ"
+
+msgid "Return to"
+msgstr "Quay lại"
+
+msgid "Other computers"
+msgstr "Máy tính khác"
+
+msgid "Manage computers…"
+msgstr "Quản lý máy tính…"
+
+msgid "Pause sharing"
+msgstr "Tạm dừng chia sẻ"
+
+msgid "Preview overlay"
+msgstr "Xem thử thông báo"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "Không thể hiện thông báo · Thử lại"
+
+msgid "Quit Keywave"
+msgstr "Thoát Keywave"
+
+msgid "All"
+msgstr "Tất cả"
+
+msgid "Selected"
+msgstr "Đã chọn"
+
+msgid "Send clipboard"
+msgstr "Gửi bảng nhớ tạm"
+
+msgid "Send clipboard to"
+msgstr "Gửi bảng nhớ tạm đến"
+
+msgid "All computers"
+msgstr "Tất cả máy tính"
+
+msgid "Press a key…"
+msgstr "Nhấn một phím…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "Bấm vào một phím tắt, rồi nhấn phím hoặc tổ hợp phím bất kỳ. Esc để hủy."
+
+msgid "Remove shortcut"
+msgstr "Xóa phím tắt"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "Máy tính này không bao giờ gửi bảng tạm của nó. Các máy tính khác của bạn vẫn có thể gửi bảng tạm của chúng đến đây."
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{} gửi nội dung bạn đã sao chép đến bất kỳ máy tính tin cậy nào của bạn. Nếu có nhiều máy đang kết nối, một danh sách sẽ hỏi gửi đến máy nào hoặc tất cả."
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{} chỉ gửi nội dung bạn đã sao chép đến các máy tính được chọn ở đây. Nếu có nhiều máy trong số đó đang kết nối, một danh sách sẽ hỏi gửi đến máy nào hoặc tất cả."
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "Bao gồm văn bản, hình ảnh và tệp. Văn bản đã sao chép có thể chứa mật khẩu."
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "Nội dung các máy tính khác gửi đến có thể dán ngay tại đây. Một bản sao cũng được lưu trong thư mục này."
+
+msgid "Save received clipboards in"
+msgstr "Lưu bảng nhớ tạm nhận được vào"
+
+msgid "Change folder…"
+msgstr "Đổi thư mục…"
+
+msgid "Open folder"
+msgstr "Mở thư mục"
+
+msgid "Use default"
+msgstr "Dùng mặc định"
+
+msgid "Could not open the folder."
+msgstr "Không thể mở thư mục."
+
+msgid "Choose a folder for received clipboards."
+msgstr "Chọn thư mục cho bảng nhớ tạm nhận được."
+
+msgid "Clipboard sent"
+msgstr "Đã gửi bảng nhớ tạm"
+
+msgid "Clipboard not sent"
+msgstr "Chưa gửi được bảng nhớ tạm"
+
+msgid "Clipboard received"
+msgstr "Đã nhận bảng nhớ tạm"
+
+msgid "Could not save the clipboard"
+msgstr "Không thể lưu bảng nhớ tạm"
+
+msgid "No computer can receive it now."
+msgstr "Hiện không có máy tính nào nhận được."
+
+msgid "The previous one is still on its way."
+msgstr "Lần gửi trước vẫn chưa xong."
+
+msgid "The clipboard is not available."
+msgstr "Bảng nhớ tạm không khả dụng."
+
+msgid "The clipboard is empty."
+msgstr "Bảng nhớ tạm trống."
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "Bảng nhớ tạm lớn hơn 64 MB."
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "Hãy sao chép các tệp, không phải thư mục."
+
+msgid "Could not read the copied files."
+msgstr "Không thể đọc các tệp đã sao chép."
+
+msgid "Discovery Keys cannot be sent."
+msgstr "Không thể gửi khóa dò tìm."
+
+msgid "Accessibility"
+msgstr "Trợ năng"
+
+msgid "Input Monitoring"
+msgstr "Giám sát đầu vào"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Check and resume"
+msgstr "Kiểm tra và tiếp tục"
+
+msgid "Allowed"
+msgstr "Đã cho phép"
+
+msgid "Input access granted"
+msgstr "Đã cấp quyền truy cập"
+
+msgid "Allow input sharing"
+msgstr "Cho phép chia sẻ"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "Bật Keywave trong từng cài đặt bên dưới. Nếu không thấy Keywave, hãy bấm + và chọn nó trong Ứng dụng."
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "Nhận bàn phím và chuột từ các máy tính đã ghép đôi."
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "Gửi bàn phím và chuột của bạn đến các máy tính đã ghép đôi."
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "Nếu quyền không cập nhật, hãy thoát rồi mở lại Keywave."
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "Mở Cài đặt hệ thống → Quyền riêng tư & Bảo mật rồi tự chọn quyền."
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "Chia sẻ vẫn đang tạm dừng. Sau khi bật cả hai quyền, hãy thoát rồi mở lại Keywave."
+
+msgid "Welcome to Keywave"
+msgstr "Chào mừng bạn đến với Keywave"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "Chọn một tên dễ nhận ra trên các máy tính khác."
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "Người dùng mạng này có thể thấy tên. Chỉ máy tính đã ghép đôi mới chia sẻ được bàn phím và chuột."
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "Mở Keywave trên máy tính kia rồi chọn Ghép đôi trên cả hai."
+
+msgid "Find computers"
+msgstr "Tìm máy tính"
+
+msgid "Input access"
+msgstr "Truy cập bàn phím và chuột"
+
+msgid "No missing permissions detected."
+msgstr "Không thiếu quyền nào."
+
+msgid "Connection diagnostics"
+msgstr "Chẩn đoán kết nối"
+
+msgid "Local network"
+msgstr "Mạng cục bộ"
+
+msgid "Private IPv4 network detected."
+msgstr "Đã tìm thấy mạng IPv4 riêng."
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "Kết nối cả hai máy tính vào cùng một mạng IPv4 riêng."
+
+msgid "Network status unavailable."
+msgstr "Không có trạng thái mạng."
+
+msgid "Discovery stopped."
+msgstr "Đã dừng dò tìm."
+
+msgid "Private discovery is running."
+msgstr "Dò tìm riêng tư đang chạy."
+
+msgid "Open discovery is running."
+msgstr "Dò tìm mở đang chạy."
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "Có phiên bản giao thức khác ở gần. Hãy cập nhật Keywave trên mọi máy tính."
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "Kiểm tra xem các khóa dò tìm có giống nhau không. Cho phép Keywave qua tường lửa trên mạng riêng. VPN và Wi-Fi khách có thể chặn dò tìm."
+
+msgid "Retry discovery"
+msgstr "Dò tìm lại"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "Kết nối lại sẽ đưa bàn phím và chuột về đây."
+
+msgid "Last connected"
+msgstr "Kết nối lần cuối"
+
+msgid "Just now"
+msgstr "Vừa xong"
+
+msgid "{} min"
+msgstr "{} phút"
+
+msgid "{} h"
+msgstr "{} giờ"
+
+msgid "{} d"
+msgstr "{} ngày"
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "Chọn Ghép đôi trên cả hai máy tính và so sánh mã. Khi đã kết nối, hãy thử phím tắt máy tính tiếp theo."
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "BÀN PHÍM + CHUỘT Ở"
+
+msgid "KEYBOARD ON"
+msgstr "BÀN PHÍM Ở"
+
+msgid "MOUSE ON"
+msgstr "CHUỘT Ở"
+
+msgid "Next computer"
+msgstr "Máy tính tiếp theo"
+
+msgid "Return here"
+msgstr "Quay về đây"
+
+msgid "Computers"
+msgstr "Máy tính"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "Bàn phím và chuột ở lại đây. Máy tính khác không thể điều khiển máy này."
+
+msgid "Looking for computers"
+msgstr "Đang tìm máy tính"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "Để trống cả hai khóa dò tìm hoặc dùng cùng một khóa trên cả hai máy tính."
+
+msgid "Set up Discovery Key"
+msgstr "Thiết lập khóa dò tìm"
+
+msgid "This computer"
+msgstr "Máy tính này"
+
+msgid "Offline"
+msgstr "Ngoại tuyến"
+
+msgid "Receive only"
+msgstr "Chỉ nhận"
+
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgid "Waiting for approval"
+msgstr "Đang chờ chấp thuận"
+
+msgid "Nearby"
+msgstr "Ở gần"
+
+msgid "Active"
+msgstr "Đang dùng"
+
+msgid "Forget"
+msgstr "Quên"
+
+msgid "Pair"
+msgstr "Ghép đôi"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "Xóa quyền dùng bàn phím và chuột của máy tính này?"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "So sánh mã trên cả hai máy tính. Chỉ chấp thuận khi mã giống nhau. Chọn xem máy kia có được điều khiển máy này không."
+
+msgid "Allow this computer to control mine"
+msgstr "Cho phép máy tính này điều khiển máy của tôi"
+
+msgid "Forget computer"
+msgstr "Quên máy tính"
+
+msgid "Codes match"
+msgstr "Mã giống nhau"
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "Retry"
+msgstr "Thử lại"
+
+msgid "Settings"
+msgstr "Cài đặt"
+
+msgid "Computer name"
+msgstr "Tên máy tính"
+
+msgid "Start Keywave at login"
+msgstr "Mở Keywave khi đăng nhập"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Appearance"
+msgstr "Giao diện"
+
+msgid "App, tray and switch overlay"
+msgstr "Ứng dụng, biểu tượng và thông báo"
+
+msgid "Preview"
+msgstr "Xem thử"
+
+msgid "Show input direction in the tray"
+msgstr "Hiển thị hướng điều khiển trên biểu tượng"
+
+msgid "Accent"
+msgstr "Màu nhấn"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "Input"
+msgstr "Đầu vào"
+
+msgid "Peers"
+msgstr "Thiết bị"
+
+msgid "About"
+msgstr "Giới thiệu"
+
+msgid "Pair another computer to customize its controls."
+msgstr "Ghép đôi một máy tính khác để tùy chỉnh cách điều khiển."
+
+msgid "Mint"
+msgstr "Bạc hà"
+
+msgid "Sunset"
+msgstr "Hoàng hôn"
+
+msgid "Sky"
+msgstr "Bầu trời"
+
+msgid "Background"
+msgstr "Nền"
+
+msgid "Dark"
+msgstr "Tối"
+
+msgid "Light"
+msgstr "Sáng"
+
+msgid "System"
+msgstr "Hệ thống"
+
+msgid "Switch overlay"
+msgstr "Thông báo chuyển máy"
+
+msgid "Glow"
+msgstr "Phát sáng"
+
+msgid "Legacy"
+msgstr "Cổ điển"
+
+msgid "Active computer"
+msgstr "Máy đang dùng"
+
+msgid "Heartbeat"
+msgstr "Nhịp tim"
+
+msgid "Spotlight"
+msgstr "Đèn rọi"
+
+msgid "Beacon"
+msgstr "Hải đăng"
+
+msgid "Overlay size"
+msgstr "Kích thước thông báo"
+
+msgid "Overlay duration"
+msgstr "Thời lượng thông báo"
+
+msgid "{} s"
+msgstr "{} giây"
+
+msgid "."
+msgstr ","
+
+msgid "Save changes"
+msgstr "Lưu thay đổi"
+
+msgid "Trusted computers"
+msgstr "Máy tính tin cậy"
+
+msgid "Switching"
+msgstr "Chuyển"
+
+msgid "Both"
+msgstr "Cả hai"
+
+msgid "Keyboard"
+msgstr "Bàn phím"
+
+msgid "Mouse"
+msgstr "Chuột"
+
+msgid "None"
+msgstr "Không"
+
+msgid "Play a sound when switching"
+msgstr "Phát âm thanh khi chuyển"
+
+msgid "Vibe"
+msgstr "Phong cách"
+
+msgid "%"
+msgstr "%"
+
+msgid "Cycle order"
+msgstr "Thứ tự chuyển"
+
+msgid "Alphabetical"
+msgstr "Theo bảng chữ cái"
+
+msgid "Move up"
+msgstr "Lên trên"
+
+msgid "Switch directly"
+msgstr "Chuyển trực tiếp"
+
+msgid "Share clipboard text when switching"
+msgstr "Chia sẻ văn bản đã sao chép khi chuyển"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "Bật trên cả hai máy tính. Văn bản đã sao chép có thể chứa mật khẩu."
+
+msgid "Pointer speed on this computer"
+msgstr "Tốc độ con trỏ trên máy tính này"
+
+msgid "Discovery Key"
+msgstr "Khóa dò tìm"
+
+msgid "Key from another computer"
+msgstr "Khóa từ máy tính khác"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "Dán khóa hoặc để trống"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "Với dò tìm mở, mọi người trong mạng này đều thấy tên máy tính. Đổi chế độ sẽ ngắt kết nối."
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "Đổi khóa sẽ ngắt kết nối máy tính này. Các ghép đôi vẫn được lưu."
+
+msgid "Use open discovery"
+msgstr "Dùng dò tìm mở"
+
+msgid "Apply key"
+msgstr "Áp dụng khóa"
+
+msgid "Regenerate"
+msgstr "Tạo lại"
+
+msgid "Generate a new Discovery Key?"
+msgstr "Tạo khóa dò tìm mới?"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "Máy tính này sẽ ngắt kết nối cho đến khi các máy khác dùng khóa mới. Các ghép đôi vẫn được lưu."
+
+msgid "Generate key"
+msgstr "Tạo khóa"
+
+msgid "Changing key…"
+msgstr "Đang đổi khóa…"
+
+msgid "Copy key"
+msgstr "Sao chép khóa"
+
+msgid "Change key"
+msgstr "Đổi khóa"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "Dò tìm mở. Mọi người trong mạng này đều thấy tên. Vẫn cần ghép đôi."
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "Đã cập nhật khóa. Hãy dùng cùng khóa trên các máy tính khác."
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "Chia sẻ khóa này một cách riêng tư. Máy tính mới vẫn cần ghép đôi."
+
+msgid "About Keywave"
+msgstr "Giới thiệu về Keywave"
+
+msgid "Third-party notices"
+msgstr "Thông báo của bên thứ ba"
+
+msgid "Created by {}"
+msgstr "Tạo bởi {}"
+
+msgid "Check for update…"
+msgstr "Kiểm tra cập nhật…"
+
+msgid "Checking for updates…"
+msgstr "Đang kiểm tra cập nhật…"
+
+msgid "Keywave is up to date"
+msgstr "Keywave đã là bản mới nhất"
+
+msgid "Update available"
+msgstr "Có bản cập nhật"
+
+msgid "Review"
+msgstr "Xem"
+
+msgid "Dismiss update"
+msgstr "Ẩn bản cập nhật"
+
+msgid "Updating Keywave…"
+msgstr "Đang cập nhật Keywave…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "Không thể khởi động phiên bản mới. Phiên bản trước đang chạy."
+
+msgid "Update failed"
+msgstr "Cập nhật không thành công"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   C Ậ P   N H Ậ T"
+
+msgid "Installed"
+msgstr "Đã cài đặt"
+
+msgid "Available"
+msgstr "Hiện có"
+
+msgid "Later"
+msgstr "Để sau"
+
+msgid "Run in background"
+msgstr "Chạy trong nền"
+
+msgid "Done"
+msgstr "Xong"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywave sẽ tự khởi động lại. Các cài đặt chưa lưu sẽ bị mất."
+
+msgid "Update & restart"
+msgstr "Cập nhật và khởi động lại"
+
+msgid "Try again"
+msgstr "Thử lại"
+
+msgid "You have the latest stable release."
+msgstr "Bạn đang dùng phiên bản ổn định mới nhất."
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "Đang tải về và xác minh bản cập nhật. Keywave sẽ tự khởi động lại."
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "Đang tìm phiên bản ổn định mới hơn trên GitHub."
+
+msgid "What’s new"
+msgstr "Có gì mới"
+
+msgid "New"
+msgstr "Mới"
+
+msgid "Fixes"
+msgstr "Sửa lỗi"
+
+msgid "Improvements"
+msgstr "Cải tiến"
+
+msgid "Other changes"
+msgstr "Thay đổi khác"
+
+msgid "Release notes on GitHub"
+msgstr "Ghi chú phát hành trên GitHub"
+
+msgid "Open this link in your browser."
+msgstr "Mở liên kết này trong trình duyệt."
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "Tệp tải về không vượt qua kiểm tra SHA-256. Vui lòng thử lại."
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "Đã có phiên bản mới hơn nữa. Hãy kiểm tra cập nhật lại."
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Windows không thể xác minh nhà phát hành của Keywave."
+
+msgid "The application failed signature verification."
+msgstr "Không thể xác minh chữ ký của ứng dụng."
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "Hãy cài đặt Keywave cho chip Apple trước khi cập nhật."
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "PolicyKit không khả dụng. Hãy cài đặt bản cập nhật bằng trình quản lý gói."
+
+msgid "Update this system installation with your package manager."
+msgstr "Hãy cập nhật bản cài đặt hệ thống này bằng trình quản lý gói."
+
+msgid "The system package update failed or was cancelled."
+msgstr "Cập nhật gói hệ thống không thành công hoặc đã bị hủy."
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Dán toàn bộ khóa dò tìm được sao chép từ Keywave."
+
+msgid "This computer already uses that key."
+msgstr "Máy tính này đã dùng khóa đó."
+
+msgid "is already assigned to another shortcut."
+msgstr "đã được gán cho một phím tắt khác."
+
+msgid "Sharing paused."
+msgstr "Đã tạm dừng chia sẻ."
+
+msgid "Changes were not saved."
+msgstr "Các thay đổi chưa được lưu."
+
+msgid "Could not update login startup."
+msgstr "Không thể thay đổi việc mở khi đăng nhập."
+
+msgid "Could not remember connection time."
+msgstr "Không thể lưu thời gian kết nối."
+
+msgid "Update worker stopped."
+msgstr "Dịch vụ cập nhật đã dừng."
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windows đã chặn đầu vào. Kiểm tra xem ứng dụng đang dùng có chạy với quyền quản trị viên không."
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "Cho phép Trợ năng và Giám sát đầu vào trong Quyền riêng tư & Bảo mật rồi khởi động lại ứng dụng."
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "Không có bàn phím. Kiểm tra quyền đọc /dev/input/event*."
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "Không có chuột. Kiểm tra quyền đọc /dev/input/event*."
+
+msgid "Switch cancelled. Returned home."
+msgstr "Đã hủy chuyển. Đã quay về máy tính này."
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "Thả các phím và nút chuột trước khi chuyển."
+
+msgid "Unable to generate a Discovery Key."
+msgstr "Không thể tạo khóa dò tìm."
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "Không thể lưu khóa dò tìm. Khóa trước vẫn còn hiệu lực."
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "Mất liên lạc với ứng dụng. Hãy mở lại Keywave."
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "Tốc độ con trỏ phải từ 25% đến 300%."
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "Tên máy tính phải có từ 1 đến 12 ký tự."
+
+msgid "Choose an overlay size."
+msgstr "Chọn kích thước thông báo."
+
+msgid "Choose a display duration."
+msgstr "Chọn thời lượng hiển thị."
+
+msgid "Volume must be between 0% and 100%."
+msgstr "Âm lượng phải từ 0% đến 100%."
+
+msgid "Choose another shortcut."
+msgstr "Chọn phím tắt khác."
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "Chia sẻ ít nhất bàn phím hoặc chuột."
+
+msgid "Input queue full. Returned home."
+msgstr "Hàng đợi đầu vào đã đầy. Đã quay về máy tính này."
+
+msgid "Input listener stopped. Restart the app."
+msgstr "Đã ngừng theo dõi đầu vào. Hãy khởi động lại ứng dụng."
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "Nạp mô-đun nhân uinput bằng sudo modprobe uinput."
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "Cấp cho người dùng quyền đọc và ghi /dev/uinput bằng ACL hoặc quy tắc udev."
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "Kết nối bàn phím cho phím tắt và cấp quyền đọc thiết bị event-kbd của nó trong /dev/input/by-id/."
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "Kết nối chuột tương đối và cấp quyền đọc thiết bị event-mouse của nó trong /dev/input/by-id/."
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "Thiết bị kết hợp. Hãy chia sẻ cả bàn phím và chuột."
+
+msgid "Volume"
+msgstr "Âm lượng"
+
+msgid "1 connected"
+msgstr "1 đã kết nối"
+
+msgid "{} connected"
+msgstr "{} đã kết nối"
+
+msgid "Clipboard from {}"
+msgstr "Bảng nhớ tạm từ {}"
+
+msgid "Recover your profile"
+msgstr "Khôi phục hồ sơ"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywave không thể đọc profile.json. Bạn có thể thoát và tự sửa hoặc bắt đầu với hồ sơ mới."
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "Hồ sơ mới sẽ đặt lại danh tính, khóa dò tìm và cài đặt. Bạn sẽ phải ghép đôi lại các máy tính."
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "Trước khi đặt lại, Keywave lưu một bản sao riêng tư tên profile-backup-….json trong cùng thư mục. Hãy giữ nó an toàn."
+
+msgid "Style"
+msgstr "Kiểu"
+
+msgid "Open profile folder"
+msgstr "Mở thư mục hồ sơ"
+
+msgid "Quit"
+msgstr "Thoát"
+
+msgid "Create new profile"
+msgstr "Tạo hồ sơ mới"
+
+msgid "Support Keywave"
+msgstr "Ủng hộ Keywave"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave miễn phí và có mã nguồn mở. Nếu nó làm bàn làm việc của bạn vui hơn một chút, bạn có thể tài trợ cho tôi trên GitHub. Mọi đóng góp đều quý giá!"
+
+msgid "Sponsor me on GitHub"
+msgstr "Tài trợ cho tôi trên GitHub"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "Cảm ơn các nhà tài trợ tuyệt vời của tôi!"
+
+msgid "Thank you!"
+msgstr "Cảm ơn!"
+
+msgid "One week together!"
+msgstr "Một tuần bên nhau!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "Bàn phím và chuột của bạn đã lướt sóng giữa các máy tính suốt cả tuần. Tuyệt quá phải không?!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "Và điều tuyệt nhất: đây là lần duy nhất Keywave hỏi trên máy tính này. Xin hứa!"
+
+msgid "Keep surfing"
+msgstr "Lướt tiếp"

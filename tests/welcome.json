@@ -1,0 +1,5 @@
+[
+  {"action":"assert","role":"TextInput","name":"Computer name","value":"Studio"},
+  {"action":"assert","role":"Label","name":"No missing permissions detected."},
+  {"action":"assert","role":"Button","name":"Find computers","disabled":false}
+]

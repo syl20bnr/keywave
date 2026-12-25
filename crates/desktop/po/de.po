@@ -1,0 +1,841 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open Keywave"
+msgstr "Keywave öffnen"
+
+msgid "This Mac"
+msgstr "Dieser Mac"
+
+msgid "Setup"
+msgstr "Einrichtung"
+
+msgid "Paused"
+msgstr "Pausiert"
+
+msgid "Ready"
+msgstr "Bereit"
+
+msgid "Sending to"
+msgstr "Steuert"
+
+msgid "Finish setup…"
+msgstr "Einrichtung abschließen…"
+
+msgid "Review permissions…"
+msgstr "Berechtigungen prüfen…"
+
+msgid "Private discovery"
+msgstr "Private Erkennung"
+
+msgid "Set up this Mac to share input"
+msgstr "Freigabe auf diesem Mac einrichten"
+
+msgid "Sound on switch"
+msgstr "Ton beim Wechsel"
+
+msgid "Show input direction"
+msgstr "Richtung der Steuerung anzeigen"
+
+msgid "Settings…"
+msgstr "Einstellungen…"
+
+msgid "Sharing paused"
+msgstr "Freigabe pausiert"
+
+msgid "Joined the Keywave network"
+msgstr "Ist dem Keywave-Netzwerk beigetreten"
+
+msgid "Left the Keywave network"
+msgstr "Hat das Keywave-Netzwerk verlassen"
+
+msgid "Open discovery"
+msgstr "Offene Erkennung"
+
+msgid "Discovery Key enabled"
+msgstr "Erkennungsschlüssel aktiv"
+
+msgid "Resume sharing"
+msgstr "Freigabe fortsetzen"
+
+msgid "Receiving from"
+msgstr "Gesteuert von"
+
+msgid "Return to"
+msgstr "Zurück zu"
+
+msgid "Other computers"
+msgstr "Andere Computer"
+
+msgid "Manage computers…"
+msgstr "Computer verwalten…"
+
+msgid "Pause sharing"
+msgstr "Freigabe pausieren"
+
+msgid "Preview overlay"
+msgstr "Einblendung testen"
+
+msgid "Overlay unavailable · Try preview again"
+msgstr "Einblendung nicht verfügbar · Erneut testen"
+
+msgid "Quit Keywave"
+msgstr "Keywave beenden"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Selected"
+msgstr "Auswahl"
+
+msgid "Send clipboard"
+msgstr "Zwischenablage senden"
+
+msgid "Send clipboard to"
+msgstr "Zwischenablage senden an"
+
+msgid "All computers"
+msgstr "Alle Computer"
+
+msgid "Press a key…"
+msgstr "Taste drücken…"
+
+msgid "Click a shortcut, then press any key or combination. Esc cancels."
+msgstr "Klicken Sie auf ein Tastenkürzel und drücken Sie eine Taste oder Kombination. Esc bricht ab."
+
+msgid "Remove shortcut"
+msgstr "Tastenkürzel entfernen"
+
+msgid "This computer never sends its clipboard. Your other computers can still send theirs here."
+msgstr "Dieser Computer sendet seine Zwischenablage nie. Ihre anderen Computer können ihm ihre weiterhin senden."
+
+msgid "{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them."
+msgstr "{} sendet das Kopierte an einen beliebigen vertrauenswürdigen Computer. Sind mehrere verbunden, fragt eine Liste, an welchen oder ob an alle."
+
+msgid "{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them."
+msgstr "{} sendet das Kopierte nur an die hier ausgewählten Computer. Sind mehrere davon verbunden, fragt eine Liste, an welchen oder ob an alle."
+
+msgid "This includes text, images and files. Copied text can include passwords."
+msgstr "Das umfasst Text, Bilder und Dateien. Kopierter Text kann Passwörter enthalten."
+
+msgid "What your other computers send is ready to paste here. A copy is also saved in this folder."
+msgstr "Was Ihre anderen Computer senden, können Sie hier sofort einfügen. Eine Kopie wird zusätzlich in diesem Ordner gespeichert."
+
+msgid "Save received clipboards in"
+msgstr "Empfangene Zwischenablagen speichern in"
+
+msgid "Change folder…"
+msgstr "Ordner ändern…"
+
+msgid "Open folder"
+msgstr "Ordner öffnen"
+
+msgid "Use default"
+msgstr "Standard"
+
+msgid "Could not open the folder."
+msgstr "Der Ordner konnte nicht geöffnet werden."
+
+msgid "Choose a folder for received clipboards."
+msgstr "Wähle einen Ordner für empfangene Zwischenablagen."
+
+msgid "Clipboard sent"
+msgstr "Zwischenablage gesendet"
+
+msgid "Clipboard not sent"
+msgstr "Zwischenablage nicht gesendet"
+
+msgid "Clipboard received"
+msgstr "Zwischenablage empfangen"
+
+msgid "Could not save the clipboard"
+msgstr "Speichern fehlgeschlagen"
+
+msgid "No computer can receive it now."
+msgstr "Kein Computer kann sie jetzt empfangen."
+
+msgid "The previous one is still on its way."
+msgstr "Die vorherige wird noch gesendet."
+
+msgid "The clipboard is not available."
+msgstr "Zwischenablage nicht verfügbar."
+
+msgid "The clipboard is empty."
+msgstr "Die Zwischenablage ist leer."
+
+msgid "The clipboard is larger than 64 MB."
+msgstr "Die Zwischenablage ist größer als 64 MB."
+
+msgid "Folders cannot be sent. Copy the files inside."
+msgstr "Kopiere die Dateien statt des Ordners."
+
+msgid "Could not read the copied files."
+msgstr "Kopierte Dateien nicht lesbar."
+
+msgid "Discovery Keys cannot be sent."
+msgstr "Erkennungsschlüssel werden nicht gesendet."
+
+msgid "Accessibility"
+msgstr "Bedienungshilfen"
+
+msgid "Input Monitoring"
+msgstr "Eingabeüberwachung"
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "Check and resume"
+msgstr "Prüfen und fortsetzen"
+
+msgid "Allowed"
+msgstr "Erlaubt"
+
+msgid "Input access granted"
+msgstr "Zugriff auf Eingaben erlaubt"
+
+msgid "Allow input sharing"
+msgstr "Freigabe von Eingaben erlauben"
+
+msgid "Turn on Keywave in each setting below. If Keywave isn’t listed, click + and select it in Applications."
+msgstr "Aktiviere Keywave in beiden Einstellungen unten. Falls Keywave nicht aufgeführt ist, klicke auf + und wähle es unter „Programme“ aus."
+
+msgid "Receive keyboard and mouse input from paired computers."
+msgstr "Tastatur- und Mauseingaben von gekoppelten Computern empfangen."
+
+msgid "Send your keyboard and mouse input to paired computers."
+msgstr "Tastatur- und Mauseingaben an gekoppelte Computer senden."
+
+msgid "If access doesn’t update, quit and reopen Keywave."
+msgstr "Wenn sich der Zugriff nicht aktualisiert, beende Keywave und öffne es erneut."
+
+msgid "Open System Settings → Privacy & Security and select the permission manually."
+msgstr "Öffne Systemeinstellungen → Datenschutz & Sicherheit und wähle die Berechtigung selbst aus."
+
+msgid "Sharing is still paused. Quit and reopen Keywave after enabling both permissions."
+msgstr "Die Freigabe ist noch pausiert. Beende Keywave nach dem Aktivieren beider Berechtigungen und öffne es erneut."
+
+msgid "Welcome to Keywave"
+msgstr "Willkommen bei Keywave"
+
+msgid "Pick a name you’ll recognize on your other computers."
+msgstr "Wähle einen Namen, den du auf deinen anderen Computern wiedererkennst."
+
+msgid "People on this network can discover your name. Only computers you pair can share input."
+msgstr "Andere in diesem Netzwerk können den Namen sehen. Nur gekoppelte Computer können Eingaben teilen."
+
+msgid "Open Keywave on your other computer, then choose Pair on both."
+msgstr "Öffne Keywave auf dem anderen Computer und wähle dann auf beiden „Koppeln“."
+
+msgid "Find computers"
+msgstr "Computer suchen"
+
+msgid "Input access"
+msgstr "Zugriff auf Eingaben"
+
+msgid "No missing permissions detected."
+msgstr "Keine fehlenden Berechtigungen gefunden."
+
+msgid "Connection diagnostics"
+msgstr "Verbindungsdiagnose"
+
+msgid "Local network"
+msgstr "Lokales Netzwerk"
+
+msgid "Private IPv4 network detected."
+msgstr "Privates IPv4-Netzwerk erkannt."
+
+msgid "Join a private IPv4 network on both computers."
+msgstr "Verbinde beide Computer mit demselben privaten IPv4-Netzwerk."
+
+msgid "Network status unavailable."
+msgstr "Netzwerkstatus nicht verfügbar."
+
+msgid "Discovery stopped."
+msgstr "Erkennung gestoppt."
+
+msgid "Private discovery is running."
+msgstr "Private Erkennung läuft."
+
+msgid "Open discovery is running."
+msgstr "Offene Erkennung läuft."
+
+msgid "Another protocol version was advertised nearby. Update Keywave on every computer."
+msgstr "In der Nähe wurde eine andere Protokollversion gefunden. Aktualisiere Keywave auf allen Computern."
+
+msgid "Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery."
+msgstr "Prüfe, ob die Erkennungsschlüssel übereinstimmen. Lass Keywave in der Firewall für private Netzwerke zu. VPNs und Gäste-WLANs können die Erkennung blockieren."
+
+msgid "Retry discovery"
+msgstr "Erkennung neu starten"
+
+msgid "Reconnecting brings your keyboard and mouse home."
+msgstr "Beim Neuverbinden kehren Tastatur und Maus zurück."
+
+msgid "Last connected"
+msgstr "Zuletzt verbunden"
+
+msgid "Just now"
+msgstr "Gerade eben"
+
+msgid "{} min"
+msgstr "{} Min."
+
+msgid "{} h"
+msgstr "{} Std."
+
+msgid "{} d"
+msgstr "{} T."
+
+msgid "Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut."
+msgstr "Wähle auf beiden Computern „Koppeln“ und vergleiche die Codes. Teste nach dem Verbinden das Kürzel für den nächsten Computer."
+
+msgid "KEYBOARD + MOUSE ON"
+msgstr "TASTATUR + MAUS AUF"
+
+msgid "KEYBOARD ON"
+msgstr "TASTATUR AUF"
+
+msgid "MOUSE ON"
+msgstr "MAUS AUF"
+
+msgid "Next computer"
+msgstr "Nächster Computer"
+
+msgid "Return here"
+msgstr "Hierher zurück"
+
+msgid "Computers"
+msgstr "Computer"
+
+msgid "Keyboard and mouse stay local. Other computers cannot send input."
+msgstr "Tastatur und Maus bleiben hier. Andere Computer können keine Eingaben senden."
+
+msgid "Looking for computers"
+msgstr "Computer werden gesucht"
+
+msgid "Leave both Discovery Keys empty or use the same key on both computers."
+msgstr "Lass beide Erkennungsschlüssel leer oder verwende auf beiden Computern denselben."
+
+msgid "Set up Discovery Key"
+msgstr "Erkennungsschlüssel einrichten"
+
+msgid "This computer"
+msgstr "Dieser Computer"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Receive only"
+msgstr "Nur Empfang"
+
+msgid "Connected"
+msgstr "Verbunden"
+
+msgid "Waiting for approval"
+msgstr "Wartet auf Bestätigung"
+
+msgid "Nearby"
+msgstr "In der Nähe"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Forget"
+msgstr "Entfernen"
+
+msgid "Pair"
+msgstr "Koppeln"
+
+msgid "Remove keyboard and mouse access on this computer?"
+msgstr "Tastatur- und Mauszugriff für diesen Computer entfernen?"
+
+msgid "Compare this code on both computers. Only approve a match. Choose whether to allow incoming control."
+msgstr "Vergleiche den Code auf beiden Computern. Bestätige nur bei Übereinstimmung. Lege fest, ob der andere Computer diesen steuern darf."
+
+msgid "Allow this computer to control mine"
+msgstr "Dieser Computer darf meinen steuern"
+
+msgid "Forget computer"
+msgstr "Computer entfernen"
+
+msgid "Codes match"
+msgstr "Codes stimmen überein"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Retry"
+msgstr "Wiederholen"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Computer name"
+msgstr "Name des Computers"
+
+msgid "Start Keywave at login"
+msgstr "Keywave bei der Anmeldung starten"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Appearance"
+msgstr "Darstellung"
+
+msgid "App, tray and switch overlay"
+msgstr "App, Symbol und Einblendung"
+
+msgid "Preview"
+msgstr "Vorschau"
+
+msgid "Show input direction in the tray"
+msgstr "Richtung der Steuerung im Symbol anzeigen"
+
+msgid "Accent"
+msgstr "Akzentfarbe"
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "Input"
+msgstr "Eingabe"
+
+msgid "Peers"
+msgstr "Geräte"
+
+msgid "About"
+msgstr "Info"
+
+msgid "Pair another computer to customize its controls."
+msgstr "Kopple einen weiteren Computer, um seine Steuerung anzupassen."
+
+msgid "Mint"
+msgstr "Minze"
+
+msgid "Sunset"
+msgstr "Abendrot"
+
+msgid "Sky"
+msgstr "Himmel"
+
+msgid "Background"
+msgstr "Hintergrund"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "System"
+msgstr "System"
+
+msgid "Switch overlay"
+msgstr "Einblendung beim Wechsel"
+
+msgid "Glow"
+msgstr "Leuchten"
+
+msgid "Legacy"
+msgstr "Klassisch"
+
+msgid "Active computer"
+msgstr "Aktiver Computer"
+
+msgid "Heartbeat"
+msgstr "Herzschlag"
+
+msgid "Spotlight"
+msgstr "Scheinwerfer"
+
+msgid "Beacon"
+msgstr "Leuchtfeuer"
+
+msgid "Overlay size"
+msgstr "Größe der Einblendung"
+
+msgid "Overlay duration"
+msgstr "Dauer der Einblendung"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "."
+msgstr ","
+
+msgid "Save changes"
+msgstr "Änderungen sichern"
+
+msgid "Trusted computers"
+msgstr "Vertraute Computer"
+
+msgid "Switching"
+msgstr "Wechsel"
+
+msgid "Both"
+msgstr "Beide"
+
+msgid "Keyboard"
+msgstr "Tastatur"
+
+msgid "Mouse"
+msgstr "Maus"
+
+msgid "None"
+msgstr "Keine"
+
+msgid "Play a sound when switching"
+msgstr "Beim Wechsel einen Ton abspielen"
+
+msgid "Vibe"
+msgstr "Klang"
+
+msgid "%"
+msgstr " %"
+
+msgid "Cycle order"
+msgstr "Reihenfolge"
+
+msgid "Alphabetical"
+msgstr "Alphabetisch"
+
+msgid "Move up"
+msgstr "Nach oben"
+
+msgid "Switch directly"
+msgstr "Direkt wechseln"
+
+msgid "Share clipboard text when switching"
+msgstr "Text der Zwischenablage beim Wechsel teilen"
+
+msgid "Enable on both computers. Copied text can include passwords."
+msgstr "Auf beiden Computern aktivieren. Kopierter Text kann Passwörter enthalten."
+
+msgid "Pointer speed on this computer"
+msgstr "Zeigergeschwindigkeit auf diesem Computer"
+
+msgid "Discovery Key"
+msgstr "Erkennungsschlüssel"
+
+msgid "Key from another computer"
+msgstr "Schlüssel von einem anderen Computer"
+
+msgid "Paste a key or leave empty for open discovery"
+msgstr "Schlüssel einsetzen oder leer lassen"
+
+msgid "Open discovery lets anyone on this network see your computer name. Changing modes disconnects peers."
+msgstr "Bei offener Erkennung sehen alle in diesem Netzwerk den Namen deines Computers. Ein Wechsel des Modus trennt die Verbindungen."
+
+msgid "Changing keys disconnects this computer. Pairings stay saved."
+msgstr "Ein neuer Schlüssel trennt diesen Computer. Kopplungen bleiben erhalten."
+
+msgid "Use open discovery"
+msgstr "Offene Erkennung"
+
+msgid "Apply key"
+msgstr "Schlüssel anwenden"
+
+msgid "Regenerate"
+msgstr "Neu erzeugen"
+
+msgid "Generate a new Discovery Key?"
+msgstr "Neuen Erkennungsschlüssel erzeugen?"
+
+msgid "This computer will disconnect until you share the new key with your other computers. Pairings stay saved."
+msgstr "Dieser Computer bleibt getrennt, bis deine anderen Computer den neuen Schlüssel verwenden. Kopplungen bleiben erhalten."
+
+msgid "Generate key"
+msgstr "Schlüssel erzeugen"
+
+msgid "Changing key…"
+msgstr "Schlüssel wird geändert…"
+
+msgid "Copy key"
+msgstr "Schlüssel kopieren"
+
+msgid "Change key"
+msgstr "Schlüssel ändern"
+
+msgid "Open discovery. Anyone on this network can see your name. Pairing is required."
+msgstr "Offene Erkennung. Alle in diesem Netzwerk sehen deinen Namen. Eine Kopplung ist erforderlich."
+
+msgid "Key updated. Use the same key on your other computers."
+msgstr "Schlüssel geändert. Verwende ihn auch auf deinen anderen Computern."
+
+msgid "Share this key privately. New computers still need pairing."
+msgstr "Gib diesen Schlüssel nur privat weiter. Neue Computer müssen trotzdem gekoppelt werden."
+
+msgid "About Keywave"
+msgstr "Über Keywave"
+
+msgid "Third-party notices"
+msgstr "Hinweise zu Drittanbietern"
+
+msgid "Created by {}"
+msgstr "Entwickelt von {}"
+
+msgid "Check for update…"
+msgstr "Nach Update suchen…"
+
+msgid "Checking for updates…"
+msgstr "Suche nach Updates…"
+
+msgid "Keywave is up to date"
+msgstr "Keywave ist aktuell"
+
+msgid "Update available"
+msgstr "Update verfügbar"
+
+msgid "Review"
+msgstr "Ansehen"
+
+msgid "Dismiss update"
+msgstr "Update ausblenden"
+
+msgid "Updating Keywave…"
+msgstr "Keywave wird aktualisiert…"
+
+msgid "The new version could not start. Your previous version is running."
+msgstr "Die neue Version konnte nicht starten. Die vorherige Version läuft weiter."
+
+msgid "Update failed"
+msgstr "Update fehlgeschlagen"
+
+msgid "K E Y W A V E   /   U P D A T E S"
+msgstr "K E Y W A V E   /   U P D A T E S"
+
+msgid "Installed"
+msgstr "Installiert"
+
+msgid "Available"
+msgstr "Verfügbar"
+
+msgid "Later"
+msgstr "Später"
+
+msgid "Run in background"
+msgstr "Im Hintergrund"
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "Keywave will restart automatically. Unsaved settings will be lost."
+msgstr "Keywave startet automatisch neu. Nicht gesicherte Einstellungen gehen verloren."
+
+msgid "Update & restart"
+msgstr "Aktualisieren und neu starten"
+
+msgid "Try again"
+msgstr "Erneut versuchen"
+
+msgid "You have the latest stable release."
+msgstr "Du hast die neueste stabile Version."
+
+msgid "Downloading and verifying the update. Keywave will restart automatically."
+msgstr "Das Update wird geladen und geprüft. Keywave startet automatisch neu."
+
+msgid "Looking for a newer stable release on GitHub."
+msgstr "Auf GitHub wird nach einer neueren stabilen Version gesucht."
+
+msgid "What’s new"
+msgstr "Neuigkeiten"
+
+msgid "New"
+msgstr "Neu"
+
+msgid "Fixes"
+msgstr "Korrekturen"
+
+msgid "Improvements"
+msgstr "Verbesserungen"
+
+msgid "Other changes"
+msgstr "Weitere Änderungen"
+
+msgid "Release notes on GitHub"
+msgstr "Versionshinweise auf GitHub"
+
+msgid "Open this link in your browser."
+msgstr "Öffne diesen Link in deinem Browser."
+
+msgid "The download failed its SHA-256 check. Please try again."
+msgstr "Die SHA-256-Prüfung des Downloads ist fehlgeschlagen. Versuche es erneut."
+
+msgid "The latest version changed. Please check for updates again."
+msgstr "Es gibt eine noch neuere Version. Suche erneut nach Updates."
+
+msgid "Windows could not verify the Keywave publisher."
+msgstr "Windows konnte den Herausgeber von Keywave nicht bestätigen."
+
+msgid "The application failed signature verification."
+msgstr "Die Signaturprüfung der App ist fehlgeschlagen."
+
+msgid "Install the Keywave app for Apple silicon before updating."
+msgstr "Installiere vor dem Update die Keywave-App für Apple-Chips."
+
+msgid "Install this update with your package manager. PolicyKit is unavailable."
+msgstr "PolicyKit ist nicht verfügbar. Installiere das Update mit deiner Paketverwaltung."
+
+msgid "Update this system installation with your package manager."
+msgstr "Aktualisiere diese Systeminstallation mit deiner Paketverwaltung."
+
+msgid "The system package update failed or was cancelled."
+msgstr "Die Aktualisierung des Systempakets ist fehlgeschlagen oder wurde abgebrochen."
+
+msgid "Paste the complete Discovery Key copied from Keywave."
+msgstr "Setze den vollständigen Erkennungsschlüssel aus Keywave ein."
+
+msgid "This computer already uses that key."
+msgstr "Dieser Computer verwendet diesen Schlüssel bereits."
+
+msgid "is already assigned to another shortcut."
+msgstr "ist bereits einem anderen Kürzel zugewiesen."
+
+msgid "Sharing paused."
+msgstr "Freigabe pausiert."
+
+msgid "Changes were not saved."
+msgstr "Die Änderungen wurden nicht gesichert."
+
+msgid "Could not update login startup."
+msgstr "Der Start bei der Anmeldung konnte nicht geändert werden."
+
+msgid "Could not remember connection time."
+msgstr "Die Verbindungszeit konnte nicht gespeichert werden."
+
+msgid "Update worker stopped."
+msgstr "Der Update-Dienst wurde beendet."
+
+msgid "Windows blocked input. Check whether the focused app is elevated."
+msgstr "Windows hat die Eingabe blockiert. Prüfe, ob die aktive App mit Administratorrechten läuft."
+
+msgid "Allow Accessibility and Input Monitoring in Privacy & Security, then restart the app."
+msgstr "Erlaube Bedienungshilfen und Eingabeüberwachung unter „Datenschutz & Sicherheit“ und starte die App neu."
+
+msgid "No keyboard available. Check read access to /dev/input/event*."
+msgstr "Keine Tastatur verfügbar. Prüfe den Lesezugriff auf /dev/input/event*."
+
+msgid "No mouse available. Check read access to /dev/input/event*."
+msgstr "Keine Maus verfügbar. Prüfe den Lesezugriff auf /dev/input/event*."
+
+msgid "Switch cancelled. Returned home."
+msgstr "Wechsel abgebrochen. Zurück auf diesem Computer."
+
+msgid "Release held keys and mouse buttons before switching."
+msgstr "Lass vor dem Wechsel alle Tasten und Maustasten los."
+
+msgid "Unable to generate a Discovery Key."
+msgstr "Es konnte kein Erkennungsschlüssel erzeugt werden."
+
+msgid "Could not save the Discovery Key. The previous key is still active."
+msgstr "Der Erkennungsschlüssel konnte nicht gespeichert werden. Der vorherige bleibt aktiv."
+
+msgid "Lost contact with the tray. Reopen Keywave."
+msgstr "Verbindung zur App verloren. Öffne Keywave erneut."
+
+msgid "Pointer speed must be between 25% and 300%."
+msgstr "Die Zeigergeschwindigkeit muss zwischen 25 % und 300 % liegen."
+
+msgid "Use 1 to 12 characters for the computer name."
+msgstr "Der Name des Computers muss 1 bis 12 Zeichen lang sein."
+
+msgid "Choose an overlay size."
+msgstr "Wähle eine Größe für die Einblendung."
+
+msgid "Choose a display duration."
+msgstr "Wähle eine Anzeigedauer."
+
+msgid "Volume must be between 0% and 100%."
+msgstr "Die Lautstärke muss zwischen 0 % und 100 % liegen."
+
+msgid "Choose another shortcut."
+msgstr "Wählen Sie ein anderes Tastenkürzel."
+
+msgid "Share at least one of the keyboard and mouse."
+msgstr "Teile mindestens Tastatur oder Maus."
+
+msgid "Input queue full. Returned home."
+msgstr "Eingabewarteschlange voll. Zurück auf diesem Computer."
+
+msgid "Input listener stopped. Restart the app."
+msgstr "Die Eingabeerfassung wurde beendet. Starte die App neu."
+
+msgid "Load the uinput kernel module with sudo modprobe uinput."
+msgstr "Lade das Kernelmodul uinput mit sudo modprobe uinput."
+
+msgid "Grant your user read/write access to /dev/uinput with a device ACL or udev rule."
+msgstr "Gib deinem Benutzer per ACL oder udev-Regel Lese- und Schreibzugriff auf /dev/uinput."
+
+msgid "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/."
+msgstr "Schließe für die Kürzel eine Tastatur an und erlaube Lesezugriff auf ihr event-kbd-Gerät unter /dev/input/by-id/."
+
+msgid "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/."
+msgstr "Schließe eine relative Maus an und erlaube Lesezugriff auf ihr event-mouse-Gerät unter /dev/input/by-id/."
+
+msgid "Combined input device. Enable both keyboard and mouse sharing."
+msgstr "Kombiniertes Eingabegerät. Aktiviere die Freigabe von Tastatur und Maus."
+
+msgid "Volume"
+msgstr "Lautstärke"
+
+msgid "1 connected"
+msgstr "1 verbunden"
+
+msgid "{} connected"
+msgstr "{} verbunden"
+
+msgid "Clipboard from {}"
+msgstr "Zwischenablage von {}"
+
+msgid "Recover your profile"
+msgstr "Profil wiederherstellen"
+
+msgid "Keywave cannot read profile.json. You can quit and repair it yourself or start with a new profile."
+msgstr "Keywave kann profile.json nicht lesen. Du kannst beenden und die Datei selbst reparieren oder mit einem neuen Profil beginnen."
+
+msgid "A new profile resets your identity, Discovery Key and settings. You’ll need to pair your computers again."
+msgstr "Ein neues Profil setzt deine Identität, den Erkennungsschlüssel und die Einstellungen zurück. Du musst deine Computer erneut koppeln."
+
+msgid "Before resetting, Keywave saves a private copy as profile-backup-….json in the same folder. Keep it safe."
+msgstr "Vor dem Zurücksetzen sichert Keywave eine private Kopie als profile-backup-….json im selben Ordner. Bewahre sie sicher auf."
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Open profile folder"
+msgstr "Profilordner öffnen"
+
+msgid "Quit"
+msgstr "Beenden"
+
+msgid "Create new profile"
+msgstr "Neues Profil erstellen"
+
+msgid "Support Keywave"
+msgstr "Keywave unterstützen"
+
+msgid "Keywave is free and open source. If it makes your desk a little happier, you can sponsor me on GitHub. Every bit helps!"
+msgstr "Keywave ist kostenlos und Open Source. Wenn es deinen Schreibtisch ein bisschen fröhlicher macht, kannst du mich auf GitHub sponsern. Jeder Beitrag hilft!"
+
+msgid "Sponsor me on GitHub"
+msgstr "Auf GitHub sponsern"
+
+msgid "Thank you to my amazing sponsors!"
+msgstr "Danke an meine großartigen Sponsoren!"
+
+msgid "Thank you!"
+msgstr "Danke!"
+
+msgid "One week together!"
+msgstr "Eine Woche zusammen!"
+
+msgid "Your keyboard and mouse have been surfing between your computers for a whole week. How cool is that?!"
+msgstr "Deine Tastatur und Maus surfen seit einer ganzen Woche zwischen deinen Computern. Wie cool ist das denn?!"
+
+msgid "And the best part: this is the only time Keywave will ever ask on this computer. Promise!"
+msgstr "Und das Beste: Keywave fragt auf diesem Computer nur dieses eine Mal. Versprochen!"
+
+msgid "Keep surfing"
+msgstr "Weitersurfen"

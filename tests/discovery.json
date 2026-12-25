@@ -1,0 +1,14 @@
+[
+  {"action":"click","role":"Button","name":"Set up Discovery Key"},
+  {"action":"assert","role":"Label","name":"Discovery Key"},
+  {"action":"assert","role":"Button","name":"Copy key","disabled":false},
+  {"action":"click","role":"Button","name":"Change key"},
+  {"action":"assert","role":"Button","name":"Use open discovery","disabled":false},
+  {"action":"type","role":"PasswordInput","name":"Key from another computer","text":"kw1_AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI"},
+  {"action":"assert","role":"Button","name":"Apply key","disabled":false},
+  {"action":"click","role":"Button","name":"Regenerate"},
+  {"action":"assert","role":"Button","name":"Generate key"},
+  {"action":"click","role":"Button","name":"Cancel"},
+  {"action":"assert","role":"Button","name":"Change key"},
+  {"action":"click","role":"Button","name":"Computers"}
+]
