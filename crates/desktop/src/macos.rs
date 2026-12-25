@@ -209,10 +209,19 @@ pub fn screens() -> (f32, f32) {
     )
 }
 
-/// AppKit lists the screen with the menu bar first. Its main screen is the one
-/// with the keyboard focus instead.
-fn menu_bar_screen(mtm: MainThreadMarker) -> Option<Retained<NSScreen>> {
-    NSScreen::screens(mtm).firstObject()
+/// The screen with the Keywave icon that was just clicked. Each screen can have
+/// its own menu bar, and the pointer is still on the one that was used.
+fn icon_screen(mtm: MainThreadMarker) -> Option<Retained<NSScreen>> {
+    let screens = NSScreen::screens(mtm);
+    let pointer = NSEvent::mouseLocation();
+    let used = screens.iter().find(|s| holds(s.frame(), pointer));
+    used.or_else(|| screens.firstObject())
+}
+
+/// The top row of a screen, where the menu bar is, has its highest coordinate.
+fn holds(screen: NSRect, point: NSPoint) -> bool {
+    let (x, y) = (point.x - screen.origin.x, point.y - screen.origin.y);
+    (0. ..screen.size.width).contains(&x) && y > 0. && y <= screen.size.height
 }
 
 /// Windows that open without a position are first moved to the middle of the
@@ -228,7 +237,7 @@ pub fn center_next_window() {
         let object = unsafe { notice.as_ref() }.object();
         let window = object.and_then(|object| object.downcast::<NSWindow>().ok());
         // Moving the window calls this again.
-        if let (Some(window), Some(screen)) = (window, menu_bar_screen(mtm))
+        if let (Some(window), Some(screen)) = (window, icon_screen(mtm))
             && !window.isVisible()
             && waiting.replace(false)
         {
@@ -267,7 +276,7 @@ fn middle(screen: NSRect, free: NSRect, size: NSSize) -> NSPoint {
 }
 
 pub fn room() -> Option<f32> {
-    let screen = menu_bar_screen(MainThreadMarker::new()?)?;
+    let screen = icon_screen(MainThreadMarker::new()?)?;
     Some(screen.visibleFrame().size.height as f32)
 }
 
@@ -426,6 +435,23 @@ impl Drop for Overlay {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_click_in_the_menu_bar_belongs_to_its_screen() {
+        let laptop = NSRect::new(NSPoint::new(0., 0.), NSSize::new(1512., 982.));
+        let beside = NSRect::new(NSPoint::new(1512., -458.), NSSize::new(2560., 1440.));
+        for (x, y, on_laptop, on_beside) in [
+            (1200., 982., true, false),
+            (1511.5, 970., true, false),
+            (1512., 982., false, true),
+            (3900., 981., false, true),
+            (100., -20., false, false),
+        ] {
+            let point = NSPoint::new(x, y);
+            assert_eq!(holds(laptop, point), on_laptop, "{x} {y}");
+            assert_eq!(holds(beside, point), on_beside, "{x} {y}");
+        }
+    }
 
     #[test]
     fn a_window_opens_in_the_middle_of_its_screen() {

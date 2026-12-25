@@ -14,7 +14,7 @@
 
 ### Fixes
 
-- macOS opens the Keywave window in the middle of the screen with the menu bar, also when another screen has a different pixel density.
+- macOS opens the Keywave window in the middle of the screen where you clicked its icon, also when another screen has a different pixel density.
 
 ## 1.2.0
 

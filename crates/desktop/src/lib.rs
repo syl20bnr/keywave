@@ -148,15 +148,15 @@ const POPUP_FALL: f32 = 0.4;
 
 /// Call from the main thread. Keep the callback nonblocking. Native menus can
 /// run nested event loops, so input and network work belong on a worker.
-/// Open the next window of this process in the middle of the screen with the menu
-/// bar.
+/// Open the next window of this process in the middle of the screen where the
+/// Keywave icon was clicked.
 #[cfg(target_os = "macos")]
 pub fn center_next_window() {
     platform::center_next_window();
 }
 
-/// Height in points that a window can take on the main screen, or on the lowest
-/// one where the system doesn't tell which is the main one. None if unknown.
+/// Height in points that a window can take on the screen it opens on, or on the lowest
+/// one where the system doesn't tell which one that is. None if unknown.
 pub fn room() -> Option<f32> {
     platform::room()
 }
