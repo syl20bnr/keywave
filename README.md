@@ -2,11 +2,11 @@
   <img src="brand/keywave.svg" width="100%" alt="Keywave. One keyboard. One mouse. Your whole desk.">
 </p>
 
-<h3 align="center">Tap <kbd>F8</kbd>. You’re on the next computer.</h3>
+<h3 align="center">Tap <kbd>F8</kbd> to switch computers. Tap <kbd>F9</kbd> to come home.</h3>
 
 <p align="center">
-  Keywave shares your keyboard and mouse between Windows, macOS and Linux.<br>
-  Every screen flashes the name of the computer you’re on, so your eyes stay on your work.
+  Use one keyboard and mouse across Windows, macOS, and Linux.<br>
+  Each time you switch, Keywave briefly shows the active computer’s name on every screen.
 </p>
 
 <p align="center">
@@ -19,16 +19,18 @@
   <img src="brand/switch.webp" width="100%" alt="Animation: F8 moves the keyboard and mouse from Studio to Zenith, then to Orion. F9 brings them back to Studio. Every screen shows the name over a glowing sound wave.">
 </p>
 
-## Why you’ll like it
+## Make the switch yours
 
-- **No setup maze.** Computers find each other on your network. No account, cloud, server or IP address.
-- **Private.** Input is end-to-end encrypted and goes only to computers you paired by comparing a code.
-- **A switch you can hear.** Choose from five synth vibes. The wave and the name move with the sound.
-- **Yours.** Five accent colors, light and dark themes, any key or combination as a shortcut and 27 languages.
+- **Set your own shortcuts.** Cycle through computers in your preferred order or jump straight to one with a dedicated shortcut.
+- **Switch to the beat.** Choose one of five synth sounds and watch the wave pulse with the music. Tap <kbd>F8</kbd> again and the next phrase joins in on the beat.
+- **Pick your look.** Choose an accent color and a light or dark theme. Keywave is available in 27 languages.
+- **Keep it local.** Keywave finds computers on your network without an account or a cloud service. Keyboard and mouse input travels over an end-to-end encrypted connection between paired computers.
 
-## Copy here, paste there
+## Copy here. Paste there.
 
-Press <kbd>F7</kbd> to send text, images or files to one computer or all of them. It’s off until you [choose who can receive it](docs/guide.md#send-the-clipboard).
+Copy text, an image, or files. Press <kbd>F7</kbd> to send your clipboard to one computer or all of them. Then paste as usual.
+
+Clipboard sharing is off by default. [Choose which computers can receive your clipboard](docs/guide.md#send-the-clipboard) to get started.
 
 <p align="center">
   <img src="brand/clipboard.webp" width="100%" alt="Animation: F7 opens a list of computers on Studio. Choosing Zenith sends it a copied picture.">
@@ -38,21 +40,21 @@ Press <kbd>F7</kbd> to send text, images or files to one computer or all of them
 
 <img src="brand/main.png" width="300" align="right" alt="The Keywave window with three computers and Orion active">
 
-1. **[Download](https://github.com/syl20bnr/keywave/releases)** Keywave on each computer.
-2. **Allow input access** where your system asks for it. See the [setup for each system](docs/setup.md).
-3. **Pair.** Choose **Pair** on both computers and check that the codes match.
-4. **Tap <kbd>F8</kbd>.**
+Keywave runs on Windows 11, macOS 27 on Apple silicon, and Linux with Hyprland.
 
-| Key | What it does |
+1. [Download Keywave](https://github.com/syl20bnr/keywave/releases) on each computer and [set up input access](docs/setup.md).
+2. Connect both computers to the same private network. Give each one a name and select **Find computers**.
+3. Select **Pair** on both computers. Compare the full codes on both screens. If they match, select **Codes match** on each computer.
+4. Once you see **Connected**, tap <kbd>F8</kbd> on the computer with your keyboard and mouse.
+
+| Default shortcut | Action |
 | :-: | --- |
-| <kbd>F8</kbd> | Next computer |
-| <kbd>F9</kbd> | Return home |
-| <kbd>F7</kbd> | Send the clipboard |
-
-Runs on Windows 11, macOS 27 on Apple silicon and Linux with Hyprland.
+| <kbd>F8</kbd> | Switch to the next connected computer |
+| <kbd>F9</kbd> | Return to your local computer |
+| <kbd>F7</kbd> | Send your clipboard |
 
 <br clear="right">
 
-## More
+## Resources
 
-[Guide](docs/guide.md) · [Install and setup](docs/setup.md) · [Build and internals](docs/development.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
+[User guide](docs/guide.md) · [Installation and setup](docs/setup.md) · [Developer guide](docs/development.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
