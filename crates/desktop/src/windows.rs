@@ -88,6 +88,25 @@ pub fn screens() -> (f32, f32) {
     monitors.reduce(all).unwrap_or((1280., 1.))
 }
 
+pub fn room() -> Option<f32> {
+    let mut info = MONITORINFO {
+        cbSize: size_of::<MONITORINFO>() as u32,
+        ..Default::default()
+    };
+    let (mut x, mut y) = (0, 0);
+    // SAFETY: the OS fills the structure and both numbers synchronously, or
+    // leaves them.
+    unsafe {
+        let main = MonitorFromPoint(POINT::default(), MONITOR_DEFAULTTOPRIMARY);
+        if GetMonitorInfoW(main, &mut info) == 0 {
+            return None;
+        }
+        GetDpiForMonitor(main, MDT_EFFECTIVE_DPI, &mut x, &mut y);
+    }
+    let pixels = info.rcWork.bottom - info.rcWork.top;
+    Some(pixels as f32 * 96. / y.max(96) as f32)
+}
+
 pub struct Overlay {
     panels: Vec<Panel>,
     alpha: u8,

@@ -209,6 +209,11 @@ pub fn screens() -> (f32, f32) {
     )
 }
 
+pub fn room() -> Option<f32> {
+    let screen = NSScreen::mainScreen(MainThreadMarker::new()?)?;
+    Some(screen.visibleFrame().size.height as f32)
+}
+
 pub struct Overlay {
     panels: Vec<Retained<NSPanel>>,
     layers: Vec<Retained<CALayer>>,

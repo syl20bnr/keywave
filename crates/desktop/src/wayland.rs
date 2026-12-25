@@ -48,17 +48,24 @@ pub fn run(mut step: impl FnMut() -> Result<bool, String>) -> Result<(), String>
 /// Width of the narrowest output in points, and the pixels per point of the
 /// buffers.
 pub fn screens() -> (f32, f32) {
-    let width = narrowest().unwrap_or_else(|error| {
-        eprintln!("Cannot measure the displays: {error}");
-        None
-    });
-    (width.unwrap_or(1920) as f32, 2.)
+    (smallest().map_or(1920., |[width, _]| width as f32), 2.)
 }
 
-fn narrowest() -> Result<Option<i32>, String> {
+pub fn room() -> Option<f32> {
+    smallest().map(|[_, height]| height as f32)
+}
+
+/// The least width and the least height of all outputs in points.
+fn smallest() -> Option<[i32; 2]> {
+    measure().unwrap_or_else(|error| {
+        eprintln!("Cannot measure the displays: {error}");
+        None
+    })
+}
+
+fn measure() -> Result<Option<[i32; 2]>, String> {
     let conn = Connection::connect_to_env().map_err(|e| e.to_string())?;
-    let (globals, mut queue) =
-        registry_queue_init::<Narrowest>(&conn).map_err(|e| e.to_string())?;
+    let (globals, mut queue) = registry_queue_init::<Smallest>(&conn).map_err(|e| e.to_string())?;
     let qh = queue.handle();
     let sizes: ZxdgOutputManagerV1 = globals.bind(&qh, 1..=3, ()).map_err(|e| e.to_string())?;
     let list = globals.contents().clone_list();
@@ -66,31 +73,33 @@ fn narrowest() -> Result<Option<i32>, String> {
         let output: WlOutput = globals.registry().bind(output.name, 1, &qh, ());
         sizes.get_xdg_output(&output, &qh, ());
     }
-    let mut width = Narrowest(None);
-    queue.roundtrip(&mut width).map_err(|e| e.to_string())?;
-    Ok(width.0)
+    let mut size = Smallest(None);
+    queue.roundtrip(&mut size).map_err(|e| e.to_string())?;
+    Ok(size.0)
 }
 
-struct Narrowest(Option<i32>);
+struct Smallest(Option<[i32; 2]>);
 
-impl Dispatch<ZxdgOutputV1, ()> for Narrowest {
+impl Dispatch<ZxdgOutputV1, ()> for Smallest {
     fn event(
-        narrowest: &mut Self,
+        smallest: &mut Self,
         _: &ZxdgOutputV1,
         event: zxdg_output_v1::Event,
         _: &(),
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
-        if let zxdg_output_v1::Event::LogicalSize { width, .. } = event
+        if let zxdg_output_v1::Event::LogicalSize { width, height } = event
             && width > 0
+            && height > 0
         {
-            narrowest.0 = Some(narrowest.0.map_or(width, |other| other.min(width)));
+            let [w, h] = smallest.0.unwrap_or([width, height]);
+            smallest.0 = Some([width.min(w), height.min(h)]);
         }
     }
 }
 
-impl Dispatch<wl_registry::WlRegistry, GlobalListContents> for Narrowest {
+impl Dispatch<wl_registry::WlRegistry, GlobalListContents> for Smallest {
     fn event(
         _: &mut Self,
         _: &wl_registry::WlRegistry,
@@ -102,8 +111,8 @@ impl Dispatch<wl_registry::WlRegistry, GlobalListContents> for Narrowest {
     }
 }
 
-delegate_noop!(Narrowest: ignore WlOutput);
-delegate_noop!(Narrowest: ignore ZxdgOutputManagerV1);
+delegate_noop!(Smallest: ignore WlOutput);
+delegate_noop!(Smallest: ignore ZxdgOutputManagerV1);
 
 /// Frames in shared memory. The compositor may hold one on screen and another
 /// for its next refresh, which leaves one to draw on.

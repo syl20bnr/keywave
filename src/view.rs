@@ -1258,6 +1258,12 @@ fn panel_theme(accent: Accent, light: bool) -> ThemeConfig {
     config
 }
 
+/// Every settings page fits without scrolling, if a screen with this much `room`
+/// can hold the window with its frame.
+fn height(room: Option<f32>) -> f32 {
+    room.map_or(860., |room| (room - 40.).clamp(420., 860.))
+}
+
 /// The window and system tray both need a native main thread. Keep the tray alive
 /// across window closes and pass snapshots over inherited handles only.
 pub fn run_panel() -> anyhow::Result<()> {
@@ -1303,7 +1309,7 @@ pub fn run_panel() -> anyhow::Result<()> {
             });
             Ok(panel)
         },
-        chrome::options(theme, (540., 616.), (460., 420.)),
+        chrome::options(theme, (540., height(relay_desktop::room())), (460., 420.)),
         move |_, _, event| {
             if event == DesktopEvent::Poll && show.swap(false, Ordering::AcqRel) {
                 WindowAction::Show
@@ -1318,6 +1324,47 @@ pub fn run_panel() -> anyhow::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_window_fits_the_screen() {
+        assert_eq!(height(None), 860.);
+        assert_eq!(height(Some(1400.)), 860.);
+        assert_eq!(height(Some(720.)), 680.);
+        assert_eq!(height(Some(300.)), 420.);
+    }
+
+    #[test]
+    fn settings_pages_fit_the_window() {
+        use ueye_iced::headless::HeadlessWindow;
+        for tab in 0..5 {
+            let peer = |id: u8, name: &str| crate::Computer {
+                id: [id; 32],
+                name: name.into(),
+                os: None,
+                trusted: true,
+                online: true,
+                ready: true,
+            };
+            let state = Snapshot {
+                local: [1; 32],
+                target: [2; 32],
+                preferences: Preferences::new("Desk".into()),
+                announced_name: String::new(),
+                peers: vec![peer(2, "Orion"), peer(3, "Zenith")],
+                runtime: Default::default(),
+                notice: None,
+            };
+            let mut panel = Panel::scene(state, true);
+            panel.tab = tab;
+            let theme = ThemeConfig::from_json(include_str!("../theme.json")).unwrap();
+            let mut window = HeadlessWindow::new(panel, (540., height(None)), theme);
+            window.advance(std::time::Duration::from_millis(500));
+            let key = format!("settings-scroll-{tab}");
+            let mut paths = window.rects().into_keys();
+            let path = paths.find(|path| path.last() == Some(&key)).unwrap();
+            assert!(window.vertical_bar(&path).is_none(), "tab {tab} scrolls");
+        }
+    }
 
     #[cfg(target_os = "macos")]
     #[test]

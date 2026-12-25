@@ -148,6 +148,12 @@ const POPUP_FALL: f32 = 0.4;
 
 /// Call from the main thread. Keep the callback nonblocking. Native menus can
 /// run nested event loops, so input and network work belong on a worker.
+/// Height in points that a window can take on the main screen, or on the lowest
+/// one where the system doesn't tell which is the main one. None if unknown.
+pub fn room() -> Option<f32> {
+    platform::room()
+}
+
 pub fn run(tick: impl FnMut(Action) -> Option<State> + 'static) -> Result<(), String> {
     // AppKit requires the status item to be created after the run loop starts.
     let mut shell = None;
