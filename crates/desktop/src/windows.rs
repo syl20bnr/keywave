@@ -431,15 +431,14 @@ mod tests {
     #[test]
     fn only_the_update_notice_accepts_a_click_without_activation() {
         let image = Pixmap::new(80, 40).unwrap();
+        let screen = RECT {
+            right: 800,
+            bottom: 600,
+            ..Default::default()
+        };
         for dismissible in [false, true] {
-            let panel = Panel::new(
-                &RECT::default(),
-                &image,
-                2.,
-                Some(POINT::default()),
-                dismissible,
-            )
-            .unwrap();
+            let panel =
+                Panel::new(&screen, &image, 2., Some(POINT::default()), dismissible).unwrap();
             let hwnd = panel.hwnd;
             let overlay = Overlay {
                 panels: vec![panel],
