@@ -39,6 +39,4 @@ runs:
             fi;
           }; read_ueye
       shell: bash
-      run: |
-        cargo fetch --locked --target host-tuple
-        cargo fetch --locked --manifest-path popup/Cargo.toml
+      run: cargo fetch --locked --target host-tuple

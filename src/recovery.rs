@@ -18,6 +18,7 @@ pub const ARG: &str = "--recover-profile";
 pub fn confirm() -> Result<bool> {
     let child = Command::new(std::env::current_exe()?)
         .arg(ARG)
+        .env("ICED_BACKEND", "tiny-skia")
         .stdin(Stdio::null())
         .output()?;
     Ok(child.status.success() && child.stdout == b"reset\n")

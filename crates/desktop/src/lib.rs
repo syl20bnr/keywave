@@ -3,7 +3,6 @@
 use std::{
     cell::RefCell,
     collections::VecDeque,
-    path::{Path, PathBuf},
     rc::Rc,
     time::{Duration, Instant},
 };
@@ -19,13 +18,8 @@ mod fonts;
 mod i18n;
 mod menu;
 mod picker;
-#[cfg(any(windows, target_os = "macos"))]
 mod popup;
 mod preview;
-// Shared with the page in popup/.
-#[path = "../../../popup/src/protocol.rs"]
-#[allow(dead_code, reason = "Linux doesn't show the page, which uses the rest")]
-mod protocol;
 #[cfg(test)]
 mod showcase;
 mod system;
@@ -38,8 +32,8 @@ pub use i18n::{Language, connected_count, language, set_language, tr, tr_with};
 pub use menu::{Availability, Device, Status, UpdateStatus};
 use picker::LivePicker;
 pub use picker::Picker;
+pub use popup::switch::Highlight;
 pub use preview::{Preview, PreviewFrame, PreviewScene};
-pub use protocol::Highlight;
 pub use system::{system_light, taskbar_light};
 use wave::{Effect, LiveWave};
 #[cfg(target_os = "linux")]
@@ -115,7 +109,6 @@ pub struct Flash {
     pub sound: Option<relay_keyboard::Sound>,
     /// The sounds to draw when none plays.
     pub vibe: relay_keyboard::Vibe,
-    /// Not for Linux, like `vibe` and `row`.
     pub look: Look,
     /// Only for the Keywave look.
     pub highlight: Highlight,
@@ -124,7 +117,7 @@ pub struct Flash {
     pub row: Row,
 }
 
-/// How the switch popup looks. Linux has only the last one.
+/// How the switch popup looks.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Look {
@@ -155,18 +148,14 @@ const POPUP_FALL: f32 = 0.4;
 
 /// Call from the main thread. Keep the callback nonblocking. Native menus can
 /// run nested event loops, so input and network work belong on a worker.
-/// Files that can be made again go to `cache`.
-pub fn run(
-    cache: PathBuf,
-    tick: impl FnMut(Action) -> Option<State> + 'static,
-) -> Result<(), String> {
+pub fn run(tick: impl FnMut(Action) -> Option<State> + 'static) -> Result<(), String> {
     // AppKit requires the status item to be created after the run loop starts.
     let mut shell = None;
     let tick = Rc::new(RefCell::new(tick));
     let on_exit = tick.clone();
     let result = platform::run(move || {
         if shell.is_none() {
-            shell = Some(Shell::new(&cache)?);
+            shell = Some(Shell::new()?);
         }
         let shell = shell.as_mut().unwrap();
         let action = shell.action();
@@ -202,7 +191,6 @@ struct Shell {
     renderer: artwork::Renderer,
     flash: Option<TimedOverlay>,
     /// Shows switches once it is ready. `flash` shows them until then.
-    #[cfg(any(windows, target_os = "macos"))]
     popup: popup::Popup,
     wave: Option<LiveWave>,
     /// The last effect, which the next popup does not repeat.
@@ -212,8 +200,7 @@ struct Shell {
 }
 
 impl Shell {
-    #[cfg_attr(not(windows), allow(unused_variables))]
-    fn new(cache: &Path) -> Result<Self, String> {
+    fn new() -> Result<Self, String> {
         let overlay_status = MenuItem::with_id("preview", "Preview overlay", true, None);
         let menu = menu::build(None, &overlay_status, &mut vec![]).map_err(|e| e.to_string())?;
         let builder = TrayIconBuilder::new()
@@ -230,7 +217,7 @@ impl Shell {
         // Share the switch overlay's timer so input feedback can take priority.
         let flash = match renderer
             .splash()
-            .and_then(|image| platform::Overlay::show(image, 100))
+            .and_then(|image| platform::Overlay::show(image, 2.))
         {
             Ok(overlay) => Some(TimedOverlay::new(overlay, SPLASH_DURATION, Fade::QUICK)),
             Err(error) => {
@@ -247,10 +234,7 @@ impl Shell {
             overlay_status,
             renderer,
             flash,
-            #[cfg(windows)]
-            popup: popup::Popup::new(cache.to_owned()),
-            #[cfg(target_os = "macos")]
-            popup: popup::Popup::new()?,
+            popup: popup::Popup::new(),
             wave: None,
             effect: None,
             notifications: Notifications::default(),
@@ -357,20 +341,17 @@ impl Shell {
                 if !shown.is_some_and(|live| live.show(&mut self.renderer, &picker)) {
                     self.flash = None;
                     self.wave = None;
-                    #[cfg(any(windows, target_os = "macos"))]
                     self.popup.hide();
                     self.picker = Some(LivePicker::new(&mut self.renderer, picker)?);
                 }
             } else if let Some(live) = &mut self.picker {
                 live.close();
             }
-            #[cfg_attr(target_os = "linux", allow(unused_mut))]
             let mut flash = update.flash;
             let effect = Effect::random(self.effect);
             if flash.is_some() {
                 self.effect = Some(effect);
             }
-            #[cfg(any(windows, target_os = "macos"))]
             if flash
                 .take_if(|flash| self.popup.show(flash, effect))
                 .is_some()
@@ -380,7 +361,6 @@ impl Shell {
                 self.wave = None;
             }
             if let Some(flash) = flash {
-                #[cfg(any(windows, target_os = "macos"))]
                 self.popup.hide();
                 self.overlay_status.set_text(tr("Preview overlay"));
                 let duration = Duration::from_millis(flash.duration_ms.into());
@@ -394,7 +374,8 @@ impl Shell {
                     let popup = self.renderer.popup(name, *accent, *light, effect, None);
                     LiveWave::new(popup, flash.sound)
                 };
-                let overlay = platform::Overlay::show(wave.frame().clone(), flash.size)?;
+                let overlay =
+                    platform::Overlay::show(wave.frame().clone(), 200. / flash.size as f32)?;
                 // A popup that replaces another one takes over its opacity.
                 let previous = self.flash.as_ref().filter(|_| self.wave.is_some());
                 let from = previous.map_or(0., TimedOverlay::progress);
@@ -411,8 +392,10 @@ impl Shell {
                 self.wave = Some(wave);
             }
         }
-        #[cfg(target_os = "macos")]
-        self.popup.tick();
+        if let Err(error) = self.popup.tick() {
+            self.popup.hide();
+            return Err(error);
+        }
         if let Some(status) = &self.status
             && let Err(error) = self
                 .notifications

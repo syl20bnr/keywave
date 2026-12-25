@@ -8,8 +8,6 @@ publish = false
 
 [workspace]
 members = ["scenes", "xtask", "crates/*"]
-# The page of the switch popup, which crates/desktop/build.rs compiles.
-exclude = ["popup"]
 default-members = ["."]
 resolver = "3"
 

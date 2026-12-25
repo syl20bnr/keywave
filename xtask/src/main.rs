@@ -13,8 +13,6 @@ struct RunArgs {
 
 #[macros::base_commands]
 enum Command {
-    /// Run the tests of the workspace and of the switch popup.
-    Test(commands::test::KeywaveTestCmdArgs),
     /// Launch Keywave in the system tray.
     Run(RunArgs),
     /// Build a release for this host in dist/ without installing it.
@@ -30,7 +28,6 @@ enum Command {
 fn main() -> anyhow::Result<()> {
     let (args, environment) = init_xtask::<Command>(parse_args::<Command>()?)?;
     match args.command {
-        Command::Test(test) => commands::test::handle_command(test, environment, args.context),
         Command::Run(args) => {
             let mut cargo = Process::new("cargo");
             cargo.args(["run", "--locked", "--package", "keywave"]);

@@ -7,6 +7,8 @@ publish = false
 [dependencies]
 cosmic-text = "0.15"
 fastrand = "2"
+iced = { version = "0.14", default-features = false, features = ["advanced"] }
+iced_wgpu = { version = "0.14", default-features = false }
 serde = { version = "1", features = ["derive"] }
 sys-locale = "0.3"
 relay-keyboard = { path = "../keyboard" }
@@ -14,10 +16,11 @@ resvg = { version = "0.45", default-features = false, features = ["text"] }
 tiny-skia = "0.11"
 tray-icon = { version = "0.28", default-features = false }
 unicode-script = "0.5"
+# As in the app, but with the graphics card for the switch popup.
+ueye = { default-features = false, features = ["iced-minimal", "iced-font-sans"], git = "https://github.com/tracel-ai/ueye", tag = "v0.22.26", version = "=0.22.26" }
+ueye-iced = { default-features = false, features = ["wgpu"], git = "https://github.com/tracel-ai/ueye", tag = "v0.22.26", version = "=0.22.26" }
 
 [target.'cfg(windows)'.dependencies]
-serde_json = "1"
-wry = { version = "0.55.1", default-features = false, features = ["protocol"] }
 windows-sys = { version = "0.61", features = [
     "Win32_Foundation",
     "Win32_Graphics_Gdi",
@@ -31,10 +34,6 @@ windows-sys = { version = "0.61", features = [
     "Win32_UI_WindowsAndMessaging",
 ] }
 
-[target.'cfg(any(windows, target_os = "macos"))'.build-dependencies]
-# The same version as `wasm-bindgen` in popup/Cargo.toml.
-wasm-bindgen-cli-support = "=0.2.130"
-
 [target.'cfg(target_os = "macos")'.dependencies]
 block2 = "0.6"
 objc2 = "0.6"
@@ -46,21 +45,18 @@ objc2-app-kit = { version = "0.3", default-features = false, features = [
     "NSBitmapImageRep", "NSColorSpace", "NSImageRep", "NSResponder",
 ] }
 objc2-foundation = { version = "0.3", default-features = false, features = [
-    "std", "block2", "NSData", "NSDate", "NSDictionary", "NSNotification", "NSOperation", "NSRunLoop",
-    "NSString", "NSTimer", "NSURL", "NSURLRequest", "NSURLResponse", "NSUserDefaults", "NSValue",
-    "NSKeyValueCoding", "NSUUID",
+    "std", "block2", "NSData", "NSDate", "NSDictionary", "NSRunLoop", "NSString", "NSTimer",
+    "NSUserDefaults", "NSValue",
 ] }
-objc2-web-kit = { version = "0.3", default-features = false, features = [
-    "std", "block2", "objc2-app-kit", "objc2-core-foundation", "WKNavigation", "WKNavigationDelegate", "WKPreferences", "WKScriptMessage",
-    "WKScriptMessageHandler", "WKURLSchemeHandler", "WKURLSchemeTask", "WKUserContentController",
-    "WKUserScript", "WKWebView", "WKWebViewConfiguration", "WKWebsiteDataStore",
+objc2-io-surface = { version = "0.3", default-features = false, features = [
+    "std", "IOSurfaceRef", "IOSurfaceTypes", "bitflags", "libc", "objc2", "objc2-foundation", "objc2-core-foundation",
 ] }
-serde_json = "1"
+objc2-quartz-core = { version = "0.3", default-features = false, features = ["std", "CALayer", "CATransaction"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 tray-icon = { version = "0.28", default-features = false, features = ["ksni"] }
 rustix = { version = "1", features = ["fs"] }
 wayland-client = "0.31"
-wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+wayland-protocols = { version = "0.32", features = ["client", "staging", "unstable"] }
 wayland-protocols-wlr = { version = "0.3", features = ["client"] }
 zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }

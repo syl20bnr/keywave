@@ -100,7 +100,7 @@ impl LivePicker {
         Ok(Self {
             picker,
             artwork,
-            overlay: platform::Overlay::show(image, size)?,
+            overlay: platform::Overlay::show(image, 200. / size as f32)?,
             clip,
             start: now,
             drawn: now,

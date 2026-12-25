@@ -21,8 +21,15 @@ use wayland_client::{
         wl_surface::WlSurface,
     },
 };
-use wayland_protocols::wp::alpha_modifier::v1::client::{
-    wp_alpha_modifier_surface_v1::WpAlphaModifierSurfaceV1, wp_alpha_modifier_v1::WpAlphaModifierV1,
+use wayland_protocols::{
+    wp::alpha_modifier::v1::client::{
+        wp_alpha_modifier_surface_v1::WpAlphaModifierSurfaceV1,
+        wp_alpha_modifier_v1::WpAlphaModifierV1,
+    },
+    xdg::xdg_output::zv1::client::{
+        zxdg_output_manager_v1::ZxdgOutputManagerV1,
+        zxdg_output_v1::{self, ZxdgOutputV1},
+    },
 };
 use wayland_protocols_wlr::layer_shell::v1::client::{
     zwlr_layer_shell_v1::{Layer, ZwlrLayerShellV1},
@@ -38,6 +45,66 @@ pub fn run(mut step: impl FnMut() -> Result<bool, String>) -> Result<(), String>
     Ok(())
 }
 
+/// Width of the narrowest output in points, and the pixels per point of the
+/// buffers.
+pub fn screens() -> (f32, f32) {
+    let width = narrowest().unwrap_or_else(|error| {
+        eprintln!("Cannot measure the displays: {error}");
+        None
+    });
+    (width.unwrap_or(1920) as f32, 2.)
+}
+
+fn narrowest() -> Result<Option<i32>, String> {
+    let conn = Connection::connect_to_env().map_err(|e| e.to_string())?;
+    let (globals, mut queue) =
+        registry_queue_init::<Narrowest>(&conn).map_err(|e| e.to_string())?;
+    let qh = queue.handle();
+    let sizes: ZxdgOutputManagerV1 = globals.bind(&qh, 1..=3, ()).map_err(|e| e.to_string())?;
+    let list = globals.contents().clone_list();
+    for output in list.iter().filter(|g| g.interface == "wl_output") {
+        let output: WlOutput = globals.registry().bind(output.name, 1, &qh, ());
+        sizes.get_xdg_output(&output, &qh, ());
+    }
+    let mut width = Narrowest(None);
+    queue.roundtrip(&mut width).map_err(|e| e.to_string())?;
+    Ok(width.0)
+}
+
+struct Narrowest(Option<i32>);
+
+impl Dispatch<ZxdgOutputV1, ()> for Narrowest {
+    fn event(
+        narrowest: &mut Self,
+        _: &ZxdgOutputV1,
+        event: zxdg_output_v1::Event,
+        _: &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        if let zxdg_output_v1::Event::LogicalSize { width, .. } = event
+            && width > 0
+        {
+            narrowest.0 = Some(narrowest.0.map_or(width, |other| other.min(width)));
+        }
+    }
+}
+
+impl Dispatch<wl_registry::WlRegistry, GlobalListContents> for Narrowest {
+    fn event(
+        _: &mut Self,
+        _: &wl_registry::WlRegistry,
+        _: wl_registry::Event,
+        _: &GlobalListContents,
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+    }
+}
+
+delegate_noop!(Narrowest: ignore WlOutput);
+delegate_noop!(Narrowest: ignore ZxdgOutputManagerV1);
+
 /// Frames in shared memory. The compositor may hold one on screen and another
 /// for its next refresh, which leaves one to draw on.
 const FRAMES: usize = 3;
@@ -46,7 +113,7 @@ pub struct Overlay {
     queue: EventQueue<Panels>,
     memory: File,
     panels: Panels,
-    percent: u32,
+    scale: f32,
     opacity: u8,
 }
 
@@ -99,18 +166,17 @@ fn write(memory: &File, frame: usize, image: &Pixmap) -> Result<(), String> {
 }
 
 /// The buffers have two pixels per point, so their sides stay even.
-fn resize(image: &Pixmap, percent: u32) -> Pixmap {
-    if percent == 100 {
+fn resize(image: &Pixmap, scale: f32) -> Pixmap {
+    if scale == 2. {
         return image.clone();
     }
-    let side = |pixels: u32| (pixels * percent / 200).max(1) * 2;
+    let side = |pixels: u32| ((pixels as f32 / scale) as u32).max(1) * 2;
     let mut resized = Pixmap::new(side(image.width()), side(image.height())).unwrap();
     let paint = PixmapPaint {
         quality: FilterQuality::Bilinear,
         ..Default::default()
     };
-    let scale = percent as f32 / 100.;
-    let place = Transform::from_scale(scale, scale);
+    let place = Transform::from_scale(2. / scale, 2. / scale);
     resized.draw_pixmap(0, 0, image.as_ref(), &paint, place, None);
     resized
 }
@@ -126,10 +192,11 @@ impl Panels {
 }
 
 impl Overlay {
-    /// Show an image in the middle of every output, at a size in percent.
-    pub fn show(image: Pixmap, percent: u32) -> Result<Self, String> {
-        let mut overlay = Self::place(resize(&image, percent), Kind::Centered)?;
-        overlay.percent = percent;
+    /// Show an image in the middle of every output, with `scale` pixels per
+    /// point.
+    pub fn show(image: Pixmap, scale: f32) -> Result<Self, String> {
+        let mut overlay = Self::place(resize(&image, scale), Kind::Centered)?;
+        overlay.scale = scale;
         Ok(overlay)
     }
 
@@ -264,7 +331,7 @@ impl Overlay {
             queue,
             memory,
             panels,
-            percent: 100,
+            scale: 2.,
             opacity: 0,
         })
     }
@@ -279,7 +346,7 @@ impl Overlay {
         if let Some(frame) = free
             && !layers.is_empty()
         {
-            write(&self.memory, frame, &resize(image, self.percent))?;
+            write(&self.memory, frame, &resize(image, self.scale))?;
             layers.iter_mut().for_each(|panel| panel.show(frame));
         }
         Ok(())

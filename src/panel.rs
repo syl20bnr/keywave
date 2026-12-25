@@ -33,6 +33,8 @@ impl Window {
     pub fn open(page: Page) -> Result<Self> {
         let mut child = std::process::Command::new(std::env::current_exe()?)
             .arg("--panel")
+            // Only the switch popup needs the graphics card.
+            .env("ICED_BACKEND", "tiny-skia")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .spawn()?;

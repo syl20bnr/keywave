@@ -12,48 +12,12 @@ use std::{
 
 pub const FILE: &str = "THIRD-PARTY-NOTICES.txt";
 
-/// Every program that ends up in a package, and where it runs.
-const PROGRAMS: [(&str, &str, &str); 4] = [
-    ("Cargo.toml", "keywave", "x86_64-pc-windows-msvc"),
-    ("Cargo.toml", "keywave", "aarch64-apple-darwin"),
-    ("Cargo.toml", "keywave", "x86_64-unknown-linux-gnu"),
-    (
-        "popup/Cargo.toml",
-        "keywave-popup",
-        "wasm32-unknown-unknown",
-    ),
+/// Where Keywave runs.
+const TARGETS: [&str; 3] = [
+    "x86_64-pc-windows-msvc",
+    "aarch64-apple-darwin",
+    "x86_64-unknown-linux-gnu",
 ];
-
-/// From https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3650.58/License.
-/// The crate that links the loader leaves it out.
-const WEBVIEW2: &str = "\
-Copyright (C) Microsoft Corporation. All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are
-met:
-
-   * Redistributions of source code must retain the above copyright
-notice, this list of conditions and the following disclaimer.
-   * Redistributions in binary form must reproduce the above
-copyright notice, this list of conditions and the following disclaimer
-in the documentation and/or other materials provided with the
-distribution.
-   * The name of Microsoft Corporation, or the names of its contributors
-may not be used to endorse or promote products derived from this
-software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.";
 
 struct Package {
     title: String,
@@ -117,11 +81,11 @@ impl Package {
     }
 }
 
-fn metadata(manifest: &str, target: &str) -> Result<Value> {
+fn metadata(target: &str) -> Result<Value> {
     let output = Command::new("cargo")
         .current_dir(root())
         .args(["metadata", "--locked", "--format-version", "1"])
-        .args(["--manifest-path", manifest, "--filter-platform", target])
+        .args(["--filter-platform", target])
         .output()?;
     ensure!(
         output.status.success(),
@@ -139,8 +103,8 @@ fn text(value: &Value) -> String {
     value.as_str().unwrap_or_default().to_owned()
 }
 
-/// Adds the packages that `program` links, without build tools and macros.
-fn collect(metadata: &Value, program: &str, found: &mut BTreeMap<String, Package>) -> Result<()> {
+/// Adds the packages that Keywave links, without build tools and macros.
+fn collect(metadata: &Value, found: &mut BTreeMap<String, Package>) -> Result<()> {
     let packages: HashMap<_, _> = list(&metadata["packages"])
         .map(|package| (text(&package["id"]), package))
         .collect();
@@ -149,8 +113,8 @@ fn collect(metadata: &Value, program: &str, found: &mut BTreeMap<String, Package
         .collect();
     let start = packages
         .iter()
-        .find(|(_, package)| package["name"] == program)
-        .context("Missing program")?;
+        .find(|(_, package)| package["name"] == "keywave")
+        .context("Missing Keywave")?;
     let mut queue = vec![start.0.clone()];
     let mut seen: HashSet<_> = queue.iter().cloned().collect();
     while let Some(id) = queue.pop() {
@@ -259,8 +223,8 @@ impl Notices {
 
 pub fn write() -> Result<()> {
     let mut packages = BTreeMap::new();
-    for (manifest, program, target) in PROGRAMS {
-        collect(&metadata(manifest, target)?, program, &mut packages)?;
+    for target in TARGETS {
+        collect(&metadata(target)?, &mut packages)?;
     }
     let mut texts = HashMap::new();
     let mut by_repository = HashMap::new();
@@ -337,8 +301,7 @@ pub fn write() -> Result<()> {
             mit.join("\n")
         ),
     );
-    notices.add("Microsoft Edge WebView2 loader", WEBVIEW2);
-    let fonts = fs::read_to_string(root().join("popup/fonts/OFL-LICENSE.txt"))?;
+    let fonts = fs::read_to_string(root().join("crates/desktop/fonts/OFL-LICENSE.txt"))?;
     notices.add("IBM Plex Sans", &fonts.replace("\r\n", "\n"));
     notices.add(
         "Tux",
@@ -357,16 +320,15 @@ mod tests {
     // Run `xtask notices` after changing dependencies.
     #[test]
     fn notices_match_the_locked_versions() -> Result<()> {
-        let mut locked = HashSet::new();
-        for lock in ["Cargo.lock", "popup/Cargo.lock"] {
-            let lock = fs::read_to_string(root().join(lock))?.replace("\r\n", "\n");
-            let quoted = |line: &str| line.split('"').nth(1).unwrap_or_default().to_owned();
-            for package in lock.split("[[package]]").skip(1) {
+        let lock = fs::read_to_string(root().join("Cargo.lock"))?.replace("\r\n", "\n");
+        let quoted = |line: &str| line.split('"').nth(1).unwrap_or_default().to_owned();
+        let locked: HashSet<_> = (lock.split("[[package]]").skip(1))
+            .map(|package| {
                 let mut lines = package.trim_start().lines();
                 let name = quoted(lines.next().unwrap());
-                locked.insert(format!("{name} {}", quoted(lines.next().unwrap())));
-            }
-        }
+                format!("{name} {}", quoted(lines.next().unwrap()))
+            })
+            .collect();
         let notices = fs::read_to_string(root().join(FILE))?;
         let listed: BTreeSet<_> = notices
             .lines()

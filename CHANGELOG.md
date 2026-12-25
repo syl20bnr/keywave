@@ -4,7 +4,11 @@
 
 ### New
 
-- macOS has the new switch popup too: your computers side by side, with a light that carries the keyboard and mouse from one to the next in time with the switch sound. **Settings → Style** offers the same **Switch overlay** and **Active computer** choices as on Windows.
+- macOS and Linux have the new switch popup too: your computers side by side, with a light that carries the keyboard and mouse from one to the next in time with the switch sound. **Settings → Style** offers the same **Switch overlay** and **Active computer** choices as on Windows.
+
+### Changed
+
+- Keywave draws the switch popup itself on every system. Windows no longer needs the WebView2 runtime for it. A computer without a graphics card shows the previous popup.
 
 ## 1.2.0
 

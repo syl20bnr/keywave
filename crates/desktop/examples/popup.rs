@@ -29,8 +29,7 @@ const END: Duration = Duration::from_secs(25);
 fn main() -> Result<(), String> {
     let start = Instant::now();
     let mut switches = SWITCHES.into_iter().peekable();
-    let cache = std::env::temp_dir().join("keywave-popup-example");
-    run(cache, move |action| {
+    run(move |action| {
         if action == Action::Quit {
             return None;
         }

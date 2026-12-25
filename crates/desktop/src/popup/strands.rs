@@ -300,7 +300,7 @@ mod tests {
     fn clips() -> Vec<Clip> {
         ["groove", "single-saw", "supersaw", "overdrive", "buzzsaw"]
             .iter()
-            .flat_map(|vibe| std::fs::read_dir(format!("../brand/sounds/{vibe}")).unwrap())
+            .flat_map(|vibe| std::fs::read_dir(format!("../../brand/sounds/{vibe}")).unwrap())
             .map(|file| Clip::from_wav(&std::fs::read(file.unwrap().path()).unwrap()))
             .collect()
     }
@@ -333,8 +333,8 @@ mod tests {
                 strands.follow(playhead, elapsed, 0.);
                 let flow = DRIFT * elapsed / STEP;
                 for k in 0..COUNT {
-                    for i in 1..POINTS - 2 {
-                        let [height, level] = strands.curves[k][i];
+                    let points = strands.curves[k].iter().enumerate();
+                    for (i, &[height, level]) in points.take(POINTS - 2).skip(1) {
                         assert!(height.abs() <= 1. && (0. ..=1.).contains(&level));
                         highest = highest.max(height.abs());
                         // Compare with the same point of the flowing strand.
@@ -366,9 +366,9 @@ mod tests {
                     // The strand is the sound from some start within a cycle.
                     let fit = |shift: usize| {
                         let (mut fit, mut a, mut b) = (0., 1e-9, 1e-9);
-                        for i in 0..POINTS / 4 {
+                        for (i, &shown) in strands.fresh[..POINTS / 4].iter().enumerate() {
                             let at = seconds * RATE - shift as f32 - i as f32 * STEP * band.pace;
-                            let (v, shown) = (clip.sample(k, at), strands.fresh[i]);
+                            let v = clip.sample(k, at);
                             fit += v * shown;
                             a += v * v;
                             b += shown * shown;

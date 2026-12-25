@@ -1,21 +1,30 @@
 use std::{
     cell::{Cell, RefCell},
-    ptr::{NonNull, copy_nonoverlapping, null_mut},
+    ptr::{NonNull, null_mut},
     rc::Rc,
+    slice,
 };
 
 use block2::RcBlock;
 use objc2::{
     AnyThread, DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send,
     rc::{Retained, autoreleasepool},
+    runtime::AnyObject,
 };
 use objc2_app_kit::{
-    NSApplication, NSApplicationActivationPolicy, NSBackingStoreType, NSBitmapImageRep,
-    NSCalibratedRGBColorSpace, NSColor, NSColorSpace, NSEvent, NSEventModifierFlags, NSEventType,
-    NSImage, NSImageView, NSPanel, NSPopUpMenuWindowLevel, NSScreen, NSWindowCollectionBehavior,
-    NSWindowStyleMask,
+    NSApplication, NSApplicationActivationPolicy, NSBackingStoreType, NSColor, NSEvent,
+    NSEventModifierFlags, NSEventType, NSPanel, NSPopUpMenuWindowLevel, NSScreen, NSView,
+    NSWindowCollectionBehavior, NSWindowStyleMask,
 };
-use objc2_foundation::{NSPoint, NSRect, NSRunLoop, NSRunLoopCommonModes, NSSize, NSTimer};
+use objc2_foundation::{
+    NSDictionary, NSNumber, NSPoint, NSRect, NSRunLoop, NSRunLoopCommonModes, NSSize, NSTimer,
+    ns_string,
+};
+use objc2_io_surface::{
+    IOSurface, IOSurfaceLockOptions, IOSurfacePropertyKeyBytesPerElement,
+    IOSurfacePropertyKeyHeight, IOSurfacePropertyKeyPixelFormat, IOSurfacePropertyKeyWidth,
+};
+use objc2_quartz_core::{CALayer, CATransaction};
 use tiny_skia::Pixmap;
 
 use crate::TICK;
@@ -88,7 +97,7 @@ pub fn run(step: impl FnMut() -> Result<bool, String> + 'static) -> Result<(), S
 define_class!(
     // SAFETY: this view stays on AppKit's main thread. The method signatures
     // match NSView and NSResponder, and the click flag belongs to the view.
-    #[unsafe(super(NSImageView))]
+    #[unsafe(super(NSView))]
     #[name = "KeywaveUpdateNoticeView"]
     #[ivars = Cell<bool>]
     struct UpdateNoticeView;
@@ -111,56 +120,116 @@ define_class!(
     }
 );
 
-/// Wrap 2× pixels in an image of a size in percent, without encoding them, for
-/// use on every frame.
-fn image(pixels: &Pixmap, percent: u32) -> Result<Retained<NSImage>, String> {
-    let (width, height) = (pixels.width() as isize, pixels.height() as isize);
-    // SAFETY: with no planes, AppKit allocates the buffer. The layout matches
-    // Pixmap, which holds tightly packed and premultiplied 8-bit RGBA.
-    let bitmap = unsafe {
-        NSBitmapImageRep::initWithBitmapDataPlanes_pixelsWide_pixelsHigh_bitsPerSample_samplesPerPixel_hasAlpha_isPlanar_colorSpaceName_bytesPerRow_bitsPerPixel(
-            NSBitmapImageRep::alloc(), null_mut(), width, height,
-            8, 4, true, false, NSCalibratedRGBColorSpace, width * 4, 32,
-        )
+/// Frames that the window server and the graphics card read from memory that
+/// they share with Keywave. An image instead would cost a copy and a color
+/// conversion on the processor for each frame. One frame can be on screen and
+/// another on its way, which leaves one to draw on.
+struct Frames([Retained<IOSurface>; 3]);
+
+impl Frames {
+    fn new(pixels: &Pixmap) -> Result<Self, String> {
+        let [width, height] = [pixels.width(), pixels.height()].map(|side| side as i32);
+        let number = |value: i32| -> Retained<AnyObject> { NSNumber::new_i32(value).into() };
+        // SAFETY: the keys are immutable constants of IOSurface.
+        let keys = unsafe {
+            [
+                IOSurfacePropertyKeyWidth,
+                IOSurfacePropertyKeyHeight,
+                IOSurfacePropertyKeyBytesPerElement,
+                IOSurfacePropertyKeyPixelFormat,
+            ]
+        };
+        let format = i32::from_be_bytes(*b"BGRA");
+        let values = [number(width), number(height), number(4), number(format)];
+        let properties = NSDictionary::from_retained_objects(&keys, &values);
+        let surface = || {
+            let surface = IOSurface::initWithProperties(IOSurface::alloc(), &properties)
+                .ok_or("Unable to create Keywave frames")?;
+            // SAFETY: a color space can be given by its name.
+            unsafe {
+                surface.setAttachment_forKey(
+                    ns_string!("kCGColorSpaceSRGB"),
+                    ns_string!("IOSurfaceColorSpace"),
+                );
+            }
+            Ok::<_, String>(surface)
+        };
+        Ok(Self([surface()?, surface()?, surface()?]))
     }
-    .ok_or("Unable to create Keywave bitmap")?;
-    let data = bitmap.bitmapData();
-    if data.is_null() {
-        return Err("Unable to fill Keywave bitmap".into());
+
+    /// None while the system still reads all of them.
+    fn write(&self, pixels: &Pixmap) -> Option<&IOSurface> {
+        let surface = self.0.iter().find(|surface| !surface.isInUse())?;
+        let row = pixels.width() as usize * 4;
+        let stride = surface.bytesPerRow() as usize;
+        // SAFETY: the surface is as large as the pixels, and nothing else uses
+        // its memory between the lock and the unlock.
+        unsafe {
+            if surface.lockWithOptions_seed(IOSurfaceLockOptions::empty(), null_mut()) != 0 {
+                return None;
+            }
+            let base = surface.baseAddress().cast::<u8>().as_ptr();
+            for (y, from) in pixels.data().chunks_exact(row).enumerate() {
+                let to = slice::from_raw_parts_mut(base.add(y * stride), row);
+                let pixels = to.as_chunks_mut::<4>().0.iter_mut();
+                for (to, &[r, g, b, a]) in pixels.zip(from.as_chunks::<4>().0) {
+                    *to = [b, g, r, a];
+                }
+            }
+            surface.unlockWithOptions_seed(IOSurfaceLockOptions::empty(), null_mut());
+        }
+        Some(surface)
     }
-    // SAFETY: the buffer holds `height` rows of `width * 4` bytes.
-    unsafe { copy_nonoverlapping(pixels.data().as_ptr(), data, pixels.data().len()) };
-    let bitmap = bitmap
-        .bitmapImageRepByRetaggingWithColorSpace(&NSColorSpace::sRGBColorSpace())
-        .ok_or("Unable to tag Keywave bitmap")?;
-    // The images have two pixels per point.
-    let scale = f64::from(percent) / 200.0;
-    let size = NSSize::new(width as f64 * scale, height as f64 * scale);
-    let image = NSImage::initWithSize(NSImage::alloc(), size);
-    image.addRepresentation(&bitmap);
-    Ok(image)
+
+    fn show(&self, pixels: &Pixmap, layers: &[Retained<CALayer>]) {
+        let Some(surface) = self.write(pixels) else {
+            return;
+        };
+        CATransaction::begin();
+        // Frames replace each other at once.
+        CATransaction::setDisableActions(true);
+        for layer in layers {
+            // SAFETY: a layer can show a surface.
+            unsafe { layer.setContents(Some(surface)) };
+        }
+        CATransaction::commit();
+    }
+}
+
+/// Width of the narrowest screen in points, and pixels per point of the
+/// sharpest one.
+pub fn screens() -> (f32, f32) {
+    let screens = MainThreadMarker::new().map(NSScreen::screens);
+    let screens = || screens.iter().flat_map(|screens| screens.iter());
+    let widths = screens().map(|screen| screen.frame().size.width as f32);
+    let scales = screens().map(|screen| screen.backingScaleFactor() as f32);
+    (
+        widths.reduce(f32::min).unwrap_or(1280.),
+        scales.fold(1., f32::max),
+    )
 }
 
 pub struct Overlay {
     panels: Vec<Retained<NSPanel>>,
-    views: Vec<Retained<NSImageView>>,
+    layers: Vec<Retained<CALayer>>,
+    frames: Frames,
     notice: Option<Retained<UpdateNoticeView>>,
-    percent: u32,
     alpha: u8,
 }
 
 impl Overlay {
-    /// Show an image in the middle of every screen, at a size in percent.
-    pub fn show(pixels: Pixmap, percent: u32) -> Result<Self, String> {
-        Self::place(pixels, percent, None, false)
+    /// Show an image in the middle of every screen, with `scale` pixels per
+    /// point.
+    pub fn show(pixels: Pixmap, scale: f32) -> Result<Self, String> {
+        Self::place(pixels, scale, None, false)
     }
 
     pub fn notification(pixels: Pixmap, icon: &tray_icon::TrayIcon) -> Result<Self, String> {
-        Self::place(pixels, 100, Some(icon), false)
+        Self::place(pixels, 2., Some(icon), false)
     }
 
     pub fn update_notice(pixels: Pixmap, icon: &tray_icon::TrayIcon) -> Result<Self, String> {
-        Self::place(pixels, 100, Some(icon), true)
+        Self::place(pixels, 2., Some(icon), true)
     }
 
     pub fn dismissed(&self) -> bool {
@@ -169,13 +238,14 @@ impl Overlay {
 
     fn place(
         pixels: Pixmap,
-        percent: u32,
+        scale: f32,
         icon: Option<&tray_icon::TrayIcon>,
         dismissible: bool,
     ) -> Result<Self, String> {
         let mtm = MainThreadMarker::new().ok_or("Keywave needs the main thread")?;
-        let image = image(&pixels, percent)?;
-        let size = image.size();
+        let frames = Frames::new(&pixels)?;
+        let points = |pixels: u32| f64::from(pixels) / f64::from(scale);
+        let size = NSSize::new(points(pixels.width()), points(pixels.height()));
 
         let origins = if let Some(icon) = icon {
             // Use AppKit points throughout, including on mixed-scale displays.
@@ -211,7 +281,7 @@ impl Overlay {
                 .collect()
         };
         let mut panels = Vec::new();
-        let mut views = Vec::new();
+        let mut layers = Vec::new();
         let mut notice = None;
         for origin in origins {
             let panel = NSPanel::initWithContentRect_styleMask_backing_defer(
@@ -236,40 +306,40 @@ impl Overlay {
             let view = if dismissible {
                 panel.setBecomesKeyOnlyIfNeeded(true);
                 let allocated = UpdateNoticeView::alloc(mtm).set_ivars(Cell::new(false));
-                // SAFETY: call NSImageView's designated initializer on the
+                // SAFETY: call NSView's designated initializer on the
                 // allocated subclass after setting its click flag.
                 let view: Retained<UpdateNoticeView> =
                     unsafe { msg_send![super(allocated), initWithFrame: frame] };
                 notice = Some(view.clone());
                 view.into_super()
             } else {
-                NSImageView::initWithFrame(NSImageView::alloc(mtm), frame)
+                NSView::initWithFrame(NSView::alloc(mtm), frame)
             };
-            view.setImage(Some(&image));
+            // A view with a layer of ours never draws over it.
+            let layer = CALayer::layer();
+            view.setLayer(Some(&layer));
+            view.setWantsLayer(true);
             panel.setContentView(Some(&view));
             panel.setAlphaValue(0.0);
             panel.orderFrontRegardless();
             panels.push(panel);
-            views.push(view);
+            layers.push(layer);
         }
+        frames.show(&pixels, &layers);
         Ok(Self {
             panels,
-            views,
+            layers,
+            frames,
             notice,
-            percent,
             alpha: 0,
         })
     }
 
-    /// Replace the artwork with a frame of the same size.
+    /// Replace the artwork with a frame of the same size, or skip the frame if
+    /// the system still reads the previous ones.
     pub fn draw(&mut self, pixels: &Pixmap) -> Result<(), String> {
-        autoreleasepool(|_| {
-            let image = image(pixels, self.percent)?;
-            for view in &self.views {
-                view.setImage(Some(&image));
-            }
-            Ok(())
-        })
+        autoreleasepool(|_| self.frames.show(pixels, &self.layers));
+        Ok(())
     }
 
     pub fn update(&mut self, alpha: u8) -> Result<(), String> {

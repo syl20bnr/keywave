@@ -49,38 +49,57 @@ pub fn run(mut step: impl FnMut() -> Result<bool, String>) -> Result<(), String>
     Ok(())
 }
 
+fn monitors() -> Vec<(HMONITOR, RECT)> {
+    unsafe extern "system" fn collect(
+        monitor: HMONITOR,
+        _: HDC,
+        rect: *mut RECT,
+        data: LPARAM,
+    ) -> i32 {
+        // SAFETY: synchronous callback with our vector and an OS-owned rect.
+        unsafe { (*(data as *mut Vec<(HMONITOR, RECT)>)).push((monitor, *rect)) };
+        1
+    }
+
+    let mut monitors: Vec<(HMONITOR, RECT)> = Vec::new();
+    // SAFETY: the vector outlives every callback and is exclusively borrowed.
+    unsafe {
+        EnumDisplayMonitors(
+            null_mut(),
+            null(),
+            Some(collect),
+            (&raw mut monitors) as LPARAM,
+        );
+    }
+    monitors
+}
+
+/// Width of the narrowest monitor in points, and pixels per point of the
+/// sharpest one.
+pub fn screens() -> (f32, f32) {
+    let monitors = monitors().into_iter().map(|(monitor, rect)| {
+        let (mut x, mut y) = (0, 0);
+        // SAFETY: the OS fills both numbers synchronously, or leaves them.
+        unsafe { GetDpiForMonitor(monitor, MDT_EFFECTIVE_DPI, &mut x, &mut y) };
+        let scale = x.max(96) as f32 / 96.;
+        ((rect.right - rect.left) as f32 / scale, scale)
+    });
+    let all = |(width, scale): (f32, f32), (w, s)| (width.min(w), scale.max(s));
+    monitors.reduce(all).unwrap_or((1280., 1.))
+}
+
 pub struct Overlay {
     panels: Vec<Panel>,
     alpha: u8,
 }
 
 impl Overlay {
-    /// Show an image in the middle of every monitor, at a size in percent.
-    pub fn show(image: Pixmap, percent: u32) -> Result<Self, String> {
-        unsafe extern "system" fn collect(
-            _: HMONITOR,
-            _: HDC,
-            rect: *mut RECT,
-            data: LPARAM,
-        ) -> i32 {
-            // SAFETY: synchronous callback with our vector and an OS-owned rect.
-            unsafe { (*(data as *mut Vec<RECT>)).push(*rect) };
-            1
-        }
-
-        let mut screens: Vec<RECT> = Vec::new();
-        // SAFETY: the vector outlives every callback and is exclusively borrowed.
-        unsafe {
-            EnumDisplayMonitors(
-                null_mut(),
-                null(),
-                Some(collect),
-                (&raw mut screens) as LPARAM,
-            );
-        }
-        let panels = screens
+    /// Show an image in the middle of every monitor, with `scale` pixels per
+    /// point.
+    pub fn show(image: Pixmap, scale: f32) -> Result<Self, String> {
+        let panels = monitors()
             .iter()
-            .map(|rect| Panel::new(rect, &image, percent, None, false))
+            .map(|(_, rect)| Panel::new(rect, &image, scale, None, false))
             .collect::<io::Result<_>>()
             .map_err(|e| e.to_string())?;
         Ok(Self { panels, alpha: 0 })
@@ -132,7 +151,7 @@ impl Overlay {
             },
         });
         let panel =
-            Panel::new(&work, &image, 100, Some(anchor), dismissible).map_err(|e| e.to_string())?;
+            Panel::new(&work, &image, 2., Some(anchor), dismissible).map_err(|e| e.to_string())?;
         Ok(Self {
             panels: vec![panel],
             alpha: 0,
@@ -208,7 +227,7 @@ impl Panel {
     fn new(
         rect: &RECT,
         image: &Pixmap,
-        percent: u32,
+        density: f32,
         anchor: Option<POINT>,
         dismissible: bool,
     ) -> io::Result<Self> {
@@ -248,12 +267,11 @@ impl Panel {
             if dismissible && SetWindowSubclass(panel.hwnd, Some(notice_proc), 1, 0) == 0 {
                 return Err(io::Error::last_os_error());
             }
-            // The images have two pixels per point.
-            let scale = GetDpiForWindow(panel.hwnd).max(96) as f32 / 192.0;
+            let scale = GetDpiForWindow(panel.hwnd).max(96) as f32 / 96. / density;
             // A large size never leaves the monitor.
             let fit = ((rect.right - rect.left) as f32 / image.width() as f32)
                 .min((rect.bottom - rect.top) as f32 / image.height() as f32);
-            let scale = (scale * percent as f32 / 100.).min(fit.max(scale));
+            let scale = scale.min(fit);
             panel.scale = scale;
             let width = (image.width() as f32 * scale).round() as i32;
             let height = (image.height() as f32 * scale).round() as i32;
@@ -303,19 +321,19 @@ impl Panel {
     }
 
     fn paint(&self, image: &Pixmap) {
-        let mut scaled = Pixmap::new(self.size.cx as u32, self.size.cy as u32).unwrap();
-        let filter = PixmapPaint {
-            quality: FilterQuality::Bilinear,
-            ..Default::default()
+        let size = [self.size.cx as u32, self.size.cy as u32];
+        let mut scaled = if size == [image.width(), image.height()] {
+            image.clone()
+        } else {
+            let mut scaled = Pixmap::new(size[0], size[1]).unwrap();
+            let filter = PixmapPaint {
+                quality: FilterQuality::Bilinear,
+                ..Default::default()
+            };
+            let place = Transform::from_scale(self.scale, self.scale);
+            scaled.draw_pixmap(0, 0, image.as_ref(), &filter, place, None);
+            scaled
         };
-        scaled.draw_pixmap(
-            0,
-            0,
-            image.as_ref(),
-            &filter,
-            Transform::from_scale(self.scale, self.scale),
-            None,
-        );
         // UpdateLayeredWindow expects premultiplied BGRA, packed 32bpp.
         for pixel in scaled.data_mut().as_chunks_mut::<4>().0 {
             pixel.swap(0, 2);
@@ -398,7 +416,7 @@ mod tests {
             let panel = Panel::new(
                 &RECT::default(),
                 &image,
-                100,
+                2.,
                 Some(POINT::default()),
                 dismissible,
             )
@@ -453,7 +471,7 @@ mod tests {
         let mut switched = false;
         run(|| {
             if shell.is_none() {
-                let tray = Shell::new(&std::env::temp_dir().join("keywave-smoke"))?;
+                let tray = Shell::new()?;
                 let splash = tray.flash.as_ref().expect("startup splash");
                 assert_eq!(splash.duration, std::time::Duration::from_secs(2));
                 shell = Some(tray);

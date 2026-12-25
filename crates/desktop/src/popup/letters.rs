@@ -1,7 +1,7 @@
 //! The ways the name of the computer in use can move with the sound. Every
-//! effect keeps the name readable and ends with it lit and at rest. The simple
-//! popup of Keywave has the same ones in `crates/desktop/src/wave`.
-use crate::protocol::Effect;
+//! effect keeps the name readable and ends with it lit and at rest. The Legacy
+//! popup has the same ones in `wave`.
+use super::switch::Effect;
 
 /// Brightness of a name at rest, before its letters light up.
 pub const UNLIT: f32 = 0.62;

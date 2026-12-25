@@ -1,6 +1,6 @@
 //! Fits the names of all computers in their cards at one size, on two lines where
 //! they need it.
-use crate::flight::Row;
+use super::flight::Row;
 
 /// Height of a line as a share of the size of the text.
 pub const LINE: f32 = 1.2;

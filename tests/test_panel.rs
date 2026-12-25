@@ -108,7 +108,10 @@ fn check_settings_button(position: WindowControlPosition) {
     assert!(idle[body..frames] == hovered[body..frames]);
     // tiny-skia draws a quad's shadow outside the damage clip, even on a
     // partial repaint. A full-frame screenshot alone misses this defect.
-    for layer in window.renderer_mut().layers() {
+    let iced::Renderer::Secondary(software) = window.renderer_mut() else {
+        panic!("The settings window draws without the graphics card");
+    };
+    for layer in software.layers() {
         for (quad, _) in &layer.quads {
             assert_eq!(quad.shadow.color.a, 0.);
         }

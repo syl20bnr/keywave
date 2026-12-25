@@ -1,5 +1,5 @@
 //! Where the light is, and how bright everything around it is.
-use crate::protocol::{Highlight, Look, Switch};
+use super::switch::{Highlight, Look, Switch};
 
 /// Seconds for the light to come most of the way.
 const REACH: f32 = 0.15;
@@ -7,7 +7,7 @@ const REACH: f32 = 0.15;
 const TURN: f32 = 0.07;
 
 /// Places the cards in the middle of the page.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Row {
     pub count: usize,
     pub left: f32,
@@ -40,6 +40,12 @@ impl Row {
             height: height * zoom,
             zoom,
         }
+    }
+
+    /// Width of all the cards together.
+    pub fn wide(&self) -> f32 {
+        let n = self.count.max(1) as f32;
+        n * self.card + (n - 1.) * self.gap
     }
 
     pub fn middle(&self, card: usize) -> f32 {
@@ -200,21 +206,12 @@ impl Flight {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::protocol::Effect;
 
     fn switch(from: usize, to: usize) -> Switch {
         Switch {
-            id: 1,
-            computers: vec![],
             from,
             to,
-            accent: [226, 37, 56],
-            light: false,
-            look: Look::Glow,
-            size: 100,
-            effect: Effect::Hop,
-            highlight: Highlight::default(),
-            hold_ms: 1350,
+            ..Switch::default()
         }
     }
 

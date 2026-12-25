@@ -36,7 +36,7 @@ fn main() -> Result<()> {
         .name("keywave".into())
         .spawn(move || session::run(store, rx, display, restored))?;
     let mut starting = true;
-    let result = relay_desktop::run(dirs.cache_dir().to_owned(), move |action| {
+    let result = relay_desktop::run(move |action| {
         if action != Action::Tick {
             let _ = actions.send(action);
         }

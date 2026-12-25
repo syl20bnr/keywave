@@ -1,0 +1,54 @@
+// What every look of the popup shares.
+
+struct Scene {
+    size: vec2f,        // of the picture in points
+    scale: f32,         // pixels per point
+    energy: f32,        // brightness of the light without the sound
+    head: vec2f,        // where the light is now, and one frame ago
+    sides: vec2f,       // shares of the trail to the left and to the right
+    level: f32,         // loudness of the moment
+    reach: f32,         // height of a strand
+    fall: f32,          // points for the trail to fade to a third
+    flown: f32,         // points from where the light left
+    time: f32,
+    paper: f32,         // 1 over light cards
+    highlight: f32,     // how the card in use stands out
+    count: f32,         // of the cards
+    accent: vec4f,
+    row: vec4f,         // left edge, card width, gap, card height
+    cards: array<vec4f, 16>,    // how lit each card is, its burst, its size and its beat
+    dims: array<vec4f, 4>,      // how far each card steps back
+    strands: array<vec4f, 576>, // height and loudness of two points each
+}
+
+@group(0) @binding(0) var<uniform> scene: Scene;
+
+const STEP = 2.0;
+const POINTS = 384;
+const NEAR = 9;
+
+@vertex
+fn cover(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
+    return vec4f(select(-1.0, 3.0, i == 1u), select(-1.0, 3.0, i == 2u), 0.0, 1.0);
+}
+
+fn strand(k: i32, i: i32) -> vec2f {
+    let pair = scene.strands[(k * POINTS + i) / 2];
+    return select(pair.xy, pair.zw, i % 2 == 1);
+}
+
+fn segment(p: vec2f, a: vec2f, b: vec2f) -> f32 {
+    let ab = b - a;
+    let t = clamp(dot(p - a, ab) / max(dot(ab, ab), 1e-4), 0.0, 1.0);
+    return length(p - a - ab * t);
+}
+
+fn grain(pixel: vec2f) -> f32 {
+    return fract(52.9829189 * fract(dot(pixel, vec2f(0.06711056, 0.00583715)))) - 0.5;
+}
+
+// The light fades before the picture ends.
+fn vignette(p: vec2f) -> f32 {
+    let border = min(p, scene.size - p);
+    return smoothstep(0.0, 56.0, border.y) * smoothstep(0.0, 40.0, border.x);
+}

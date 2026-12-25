@@ -698,6 +698,7 @@ impl Panel {
         ];
         let durations = [750, 1350, 2500];
         let sizes = [80, 100, 130, 160, 200];
+        let looks = [Look::Keywave, Look::Glow, Look::Legacy];
         shimmer(
             Surface::new().padding(Size::Lg).child(
                 group()
@@ -731,37 +732,29 @@ impl Panel {
                         if p.system_theme { 2 } else { p.light as usize },
                         Message::Background,
                     ))
-                    // Linux has only one popup.
-                    .children((self.local_os != "linux").then(|| {
-                        let looks = [Look::Keywave, Look::Glow, Look::Legacy];
+                    .child(Label::new(tr("Switch overlay")))
+                    .child(segment(
+                        "look",
+                        ["Keywave", "Glow", "Legacy"],
+                        looks.iter().position(|look| look == &p.look).unwrap(),
+                        move |i| Message::Look(looks[i]),
+                    ))
+                    .children((p.look == Look::Keywave).then(|| {
+                        let ways = [
+                            Highlight::Heartbeat,
+                            Highlight::Spotlight,
+                            Highlight::Beacon,
+                        ];
                         group()
-                            .child(Label::new(tr("Switch overlay")))
+                            .child(Label::new(tr("Active computer")))
                             .child(segment(
-                                "look",
-                                ["Keywave", "Glow", "Legacy"],
-                                looks.iter().position(|look| look == &p.look).unwrap(),
-                                move |i| Message::Look(looks[i]),
+                                "highlight",
+                                ["Heartbeat", "Spotlight", "Beacon"],
+                                ways.iter().position(|way| way == &p.highlight).unwrap(),
+                                move |i| Message::Highlight(ways[i]),
                             ))
                             .into()
                     }))
-                    .children(
-                        (self.local_os != "linux" && p.look == Look::Keywave).then(|| {
-                            let ways = [
-                                Highlight::Heartbeat,
-                                Highlight::Spotlight,
-                                Highlight::Beacon,
-                            ];
-                            group()
-                                .child(Label::new(tr("Active computer")))
-                                .child(segment(
-                                    "highlight",
-                                    ["Heartbeat", "Spotlight", "Beacon"],
-                                    ways.iter().position(|way| way == &p.highlight).unwrap(),
-                                    move |i| Message::Highlight(ways[i]),
-                                ))
-                                .into()
-                        }),
-                    )
                     .child(Label::new(tr("Overlay size")))
                     .child(segment(
                         "overlay-size",

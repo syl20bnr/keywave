@@ -36,14 +36,6 @@ jobs:
         if: runner.os == 'Linux'
         run: cargo run --locked --package xtask -- check format
 
-      - name: Check the switch popup
-        if: runner.os == 'Linux'
-        working-directory: popup
-        run: |
-          cargo fmt --check
-          cargo clippy --locked --target wasm32-unknown-unknown -- -D warnings
-          cargo test --locked
-
       - name: Lint
         run: cargo clippy --locked --workspace --all-targets --no-deps -- -D warnings
 

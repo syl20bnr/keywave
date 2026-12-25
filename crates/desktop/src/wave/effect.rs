@@ -2,7 +2,7 @@
 //! effect keeps the name readable and ends with it lit and at rest.
 use tiny_skia::{Pixmap, PremultipliedColorU8};
 
-pub(crate) use crate::protocol::Effect;
+pub(crate) use crate::popup::switch::Effect;
 
 /// Height of the highest hop in pixels.
 const HOP: f32 = 11.;
