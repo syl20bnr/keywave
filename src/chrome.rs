@@ -9,7 +9,7 @@ use ueye::{
         theme::{ColorRole, Space},
         token::{Duration, Insets},
     },
-    host::HostOptions,
+    host::{HostOptions, WindowEvent},
     prelude::*,
     primitives::{CommonBuilder, IconSource, Length as PrimitiveLength, Panel, Pressable},
     state::WindowControlPosition,
@@ -23,7 +23,8 @@ pub fn options(theme: ThemeConfig, size: (f32, f32), min_size: (f32, f32)) -> Ho
         title: "Keywave".into(),
         app_id: Some("keywave".into()),
         icon: Some(include_bytes!("../brand/icon.png").as_slice().into()),
-        centered: true,
+        // Off macOS. See `center`.
+        centered: !cfg!(target_os = "macos"),
         size,
         min_size: Some(min_size),
         theme,
@@ -33,6 +34,17 @@ pub fn options(theme: ThemeConfig, size: (f32, f32), min_size: (f32, f32)) -> Ho
         window_control_position: WindowControlPosition::TopLeft,
         ..Default::default()
     }
+}
+
+/// Center a window that is ready to show. On macOS, `HostOptions::centered`
+/// misses the middle when the displays have different pixel densities.
+pub fn center(event: WindowEvent) {
+    #[cfg(target_os = "macos")]
+    if event == WindowEvent::Opened {
+        relay_desktop::center_window();
+    }
+    #[cfg(not(target_os = "macos"))]
+    let _ = event;
 }
 
 pub(crate) fn mark<M>() -> ueye::primitives::Icon<M> {

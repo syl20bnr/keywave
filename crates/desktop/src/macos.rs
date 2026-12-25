@@ -209,6 +209,32 @@ pub fn screens() -> (f32, f32) {
     )
 }
 
+pub fn center_window() {
+    let Some(mtm) = MainThreadMarker::new() else {
+        return;
+    };
+    let windows = NSApplication::sharedApplication(mtm).windows();
+    if let (Some(window), Some(screen)) = (windows.firstObject(), NSScreen::mainScreen(mtm)) {
+        let size = window.frame().size;
+        window.setFrameOrigin(middle(screen.frame(), screen.visibleFrame(), size));
+    }
+}
+
+/// Where a window of a size is in the middle of a screen, or as close to it as
+/// the menu bar and the Dock allow.
+fn middle(screen: NSRect, free: NSRect, size: NSSize) -> NSPoint {
+    let place = |start: f64, length: f64, free: f64, room: f64, size: f64| {
+        let middle = start + (length - size) / 2.;
+        middle.min(free + room - size).max(free).round()
+    };
+    let (at, all) = (screen.origin, screen.size);
+    let (from, room) = (free.origin, free.size);
+    NSPoint::new(
+        place(at.x, all.width, from.x, room.width, size.width),
+        place(at.y, all.height, from.y, room.height, size.height),
+    )
+}
+
 pub fn room() -> Option<f32> {
     let screen = NSScreen::mainScreen(MainThreadMarker::new()?)?;
     Some(screen.visibleFrame().size.height as f32)
@@ -363,5 +389,26 @@ impl Drop for Overlay {
         for panel in &self.panels {
             panel.orderOut(None);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_window_opens_in_the_middle_of_its_screen() {
+        let rect = |x, y, w, h| NSRect::new(NSPoint::new(x, y), NSSize::new(w, h));
+        let size = NSSize::new(540., 860.);
+        let laptop = rect(0., 0., 1512., 982.);
+        let place = middle(laptop, rect(0., 0., 1512., 948.), size);
+        assert_eq!((place.x, place.y), (486., 61.));
+        // A display beside it, with another origin.
+        let beside = rect(1512., -458., 2560., 1440.);
+        let place = middle(beside, beside, size);
+        assert_eq!((place.x, place.y), (2522., -168.));
+        // The Dock keeps its room.
+        let place = middle(laptop, rect(0., 70., 1512., 878.), size);
+        assert_eq!((place.x, place.y), (486., 70.));
     }
 }

@@ -1274,6 +1274,7 @@ pub fn run_panel() -> anyhow::Result<()> {
     let show = Arc::new(AtomicBool::new(false));
     let activate = show.clone();
     let theme = panel_theme(panel.state.preferences.accent, panel.state.is_light());
+    let height = height(relay_desktop::room());
     ueye::host::run_started_with(
         move |start| {
             let (tx, rx) = mpsc::channel();
@@ -1309,8 +1310,9 @@ pub fn run_panel() -> anyhow::Result<()> {
             });
             Ok(panel)
         },
-        chrome::options(theme, (540., height(relay_desktop::room())), (460., 420.)),
+        chrome::options(theme, (540., height), (460., height.min(796.))),
         move |_, _, event| {
+            chrome::center(event);
             if event == DesktopEvent::Poll && show.swap(false, Ordering::AcqRel) {
                 WindowAction::Show
             } else {
