@@ -13,12 +13,12 @@ use objc2::{
 };
 use objc2_app_kit::{
     NSApplication, NSApplicationActivationPolicy, NSBackingStoreType, NSColor, NSEvent,
-    NSEventModifierFlags, NSEventType, NSPanel, NSPopUpMenuWindowLevel, NSScreen, NSView,
-    NSWindowCollectionBehavior, NSWindowStyleMask,
+    NSEventModifierFlags, NSEventType, NSPanel, NSPopUpMenuWindowLevel, NSScreen, NSView, NSWindow,
+    NSWindowCollectionBehavior, NSWindowDidMoveNotification, NSWindowStyleMask,
 };
 use objc2_foundation::{
-    NSDictionary, NSNumber, NSPoint, NSRect, NSRunLoop, NSRunLoopCommonModes, NSSize, NSTimer,
-    ns_string,
+    NSDictionary, NSNotification, NSNotificationCenter, NSNumber, NSPoint, NSRect, NSRunLoop,
+    NSRunLoopCommonModes, NSSize, NSTimer, ns_string,
 };
 use objc2_io_surface::{
     IOSurface, IOSurfaceLockOptions, IOSurfacePropertyKeyBytesPerElement,
@@ -215,14 +215,39 @@ fn menu_bar_screen(mtm: MainThreadMarker) -> Option<Retained<NSScreen>> {
     NSScreen::screens(mtm).firstObject()
 }
 
-pub fn center_window() {
-    let Some(mtm) = MainThreadMarker::new() else {
-        return;
-    };
-    let windows = NSApplication::sharedApplication(mtm).windows();
-    if let (Some(window), Some(screen)) = (windows.firstObject(), menu_bar_screen(mtm)) {
-        let size = window.frame().size;
-        window.setFrameOrigin(middle(screen.frame(), screen.visibleFrame(), size));
+/// Windows that open without a position are first moved to the middle of the
+/// screen with the keyboard focus. They are still hidden then, so moving them
+/// again at that moment is never seen.
+pub fn center_next_window() {
+    let waiting = Cell::new(true);
+    let moved = RcBlock::new(move |notice: NonNull<NSNotification>| {
+        let Some(mtm) = MainThreadMarker::new() else {
+            return;
+        };
+        // SAFETY: AppKit passes a valid notification for the call.
+        let object = unsafe { notice.as_ref() }.object();
+        let window = object.and_then(|object| object.downcast::<NSWindow>().ok());
+        // Moving the window calls this again.
+        if let (Some(window), Some(screen)) = (window, menu_bar_screen(mtm))
+            && !window.isVisible()
+            && waiting.replace(false)
+        {
+            // Ueye soon draws into the title bar. The window then loses that
+            // height at its bottom.
+            let size = window.contentRectForFrameRect(window.frame()).size;
+            let NSPoint { x, y } = middle(screen.frame(), screen.visibleFrame(), size);
+            window.setFrameTopLeftPoint(NSPoint::new(x, y + size.height));
+        }
+    });
+    // SAFETY: AppKit posts this on the main thread, where the block runs. The
+    // observer stays for the life of the process.
+    unsafe {
+        NSNotificationCenter::defaultCenter().addObserverForName_object_queue_usingBlock(
+            Some(NSWindowDidMoveNotification),
+            None,
+            None,
+            &moved,
+        );
     }
 }
 

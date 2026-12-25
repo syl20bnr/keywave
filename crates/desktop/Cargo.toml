@@ -45,7 +45,7 @@ objc2-app-kit = { version = "0.3", default-features = false, features = [
     "NSBitmapImageRep", "NSColorSpace", "NSImageRep", "NSResponder",
 ] }
 objc2-foundation = { version = "0.3", default-features = false, features = [
-    "std", "block2", "NSData", "NSDate", "NSDictionary", "NSRunLoop", "NSString", "NSTimer",
+    "std", "block2", "NSData", "NSDate", "NSDictionary", "NSNotification", "NSOperation", "NSRunLoop", "NSString", "NSTimer",
     "NSUserDefaults", "NSValue",
 ] }
 objc2-io-surface = { version = "0.3", default-features = false, features = [

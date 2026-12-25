@@ -9,7 +9,7 @@ use ueye::{
         theme::{ColorRole, Space},
         token::{Duration, Insets},
     },
-    host::{HostOptions, WindowEvent},
+    host::HostOptions,
     prelude::*,
     primitives::{CommonBuilder, IconSource, Length as PrimitiveLength, Panel, Pressable},
     state::WindowControlPosition,
@@ -18,12 +18,16 @@ use ueye::{
 
 pub const AUTHOR: &str = "https://github.com/syl20bnr";
 
+/// Options of the only window of a process, which opens right after.
 pub fn options(theme: ThemeConfig, size: (f32, f32), min_size: (f32, f32)) -> HostOptions {
+    #[cfg(target_os = "macos")]
+    relay_desktop::center_next_window();
     HostOptions {
         title: "Keywave".into(),
         app_id: Some("keywave".into()),
         icon: Some(include_bytes!("../brand/icon.png").as_slice().into()),
-        // Off macOS. See `center`.
+        // This misses the middle on macOS when the displays have different
+        // pixel densities.
         centered: !cfg!(target_os = "macos"),
         size,
         min_size: Some(min_size),
@@ -34,17 +38,6 @@ pub fn options(theme: ThemeConfig, size: (f32, f32), min_size: (f32, f32)) -> Ho
         window_control_position: WindowControlPosition::TopLeft,
         ..Default::default()
     }
-}
-
-/// Center a window that is ready to show. On macOS, `HostOptions::centered`
-/// misses the middle when the displays have different pixel densities.
-pub fn center(event: WindowEvent) {
-    #[cfg(target_os = "macos")]
-    if event == WindowEvent::Opened {
-        relay_desktop::center_window();
-    }
-    #[cfg(not(target_os = "macos"))]
-    let _ = event;
 }
 
 pub(crate) fn mark<M>() -> ueye::primitives::Icon<M> {

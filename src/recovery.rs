@@ -130,8 +130,7 @@ pub fn run(folder: PathBuf) -> Result<()> {
             (520., 488.),
             (440., 360.),
         ),
-        |dialog, _, event| {
-            keywave::chrome::center(event);
+        |dialog, _, _| {
             if dialog.done {
                 WindowAction::Close
             } else {

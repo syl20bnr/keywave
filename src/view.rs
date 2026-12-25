@@ -1312,7 +1312,6 @@ pub fn run_panel() -> anyhow::Result<()> {
         },
         chrome::options(theme, (540., height), (460., height.min(796.))),
         move |_, _, event| {
-            chrome::center(event);
             if event == DesktopEvent::Poll && show.swap(false, Ordering::AcqRel) {
                 WindowAction::Show
             } else {
