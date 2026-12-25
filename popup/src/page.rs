@@ -32,6 +32,8 @@ const INK: &str = "#191d25";
 const REPLAY_MS: f64 = 60.;
 /// Compare the clocks this many times for each switch.
 const CLOCKS: u32 = 6;
+/// Clocks that disagree by more than this, beyond the round trip, have moved.
+const SLEPT_MS: f64 = 20.;
 
 /// How the clock of the page maps to the clock of Keywave.
 #[derive(Default)]
@@ -148,9 +150,14 @@ fn receive(page: &Shared, message: ToPage) {
             let mut page = page.borrow_mut();
             let now = now(&page.window);
             let trip = now - asked;
-            // The quickest answer is the most exact one.
-            if page.clocks.best.is_none_or(|(_, best)| trip < best) {
-                page.clocks.best = Some((host - (asked + now) / 2., trip));
+            let offset = host - (asked + now) / 2.;
+            // The quickest answer is the most exact one, unless a clock stood
+            // still while the computer slept.
+            let better = |(old, best): (f64, f64)| {
+                trip < best || (offset - old).abs() > trip + best + SLEPT_MS
+            };
+            if page.clocks.best.is_none_or(better) {
+                page.clocks.best = Some((offset, trip));
             }
             if page.clocks.asked < CLOCKS {
                 page.clocks.asked += 1;
