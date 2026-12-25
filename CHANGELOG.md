@@ -1,6 +1,6 @@
 # Keywave changelog
 
-## Unreleased
+## 1.2.1
 
 ### New
 
@@ -8,8 +8,7 @@
 
 ### Changed
 
-- The Keywave window opens taller, so the settings pages fit without scrolling. It stays shorter on a small screen.
-- The Keywave window can't be made lower than 796 points, or less on a small screen.
+- The Keywave window opens taller, so the settings pages fit without scrolling, and has a higher minimum height. Both are lower on a small screen.
 - Keywave draws the switch popup itself on every system. Windows no longer needs the WebView2 runtime for it. A computer without a graphics card shows the previous popup.
 
 ### Fixes

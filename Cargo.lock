@@ -3737,7 +3737,7 @@ dependencies = [
 
 [[package]]
 name = "keywave"
-version = "1.2.0"
+version = "1.2.1"
 dependencies = [
  "anyhow",
  "arboard",
@@ -3766,7 +3766,7 @@ dependencies = [
 
 [[package]]
 name = "keywave-scenes"
-version = "1.2.0"
+version = "1.2.1"
 dependencies = [
  "keywave",
  "ueye-iced-testkit",
@@ -5690,7 +5690,7 @@ checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "relay-desktop"
-version = "1.2.0"
+version = "1.2.1"
 dependencies = [
  "block2 0.6.2",
  "cosmic-text",
@@ -5721,7 +5721,7 @@ dependencies = [
 
 [[package]]
 name = "relay-keyboard"
-version = "1.2.0"
+version = "1.2.1"
 dependencies = [
  "core-foundation 0.10.1",
  "core-graphics 0.25.0",
@@ -5740,7 +5740,7 @@ dependencies = [
 
 [[package]]
 name = "relay-links"
-version = "1.2.0"
+version = "1.2.1"
 dependencies = [
  "base64 0.22.1",
  "flume",
@@ -8974,7 +8974,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "1.2.0"
+version = "1.2.1"
 dependencies = [
  "anyhow",
  "image",
