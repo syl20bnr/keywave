@@ -144,6 +144,16 @@ pub(crate) fn label(name: &str) -> String {
     name.replace('&', "&&")
 }
 
+/// The text of a row with its shortcut at the end.
+#[cfg(not(target_os = "macos"))]
+fn with_hint(text: String, shortcut: Option<Shortcut>) -> String {
+    let gap = if cfg!(windows) { "\t" } else { "     " };
+    match shortcut {
+        Some(shortcut) => format!("{text}{gap}{shortcut}"),
+        None => text,
+    }
+}
+
 #[cfg(not(target_os = "macos"))]
 pub fn build(
     status: Option<&Status>,
@@ -183,17 +193,14 @@ pub fn build(
                     None,
                 ))?;
             }
-            let gap = if cfg!(windows) { "\t" } else { "     " };
             let here = if remote { tr("Return to") } else { "✓" };
             let computer_icon =
                 |os, active| Some(super::artwork::computer_icon(os, s.light, active, s.accent));
             menu.append(&IconMenuItem::with_id(
                 "home",
-                format!(
-                    "{here} {}   ·   {}{gap}{}",
-                    label(&s.local),
-                    tr("This computer"),
-                    s.home
+                with_hint(
+                    format!("{here} {}   ·   {}", label(&s.local), tr("This computer")),
+                    Some(s.home),
                 ),
                 true,
                 computer_icon(Some(std::env::consts::OS), !remote),
@@ -206,12 +213,8 @@ pub fn build(
             {
                 let active = s.sending == Some(d.id);
                 let prefix = if active { "✓" } else { "→" };
-                let hint = d
-                    .shortcut
-                    .map(|key| format!("{gap}{key}"))
-                    .unwrap_or_default();
                 let item = IconMenuItem::new(
-                    format!("{prefix}  {}{hint}", label(&d.name)),
+                    with_hint(format!("{prefix}  {}", label(&d.name)), d.shortcut),
                     !active,
                     computer_icon(d.os.as_deref(), active),
                     None,
@@ -222,7 +225,7 @@ pub fn build(
             if !destinations.is_empty() {
                 menu.append(&MenuItem::with_id(
                     "next",
-                    format!("{}{gap}{}", tr("Next computer"), s.next),
+                    with_hint(tr("Next computer").into(), Some(s.next)),
                     true,
                     None,
                 ))?;
@@ -358,6 +361,15 @@ pub(crate) mod tests {
         assert_eq!(status.tooltip(), "Keywave\nSharing paused");
     }
 
+    #[cfg(not(target_os = "macos"))]
+    #[test]
+    fn a_row_ends_with_its_shortcut_as_it_is_called() {
+        let gap = if cfg!(windows) { "\t" } else { "     " };
+        let home = with_hint("Desk".into(), Shortcut::function(9));
+        assert_eq!(home, format!("Desk{gap}F9"));
+        assert_eq!(with_hint("Desk".into(), None), "Desk");
+    }
+
     #[cfg(windows)]
     #[test]
     fn available_update_is_actionable_even_when_sharing_is_paused() {
@@ -393,8 +405,6 @@ pub(crate) mod tests {
         assert!(menu.items().iter().any(|item| item.id().as_ref() == "next"));
         let items = menu.items();
         let row = |id: &str| items.iter().find(|item| item.id().as_ref() == id).unwrap();
-        let home = row("home").as_icon_menuitem().unwrap().text();
-        assert!(home.ends_with("\tF9"), "{home}");
         assert!(row("clipboard-folder").as_menuitem().unwrap().is_enabled());
         let others = items.iter().find_map(|item| item.as_submenu()).unwrap();
         let others = others.items();
