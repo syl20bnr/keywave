@@ -8,7 +8,7 @@ struct Scene {
     before: vec2f,      // where it was one frame ago
     way: vec2f,         // direction of the trail
     sides: vec2f,       // shares of the trail behind the light and ahead of it
-    ends: vec2f,        // points from the light to the last card on both sides
+    ends: vec2f,        // points from the light to where the wave ends on both sides
     level: f32,         // loudness of the moment
     reach: f32,         // height of a strand
     fall: f32,          // points for the trail to fade to a third
@@ -50,6 +50,16 @@ fn spot(i: i32) -> vec2f {
 fn along(p: vec2f) -> vec2f {
     let q = p - scene.head;
     return vec2f(dot(q, scene.way), dot(q, vec2f(-scene.way.y, scene.way.x)));
+}
+
+// How far a strand opens, `x` points from the light. It closes at the end.
+fn opens(x: f32, end: f32, wide: f32, fall: f32) -> f32 {
+    return smoothstep(0.0, wide, x) * smoothstep(0.0, 44.0, end - x) * exp(-x / fall);
+}
+
+// Whether the line at rest runs here.
+fn joins(x: f32) -> f32 {
+    return smoothstep(-scene.ends.x - 8.0, -scene.ends.x, x) * (1.0 - smoothstep(scene.ends.y, scene.ends.y + 8.0, x));
 }
 
 fn segment(p: vec2f, a: vec2f, b: vec2f) -> f32 {

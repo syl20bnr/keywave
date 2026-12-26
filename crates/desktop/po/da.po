@@ -866,3 +866,6 @@ msgstr "Mindre"
 
 msgid "Increase"
 msgstr "Mere"
+
+msgid "Margin between tiles"
+msgstr "Afstand mellem felterne"

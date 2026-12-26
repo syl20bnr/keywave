@@ -866,3 +866,6 @@ msgstr "Μείωση"
 
 msgid "Increase"
 msgstr "Αύξηση"
+
+msgid "Margin between tiles"
+msgstr "Περιθώριο μεταξύ των πλακιδίων"

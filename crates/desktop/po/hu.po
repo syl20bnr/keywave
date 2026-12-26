@@ -866,3 +866,6 @@ msgstr "Csökkentés"
 
 msgid "Increase"
 msgstr "Növelés"
+
+msgid "Margin between tiles"
+msgstr "Csempék közötti térköz"

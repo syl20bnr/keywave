@@ -44,7 +44,7 @@ impl Light {
         scene.extend(before.map(plain));
         scene.extend(flight.way);
         scene.extend(flight.sides);
-        scene.extend(flight.ends(grid, switch.highlight).map(plain));
+        scene.extend(flight.ends().map(plain));
         scene.extend([
             strands.level,
             0.74 * plain(grid.height),

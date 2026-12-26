@@ -131,6 +131,7 @@ impl Popup {
         let switch = Switch {
             computers: flash.row.computers.clone(),
             cells: flash.row.cells.clone(),
+            margin: flash.row.margin,
             from: flash.row.from,
             to: flash.row.to,
             accent: flash.accent,

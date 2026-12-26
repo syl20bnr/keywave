@@ -866,3 +866,6 @@ msgstr "Micșorează"
 
 msgid "Increase"
 msgstr "Mărește"
+
+msgid "Margin between tiles"
+msgstr "Spațiul dintre dale"

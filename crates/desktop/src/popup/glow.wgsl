@@ -6,7 +6,7 @@ fn round_box(p: vec2f, half_size: vec2f, radius: f32) -> f32 {
 }
 
 // The trail on one side. `p` is measured from the light, `x` away from it.
-fn trail(p: vec2f) -> vec2f {
+fn trail(p: vec2f, end: f32) -> vec2f {
     if p.x < -24.0 || p.x > STEP * f32(POINTS - 1) { return vec2f(0.0); }
     var sum = vec2f(0.0);
     let at = i32(floor(p.x / STEP));
@@ -22,9 +22,9 @@ fn trail(p: vec2f) -> vec2f {
         var a = vec2f(0.0);
         for (var i = first; i <= last + 1; i++) {
             let point = strand(k, i);
-            let x = f32(i) * STEP;
+            let x = min(f32(i) * STEP, end);
             // Every strand leaves from the light itself.
-            let open = smoothstep(0.0, 34.0, x) * exp(-x / (scene.fall * 1.7));
+            let open = opens(x, end, 34.0, scene.fall * 1.7);
             let b = vec2f(x, point.x * scene.reach * open);
             if i > first { near = min(near, segment(p, a, b)); }
             a = b;
@@ -42,13 +42,11 @@ fn trail(p: vec2f) -> vec2f {
 fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
     let p = pixel.xy / scene.scale;
     let q = along(p);
-    let ends = scene.ends;
 
     // x is the light in the accent, y is the part that burns white.
     var light = vec2f(0.0);
-    let inside = smoothstep(-ends.x - 30.0, -ends.x + 40.0, q.x) * (1.0 - smoothstep(ends.y - 40.0, ends.y + 30.0, q.x));
-    if inside > 0.0 && scene.sides.x > 0.004 { light += inside * scene.sides.x * trail(vec2f(-q.x, q.y)); }
-    if inside > 0.0 && scene.sides.y > 0.004 { light += inside * scene.sides.y * trail(q); }
+    if scene.sides.x > 0.004 { light += scene.sides.x * trail(vec2f(-q.x, q.y), scene.ends.x); }
+    if scene.sides.y > 0.004 { light += scene.sides.y * trail(q, scene.ends.y); }
 
     // The light itself, stretched over the way it went in this frame.
     let power = clamp(max(scene.energy, 0.85 * scene.level), 0.0, 1.0);
@@ -61,7 +59,7 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
     // The line that joins the computers at rest.
     let x = dot(p, scene.way);
     let rest = abs(q.y - 1.2 * sin(x * 0.021 + scene.time * 1.7) * sin(x * 0.0047 - scene.time * 0.6));
-    light.x += inside * (0.24 * exp(-rest * 0.9) + 0.06 * exp(-rest * 0.12));
+    light.x += joins(q.x) * (0.24 * exp(-rest * 0.9) + 0.06 * exp(-rest * 0.12));
 
     // The cards catch the light.
     var fill = 0.0;

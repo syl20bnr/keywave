@@ -866,3 +866,6 @@ msgstr "Зменшити"
 
 msgid "Increase"
 msgstr "Збільшити"
+
+msgid "Margin between tiles"
+msgstr "Відступ між плитками"

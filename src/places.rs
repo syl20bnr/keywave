@@ -62,9 +62,29 @@ impl Snapshot {
             let cell = free.into_iter().find(|cell| !taken(cell)).unwrap();
             places.push((id, cell));
         }
+        Some(self.changed(places, self.layout.margin))
+    }
+
+    /// Change the space between the tiles. None if that changes nothing.
+    pub fn spaced(&self, margin: u8) -> Option<Layout> {
+        if margin == self.layout.margin || margin > Layout::MOST_MARGIN {
+            return None;
+        }
+        // Everyone else needs the places too.
+        let mut places = self.cells();
+        let unseen = (self.layout.places.iter())
+            .filter(|(id, _)| !places.iter().any(|(who, _)| who == id))
+            .map(|(id, at)| (*id, at.map(i32::from)))
+            .collect::<Vec<_>>();
+        places.extend(unseen);
+        places.truncate(MOST_PLACES);
+        Some(self.changed(places, margin))
+    }
+
+    fn changed(&self, mut places: Vec<(Id, Cell)>, margin: u8) -> Layout {
         pack(&mut places);
         let [a, b, c, d, e, f, g, h, ..] = self.local;
-        Some(Layout {
+        Layout {
             version: (
                 self.layout.version.0.saturating_add(1),
                 u64::from_be_bytes([a, b, c, d, e, f, g, h]),
@@ -72,7 +92,8 @@ impl Snapshot {
             places: (places.into_iter())
                 .map(|(id, cell)| (id, cell.map(|line| line as i8)))
                 .collect(),
-        })
+            margin,
+        }
     }
 
     /// The cells of the layout. New computers are on the right, in the same
@@ -174,6 +195,7 @@ mod tests {
             Layout {
                 version: (1, 1),
                 places: vec![(STUDIO, [0, 0]), (DESK, [1, 1])],
+                ..Layout::default()
             },
         ] {
             let mut first = snapshot(DESK, layout.clone()).places();
@@ -240,6 +262,7 @@ mod tests {
                 (STUDIO, [3, 0]),
                 (ZENITH, [4, 0]),
             ],
+            ..Layout::default()
         };
         let state = snapshot(DESK, layout);
         // Nothing shows that it is there.
@@ -248,6 +271,16 @@ mod tests {
         assert_eq!(next.version.0, 8);
         assert_eq!(next.place(far), Some([1, 0]));
         assert_eq!(next.place(ZENITH), Some([2, 1]), "below Orion, as shown");
+
+        // Another margin moves nobody.
+        let wide = state.spaced(60).unwrap();
+        assert_eq!((wide.version.0, wide.margin), (8, 60));
+        assert_eq!(wide.place(far), Some([1, 0]));
+        assert_eq!(snapshot(DESK, wide.clone()).places(), state.places());
+        assert_eq!(snapshot(DESK, wide).spaced(60), None);
+        assert_eq!(state.spaced(200), None);
+        let first = snapshot(DESK, Layout::default()).spaced(0).unwrap();
+        assert_eq!(first.places.len(), 4, "the others get the places too");
 
         // It makes room at the edge.
         let mut state = state;

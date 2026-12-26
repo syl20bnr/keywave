@@ -866,3 +866,6 @@ msgstr "Reduser"
 
 msgid "Increase"
 msgstr "Øk"
+
+msgid "Margin between tiles"
+msgstr "Avstand mellom flisene"

@@ -866,3 +866,6 @@ msgstr "Snížit"
 
 msgid "Increase"
 msgstr "Zvýšit"
+
+msgid "Margin between tiles"
+msgstr "Mezera mezi dlaždicemi"

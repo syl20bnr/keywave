@@ -113,7 +113,8 @@ impl Stage {
         let (grid, _) = place(&switch);
         // The names stay only while nothing around them changes.
         let same = self.switch.as_ref().is_some_and(|(old, _)| {
-            (&old.computers, &old.cells) == (&switch.computers, &switch.cells)
+            (&old.computers, &old.cells, old.margin)
+                == (&switch.computers, &switch.cells, switch.margin)
                 && (old.look, old.light, old.size) == (switch.look, switch.light, switch.size)
                 && (old.page, old.scale) == (switch.page, switch.scale)
         });
@@ -414,6 +415,7 @@ mod tests {
         Switch {
             computers: computers.map(|(n, os)| (n.into(), Some(os.into()))).into(),
             cells: vec![],
+            margin: 28,
             from: 0,
             to: 1,
             accent: crate::artwork::SIGNAL,

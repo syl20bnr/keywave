@@ -18,7 +18,7 @@ fn covers(distance: f32) -> f32 {
 }
 
 // Traces, outline, the inside of the outline, and light, on one side.
-fn trail(p: vec2f) -> vec4f {
+fn trail(p: vec2f, end: f32) -> vec4f {
     if p.x < -70.0 || p.x > STEP * f32(POINTS - 1) { return vec4f(0.0); }
     let at = max(p.x, 0.0) / STEP;
     let here = min(i32(at), POINTS - 2);
@@ -35,8 +35,8 @@ fn trail(p: vec2f) -> vec4f {
         var a = vec2f(0.0);
         for (var i = first; i <= last + 1; i++) {
             let point = strand(k, i);
-            let x = f32(i) * STEP;
-            let open = smoothstep(0.0, 26.0, x) * exp(-x / (scene.fall * 2.2));
+            let x = min(f32(i) * STEP, end);
+            let open = opens(x, end, 26.0, scene.fall * 2.2);
             let b = vec2f(x, point.x * scene.reach * open);
             if i > first { near = min(near, segment(p, a, b)); }
             a = b;
@@ -68,14 +68,10 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
     let heartbeat = scene.highlight < 0.5;
     let beacon = scene.highlight > 1.5;
     let spotlight = !heartbeat && !beacon;
-    // The wave ends with the outer cards on its way, which may have shrunk.
-    let ends = scene.ends;
-    let inside = smoothstep(-ends.x - 4.0, -ends.x + 30.0, q.x) * (1.0 - smoothstep(ends.y - 30.0, ends.y + 4.0, q.x));
 
     var wave = vec4f(0.0);
-    if inside > 0.0 && scene.sides.x > 0.004 { wave += scene.sides.x * trail(vec2f(-q.x, q.y)); }
-    if inside > 0.0 && scene.sides.y > 0.004 { wave += scene.sides.y * trail(q); }
-    wave *= inside;
+    if scene.sides.x > 0.004 { wave += scene.sides.x * trail(vec2f(-q.x, q.y), scene.ends.x); }
+    if scene.sides.y > 0.004 { wave += scene.sides.y * trail(q, scene.ends.y); }
 
     // The light is a cut gem that stretches while it flies.
     let power = clamp(max(scene.energy, 0.9 * scene.level), 0.0, 1.0);
@@ -197,7 +193,7 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
     // The curves run on across the gaps between the cards.
     let line = 0.5 * wave.y;
     let inner = 0.13 * wave.z;
-    let hair = inside * (0.30 * clamp(1.0 - abs(q.y) * 1.2, 0.0, 1.0));
+    let hair = joins(q.x) * (0.30 * clamp(1.0 - abs(q.y) * 1.2, 0.0, 1.0));
     let under = clamp(max(max(line, inner), hair), 0.0, 1.0);
     alpha += (1.0 - alpha) * under;
     sum = mix(sum, accent * alpha, under);

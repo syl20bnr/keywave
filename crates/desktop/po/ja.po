@@ -866,3 +866,6 @@ msgstr "減らす"
 
 msgid "Increase"
 msgstr "増やす"
+
+msgid "Margin between tiles"
+msgstr "タイルの間隔"

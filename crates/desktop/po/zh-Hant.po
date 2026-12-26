@@ -866,3 +866,6 @@ msgstr "減少"
 
 msgid "Increase"
 msgstr "增加"
+
+msgid "Margin between tiles"
+msgstr "圖磚間距"

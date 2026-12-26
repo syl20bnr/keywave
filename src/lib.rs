@@ -349,6 +349,8 @@ pub enum Command {
     /// Move the first computer to a side of the second one, or swap them. See
     /// [`Snapshot::arranged`].
     Arrange(Id, Id, [i8; 2]),
+    /// Change the space between the tiles of the switch popup.
+    Space(u8),
     RequestDiscoveryKey,
     SetDiscoveryKey(DiscoveryKey),
     RegenerateDiscoveryKey,

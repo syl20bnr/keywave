@@ -866,3 +866,6 @@ msgstr "Riduci"
 
 msgid "Increase"
 msgstr "Aumenta"
+
+msgid "Margin between tiles"
+msgstr "Margine tra i riquadri"

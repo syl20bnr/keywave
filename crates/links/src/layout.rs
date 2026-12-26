@@ -7,13 +7,30 @@ use serde::{Deserialize, Serialize};
 /// Most computers with a place.
 pub const MOST_PLACES: usize = 32;
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Layout {
     /// Counts the changes. The second number belongs to the computer that made
     /// the last one, so that all choose the same of two simultaneous changes.
     pub version: (u64, u64),
     /// Columns to the right and rows down. No two computers share a cell.
     pub places: Vec<(Id, [i8; 2])>,
+    /// Points between two tiles of the switch popup.
+    #[serde(default = "usual_margin")]
+    pub margin: u8,
+}
+
+fn usual_margin() -> u8 {
+    28
+}
+
+impl Default for Layout {
+    fn default() -> Self {
+        Self {
+            version: (0, 0),
+            places: vec![],
+            margin: usual_margin(),
+        }
+    }
 }
 
 /// One place. Together they are larger than a record.
@@ -24,9 +41,13 @@ pub(super) struct Part {
     left: u8,
     id: String,
     at: [i8; 2],
+    #[serde(default = "usual_margin")]
+    margin: u8,
 }
 
 impl Layout {
+    pub const MOST_MARGIN: u8 = 80;
+
     pub fn newer_than(&self, other: &Self) -> bool {
         self.version > other.version
     }
@@ -59,6 +80,7 @@ impl Layout {
                 left: (self.places.len() - 1 - i) as u8,
                 id: URL_SAFE_NO_PAD.encode(id),
                 at: *at,
+                margin: self.margin,
             })
             .collect()
     }
@@ -77,6 +99,7 @@ impl Layout {
         let mut layout = started.unwrap_or(Self {
             version: part.version,
             places: vec![],
+            margin: part.margin.min(Self::MOST_MARGIN),
         });
         layout.places.push((id, part.at));
         if part.left > 0 && layout.places.len() < MOST_PLACES {

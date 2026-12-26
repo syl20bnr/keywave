@@ -866,3 +866,6 @@ msgstr "Kurangi"
 
 msgid "Increase"
 msgstr "Tambah"
+
+msgid "Margin between tiles"
+msgstr "Jarak antar ubin"

@@ -866,3 +866,6 @@ msgstr "줄이기"
 
 msgid "Increase"
 msgstr "늘리기"
+
+msgid "Margin between tiles"
+msgstr "타일 사이 간격"

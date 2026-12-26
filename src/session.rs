@@ -852,6 +852,13 @@ impl Session {
                     self.arrange(layout, None);
                 }
             }
+            Command::Space(margin) => {
+                if self.mesh.is_some()
+                    && let Some(layout) = self.router.state.spaced(margin)
+                {
+                    self.arrange(layout, None);
+                }
+            }
             Command::Trust(id, trust) => self.trust(id, trust, true),
             Command::PairOutbound(id) => self.trust(id, true, false),
         }
@@ -1470,6 +1477,7 @@ fn row(state: &Snapshot, from: Id, target: Id) -> Row {
     Row {
         computers: computers.collect(),
         cells,
+        margin: state.layout.margin,
         from,
         to,
     }
@@ -1593,6 +1601,7 @@ mod tests {
         let layout = |count, cells: [[i8; 2]; 3]| Layout {
             version: (count, 1),
             places: [local, studio, orion].into_iter().zip(cells).collect(),
+            ..Layout::default()
         };
         let latest = layout(2, [[1, 0], [0, 0], [1, -1]]);
         app.network(Event::Layout(studio, latest.clone()));

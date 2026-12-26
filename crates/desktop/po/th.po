@@ -866,3 +866,6 @@ msgstr "ลด"
 
 msgid "Increase"
 msgstr "เพิ่ม"
+
+msgid "Margin between tiles"
+msgstr "ระยะห่างระหว่างไทล์"

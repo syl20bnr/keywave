@@ -54,6 +54,8 @@ pub struct Switch {
     pub computers: Vec<(String, Option<String>)>,
     /// The column and the row of each. They are side by side without this.
     pub cells: Vec<[i32; 2]>,
+    /// Points between two cards of the Keywave look at a size of 100%.
+    pub margin: u8,
     pub from: usize,
     pub to: usize,
     pub accent: [u8; 3],

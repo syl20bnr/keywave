@@ -866,3 +866,6 @@ msgstr "Giảm"
 
 msgid "Increase"
 msgstr "Tăng"
+
+msgid "Margin between tiles"
+msgstr "Khoảng cách giữa các ô"

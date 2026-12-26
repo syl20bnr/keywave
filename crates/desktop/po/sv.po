@@ -866,3 +866,6 @@ msgstr "Minska"
 
 msgid "Increase"
 msgstr "Öka"
+
+msgid "Margin between tiles"
+msgstr "Avstånd mellan rutorna"

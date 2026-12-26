@@ -541,6 +541,7 @@ mod tests {
                     row: crate::Row {
                         computers: vec![("Studio".into(), None), ("Zenith".into(), None)],
                         cells: vec![],
+                        margin: 28,
                         from: 0,
                         to: 1,
                     },

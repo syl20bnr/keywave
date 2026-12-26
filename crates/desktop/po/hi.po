@@ -866,3 +866,6 @@ msgstr "घटाएँ"
 
 msgid "Increase"
 msgstr "बढ़ाएँ"
+
+msgid "Margin between tiles"
+msgstr "टाइलों के बीच की दूरी"

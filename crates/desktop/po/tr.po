@@ -866,3 +866,6 @@ msgstr "Azalt"
 
 msgid "Increase"
 msgstr "Artır"
+
+msgid "Margin between tiles"
+msgstr "Kutucuklar arasındaki boşluk"

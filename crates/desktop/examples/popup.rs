@@ -53,6 +53,7 @@ fn main() -> Result<(), String> {
             row: Row {
                 computers: computers.into(),
                 cells: vec![],
+                margin: 28,
                 from,
                 to,
             },

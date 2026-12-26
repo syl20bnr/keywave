@@ -21,11 +21,13 @@ use ueye::{
 type Point = [f32; 2];
 
 const HEIGHT: f32 = 236.;
-/// Widest cell in points, and its height as a share of the width.
+/// Widest cell in points, and the height of a card as a share of its width.
 const CELL: f32 = 124.;
-const RATIO: f32 = 0.6;
-/// Space between two cards as a share of a cell.
-const GAP: f32 = 0.1;
+const RATIO: f32 = 0.55;
+/// Width of a tile of the switch popup in points, which the margin belongs to.
+const TILE: f32 = 204.;
+/// How long a new margin has to stay before the other computers hear of it.
+const PAUSE: Duration = Duration::from_millis(300);
 const FRAME: Duration = Duration::from_millis(33);
 /// Seconds for a card to slide into its cell.
 const SLIDE: f32 = 0.24;
@@ -73,6 +75,8 @@ pub(super) struct Arranging {
     /// Plays as long as the wave runs. Without the sound, only the track moves.
     sound: Option<(Option<HeldSound>, Rc<Track>)>,
     wave: Rc<RefCell<SoundWave>>,
+    /// The margin that someone is choosing, and since when.
+    margin: Option<(u8, Instant)>,
     /// Counts the changes of all this.
     changes: u64,
 }
@@ -155,18 +159,23 @@ struct Board {
     places: Vec<(Id, [i32; 2])>,
     origin: Point,
     cell: Point,
+    /// Space between two cards.
+    gap: f32,
 }
 
 impl Board {
     /// There is a free cell on every side.
-    fn new(places: Vec<(Id, [i32; 2])>, size: Point) -> Self {
+    fn new(places: Vec<(Id, [i32; 2])>, margin: u8, size: Point) -> Self {
         let count = |axis: usize| {
             let last = places.iter().map(|(_, cell)| cell[axis]).max();
             (last.unwrap_or(0) + 3) as f32
         };
         let [columns, rows] = [count(0), count(1)];
-        let width = CELL.min(size[0] / columns).min(size[1] / rows / RATIO);
-        let cell = [width, width * RATIO];
+        // Shares of a cell, like in the popup.
+        let gap = f32::from(margin) / (TILE + f32::from(margin));
+        let ratio = RATIO * (1. - gap) + gap;
+        let width = CELL.min(size[0] / columns).min(size[1] / rows / ratio);
+        let cell = [width, width * ratio];
         Self {
             places,
             origin: [
@@ -174,6 +183,7 @@ impl Board {
                 0.5 * (size[1] - (rows - 2.) * cell[1]),
             ],
             cell,
+            gap: gap * width,
         }
     }
 
@@ -227,7 +237,7 @@ impl Board {
 impl Panel {
     fn board(&self) -> Option<Board> {
         let size = self.arranging.size.get();
-        (size[0] > 0.).then(|| Board::new(self.state.places(), size))
+        (size[0] > 0.).then(|| Board::new(self.state.places(), self.margin(), size))
     }
 
     /// Whether there is something to arrange.
@@ -243,6 +253,7 @@ impl Panel {
         let picture = Picture {
             computers: self.computers(),
             places: self.state.places(),
+            margin: self.margin(),
             local: self.state.local,
             accent: self.state.preferences.accent.rgb(),
             light: self.state.is_light(),
@@ -258,6 +269,7 @@ impl Panel {
         let mut hash = DefaultHasher::new();
         state.changes.hash(&mut hash);
         (&picture.computers, &picture.places, picture.local).hash(&mut hash);
+        picture.margin.hash(&mut hash);
         (picture.accent, picture.light, picture.highlight as u8).hash(&mut hash);
         let title = tr("Arrange computers");
         let chosen = picture.name(self.chosen()).unwrap_or_default();
@@ -287,8 +299,41 @@ impl Panel {
             .gap(SM)
             .child(section(title))
             .child(Label::caption(tr(help)).color(FAINT))
-            .child(canvas);
+            .child(canvas)
+            .child(
+                Slider::new(
+                    "margin",
+                    self.margin().into(),
+                    0. ..=Layout::MOST_MARGIN.into(),
+                )
+                .label(tr("Margin between tiles"))
+                .step(2.)
+                .decimals(0)
+                .width(Length::Fill)
+                .on_change(|margin| Message::Space(margin as u8)),
+            );
         Some(shimmer(Surface::new().padding(Size::Lg).child(card)))
+    }
+
+    fn margin(&self) -> u8 {
+        let chosen = self.arranging.margin.map(|(margin, _)| margin);
+        chosen.unwrap_or(self.state.layout.margin)
+    }
+
+    pub(super) fn space(&mut self, margin: u8) {
+        self.arranging.margin = Some((margin, Instant::now()));
+    }
+
+    /// A slider asks for many margins on its way. Only pass on the last one.
+    pub(super) fn keep_margin(&mut self) {
+        let margin = &mut self.arranging.margin;
+        let Some((margin, _)) = margin.take_if(|(_, since)| since.elapsed() > PAUSE) else {
+            return;
+        };
+        if let Some(layout) = self.state.spaced(margin) {
+            self.state.layout = layout;
+            self.submit(Command::Space(margin));
+        }
     }
 
     fn computers(&self) -> Vec<Tile> {
@@ -501,6 +546,7 @@ struct Tile {
 struct Picture {
     computers: Vec<Tile>,
     places: Vec<(Id, [i32; 2])>,
+    margin: u8,
     local: Id,
     accent: [u8; 3],
     light: bool,
@@ -530,7 +576,7 @@ struct Card {
 impl SizedDrawing for Picture {
     fn draw(&self, frame: &DrawingFrame) -> CanvasPicture {
         self.size.set(frame.size);
-        let board = Board::new(self.places.clone(), frame.size);
+        let board = Board::new(self.places.clone(), self.margin, frame.size);
         let since = self.slide.start.since(frame.time);
         let landed = since - SLIDE;
         let ends = if self.slide.dropped.is_some() {
@@ -553,7 +599,7 @@ impl SizedDrawing for Picture {
             glow.grown = (1. - (-9. * landed).exp() * (13. * landed).cos()) * leaves;
             glow.age = landed;
         }
-        let half = board.cell.map(|side| 0.5 * (side - GAP * board.cell[0]));
+        let half = board.cell.map(|side| 0.5 * (side - board.gap));
         let arrived = ease(since / SLIDE);
         let card = |id: Id, cell: [i32; 2]| {
             let to = board.middle(cell);
@@ -1363,6 +1409,31 @@ mod tests {
         release(&mut window);
         assert_eq!(panel(&window).state.layout, before);
         assert!(panel(&window).arranging.drag.is_none());
+    }
+
+    #[test]
+    fn the_margin_shows_at_once_and_settles_after_a_pause() {
+        let mut window = window(false, Highlight::Beacon);
+        let gap = |panel: &Panel| panel.board().unwrap().gap;
+        {
+            let mut panel = window.panel.borrow_mut();
+            let usual = gap(&panel);
+            for margin in [40, 60, 80] {
+                panel.space(margin);
+                panel.keep_margin();
+            }
+            assert!(gap(&panel) > 2. * usual);
+            assert_eq!(panel.state.layout.version.0, 0, "still choosing");
+            panel.arranging.margin.as_mut().unwrap().1 -= 2 * PAUSE;
+            panel.keep_margin();
+            let layout = &panel.state.layout;
+            assert_eq!((layout.version.0, layout.margin), (1, 80), "one change");
+            assert!(panel.arranging.margin.is_none());
+        }
+        window.window.dispatch().send(Message::Space(80));
+        window.window.wake();
+        window.window.advance(FRAME);
+        save(&mut window, "margin-80.png");
     }
 
     #[test]

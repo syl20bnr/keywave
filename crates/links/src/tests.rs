@@ -479,6 +479,7 @@ async fn a_layout_arrives_whole_and_spares_older_versions() {
         places: (0..most)
             .map(|i| ([200 + i as u8; 32], [i as i8, -(i as i8)]))
             .collect(),
+        margin: 40,
     };
     for (count, most) in [(1, 1), (u64::MAX, MOST_PLACES)] {
         for (from, to) in [(&a, &b), (&b, &a)] {
@@ -509,6 +510,7 @@ fn a_bad_layout_from_the_network_is_dropped() {
     let layout = Layout {
         version: (1, 1),
         places: vec![([1; 32], [0, 0]), ([2; 32], [1, 0])],
+        margin: 28,
     };
     let mut arriving = None;
     let mut parts = layout.parts();

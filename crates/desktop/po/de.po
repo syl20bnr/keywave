@@ -866,3 +866,6 @@ msgstr "Verringern"
 
 msgid "Increase"
 msgstr "Erhöhen"
+
+msgid "Margin between tiles"
+msgstr "Abstand zwischen den Kacheln"

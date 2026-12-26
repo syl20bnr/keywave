@@ -866,3 +866,6 @@ msgstr "Vähennä"
 
 msgid "Increase"
 msgstr "Lisää"
+
+msgid "Margin between tiles"
+msgstr "Ruutujen väli"

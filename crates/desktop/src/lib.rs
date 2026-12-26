@@ -138,6 +138,8 @@ pub struct Row {
     pub computers: Vec<(String, Option<String>)>,
     /// The column and the row of each. They are side by side without this.
     pub cells: Vec<[i32; 2]>,
+    /// Points between two of them, before the size of the popup.
+    pub margin: u8,
     pub from: usize,
     pub to: usize,
 }

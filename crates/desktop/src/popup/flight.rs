@@ -39,16 +39,17 @@ impl Grid {
                 }
             }
         }
-        let (height, gap) = match switch.look {
+        // The halo of the neon cards needs more space.
+        let (height, share) = match switch.look {
             // As high as every other popup of the app.
-            Look::Keywave => (96., 14.),
-            Look::Glow => (124., 22.),
+            Look::Keywave => (96., 1.),
+            Look::Glow => (124., 22. / 14.),
         };
         let mut grid = Self {
             cells,
             origin: [0.; 2],
             card: Self::CARD,
-            gap,
+            gap: share * f32::from(switch.margin),
             height,
             zoom: 1.,
         };
@@ -172,6 +173,10 @@ pub struct Flight {
     pub energy: f32,
     /// Where the light left.
     start: Point,
+    /// The ends of the wave, behind the light and ahead of it.
+    tips: [Point; 2],
+    /// Half the length of the wave of a light that goes nowhere.
+    stay: f32,
     /// The light is on the card of its target.
     pub landed: bool,
 }
@@ -210,6 +215,10 @@ impl Flight {
         }
         self.to = to;
         self.landed = false;
+        self.stay = 0.8 * grid.half()[0];
+        if resting {
+            self.tips = self.goals(grid.middle(to));
+        }
     }
 
     /// How far any card stands out.
@@ -223,32 +232,28 @@ impl Flight {
         length(sub(self.head, self.start))
     }
 
-    /// Points from the light to the last card on its way, behind it and ahead.
-    pub fn ends(&self, grid: &Grid, highlight: Highlight) -> [f32; 2] {
-        let busy = self.busy();
-        [-1., 1.].map(|sign| {
-            let way = self.way.map(|side| sign * side);
-            let cards = self.cards.iter().enumerate().filter_map(|(i, card)| {
-                let offset = sub(grid.middle(i), self.head);
-                let half = grid.half().map(|side| side * card.scale(highlight, busy));
-                // The part of the way that is inside the card on both axes.
-                let (mut enters, mut leaves) = (f32::MIN, f32::MAX);
-                for axis in 0..2 {
-                    if way[axis].abs() < 1e-3 {
-                        if offset[axis].abs() > half[axis] {
-                            return None;
-                        }
-                        continue;
-                    }
-                    let near = (offset[axis] - half[axis]) / way[axis];
-                    let far = (offset[axis] + half[axis]) / way[axis];
-                    enters = enters.max(near.min(far));
-                    leaves = leaves.min(near.max(far));
-                }
-                (enters < leaves).then_some(leaves)
-            });
-            cards.fold(0., f32::max)
+    /// Points from the light to where its wave ends, behind it and ahead.
+    pub fn ends(&self) -> [f32; 2] {
+        [0, 1].map(|end| {
+            let ahead = dot(sub(self.tips[end], self.head), self.way);
+            if end == 0 { -ahead } else { ahead }.max(0.)
         })
+    }
+
+    /// The wave goes from the middle of the card that the light left to the
+    /// middle of its target.
+    fn goals(&self, goal: Point) -> [Point; 2] {
+        let way = sub(goal, self.start);
+        if length(way) > 1. {
+            let back = dot(way, self.way) < 0.;
+            return if back {
+                [goal, self.start]
+            } else {
+                [self.start, goal]
+            };
+        }
+        // A light that stays has its wave in the card.
+        [-1., 1.].map(|sign| [0, 1].map(|axis| goal[axis] + sign * self.way[axis] * self.stay))
     }
 
     pub fn advance(&mut self, grid: &Grid, elapsed: f32) {
@@ -279,6 +284,10 @@ impl Flight {
             for (side, goal) in self.sides.iter_mut().zip(sides) {
                 *side += (goal - *side) * near(TURN);
             }
+        }
+        let goals = self.goals(goal);
+        for (tip, goal) in self.tips.iter_mut().zip(goals) {
+            *tip = mix(*tip, goal, near(TURN));
         }
         if !self.landed && grid.holds(self.to, self.head, 0.) {
             self.landed = true;
@@ -324,6 +333,7 @@ mod tests {
         Switch {
             computers: vec![Default::default(); count],
             page: [page, 0.6 * page],
+            margin: 14,
             look,
             size,
             ..Switch::default()
@@ -464,10 +474,9 @@ mod tests {
             assert!((x * way[1] - y * way[0]).abs() < 1., "on the diagonal");
         }
         assert!((flight.way[1] / flight.way[0] - way[1] / way[0]).abs() < 0.01);
-        // It ends at the corner of the first card, and of the one in use.
-        let [behind, ahead] = flight.ends(&grid, Highlight::Beacon);
-        assert!(behind > length(way) && behind < length(way) + 115.);
-        assert!((90. ..115.).contains(&ahead));
+        // The wave goes from the middle of one card to the middle of the other.
+        let [behind, ahead] = flight.ends();
+        assert!((behind - length(way)).abs() < 1. && ahead < 1.);
 
         // Straight down, the trail swings around without a jump.
         flight.launch(&go(&row, 1, 2), &grid, false);
@@ -477,6 +486,39 @@ mod tests {
             assert!(length(sub(flight.way, before)) < 0.3);
         }
         assert!(flight.way[0].abs() < 0.01 && flight.way[1].abs() > 0.99);
-        assert!(length(sub(flight.head, grid.middle(2))) < 1.);
+        // The trail took the shorter turn, so it is ahead of the light now.
+        let near = |ends: [f32; 2], goal: [f32; 2]| length(sub(ends, goal)) < 1.;
+        assert!(near(flight.ends(), [0., 110.]));
+        // On the way back, the wave is on the other side of the light.
+        let before = flight.ends();
+        flight.launch(&go(&row, 2, 1), &grid, false);
+        assert_eq!(flight.ends(), before);
+        for _ in 0..200 {
+            flight.advance(&grid, 0.01);
+        }
+        assert!(near(flight.ends(), [110., 0.]));
+    }
+
+    #[test]
+    fn a_light_that_stays_has_a_wave_in_its_card() {
+        let row = switch(1, 2560., Look::Keywave, 100);
+        let grid = Grid::new(&row);
+        let mut flight = Flight::default();
+        flight.launch(&go(&row, 0, 0), &grid, true);
+        flight.advance(&grid, 0.01);
+        for end in flight.ends() {
+            assert!((50. ..grid.card / 2.).contains(&end));
+        }
+    }
+
+    #[test]
+    fn the_margin_moves_the_cards_apart() {
+        let gap = |look, margin| {
+            let row = switch(2, 2560., look, 100);
+            Grid::new(&Switch { margin, ..row }).gap
+        };
+        assert_eq!(gap(Look::Keywave, 0), 0.);
+        assert_eq!(gap(Look::Keywave, 28), 28.);
+        assert!((gap(Look::Glow, 28) - 44.).abs() < 0.01);
     }
 }

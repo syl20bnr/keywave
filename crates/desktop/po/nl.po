@@ -866,3 +866,6 @@ msgstr "Verlagen"
 
 msgid "Increase"
 msgstr "Verhogen"
+
+msgid "Margin between tiles"
+msgstr "Marge tussen de tegels"

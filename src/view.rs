@@ -118,6 +118,7 @@ pub enum Message {
     Volume(u8),
     Rule(Id, Rule),
     Arrange(places::Gesture),
+    Space(u8),
     Record(Assignment),
     PlayPreview,
     ChooseFolder,
@@ -1073,6 +1074,7 @@ impl Program for Panel {
             Message::Controls(controls) => self.draft.controls = controls,
             Message::Rule(id, rule) => self.draft.controls.set_rule(id, rule),
             Message::Arrange(gesture) => self.arrange(gesture),
+            Message::Space(margin) => self.space(margin),
             Message::ChooseFolder => self.choose_folder(),
             Message::OpenFolder => {
                 let folder = self.draft.clipboard_folder();
@@ -1248,6 +1250,7 @@ impl Program for Panel {
             }
         }
         self.stop_hidden_drag();
+        self.keep_margin();
         if changed {
             EventFlow::Consumed
         } else {
