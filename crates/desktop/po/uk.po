@@ -495,14 +495,11 @@ msgstr "Настрій"
 msgid "%"
 msgstr "%"
 
-msgid "Cycle order"
-msgstr "Порядок"
+msgid "Arrange computers"
+msgstr "Розташування комп’ютерів"
 
-msgid "Alphabetical"
-msgstr "За абеткою"
-
-msgid "Move up"
-msgstr "Вгору"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "Перетягніть комп’ютер на інший і відпустіть його з одного з боків або в центрі, щоб поміняти їх місцями. Сповіщення про перемикання дотримується цього порядку на всіх ваших комп’ютерах."
 
 msgid "Switch directly"
 msgstr "Перемкнути напряму"

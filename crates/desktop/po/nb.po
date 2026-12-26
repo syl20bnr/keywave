@@ -495,14 +495,11 @@ msgstr "Stemning"
 msgid "%"
 msgstr " %"
 
-msgid "Cycle order"
-msgstr "Rekkefølge"
+msgid "Arrange computers"
+msgstr "Plasser datamaskinene"
 
-msgid "Alphabetical"
-msgstr "Alfabetisk"
-
-msgid "Move up"
-msgstr "Flytt opp"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "Dra en datamaskin over på en annen, og slipp den på en av sidene eller i midten for å bytte dem om. Varselet ved bytte følger denne rekkefølgen på alle datamaskinene dine."
 
 msgid "Switch directly"
 msgstr "Bytt direkte"

@@ -495,14 +495,11 @@ msgstr "サウンドの種類"
 msgid "%"
 msgstr "%"
 
-msgid "Cycle order"
-msgstr "切り替えの順番"
+msgid "Arrange computers"
+msgstr "コンピュータの配置"
 
-msgid "Alphabetical"
-msgstr "アルファベット順"
-
-msgid "Move up"
-msgstr "上に移動"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "コンピュータを別のコンピュータの上にドラッグし、そのいずれかの側にドロップします。中央にドロップすると入れ替わります。切り替え通知は、すべてのコンピュータでこの順番になります。"
 
 msgid "Switch directly"
 msgstr "直接切り替え"

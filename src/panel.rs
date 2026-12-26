@@ -132,6 +132,7 @@ mod tests {
     fn discovery_replies_stay_separate_from_coalesced_device_updates() {
         let key = DiscoveryKey::generate().unwrap();
         let mut state = Snapshot {
+            layout: Default::default(),
             local: [1; 32],
             target: [1; 32],
             preferences: Preferences::new("Studio".into()),

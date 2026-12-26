@@ -495,14 +495,11 @@ msgstr "Sfeer"
 msgid "%"
 msgstr "%"
 
-msgid "Cycle order"
-msgstr "Volgorde"
+msgid "Arrange computers"
+msgstr "Computers rangschikken"
 
-msgid "Alphabetical"
-msgstr "Alfabetisch"
-
-msgid "Move up"
-msgstr "Omhoog"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "Sleep een computer op een andere en laat hem los aan een van de zijden, of in het midden om ze te verwisselen. De melding bij wisselen volgt deze volgorde op al je computers."
 
 msgid "Switch directly"
 msgstr "Direct wisselen"

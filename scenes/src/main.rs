@@ -11,6 +11,7 @@ fn sample() -> Snapshot {
         preferences.set_language(*language.expect("a language code such as fr"));
     }
     Snapshot {
+        layout: Default::default(),
         local: [1; 32],
         preferences,
         target: [2; 32],

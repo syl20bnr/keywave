@@ -17,6 +17,7 @@ impl Node {
     fn new(name: &str, key: &DiscoveryKey) -> Self {
         let mesh = Mesh::start(generate_secret().unwrap(), name.into(), vec![], key).unwrap();
         let router = Router::new(Snapshot {
+            layout: Default::default(),
             local: mesh.id(),
             target: mesh.id(),
             announced_name: String::new(),

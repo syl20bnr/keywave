@@ -495,14 +495,11 @@ msgstr "Ambiente"
 msgid "%"
 msgstr " %"
 
-msgid "Cycle order"
-msgstr "Orden de paso"
+msgid "Arrange computers"
+msgstr "Colocar los ordenadores"
 
-msgid "Alphabetical"
-msgstr "Alfabético"
-
-msgid "Move up"
-msgstr "Subir"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "Arrastra un ordenador sobre otro y suéltalo en uno de sus lados, o en el centro para intercambiarlos. El aviso de cambio sigue este orden en todos tus ordenadores."
 
 msgid "Switch directly"
 msgstr "Acceso directo"

@@ -495,14 +495,11 @@ msgstr "音色"
 msgid "%"
 msgstr "%"
 
-msgid "Cycle order"
-msgstr "切换顺序"
+msgid "Arrange computers"
+msgstr "排列电脑"
 
-msgid "Alphabetical"
-msgstr "按字母顺序"
-
-msgid "Move up"
-msgstr "上移"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "将一台电脑拖到另一台上，然后放在它的任意一侧，或放在中间以互换位置。切换提示在您的所有电脑上都遵循此顺序。"
 
 msgid "Switch directly"
 msgstr "直接切换"

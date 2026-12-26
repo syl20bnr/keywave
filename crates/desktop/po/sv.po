@@ -495,14 +495,11 @@ msgstr "Känsla"
 msgid "%"
 msgstr " %"
 
-msgid "Cycle order"
-msgstr "Ordning"
+msgid "Arrange computers"
+msgstr "Ordna datorerna"
 
-msgid "Alphabetical"
-msgstr "Alfabetisk"
-
-msgid "Move up"
-msgstr "Flytta upp"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "Dra en dator till en annan och släpp den på en av sidorna, eller i mitten för att byta plats på dem. Meddelandet vid byte följer den här ordningen på alla dina datorer."
 
 msgid "Switch directly"
 msgstr "Byt direkt"

@@ -495,14 +495,11 @@ msgstr "Tunnelma"
 msgid "%"
 msgstr " %"
 
-msgid "Cycle order"
-msgstr "Järjestys"
+msgid "Arrange computers"
+msgstr "Järjestä tietokoneet"
 
-msgid "Alphabetical"
-msgstr "Aakkosellinen"
-
-msgid "Move up"
-msgstr "Siirrä ylös"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "Vedä tietokone toisen päälle ja pudota se jollekin sen sivuista tai keskelle, jolloin ne vaihtavat paikkaa. Vaihdon ilmoitus noudattaa tätä järjestystä kaikilla tietokoneillasi."
 
 msgid "Switch directly"
 msgstr "Vaihda suoraan"

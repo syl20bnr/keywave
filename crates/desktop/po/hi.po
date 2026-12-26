@@ -495,14 +495,11 @@ msgstr "अंदाज़"
 msgid "%"
 msgstr "%"
 
-msgid "Cycle order"
-msgstr "क्रम"
+msgid "Arrange computers"
+msgstr "कंप्यूटर व्यवस्थित करें"
 
-msgid "Alphabetical"
-msgstr "वर्णक्रम"
-
-msgid "Move up"
-msgstr "ऊपर ले जाएँ"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "किसी कंप्यूटर को दूसरे पर खींचें और उसे उसकी किसी एक ओर छोड़ें, या दोनों की जगह बदलने के लिए बीच में छोड़ें। स्विच की सूचना आपके सभी कंप्यूटरों पर इसी क्रम में रहती है।"
 
 msgid "Switch directly"
 msgstr "सीधे बदलें"

@@ -2,12 +2,13 @@
 //! commands and replies on the settings window's private pipes.
 pub mod chrome;
 mod controls;
+mod places;
 pub mod update;
 mod view;
 pub use controls::{Controls, Mode, Recipients, Rule};
 pub use relay_desktop::{Highlight, Language, Look};
 pub use relay_keyboard::{Shortcut, Vibe};
-pub use relay_links::DiscoveryKey;
+pub use relay_links::{DiscoveryKey, Layout, MOST_PLACES};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 pub use view::{Panel, language_selector, run_panel, set_language};
@@ -209,6 +210,9 @@ pub struct Snapshot {
     pub announced_name: String,
     pub peers: Vec<Computer>,
     pub notice: Option<String>,
+    /// Shared by all computers. See [`Snapshot::places`].
+    #[serde(default)]
+    pub layout: Layout,
     #[serde(default)]
     pub runtime: Runtime,
 }
@@ -262,44 +266,26 @@ impl Snapshot {
         !self.runtime.receive_only.contains(&id)
     }
 
-    /// The computers that the shortcut goes through.
+    /// The computers that the shortcut goes through, from this one on.
     pub fn cycle(&self) -> Vec<Id> {
-        self.ordered(|id| self.can_send(id))
+        let mut ids = self.ordered(|id| self.can_send(id));
+        let here = ids.iter().position(|id| *id == self.local).unwrap();
+        ids.rotate_left(here);
+        ids
     }
 
-    /// The computers that share a keyboard and mouse with this one. Some only
-    /// control this one, so the shortcut skips them here.
+    /// The computers that share a keyboard and mouse with this one, by place.
+    /// Some only control this one, so the shortcut skips them here.
     pub fn sharing(&self) -> Vec<Id> {
         let controls = &self.preferences.controls;
         self.ordered(|id| self.can_send(id) || controls.rule(id).receive)
     }
 
-    /// Custom order starts here. Unranked peers follow alphabetically.
     fn ordered(&self, keep: impl Fn(Id) -> bool) -> Vec<Id> {
-        let mut devices = vec![(self.preferences.name.to_lowercase(), self.local)];
-        devices.extend(
-            self.peers
-                .iter()
-                .filter(|p| p.ready && keep(p.id))
-                .map(|p| (p.name.to_lowercase(), p.id)),
-        );
-        devices.sort_unstable();
-        let order = &self.preferences.controls.order;
-        if !order.is_empty() {
-            devices.sort_by_key(|(_, id)| {
-                if id == &self.local {
-                    0
-                } else {
-                    order
-                        .iter()
-                        .position(|i| i == id)
-                        .map_or(usize::MAX, |i| i + 1)
-                }
-            });
-        }
-        let here = devices.iter().position(|p| p.1 == self.local).unwrap();
-        devices.rotate_left(here);
-        devices.into_iter().map(|(_, id)| id).collect()
+        let here = |id| self.peers.iter().any(|p| p.id == id && p.ready && keep(id));
+        let mut ids = self.by_place();
+        ids.retain(|id| *id == self.local || here(*id));
+        ids
     }
 
     pub fn target_name(&self) -> &str {
@@ -319,6 +305,9 @@ pub enum Command {
     PairOutbound(Id),
     Preview(Preferences),
     Save(Preferences),
+    /// Move the first computer to a side of the second one, or swap them. See
+    /// [`Snapshot::arranged`].
+    Arrange(Id, Id, [i8; 2]),
     RequestDiscoveryKey,
     SetDiscoveryKey(DiscoveryKey),
     RegenerateDiscoveryKey,

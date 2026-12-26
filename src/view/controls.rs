@@ -83,7 +83,7 @@ impl Panel {
         let c = &self.draft.controls;
         let modes = [Mode::Both, Mode::Keyboard, Mode::Mouse];
         let clone = c.clone();
-        let mut controls = group()
+        let controls = group()
             .gap(SM)
             .child(section(tr("Switching")))
             .child(segment(
@@ -148,48 +148,6 @@ impl Panel {
                         .disabled(!self.draft.sound),
                     ),
             );
-        let mut peers: Vec<_> = self.state.peers.iter().filter(|p| p.trusted).collect();
-        if peers.len() > 1 {
-            peers.sort_by_key(|p| {
-                (
-                    c.order
-                        .iter()
-                        .position(|id| id == &p.id)
-                        .unwrap_or(usize::MAX),
-                    p.name.to_lowercase(),
-                    p.id,
-                )
-            });
-            controls = controls.child(
-                row()
-                    .child(group().child(Label::new(tr("Cycle order"))))
-                    .child(
-                        soft(
-                            "Alphabetical",
-                            Message::Controls(Controls {
-                                order: vec![],
-                                ..c.clone()
-                            }),
-                        )
-                        .size(Size::Sm)
-                        .disabled(c.order.is_empty()),
-                    ),
-            );
-            for (i, peer) in peers.iter().enumerate() {
-                let mut order: Vec<_> = peers.iter().map(|p| p.id).collect();
-                order.swap(i, i.saturating_sub(1));
-                controls = controls.child(
-                    row().child(group().child(Label::new(&peer.name))).child(
-                        soft(
-                            "Move up",
-                            Message::Controls(Controls { order, ..c.clone() }),
-                        )
-                        .size(Size::Sm)
-                        .disabled(i == 0),
-                    ),
-                );
-            }
-        }
         shimmer(Surface::new().padding(Size::Lg).child(controls))
     }
 

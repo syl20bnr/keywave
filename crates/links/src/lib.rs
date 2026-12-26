@@ -4,6 +4,7 @@
 mod clipboard;
 mod discovery;
 mod key;
+mod layout;
 mod outbox;
 mod transfer;
 mod wire;
@@ -12,6 +13,7 @@ pub use clipboard::{ClipboardBuffer, ClipboardChunk, shareable as shareable_clip
 use flume::{Receiver, Sender};
 use hkdf::Hkdf;
 pub use key::DiscoveryKey;
+pub use layout::{Layout, MOST_PLACES};
 use outbox::Outbox;
 use serde::{Deserialize, Serialize};
 use sha2::Sha256;
@@ -88,6 +90,8 @@ pub enum Event {
     Transfer(Id, Content),
     /// Whether the other computer took our clipboard.
     Sent(Id, bool),
+    /// Where the computers are, as another one knows it.
+    Layout(Id, Layout),
     Incompatible,
     Error(String),
 }
@@ -274,6 +278,20 @@ impl Mesh {
                 .queue(Message::Data(packet))
     }
 
+    /// Tell a computer where all of them are, unless its version can't know.
+    pub fn arrange(&self, id: Id, layout: &Layout) {
+        let mut peers = self.hub.peers.lock().unwrap();
+        if !peers.ready(id) {
+            return;
+        }
+        let link = peers.links.get_mut(&id).unwrap();
+        if link.remote.as_ref().is_some_and(|remote| remote.layout) {
+            for part in layout.parts() {
+                link.queue(Message::Place(part));
+            }
+        }
+    }
+
     pub fn trust(&self, id: Id, trusted: bool) {
         self.approve(id, trusted, true)
     }
@@ -333,6 +351,8 @@ struct Link {
     stop: Option<Arc<oneshot::Sender<()>>>,
     remote: Option<Hello>,
     download: Option<Download>,
+    /// The parts of a layout so far.
+    layout: Option<Layout>,
 }
 
 impl Link {
@@ -373,6 +393,7 @@ impl Peers {
                 receive_only: trusted && self.outbound_only.contains(&id),
                 clipboard: trusted && self.clipboard.contains(&id),
                 transfer: trusted,
+                layout: trusted,
                 os: trusted.then(|| std::env::consts::OS.to_owned()),
             }));
         }
@@ -445,7 +466,13 @@ impl Hub {
                     self.deliver(&peers, id, event)?;
                 }
             }
-            Message::Data(_) | Message::Transfer(_) => {
+            Message::Place(part) if peers.ready(id) => {
+                let link = peers.links.get_mut(&id).unwrap();
+                if let Some(layout) = Layout::collect(&mut link.layout, part) {
+                    self.deliver(&peers, id, Event::Layout(id, layout))?;
+                }
+            }
+            Message::Data(_) | Message::Transfer(_) | Message::Place(_) => {
                 return Err("peer not mutually trusted".into());
             }
             Message::Alive => {}

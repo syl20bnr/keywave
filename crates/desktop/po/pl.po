@@ -495,14 +495,11 @@ msgstr "Klimat"
 msgid "%"
 msgstr "%"
 
-msgid "Cycle order"
-msgstr "Kolejność"
+msgid "Arrange computers"
+msgstr "Rozmieść komputery"
 
-msgid "Alphabetical"
-msgstr "Alfabetycznie"
-
-msgid "Move up"
-msgstr "W górę"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "Przeciągnij komputer na inny i upuść go po jednej z jego stron albo na środku, aby zamienić je miejscami. Komunikat przełączania zachowuje tę kolejność na wszystkich Twoich komputerach."
 
 msgid "Switch directly"
 msgstr "Przełącz bezpośrednio"

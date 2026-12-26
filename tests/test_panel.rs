@@ -57,6 +57,7 @@ fn check_settings_button(position: WindowControlPosition) {
         height: 32.,
     };
     let state = Snapshot {
+        layout: Default::default(),
         local: [1; 32],
         preferences: Preferences::new("Studio".into()),
         target: [1; 32],
@@ -172,6 +173,7 @@ fn panel_exits_when_the_tray_pipe_closes() {
         .unwrap();
     let mut pipe = panel.stdin.take().unwrap();
     let mut state = Snapshot {
+        layout: Default::default(),
         local: [1; 32],
         preferences: Preferences::new("Studio".into()),
         target: [1; 32],
@@ -219,6 +221,7 @@ fn only_missing_permissions_have_settings_links() {
         vec![],
     ] {
         let state = Snapshot {
+            layout: Default::default(),
             local: [1; 32],
             preferences: Preferences::new("Studio".into()),
             target: [1; 32],

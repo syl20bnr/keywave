@@ -495,14 +495,11 @@ msgstr "Phong cách"
 msgid "%"
 msgstr "%"
 
-msgid "Cycle order"
-msgstr "Thứ tự chuyển"
+msgid "Arrange computers"
+msgstr "Sắp xếp máy tính"
 
-msgid "Alphabetical"
-msgstr "Theo bảng chữ cái"
-
-msgid "Move up"
-msgstr "Lên trên"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "Kéo một máy tính lên máy khác rồi thả vào một phía của máy đó, hoặc vào giữa để đổi chỗ hai máy. Thông báo chuyển máy theo thứ tự này trên mọi máy tính của bạn."
 
 msgid "Switch directly"
 msgstr "Chuyển trực tiếp"

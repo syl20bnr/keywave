@@ -251,6 +251,7 @@ mod tests {
 
     fn desk(local: Id) -> Router {
         Router::new(Snapshot {
+            layout: Default::default(),
             announced_name: String::new(),
             local,
             target: local,

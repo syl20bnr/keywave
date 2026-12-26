@@ -495,14 +495,11 @@ msgstr "แนวเสียง"
 msgid "%"
 msgstr "%"
 
-msgid "Cycle order"
-msgstr "ลำดับการสลับ"
+msgid "Arrange computers"
+msgstr "จัดวางคอมพิวเตอร์"
 
-msgid "Alphabetical"
-msgstr "ตามตัวอักษร"
-
-msgid "Move up"
-msgstr "เลื่อนขึ้น"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "ลากคอมพิวเตอร์ไปบนอีกเครื่องหนึ่ง แล้ววางที่ด้านใดด้านหนึ่ง หรือวางตรงกลางเพื่อสลับตำแหน่งกัน การแจ้งเมื่อสลับจะเรียงตามลำดับนี้บนคอมพิวเตอร์ทุกเครื่องของคุณ"
 
 msgid "Switch directly"
 msgstr "สลับโดยตรง"

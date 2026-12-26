@@ -15,8 +15,8 @@ use stage::{Picture, Stage, Track};
 use switch::Switch;
 
 mod desk;
-mod fit;
-mod flight;
+pub mod fit;
+pub mod flight;
 mod gpu;
 mod letters;
 mod light;

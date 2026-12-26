@@ -1,5 +1,5 @@
 use anyhow::{Context, Result};
-use keywave::{Computer, DiscoveryKey, Id, Preferences};
+use keywave::{Computer, DiscoveryKey, Id, Layout, Preferences};
 use serde::{Deserialize, Serialize};
 use std::{
     fs::{self, File},
@@ -32,6 +32,9 @@ pub struct Profile {
     /// Whether the invitation to sponsor Keywave was on screen.
     #[serde(default)]
     pub invited: bool,
+    /// Where all computers are.
+    #[serde(default)]
+    pub layout: Layout,
 }
 
 impl Profile {
@@ -151,6 +154,7 @@ fn fresh_profile() -> Result<Profile> {
         dismissed_update_popup: None,
         first_used: None,
         invited: false,
+        layout: Layout::default(),
     })
 }
 

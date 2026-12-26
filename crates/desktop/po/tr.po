@@ -495,14 +495,11 @@ msgstr "Tarz"
 msgid "%"
 msgstr "%"
 
-msgid "Cycle order"
-msgstr "Geçiş sırası"
+msgid "Arrange computers"
+msgstr "Bilgisayarları yerleştir"
 
-msgid "Alphabetical"
-msgstr "Alfabetik"
-
-msgid "Move up"
-msgstr "Yukarı taşı"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "Bir bilgisayarı diğerinin üzerine sürükleyip yanlarından birine veya yer değiştirmeleri için ortasına bırakın. Geçiş bildirimi tüm bilgisayarlarınızda bu sırayı izler."
 
 msgid "Switch directly"
 msgstr "Doğrudan geç"

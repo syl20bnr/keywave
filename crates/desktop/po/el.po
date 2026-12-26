@@ -495,14 +495,11 @@ msgstr "Ύφος"
 msgid "%"
 msgstr "%"
 
-msgid "Cycle order"
-msgstr "Σειρά"
+msgid "Arrange computers"
+msgstr "Διάταξη υπολογιστών"
 
-msgid "Alphabetical"
-msgstr "Αλφαβητική"
-
-msgid "Move up"
-msgstr "Πάνω"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "Σύρετε έναν υπολογιστή πάνω σε έναν άλλο και αφήστε τον σε μία από τις πλευρές του ή στη μέση για να αλλάξουν θέση. Η ειδοποίηση αλλαγής ακολουθεί αυτή τη σειρά σε όλους τους υπολογιστές σας."
 
 msgid "Switch directly"
 msgstr "Απευθείας εναλλαγή"

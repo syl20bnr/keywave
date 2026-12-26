@@ -32,7 +32,7 @@ pub use i18n::{Language, connected_count, language, set_language, tr, tr_with};
 pub use menu::{Availability, Device, Status, UpdateStatus};
 use picker::LivePicker;
 pub use picker::Picker;
-pub use popup::switch::Highlight;
+pub use popup::{fit::text_width, flight::Glow, switch::Highlight};
 pub use preview::{Preview, PreviewFrame, PreviewScene};
 pub use system::{system_light, taskbar_light};
 use wave::{Effect, LiveWave};

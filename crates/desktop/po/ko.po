@@ -495,14 +495,11 @@ msgstr "분위기"
 msgid "%"
 msgstr "%"
 
-msgid "Cycle order"
-msgstr "전환 순서"
+msgid "Arrange computers"
+msgstr "컴퓨터 배치"
 
-msgid "Alphabetical"
-msgstr "가나다순"
-
-msgid "Move up"
-msgstr "위로 이동"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "컴퓨터를 다른 컴퓨터 위로 끌어 한쪽 옆에 놓거나, 가운데에 놓아 서로 바꾸세요. 전환 알림은 모든 컴퓨터에서 이 순서를 따릅니다."
 
 msgid "Switch directly"
 msgstr "바로 전환"

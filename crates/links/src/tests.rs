@@ -464,6 +464,71 @@ async fn a_transfer_needs_both_approvals_and_a_recent_version() {
     assert!(!a.transfer(b.id(), &content));
 }
 
+#[tokio::test]
+async fn a_layout_arrives_whole_and_spares_older_versions() {
+    let (a, b) = pair();
+    // Which one controls the other does not matter.
+    a.approve(b.id(), true, false);
+    b.trust(a.id(), true);
+    open(&a, &b, b.hub.alias).await;
+    for mesh in [&a, &b] {
+        assert!(matches!(next(mesh).await, Event::Peer { ready: true, .. }));
+    }
+    let layout = |count: u64, most: usize| Layout {
+        version: (count, u64::MAX),
+        places: (0..most)
+            .map(|i| ([200 + i as u8; 32], [i as i8, -(i as i8)]))
+            .collect(),
+    };
+    for (count, most) in [(1, 1), (u64::MAX, MOST_PLACES)] {
+        for (from, to) in [(&a, &b), (&b, &a)] {
+            from.arrange(to.id(), &layout(count, most));
+            let arrived = next(to).await;
+            assert_eq!(arrived, Event::Layout(from.id(), layout(count, most)));
+        }
+    }
+
+    // Nobody shares a cell, and there is an end to it.
+    let mut crowded = layout(3, 2);
+    crowded.places[1].1 = crowded.places[0].1;
+    a.arrange(b.id(), &crowded);
+    a.arrange(b.id(), &layout(3, MOST_PLACES + 1));
+    a.arrange(b.id(), &Layout::default());
+    let old = r#"{"Hello":{"name":"Desk","trusted":true,"transfer":true}}"#;
+    a.hub
+        .receive(b.id(), serde_json::from_str(old).unwrap())
+        .unwrap();
+    a.arrange(b.id(), &layout(4, 2));
+    let key = Packet::Clock { counter: 9 };
+    assert!(a.send(b.id(), key.clone()));
+    assert_eq!(next(&b).await, Event::Received(a.id(), key));
+}
+
+#[test]
+fn a_bad_layout_from_the_network_is_dropped() {
+    let layout = Layout {
+        version: (1, 1),
+        places: vec![([1; 32], [0, 0]), ([2; 32], [1, 0])],
+    };
+    let mut arriving = None;
+    let mut parts = layout.parts();
+    parts[1] = parts[0].clone();
+    for part in parts {
+        assert_eq!(Layout::collect(&mut arriving, part), None);
+    }
+    // Another version starts over.
+    let newer = Layout {
+        version: (2, 1),
+        ..layout.clone()
+    };
+    let [first, second] = <[_; 2]>::try_from(newer.parts()).unwrap();
+    let old = layout.parts().remove(0);
+    let mut arriving = None;
+    assert_eq!(Layout::collect(&mut arriving, old), None);
+    assert_eq!(Layout::collect(&mut arriving, first), None);
+    assert_eq!(Layout::collect(&mut arriving, second), Some(newer));
+}
+
 #[test]
 #[ignore = "advertises two ephemeral peers on a private IPv4 LAN with multicast"]
 fn discovery_and_disconnect() {

@@ -1,4 +1,6 @@
-use super::{Alias, Delivery, Event, Hub, Id, Link, LinkError, Outbox, Packet, transfer::Step};
+use super::{
+    Alias, Delivery, Event, Hub, Id, Link, LinkError, Outbox, Packet, layout::Part, transfer::Step,
+};
 use futures_util::{SinkExt, StreamExt};
 use serde::{Deserialize, Serialize};
 use std::{collections::hash_map::Entry, sync::Arc, time::Duration};
@@ -31,6 +33,10 @@ pub(super) struct Hello {
     /// can't read [`Message::Transfer`].
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub transfer: bool,
+    /// Knows where the computers are. Older versions leave this out and can't
+    /// read [`Message::Place`].
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub layout: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub os: Option<String>,
 }
@@ -41,6 +47,7 @@ pub(super) enum Message {
     Alive,
     Data(Packet),
     Transfer(Step),
+    Place(Part),
 }
 
 pub fn generate_secret() -> Result<[u8; 32], String> {
@@ -122,6 +129,7 @@ pub(super) async fn connect(
             stop: Some(Arc::new(stop)),
             remote: None,
             download: None,
+            layout: None,
         });
         peers.hello(id);
     }

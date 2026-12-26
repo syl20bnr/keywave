@@ -495,14 +495,11 @@ msgstr "Hangulat"
 msgid "%"
 msgstr "%"
 
-msgid "Cycle order"
-msgstr "Sorrend"
+msgid "Arrange computers"
+msgstr "Számítógépek elrendezése"
 
-msgid "Alphabetical"
-msgstr "Betűrend"
-
-msgid "Move up"
-msgstr "Mozgatás fel"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "Húzzon egy számítógépet egy másikra, és ejtse az egyik oldalára, vagy középre a cseréjükhöz. A váltási értesítés minden számítógépén ezt a sorrendet követi."
 
 msgid "Switch directly"
 msgstr "Közvetlen váltás"

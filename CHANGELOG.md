@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### New
+
+- Arrange your computers at the end of **Settings → Peers**: drag one onto another and drop it on one of its eight sides, or in the middle to swap them. The switch popup and the next computer shortcut follow this order. All your computers with this version share it, so you can change it on any of them.
+
+### Changed
+
+- The arrangement replaces **Cycle order** in **Settings → Input**. An order that you chose there is the start of it.
+
 ### Improvements
 
 - The names in the switch popup are always above the wave, with a thin outline that keeps them easy to read.

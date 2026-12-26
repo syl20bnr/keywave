@@ -495,14 +495,11 @@ msgstr "Atmosferă"
 msgid "%"
 msgstr "%"
 
-msgid "Cycle order"
-msgstr "Ordine"
+msgid "Arrange computers"
+msgstr "Aranjați computerele"
 
-msgid "Alphabetical"
-msgstr "Alfabetică"
-
-msgid "Move up"
-msgstr "Mută mai sus"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "Trageți un computer peste altul și plasați-l pe una dintre laturi sau în mijloc pentru a le schimba între ele. Notificarea la comutare urmează această ordine pe toate computerele dvs."
 
 msgid "Switch directly"
 msgstr "Comută direct"

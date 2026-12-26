@@ -26,11 +26,13 @@ use zeroize::Zeroizing;
 
 mod controls;
 mod discovery;
+mod places;
 mod setup;
 mod sponsors;
 mod support;
 mod updates;
 use discovery::{Discovery, KeyAction};
+use places::Arranging;
 
 const ZERO: Space = Space::Custom(0.);
 const XS: Space = Space::Named(Size::Xs);
@@ -70,6 +72,7 @@ pub struct Panel {
     /// The view decides what the preview shows and how wide it is.
     preview: RefCell<Preview>,
     frame: RefCell<Option<LiveFrame>>,
+    arranging: Arranging,
 }
 
 /// What a shortcut does.
@@ -114,6 +117,7 @@ pub enum Message {
     Vibe(Vibe),
     Volume(u8),
     Rule(Id, Rule),
+    Arrange(places::Gesture),
     Record(Assignment),
     PlayPreview,
     ChooseFolder,
@@ -347,6 +351,7 @@ impl Panel {
             wake: None,
             preview: Preview::still().into(),
             frame: None.into(),
+            arranging: Arranging::default(),
         };
         if settings {
             panel.discovery = Discovery::scene();
@@ -862,6 +867,7 @@ impl Panel {
                 .gap(LG)
                 .child(self.sharing())
                 .child(self.trusted())
+                .children(self.arrangement())
                 .into(),
             3 => self.style(),
             4 => group()
@@ -1065,6 +1071,7 @@ impl Program for Panel {
             Message::Outbound(value) => self.outbound = value,
             Message::Controls(controls) => self.draft.controls = controls,
             Message::Rule(id, rule) => self.draft.controls.set_rule(id, rule),
+            Message::Arrange(gesture) => self.arrange(gesture),
             Message::ChooseFolder => self.choose_folder(),
             Message::OpenFolder => {
                 let folder = self.draft.clipboard_folder();
@@ -1225,6 +1232,9 @@ impl Program for Panel {
                     if state.runtime.check_id != self.state.runtime.check_id {
                         self.updates = true;
                     }
+                    if state.layout != self.state.layout {
+                        self.glide(None);
+                    }
                     self.support |= state.runtime.support && !self.state.runtime.support;
                     self.state = state;
                     self.collect_shortcut();
@@ -1258,7 +1268,7 @@ fn panel_theme(accent: Accent, light: bool) -> ThemeConfig {
     config
 }
 
-/// Every settings page fits without scrolling, if a screen with this much `room`
+/// Nearly every settings page fits without scrolling, if a screen with this much `room`
 /// can hold the window with its frame.
 fn height(room: Option<f32>) -> f32 {
     room.map_or(860., |room| (room - 40.).clamp(420., 860.))
@@ -1347,6 +1357,7 @@ mod tests {
                 ready: true,
             };
             let state = Snapshot {
+                layout: Default::default(),
                 local: [1; 32],
                 target: [2; 32],
                 preferences: Preferences::new("Desk".into()),
@@ -1363,7 +1374,9 @@ mod tests {
             let key = format!("settings-scroll-{tab}");
             let mut paths = window.rects().into_keys();
             let path = paths.find(|path| path.last() == Some(&key)).unwrap();
-            assert!(window.vertical_bar(&path).is_none(), "tab {tab} scrolls");
+            // The computers to arrange are below the settings of the peers.
+            let scrolls = window.vertical_bar(&path).is_some();
+            assert_eq!(scrolls, tab == 2, "tab {tab}");
         }
     }
 
@@ -1371,6 +1384,7 @@ mod tests {
     #[test]
     fn menu_navigation_and_feedback_preserve_pending_edits() {
         let state = Snapshot {
+            layout: Default::default(),
             local: [1; 32],
             target: [1; 32],
             preferences: Preferences::new("Desk".into()),
@@ -1409,6 +1423,7 @@ mod tests {
     fn a_recorded_shortcut_lands_in_the_draft_of_its_own_prompt_only() {
         let mut panel = Panel::scene(
             Snapshot {
+                layout: Default::default(),
                 local: [1; 32],
                 target: [1; 32],
                 preferences: Preferences::new("Desk".into()),
@@ -1469,6 +1484,7 @@ mod tests {
         p.volume = 100;
         let mut panel = Panel::scene(
             Snapshot {
+                layout: Default::default(),
                 local: [1; 32],
                 target: [1; 32],
                 preferences: p,

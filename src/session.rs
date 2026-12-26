@@ -5,7 +5,7 @@ use crate::{
     routing::{Effect, Router},
     smoothing::Smoother,
 };
-use keywave::{Command, Computer, DiscoveryKey, DiscoveryReply, Id, Preferences, Snapshot};
+use keywave::{Command, Computer, DiscoveryKey, DiscoveryReply, Id, Layout, Preferences, Snapshot};
 use keywave::{
     UpdateStatus,
     update::{self, Restart},
@@ -455,6 +455,7 @@ impl Session {
             target: [0; 32],
             announced_name: String::new(),
             peers: store.profile.offline_peers(),
+            layout: store.profile.layout.clone(),
             runtime: Default::default(),
             notice: None,
         });
@@ -585,6 +586,7 @@ impl Session {
             runtime,
             notice: None,
             peers: profile.offline_peers(),
+            layout: profile.layout.clone(),
         });
         keyboard.wake_on_input(self.wake.clone());
         mesh.wake_on_input(self.wake.clone());
@@ -831,9 +833,33 @@ impl Session {
                     self.sync_startup();
                 }
             }
+            Command::Arrange(id, beside, side) => {
+                // Without the network this computer does not know its own id.
+                if self.mesh.is_some()
+                    && let Some(layout) = self.router.state.arranged(id, beside, side)
+                {
+                    self.arrange(layout, None);
+                }
+            }
             Command::Trust(id, trust) => self.trust(id, trust, true),
             Command::PairOutbound(id) => self.trust(id, true, false),
         }
+    }
+
+    /// Take over a layout and pass it on, but not back to its sender.
+    fn arrange(&mut self, layout: Layout, sender: Option<Id>) {
+        let mut profile = self.store.profile.clone();
+        profile.layout = layout.clone();
+        if !self.save(profile) {
+            return;
+        }
+        if let Some(mesh) = &self.mesh {
+            let peers = self.router.state.peers.iter();
+            for peer in peers.filter(|p| p.ready && Some(p.id) != sender) {
+                mesh.arrange(peer.id, &layout);
+            }
+        }
+        self.router.state.layout = layout;
     }
 
     fn reply(&self, reply: DiscoveryReply) {
@@ -934,6 +960,12 @@ impl Session {
                 self.sent(id, accepted);
                 return;
             }
+            Event::Layout(sender, layout) => {
+                if layout.newer_than(&self.router.state.layout) {
+                    self.arrange(layout, Some(sender));
+                }
+                return;
+            }
             Event::Received(sender, packet) => self.router.receive(sender, packet),
             Event::Incompatible => {
                 self.router.state.runtime.incompatible = true;
@@ -1022,6 +1054,10 @@ impl Session {
                             self.router.state.notice =
                                 Some(format!("Could not remember connection time. {error}"));
                         }
+                    }
+                    // The older layout of the two gives way.
+                    if let Some(mesh) = &self.mesh {
+                        mesh.arrange(id, &self.router.state.layout);
                     }
                     self.router.joined(id)
                 } else if !ready && previously_ready {
@@ -1370,7 +1406,7 @@ fn seconds(time: SystemTime) -> u64 {
         .as_secs()
 }
 
-/// The computers for the switch popup, in the order of the shortcut. The one
+/// The computers for the switch popup, in the order of their places. The one
 /// with the keyboard is there even if this one can't switch to it.
 fn row(state: &Snapshot, from: Id, target: Id) -> Row {
     let mut ids = state.sharing();
@@ -1378,7 +1414,9 @@ fn row(state: &Snapshot, from: Id, target: Id) -> Row {
         ids.push(target);
     }
     let to = ids.iter().position(|&id| id == target).unwrap();
-    let from = ids.iter().position(|&id| id == from);
+    // The computer that the light leaves may be gone.
+    let from = [from, state.local].map(|who| ids.iter().position(|&id| id == who));
+    let from = from[0].or(from[1]).unwrap_or(0);
     let computers = ids.into_iter().map(|id| {
         let peer = state.peers.iter().find(|peer| peer.id == id);
         if id == state.local {
@@ -1399,8 +1437,7 @@ fn row(state: &Snapshot, from: Id, target: Id) -> Row {
     });
     Row {
         computers: computers.collect(),
-        // The computer that the light leaves may be gone. This one is first.
-        from: from.unwrap_or(0),
+        from,
         to,
     }
 }
@@ -1503,6 +1540,40 @@ mod tests {
         };
         state.preferences.controls.set_rule(pc, rule);
         assert_eq!(state.sharing(), [local]);
+    }
+
+    #[test]
+    fn the_latest_layout_wins_and_sorts_the_popup() {
+        let (dir, mut app) = fixture();
+        let (local, studio, orion) = ([5; 32], [2; 32], [3; 32]);
+        let state = &mut app.router.state;
+        (state.local, state.target) = (local, local);
+        state.preferences.name = "Desk".into();
+        app.network(taker(studio, "Studio", true));
+        app.network(taker(orion, "Orion", true));
+        let names = |app: &Session| {
+            let row = row(&app.router.state, local, studio);
+            let names = row.computers.iter().map(|(name, _)| name.clone());
+            (names.collect::<Vec<_>>().join(" "), row.from, row.to)
+        };
+        assert_eq!(names(&app), ("Desk Orion Studio".into(), 0, 2));
+        let layout = |count, cells: [[i8; 2]; 3]| Layout {
+            version: (count, 1),
+            places: [local, studio, orion].into_iter().zip(cells).collect(),
+        };
+        let latest = layout(2, [[1, 0], [0, 0], [1, -1]]);
+        app.network(Event::Layout(studio, latest.clone()));
+        assert_eq!(names(&app), ("Studio Orion Desk".into(), 2, 0));
+        // The shortcut still starts here, and goes on in the same order.
+        assert_eq!(app.router.state.cycle(), [local, studio, orion]);
+        // The light comes from here if its last computer left.
+        assert_eq!(row(&app.router.state, [9; 32], studio).from, 2);
+
+        app.network(Event::Layout(orion, layout(1, [[0, 0], [1, 0], [2, 0]])));
+        assert_eq!(app.router.state.layout, latest);
+        drop(app);
+        let store = Store::open(dir.path()).unwrap();
+        assert_eq!(store.profile.layout, latest);
     }
 
     #[test]

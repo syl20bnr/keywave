@@ -495,14 +495,11 @@ msgstr "Suasana"
 msgid "%"
 msgstr "%"
 
-msgid "Cycle order"
-msgstr "Urutan"
+msgid "Arrange computers"
+msgstr "Atur komputer"
 
-msgid "Alphabetical"
-msgstr "Menurut abjad"
-
-msgid "Move up"
-msgstr "Naikkan"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "Seret komputer ke atas komputer lain, lalu lepaskan di salah satu sisinya, atau di tengah untuk menukar keduanya. Pemberitahuan peralihan mengikuti urutan ini di semua komputer Anda."
 
 msgid "Switch directly"
 msgstr "Beralih langsung"

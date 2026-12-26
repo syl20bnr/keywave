@@ -7,7 +7,7 @@ use crate::{
 };
 use cosmic_text::{Attrs, Buffer, FontSystem, Metrics, Shaping, SwashCache, Weight, Wrap};
 use resvg::usvg;
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
 use tiny_skia::{
     Color, ColorU8, FillRule, GradientStop, IntRect, LinearGradient, Paint, PathBuilder, Pixmap,
     Point, SpreadMode, Transform,
@@ -317,6 +317,7 @@ pub struct OsLogo {
     pub label: &'static str,
     pub svg: &'static [u8],
     mask: OnceLock<Pixmap>,
+    pictures: [OnceLock<Arc<[u8]>>; 2],
 }
 
 impl OsLogo {
@@ -325,7 +326,26 @@ impl OsLogo {
             label,
             svg,
             mask: OnceLock::new(),
+            pictures: [const { OnceLock::new() }; 2],
         }
+    }
+
+    /// A PNG in the color of the text on a card.
+    pub fn picture(&self, light: bool) -> Arc<[u8]> {
+        const SIDE: u32 = 96;
+        let draw = || {
+            let [r, g, b] = if light { INK } else { WHITE };
+            let svg = String::from_utf8_lossy(self.svg);
+            let svg = svg.replace("<path", &format!("<path fill=\"rgb({r},{g},{b})\""));
+            let tree = usvg::Tree::from_str(&svg, &usvg::Options::default());
+            let tree = tree.expect("embedded OS logo");
+            let mut image = Pixmap::new(SIDE, SIDE).unwrap();
+            let scale = SIDE as f32 / tree.size().width();
+            let scale = Transform::from_scale(scale, scale);
+            resvg::render(&tree, scale, &mut image.as_mut());
+            image.encode_png().expect("a small picture").into()
+        };
+        self.pictures[usize::from(light)].get_or_init(draw).clone()
     }
 
     pub fn for_os(os: Option<&str>) -> Option<&'static Self> {

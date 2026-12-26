@@ -213,6 +213,7 @@ mod tests {
     #[test]
     fn leaving_settings_drops_the_key_and_any_paste() {
         let state = Snapshot {
+            layout: Default::default(),
             local: [1; 32],
             target: [1; 32],
             preferences: Preferences::new("Desk".into()),

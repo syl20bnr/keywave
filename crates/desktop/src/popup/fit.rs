@@ -98,6 +98,11 @@ const WIDTHS: [u16; 95] = [
     303, 894, 596, 564, 608, 608, 404, 504, 383, 596, 538, 841, 560, 534, 518, 372, 402, 372, 600,
 ];
 
+/// Width of a bold text as a share of its size.
+pub fn text_width(text: &str) -> f32 {
+    text.chars().map(width_of).sum()
+}
+
 /// Width of a letter as a share of the size of the text.
 fn width_of(letter: char) -> f32 {
     let known = (letter as usize)

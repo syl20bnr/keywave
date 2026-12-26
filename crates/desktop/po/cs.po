@@ -495,14 +495,11 @@ msgstr "Nálada"
 msgid "%"
 msgstr " %"
 
-msgid "Cycle order"
-msgstr "Pořadí"
+msgid "Arrange computers"
+msgstr "Uspořádat počítače"
 
-msgid "Alphabetical"
-msgstr "Abecedně"
-
-msgid "Move up"
-msgstr "Nahoru"
+msgid "Drag a computer onto another one and drop it on one of its sides, or in the middle to swap them. The switch overlay follows this order on all your computers."
+msgstr "Přetáhněte počítač na jiný a pusťte ho na jedné z jeho stran, nebo uprostřed, a počítače se prohodí. Oznámení o přepnutí se řídí tímto pořadím na všech vašich počítačích."
 
 msgid "Switch directly"
 msgstr "Přepnout přímo"
