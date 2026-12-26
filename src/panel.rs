@@ -11,9 +11,7 @@ use zeroize::Zeroizing;
 
 pub enum Page {
     Current,
-    #[cfg(target_os = "macos")]
     Settings,
-    #[cfg(target_os = "macos")]
     Computers,
 }
 
@@ -114,9 +112,7 @@ fn send_batch(mut pipe: impl Write, updates: impl Iterator<Item = Update>) -> Re
     if let Some(page) = show {
         pipe.write_all(match page {
             Page::Current => b"show\n",
-            #[cfg(target_os = "macos")]
             Page::Settings => b"settings\n",
-            #[cfg(target_os = "macos")]
             Page::Computers => b"computers\n",
         })?;
     }
@@ -160,7 +156,6 @@ mod tests {
         assert_eq!(lines.next(), Some("show"));
         assert_eq!(lines.next(), None);
 
-        #[cfg(target_os = "macos")]
         for (page, expected) in [(Page::Settings, "settings"), (Page::Computers, "computers")] {
             let batch = [Some(Page::Current), Some(page), None]
                 .map(|show| Update::State(Box::new(state.clone()), show));

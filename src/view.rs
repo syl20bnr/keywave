@@ -89,7 +89,6 @@ pub enum Assignment {
 enum Update {
     Devices(Box<Snapshot>),
     Discovery(DiscoveryReply),
-    #[cfg(target_os = "macos")]
     #[serde(skip)]
     Settings(bool),
 }
@@ -913,7 +912,6 @@ impl Panel {
         panel_page(page)
     }
 
-    #[cfg(target_os = "macos")]
     fn navigate(&mut self, settings: bool) {
         self.updates = false;
         self.support = false;
@@ -928,21 +926,18 @@ impl Panel {
         if before == saved {
             return;
         }
-        #[cfg(target_os = "macos")]
-        {
-            // A menu toggle can arrive while unrelated settings are being edited.
-            let mut feedback = before.clone();
-            feedback.sound = saved.sound;
-            feedback.show_focus = saved.show_focus;
-            if &feedback == saved {
-                if before.sound != saved.sound {
-                    self.draft.sound = saved.sound;
-                }
-                if before.show_focus != saved.show_focus {
-                    self.draft.show_focus = saved.show_focus;
-                }
-                return;
+        // A menu toggle can arrive while unrelated settings are being edited.
+        let mut feedback = before.clone();
+        feedback.sound = saved.sound;
+        feedback.show_focus = saved.show_focus;
+        if &feedback == saved {
+            if before.sound != saved.sound {
+                self.draft.sound = saved.sound;
             }
+            if before.show_focus != saved.show_focus {
+                self.draft.show_focus = saved.show_focus;
+            }
+            return;
         }
         set_language(saved.language());
         self.draft = saved.clone();
@@ -1207,7 +1202,6 @@ impl Program for Panel {
         }
         while let Some(rx) = &self.incoming {
             match rx.try_recv() {
-                #[cfg(target_os = "macos")]
                 Ok(Update::Settings(open)) => {
                     self.navigate(open);
                     changed = true;
@@ -1305,7 +1299,6 @@ pub fn run_panel() -> anyhow::Result<()> {
                             activate.store(true, Ordering::Release);
                             None
                         }
-                        #[cfg(target_os = "macos")]
                         page @ ("settings" | "computers") => {
                             activate.store(true, Ordering::Release);
                             Some(Update::Settings(page == "settings"))
@@ -1384,7 +1377,6 @@ mod tests {
         }
     }
 
-    #[cfg(target_os = "macos")]
     #[test]
     fn menu_navigation_and_feedback_preserve_pending_edits() {
         let state = Snapshot {

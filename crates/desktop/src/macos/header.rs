@@ -7,7 +7,7 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSPoint, NSRect, NSSize, NSString};
 
-use crate::{Status, artwork::on_accent, connected_count, platform::icon, tr};
+use crate::{Status, artwork::on_accent, platform::icon, tr};
 
 fn rgb([r, g, b]: [u8; 3]) -> Retained<NSColor> {
     NSColor::colorWithSRGBRed_green_blue_alpha(
@@ -33,32 +33,8 @@ fn rounded(view: &NSView, frame: NSRect, radius: f64, color: &NSColor) -> Retain
     shape
 }
 
-fn details(s: &Status) -> (&'static str, String) {
-    if s.setup {
-        ("Setup", tr("Set up this Mac to share input").into())
-    } else if s.input_blocked {
-        ("Paused", tr("Allow input sharing").into())
-    } else if s.paused {
-        ("Paused", format!("{} · {}", tr("This Mac"), s.local))
-    } else if let Some(name) = &s.receiving {
-        ("Active", format!("{} {name}", tr("Receiving from")))
-    } else if s.sending.is_some() {
-        ("Active", format!("{} {}", tr("Sending to"), s.target))
-    } else {
-        let mode = if s.open_discovery {
-            "Open discovery"
-        } else {
-            "Private discovery"
-        };
-        (
-            "Ready",
-            format!("{} · {}", connected_count(s.connected()), tr(mode)),
-        )
-    }
-}
-
 pub(super) fn view(s: &Status, mtm: MainThreadMarker) -> Retained<NSView> {
-    let (state, detail) = details(s);
+    let (state, detail) = s.headline();
     let width = 276.;
     let view = NSView::initWithFrame(NSView::alloc(mtm), rect(0., 0., width, 50.));
     view.setAutoresizingMask(Resize::ViewWidthSizable);

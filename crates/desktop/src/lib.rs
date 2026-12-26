@@ -9,8 +9,7 @@ use std::{
 
 use serde::{Deserialize, Serialize};
 use tray_icon::{
-    MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent,
-    menu::{MenuEvent, MenuItem},
+    MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent, menu::MenuEvent,
 };
 
 mod artwork;
@@ -50,13 +49,9 @@ mod platform;
 pub enum Action {
     Tick,
     Open,
-    #[cfg(target_os = "macos")]
     Settings,
-    #[cfg(target_os = "macos")]
     Computers,
-    #[cfg(target_os = "macos")]
     Sound(bool),
-    #[cfg(target_os = "macos")]
     ShowFocus(bool),
     Next,
     Home,
@@ -202,10 +197,10 @@ pub fn run(tick: impl FnMut(Action) -> Option<State> + 'static) -> Result<(), St
 struct Shell {
     icon: TrayIcon,
     #[cfg(windows)]
-    menu_brush: Option<windows_menu::MenuBrush>,
+    menu_look: Option<windows_menu::MenuLook>,
     status: Option<Status>,
     destinations: Vec<(tray_icon::menu::MenuId, [u8; 32])>,
-    overlay_status: MenuItem,
+    overlay_status: menu::PreviewItem,
     renderer: artwork::Renderer,
     flash: Option<TimedOverlay>,
     /// Shows switches once it is ready. `flash` shows them until then.
@@ -219,7 +214,7 @@ struct Shell {
 
 impl Shell {
     fn new() -> Result<Self, String> {
-        let overlay_status = MenuItem::with_id("preview", "Preview overlay", true, None);
+        let overlay_status = menu::preview_item();
         let menu = menu::build(None, &overlay_status, &mut vec![]).map_err(|e| e.to_string())?;
         let builder = TrayIconBuilder::new()
             .with_id("keywave")
@@ -246,7 +241,7 @@ impl Shell {
         Ok(Self {
             icon,
             #[cfg(windows)]
-            menu_brush: None,
+            menu_look: None,
             status: None,
             destinations: vec![],
             overlay_status,
@@ -276,13 +271,9 @@ impl Shell {
                 "update-status" => Action::UpdateStatus,
                 "pause" => Action::Pause,
                 "retry" => Action::Retry,
-                #[cfg(target_os = "macos")]
                 "settings" => Action::Settings,
-                #[cfg(target_os = "macos")]
                 "computers" => Action::Computers,
-                #[cfg(target_os = "macos")]
                 "sound-on" | "sound-off" => Action::Sound(event.id.as_ref() == "sound-on"),
-                #[cfg(target_os = "macos")]
                 "focus-on" | "focus-off" => Action::ShowFocus(event.id.as_ref() == "focus-on"),
                 _ => self
                     .destinations
@@ -325,13 +316,13 @@ impl Shell {
                 match menu::build(Some(&status), &self.overlay_status, &mut destinations) {
                     Ok(menu) => {
                         #[cfg(windows)]
-                        let brush = windows_menu::style(&self.icon, &menu, &status);
+                        let look = windows_menu::style(&self.icon, &menu, &status);
                         #[cfg(target_os = "macos")]
                         platform::appearance(status.light);
                         self.icon.set_menu(Some(Box::new(menu)));
                         #[cfg(windows)]
                         {
-                            self.menu_brush = brush;
+                            self.menu_look = look;
                         }
                         self.destinations = destinations;
                         let _ = self.icon.set_tooltip(Some(status.tooltip()));

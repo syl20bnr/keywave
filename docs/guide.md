@@ -19,7 +19,7 @@ When Keywave starts, its banner appears on each display for two seconds. Keywave
 
 You can also switch directly from the tray or menu bar. Choose a connected computer by name or select your computer to bring input home. A check mark shows the current destination. The logo beside each name identifies Windows, macOS or Linux when known. **Other computers** lists nearby, pending, receive-only and offline devices. **Preview overlay** shows the current focus without switching.
 
-On macOS, click the Keywave icon to see the connection count and discovery mode, or the name of the computer sending or receiving input. **Settings…** opens preferences directly. **Sound on switch** and **Show input direction** take effect immediately and stay saved. If sharing needs attention, the menu offers **Finish setup…** or **Review permissions…**.
+The top of the menu shows the connection count and discovery mode, or the name of the computer sending or receiving input. Click the Keywave icon on macOS or right-click it on Windows to open the menu. **Settings…** opens preferences directly. **Sound on switch** and **Show input direction** take effect immediately and stay saved. If sharing needs attention, the menu offers **Finish setup…**, or **Review permissions…** on macOS.
 
 **Multiple monitors** work with each computer’s existing display arrangement. Move across its monitors as usual, including displays to the left of or above the main screen. Each computer keeps its own pointer position. Moving to a screen edge never switches.
 

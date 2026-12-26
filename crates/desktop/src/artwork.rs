@@ -13,7 +13,7 @@ use tiny_skia::{
     Point, SpreadMode, Transform,
 };
 #[cfg(not(target_os = "macos"))]
-use tray_icon::Icon;
+use ueye::core::{glyphs::TRACED_AT, semantic::Icon};
 
 use crate::wave::{Effect, Letter, Scene, Wave};
 
@@ -99,7 +99,12 @@ fn mix(from: [u8; 3], to: [u8; 3], amount: f32) -> [u8; 3] {
 
 /// The app icon. An arrow takes the place of the letter while input moves
 /// from or to another computer.
-fn icon_bitmap(direction: Direction, pixels: u32, accent: [u8; 3], light: bool) -> Pixmap {
+pub(crate) fn icon_bitmap(
+    direction: Direction,
+    pixels: u32,
+    accent: [u8; 3],
+    light: bool,
+) -> Pixmap {
     // Light tiles need deeper versions of the pastel accents.
     let accent = if light && accent != SIGNAL {
         mix(accent, [0; 3], 0.33)
@@ -265,12 +270,6 @@ fn small_icon(direction: Direction, pixels: u32, accent: [u8; 3], light: bool) -
     image
 }
 
-#[cfg(not(target_os = "macos"))]
-pub fn menu_icon(direction: Direction, accent: [u8; 3], light: bool) -> tray_icon::menu::Icon {
-    tray_icon::menu::Icon::from_rgba(rgba(&icon_bitmap(direction, 16, accent, light)), 16, 16)
-        .expect("16 × 16 RGBA icon")
-}
-
 // Reuse the update dot across the tray, menu and desktop notification.
 // A white keyline separates it from the tile even with a blue accent.
 fn update_dot(image: &mut Pixmap, x: f32, y: f32, radius: f32) {
@@ -285,37 +284,11 @@ fn update_dot(image: &mut Pixmap, x: f32, y: f32, radius: f32) {
     }
 }
 
-#[cfg(not(target_os = "macos"))]
-pub fn update_menu_icon() -> tray_icon::menu::Icon {
-    let mut image = Pixmap::new(16, 16).unwrap();
-    update_dot(&mut image, 8., 8., 4.);
-    tray_icon::menu::Icon::from_rgba(rgba(&image), 16, 16).expect("16 × 16 RGBA icon")
-}
-
-#[cfg(any(not(target_os = "macos"), test))]
-fn monitor_bitmap(active: bool, accent: [u8; 3]) -> Pixmap {
-    let mut image = Pixmap::new(16, 16).unwrap();
-    let gray = [115, 125, 139];
-    let edge = solid(if active { accent } else { gray }, 255);
-    chamfer(&mut image, [0., 0.5, 8., 5.5], 1., &edge);
-    chamfer(&mut image, [3.5, 5., 1., 2.], 0., &edge);
-    chamfer(&mut image, [2., 6.5, 4., 1.], 0.5, &edge);
-    let screen = if active { INK } else { SILVER };
-    chamfer(&mut image, [0.5, 1., 7., 4.5], 0.75, &solid(screen, 255));
-    if active {
-        for (i, height) in [1., 5., 7., 3., 5., 1.].into_iter().enumerate() {
-            let top = 6. - (height - 1.) * 0.5;
-            let bar = tiny_skia::Rect::from_xywh(2. + 2. * i as f32, top, 1., height).unwrap();
-            image.fill_rect(bar, &solid(accent, 255), Transform::identity(), None);
-        }
-    }
-    image
-}
-
 /// The Computers view draws the SVG directly. Native menus reuse its rasterized mask.
 pub struct OsLogo {
     pub label: &'static str,
     pub svg: &'static [u8],
+    #[cfg(any(target_os = "macos", test))]
     mask: OnceLock<Pixmap>,
     pictures: [OnceLock<Arc<[u8]>>; 2],
 }
@@ -325,6 +298,7 @@ impl OsLogo {
         Self {
             label,
             svg,
+            #[cfg(any(target_os = "macos", test))]
             mask: OnceLock::new(),
             pictures: [const { OnceLock::new() }; 2],
         }
@@ -361,6 +335,7 @@ impl OsLogo {
     }
 }
 
+#[cfg(any(target_os = "macos", test))]
 pub(crate) fn os_logo(os: Option<&str>) -> Option<&'static Pixmap> {
     let logo = OsLogo::for_os(os)?;
     Some(logo.mask.get_or_init(|| {
@@ -379,32 +354,57 @@ pub(crate) fn os_logo(os: Option<&str>) -> Option<&'static Pixmap> {
     }))
 }
 
+/// What stands before a row of the tray menu.
 #[cfg(not(target_os = "macos"))]
-pub fn computer_icon(
-    os: Option<&str>,
-    light: bool,
-    active: bool,
-    accent: [u8; 3],
-) -> tray_icon::menu::Icon {
-    let pixels = if let Some(mask) = os_logo(os) {
-        // Linux tray hosts choose their own menu background independently
-        // of Keywave's theme. Use midtones there for contrast on either.
-        let [r, g, b] = match (os, cfg!(windows).then_some(light)) {
-            (Some("windows"), Some(true)) => [0, 103, 192],
-            (Some("windows"), Some(false)) => [80, 175, 255],
-            (Some("windows"), None) => [0, 123, 213],
-            (_, Some(true)) => INK,
-            (_, Some(false)) => SILVER,
-            (_, None) => [115, 125, 139],
+#[derive(Clone, Copy)]
+pub(crate) enum Picture {
+    Symbol(Icon),
+    System(&'static OsLogo),
+}
+
+#[cfg(not(target_os = "macos"))]
+impl Picture {
+    pub fn computer(os: Option<&str>) -> Self {
+        OsLogo::for_os(os).map_or(Self::Symbol(Icon::Monitor), Self::System)
+    }
+
+    pub fn draw(self, side: u32, [r, g, b]: [u8; 3]) -> Pixmap {
+        let color = format!("rgb({r},{g},{b})");
+        let svg = match self {
+            Self::System(logo) => String::from_utf8_lossy(logo.svg)
+                .replace("<path", &format!("<path fill=\"{color}\"")),
+            Self::Symbol(icon) => {
+                let mut svg = format!(
+                    r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {TRACED_AT} {TRACED_AT}">"#
+                );
+                // A small mark in the margin has to stand out.
+                let weight = if icon == Icon::Check { 1.8 } else { 1. };
+                for line in icon.glyph() {
+                    svg += &format!(
+                        r#"<path d="{}" fill="{color}" fill-opacity="{}" stroke="{color}" stroke-width="{}" stroke-opacity="{}"/>"#,
+                        line.d,
+                        line.fill,
+                        line.stroke * weight,
+                        line.stroke_opacity
+                    );
+                }
+                svg + "</svg>"
+            }
         };
-        mask.pixels()
-            .iter()
-            .flat_map(|p| [r, g, b, p.alpha()])
-            .collect()
-    } else {
-        rgba(&monitor_bitmap(active, accent))
-    };
-    tray_icon::menu::Icon::from_rgba(pixels, 16, 16).expect("16 × 16 RGBA icon")
+        let tree = usvg::Tree::from_str(&svg, &usvg::Options::default()).expect("menu picture");
+        let mut image = Pixmap::new(side, side).unwrap();
+        let scale = side as f32 / tree.size().width();
+        let scale = Transform::from_scale(scale, scale);
+        resvg::render(&tree, scale, &mut image.as_mut());
+        image
+    }
+}
+
+/// An image for a menu that the system draws.
+#[cfg(not(target_os = "macos"))]
+pub(crate) fn native_icon(image: &Pixmap) -> tray_icon::menu::Icon {
+    tray_icon::menu::Icon::from_rgba(rgba(image), image.width(), image.height())
+        .expect("square RGBA menu icon")
 }
 
 #[cfg(any(not(target_os = "macos"), test))]
@@ -420,12 +420,13 @@ fn tray_bitmap(status: Option<&crate::Status>, size: u32) -> Pixmap {
 }
 
 #[cfg(not(target_os = "macos"))]
-pub fn icon(status: Option<&crate::Status>) -> Icon {
+pub fn icon(status: Option<&crate::Status>) -> tray_icon::Icon {
     #[cfg(windows)]
     let size = crate::platform::tray_icon_size();
     #[cfg(not(windows))]
     let size = 64;
-    Icon::from_rgba(rgba(&tray_bitmap(status, size)), size, size).expect("square RGBA tray icon")
+    tray_icon::Icon::from_rgba(rgba(&tray_bitmap(status, size)), size, size)
+        .expect("square RGBA tray icon")
 }
 
 /// Straight alpha, unlike the pixels of `image`.
@@ -1173,9 +1174,6 @@ mod tests {
                     }
                 }
             }
-            monitor_bitmap(true, SIGNAL)
-                .save_png(std::path::Path::new(&path).join("monitor.png"))
-                .unwrap();
             dark.save_png(std::path::Path::new(&path).join("dark.png"))
                 .unwrap();
             light

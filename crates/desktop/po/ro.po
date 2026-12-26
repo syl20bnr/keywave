@@ -33,6 +33,9 @@ msgstr "Descoperire privată"
 msgid "Set up this Mac to share input"
 msgstr "Configurează partajarea pe acest Mac"
 
+msgid "Set up this computer to share input"
+msgstr "Configurează partajarea pe acest computer"
+
 msgid "Sound on switch"
 msgstr "Sunet la comutare"
 
@@ -62,9 +65,6 @@ msgstr "Reia partajarea"
 
 msgid "Receiving from"
 msgstr "Controlat de"
-
-msgid "Return to"
-msgstr "Înapoi la"
 
 msgid "Other computers"
 msgstr "Alte computere"

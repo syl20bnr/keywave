@@ -234,13 +234,9 @@ pub fn run(
             Ok(Action::DismissUpdatePopup(version)) => app.dismiss_update(version, true),
             Ok(Action::Pause) => app.command(Command::Pause),
             Ok(Action::Open) => app.open(),
-            #[cfg(target_os = "macos")]
             Ok(Action::Settings) => app.open_at(Page::Settings),
-            #[cfg(target_os = "macos")]
             Ok(Action::Computers) => app.open_at(Page::Computers),
-            #[cfg(target_os = "macos")]
             Ok(Action::Sound(on)) => app.set_feedback(|p| p.sound = on),
-            #[cfg(target_os = "macos")]
             Ok(Action::ShowFocus(on)) => app.set_feedback(|p| p.show_focus = on),
             Ok(Action::Preview) => {
                 let target = app.router.state.target;
@@ -419,11 +415,8 @@ impl Session {
             target: state.target_name().to_owned(),
             sending: self.router.sending().then_some(state.target),
             paused: self.mesh.is_none(),
-            #[cfg(target_os = "macos")]
             setup: self.store.profile.first_run,
-            #[cfg(target_os = "macos")]
             input_blocked: state.runtime.input_blocked,
-            #[cfg(target_os = "macos")]
             sound: state.preferences.sound,
             receiving: state
                 .peers
@@ -657,7 +650,6 @@ impl Session {
         }
     }
 
-    #[cfg(target_os = "macos")]
     fn set_feedback(&mut self, change: impl FnOnce(&mut Preferences)) {
         // Only the welcome screen can complete setup. Menu changes must also
         // leave the current input route and login registration alone.
@@ -1653,7 +1645,6 @@ mod tests {
         assert!(Store::open(dir.path()).unwrap().profile.invited);
     }
 
-    #[cfg(target_os = "macos")]
     #[test]
     fn menu_feedback_changes_persist_without_resuming_or_completing_setup() {
         let (dir, mut app) = fixture();

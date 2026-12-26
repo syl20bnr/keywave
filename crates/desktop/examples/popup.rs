@@ -75,11 +75,8 @@ fn state(flash: Option<Flash>, exit: bool) -> State {
             target: COMPUTERS[0].0.into(),
             sending: None,
             paused: false,
-            #[cfg(target_os = "macos")]
             setup: false,
-            #[cfg(target_os = "macos")]
             input_blocked: false,
-            #[cfg(target_os = "macos")]
             sound: true,
             receiving: None,
             show_focus: true,

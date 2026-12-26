@@ -33,6 +33,9 @@ msgstr "Penemuan pribadi"
 msgid "Set up this Mac to share input"
 msgstr "Siapkan berbagi di Mac ini"
 
+msgid "Set up this computer to share input"
+msgstr "Siapkan berbagi di komputer ini"
+
 msgid "Sound on switch"
 msgstr "Suara saat beralih"
 
@@ -62,9 +65,6 @@ msgstr "Lanjutkan berbagi"
 
 msgid "Receiving from"
 msgstr "Dikendalikan dari"
-
-msgid "Return to"
-msgstr "Kembali ke"
 
 msgid "Other computers"
 msgstr "Komputer lain"

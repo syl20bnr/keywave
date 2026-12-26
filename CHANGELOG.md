@@ -1,5 +1,11 @@
 # Keywave changelog
 
+## Unreleased
+
+### Improvements
+
+- The tray menu on Windows and Linux has the same rows as the one on macOS. Its top shows the state of Keywave and what it is about, **Settings…** opens the preferences, and **Sound on switch** and **Show input direction** turn on and off right there. Every row has an icon. On Linux the desktop decides how much of this it shows.
+
 ## 1.3.0
 
 ### New
