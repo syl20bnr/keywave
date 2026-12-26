@@ -14,7 +14,7 @@ use keywave::{
 use relay_desktop::{
     Action, Availability, Badge, Device, Flash, Notice, Picker, Row, State, Status, tr,
 };
-use relay_keyboard::{Event as Input, Keyboard, Modifiers, Pick, Shortcut};
+use relay_keyboard::{Event as Input, HeldSound, Keyboard, Modifiers, Pick, Shortcut, hold_sound};
 use relay_links::{Event, Mesh};
 use std::{
     collections::{BTreeSet, HashSet},
@@ -350,6 +350,18 @@ struct Choice {
     peers: Vec<(Id, String)>,
     selected: usize,
     opened: Instant,
+    /// Goes on while the list is open. The last phrase then plays to its end.
+    sound: Option<HeldSound>,
+}
+
+/// A clipboard on its way to several computers, which get one notification.
+struct Group {
+    count: usize,
+    waiting: HashSet<Id>,
+    /// Names of those that took it.
+    took: Vec<String>,
+    /// Names of the others.
+    missed: Vec<String>,
 }
 
 struct Session {
@@ -360,6 +372,8 @@ struct Session {
     takers: HashSet<Id>,
     /// Computers that a clipboard is on its way to.
     sending: HashSet<Id>,
+    /// The clipboards that went to more than one of them.
+    groups: Vec<Group>,
     choice: Option<Choice>,
     /// Keys that a remote keyboard pressed for the list on screen.
     picked: BTreeSet<u16>,
@@ -474,6 +488,7 @@ impl Session {
             cleaned: None,
             takers: HashSet::new(),
             sending: HashSet::new(),
+            groups: vec![],
             choice: None,
             picked: BTreeSet::new(),
             held: Modifiers::default(),
@@ -1134,10 +1149,35 @@ impl Session {
 
     fn sent(&mut self, id: Id, accepted: bool) {
         let name = self.peer_name(id);
+        let mut groups = self.groups.iter();
+        let Some(at) = groups.position(|group| group.waiting.contains(&id)) else {
+            return self.tell_sent(name, accepted);
+        };
+        let group = &mut self.groups[at];
+        group.waiting.remove(&id);
         if accepted {
-            self.notify(name, "Clipboard sent", Badge::Sent);
+            group.took.push(name);
         } else {
-            self.notify(name, "Clipboard not sent", Badge::Failed);
+            group.missed.push(name);
+        }
+        if !group.waiting.is_empty() {
+            return;
+        }
+        let group = self.groups.remove(at);
+        for (names, accepted) in [(group.took, true), (group.missed, false)] {
+            if names.len() == group.count {
+                self.tell_sent(tr("All computers").into(), accepted);
+            } else if !names.is_empty() {
+                self.tell_sent(names.join(", "), accepted);
+            }
+        }
+    }
+
+    fn tell_sent(&mut self, who: String, accepted: bool) {
+        if accepted {
+            self.notify(who, "Clipboard sent", Badge::Sent);
+        } else {
+            self.notify(who, "Clipboard not sent", Badge::Failed);
         }
     }
 
@@ -1185,7 +1225,10 @@ impl Session {
                     return self.not_sent(&error);
                 }
                 self.dirty = true;
+                let p = &self.router.state.preferences;
+                let sound = p.sound.then(|| hold_sound(p.vibe, p.volume)).flatten();
                 self.choice = Some(Choice {
+                    sound,
                     // All of them, and then one at a time.
                     selected: peers.len(),
                     peers,
@@ -1226,6 +1269,7 @@ impl Session {
             accent: p.accent.rgb(),
             light: state.is_light(),
             size: p.overlay_size,
+            sound: choice.sound.as_ref().map(|held| held.sound().clone()),
         })
     }
 
@@ -1329,10 +1373,22 @@ impl Session {
     fn shared(&mut self, outcome: Outcome) {
         match outcome {
             Outcome::Read(peers, Ok(content)) => {
-                for id in peers {
-                    if self.sending.contains(&id) {
-                        self.not_sent("The previous one is still on its way.");
-                    } else if (self.mesh.as_ref()).is_some_and(|mesh| mesh.transfer(id, &content)) {
+                let count = peers.len();
+                let (busy, free): (Vec<_>, Vec<_>) =
+                    (peers.into_iter()).partition(|id| self.sending.contains(id));
+                if !busy.is_empty() {
+                    self.not_sent("The previous one is still on its way.");
+                }
+                if free.len() > 1 {
+                    self.groups.push(Group {
+                        count,
+                        waiting: free.iter().copied().collect(),
+                        took: vec![],
+                        missed: vec![],
+                    });
+                }
+                for id in free {
+                    if (self.mesh.as_ref()).is_some_and(|mesh| mesh.transfer(id, &content)) {
                         self.sending.insert(id);
                     } else {
                         self.sent(id, false);
@@ -1867,6 +1923,38 @@ mod tests {
     }
 
     #[test]
+    fn a_clipboard_for_several_computers_has_one_notification_for_each_outcome() {
+        let (_dir, mut app) = fixture();
+        let ids = [[1; 32], [2; 32], [3; 32]];
+        for (id, name) in ids.into_iter().zip(["Orion", "Studio", "Zenith"]) {
+            app.network(taker(id, name, true));
+        }
+        for (failed, expected) in [
+            (0, vec!["All computers"]),
+            (1, vec!["Studio, Zenith", "Orion"]),
+            (3, vec!["All computers"]),
+        ] {
+            app.groups.push(Group {
+                count: 3,
+                waiting: ids.into(),
+                took: vec![],
+                missed: vec![],
+            });
+            for (i, id) in ids.into_iter().enumerate() {
+                assert!(app.notices.is_empty());
+                app.sent(id, i >= failed);
+            }
+            let notices = std::mem::take(&mut app.notices);
+            let titles: Vec<_> = notices.iter().map(|n| &*n.title).collect();
+            assert_eq!(titles, expected);
+            assert_eq!(notices.last().unwrap().badge == Badge::Failed, failed > 0);
+            assert!(app.groups.is_empty());
+        }
+        app.sent(ids[0], true);
+        assert_eq!(app.notices.pop().unwrap().title, "Orion");
+    }
+
+    #[test]
     fn a_demo_switches_sends_and_pairs_without_a_network() {
         let dir = tempfile::tempdir().unwrap();
         let store = crate::demo::store(dir.path(), 3).unwrap();
@@ -1896,8 +1984,13 @@ mod tests {
         thread::sleep(Duration::from_millis(450));
         answer(&mut app);
         assert!(app.sending.is_empty());
-        assert_eq!(app.notices.len(), 3);
-        assert!(app.notices.iter().all(|n| n.badge == Badge::Sent));
+        let [notice] = &app.notices[..] else {
+            panic!("one for all of them");
+        };
+        assert_eq!(
+            (&*notice.title, notice.badge),
+            ("All computers", Badge::Sent)
+        );
 
         // It stays around to pair again.
         let id = app.router.state.peers[0].id;

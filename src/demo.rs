@@ -65,6 +65,7 @@ pub fn store(dir: &Path, count: usize) -> Result<Store> {
         .collect();
     // The tray and the window tell it apart from the real one.
     profile.preferences.name = "Demo".into();
+    profile.preferences.sound = true;
     profile.preferences.controls.recipients = Recipients::All;
     // Never the folder with the real ones.
     profile.preferences.clipboard_folder = Some(dir.join("Clipboards"));

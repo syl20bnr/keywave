@@ -270,6 +270,7 @@ fn showcase_clipboard() {
             accent: SIGNAL,
             light: false,
             size: 100,
+            sound: None,
         };
         Artwork::new(&mut renderer, &picker)
     });

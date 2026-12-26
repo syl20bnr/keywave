@@ -7,7 +7,7 @@ use crate::{
     opacity, platform,
     wave::{Effect, Playhead, Wave},
 };
-use relay_keyboard::{Clip, Vibe};
+use relay_keyboard::{Clip, Sound, Vibe};
 use std::time::{Duration, Instant};
 use tiny_skia::{Pixmap, PixmapPaint, Transform};
 
@@ -29,6 +29,8 @@ pub struct Picker {
     pub light: bool,
     /// In percent.
     pub size: u32,
+    /// What plays while it is open. The wave moves without it too.
+    pub sound: Option<Sound>,
 }
 
 /// Longer lists scroll.
@@ -93,7 +95,7 @@ pub(crate) struct LivePicker {
     artwork: Artwork,
     overlay: platform::Overlay,
     clip: Clip,
-    /// When the current clip started. A list plays it without sound.
+    /// When the current clip started.
     start: Instant,
     drawn: Instant,
     shown: Instant,
@@ -166,14 +168,16 @@ impl LivePicker {
         }
         let now = Instant::now();
         if now - self.drawn >= FRAME {
-            if now - self.start > self.clip.duration() {
+            if let Some((clip, start)) = self.picker.sound.as_ref().and_then(Sound::playing) {
+                (self.clip, self.start) = (clip, start);
+            } else if now.saturating_duration_since(self.start) > self.clip.duration() {
                 let clips = Vibe::SingleSaw.clips();
                 self.clip = clips[fastrand::usize(..clips.len())];
                 self.start = now;
             }
             let playhead = Playhead {
                 clip: self.clip,
-                seconds: (now - self.start).as_secs_f32(),
+                seconds: now.saturating_duration_since(self.start).as_secs_f32(),
             };
             let elapsed = (now - self.drawn).as_secs_f32();
             self.drawn = now;
@@ -208,6 +212,7 @@ mod tests {
             accent: [226, 37, 56],
             light,
             size: 100,
+            sound: None,
         }
     }
 

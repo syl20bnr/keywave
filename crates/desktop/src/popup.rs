@@ -12,6 +12,7 @@ use std::{
 };
 
 use crate::{Flash, Picker, TICK, platform};
+use relay_keyboard::Sound;
 use stage::{Picture, Stage, Track};
 use switch::Switch;
 
@@ -34,7 +35,7 @@ const DISPLAY: Duration = Duration::from_millis(25);
 enum Ask {
     Show(Box<(Switch, Track)>),
     /// Open a list of computers, or show another state of it.
-    Pick(Box<Switch>),
+    Pick(Box<(Switch, Option<Sound>)>),
     /// Fade out.
     Leave,
     Hide,
@@ -86,7 +87,7 @@ fn draw(asked: &Receiver<Ask>, answer: &Sender<Answer>) -> Result<(), String> {
     for ask in asked {
         match ask {
             Ask::Show(show) => stage.show(show.0, show.1),
-            Ask::Pick(switch) => stage.pick(*switch),
+            Ask::Pick(list) => stage.pick(list.0, list.1),
             Ask::Leave => stage.leave(),
             Ask::Hide => stage.hide(),
             Ask::Frame(id, at) => {
@@ -206,7 +207,10 @@ impl Popup {
             return true;
         }
         self.id += 1;
-        self.showing = artist.asks.send(Ask::Pick(Box::new(list.clone()))).is_ok();
+        self.showing = artist
+            .asks
+            .send(Ask::Pick(Box::new((list.clone(), picker.sound.clone()))))
+            .is_ok();
         self.list = self.showing.then_some(list);
         self.showing
     }

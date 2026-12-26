@@ -89,9 +89,10 @@ impl Stage {
     }
 
     /// Show a list of computers, or another state of it.
-    pub fn pick(&mut self, switch: Switch) {
-        let track = match self.track.take() {
-            Some(track @ Track::Endless(..)) => track,
+    pub fn pick(&mut self, switch: Switch, sound: Option<Sound>) {
+        let track = match (sound, self.track.take()) {
+            (Some(sound), _) => Track::Sound(sound),
+            (None, Some(track @ Track::Endless(..))) => track,
             _ => Track::Endless(any(), Instant::now()),
         };
         self.show(switch, track);
@@ -311,7 +312,7 @@ mod tests {
             let mut slowest = Duration::ZERO;
             for to in [0, 1, 2] {
                 ring.to = to;
-                stage.pick(ring.clone());
+                stage.pick(ring.clone(), None);
                 let (grid, _) = place(&ring);
                 for n in 0..80 {
                     let drawing = Instant::now();
