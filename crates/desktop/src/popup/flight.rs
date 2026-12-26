@@ -24,6 +24,8 @@ pub struct Grid {
 
 impl Grid {
     pub const CARD: f32 = 204.;
+    /// The margin that the size of the cards allows for.
+    const USUAL: f32 = 28.;
 
     /// In the middle of the page.
     pub fn new(switch: &Switch) -> Self {
@@ -49,19 +51,33 @@ impl Grid {
             cells,
             origin: [0.; 2],
             card: Self::CARD,
-            gap: share * f32::from(switch.margin),
+            gap: share * Self::USUAL,
             height,
             zoom: 1.,
         };
-        // Many computers share a small screen with smaller cards.
+        // Many computers share a small screen with smaller cards. The margin
+        // has no part in that: it only moves the cards apart.
         let [wide, high] = grid.size();
         let room = HEIGHT - height + high;
         let zoom = (switch.size as f32 / 100.).min(switch.page[1] / room);
         let fit = (switch.page[0] * 0.94 / wide).min(zoom);
         grid.card *= fit;
-        grid.gap *= fit;
         grid.height *= zoom;
         grid.zoom = zoom;
+        grid.gap = 0.;
+        let cards = grid.size();
+        let page = [
+            0.94 * switch.page[0],
+            switch.page[1] - (HEIGHT - height) * zoom,
+        ];
+        grid.gap = share * fit * f32::from(switch.margin);
+        for axis in 0..2 {
+            let gaps = grid.cells.iter().map(|cell| cell[axis]).max();
+            if let Some(gaps @ 1..) = gaps {
+                let most = (page[axis] - cards[axis]) / gaps as f32;
+                grid.gap = grid.gap.min(most).max(0.);
+            }
+        }
         let size = grid.size();
         grid.origin = [0, 1].map(|axis| (switch.page[axis] - size[axis]) / 2.);
         grid
@@ -520,5 +536,29 @@ mod tests {
         assert_eq!(gap(Look::Keywave, 0), 0.);
         assert_eq!(gap(Look::Keywave, 28), 28.);
         assert!((gap(Look::Glow, 28) - 44.).abs() < 0.01);
+    }
+
+    #[test]
+    fn the_margin_never_changes_the_cards() {
+        for look in [Look::Keywave, Look::Glow] {
+            for (count, page) in [(2, 2560.), (4, 1280.), (8, 1280.)] {
+                let row = switch(count, page, look, 130);
+                let grid = |margin| {
+                    Grid::new(&Switch {
+                        margin,
+                        ..row.clone()
+                    })
+                };
+                let usual = grid(28);
+                for margin in [0, 14, 60, 80] {
+                    let other = grid(margin);
+                    assert_eq!(
+                        (other.card, other.height, other.zoom),
+                        (usual.card, usual.height, usual.zoom)
+                    );
+                    assert!(other.size()[0] <= 0.941 * page, "{count} with {margin}");
+                }
+            }
+        }
     }
 }

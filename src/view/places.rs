@@ -21,8 +21,8 @@ use ueye::{
 type Point = [f32; 2];
 
 const HEIGHT: f32 = 236.;
-/// Widest cell in points, and the height of a card as a share of its width.
-const CELL: f32 = 124.;
+/// Widest card in points, and its height as a share of its width.
+const CARD: f32 = 109.;
 const RATIO: f32 = 0.55;
 /// Width of a tile of the switch popup in points, which the margin belongs to.
 const TILE: f32 = 204.;
@@ -171,11 +171,15 @@ impl Board {
             (last.unwrap_or(0) + 3) as f32
         };
         let [columns, rows] = [count(0), count(1)];
-        // Shares of a cell, like in the popup.
-        let gap = f32::from(margin) / (TILE + f32::from(margin));
-        let ratio = RATIO * (1. - gap) + gap;
-        let width = CELL.min(size[0] / columns).min(size[1] / rows / ratio);
-        let cell = [width, width * ratio];
+        // The margin is a share of a card, like in the popup. There is room
+        // for the widest one, so no margin changes the cards themselves.
+        let most = f32::from(Layout::MOST_MARGIN) / TILE;
+        let [wide, high] = size.map(|side| side - 4.);
+        let width = CARD
+            .min(wide / (columns + (columns - 1.) * most))
+            .min(high / (rows * RATIO + (rows - 1.) * most));
+        let gap = width * f32::from(margin) / TILE;
+        let cell = [width + gap, width * RATIO + gap];
         Self {
             places,
             origin: [
@@ -183,7 +187,7 @@ impl Board {
                 0.5 * (size[1] - (rows - 2.) * cell[1]),
             ],
             cell,
-            gap: gap * width,
+            gap,
         }
     }
 
@@ -1415,11 +1419,16 @@ mod tests {
     fn the_margin_shows_at_once_and_settles_after_a_pause() {
         let mut window = window(false, Highlight::Beacon);
         let gap = |panel: &Panel| panel.board().unwrap().gap;
+        let card = |panel: &Panel| {
+            let board = panel.board().unwrap();
+            board.cell.map(|side| (100. * (side - board.gap)).round())
+        };
         {
             let mut panel = window.panel.borrow_mut();
-            let usual = gap(&panel);
-            for margin in [40, 60, 80] {
+            let (usual, same) = (gap(&panel), card(&panel));
+            for margin in [0, 40, 60, 80] {
                 panel.space(margin);
+                assert_eq!(card(&panel), same, "only the space changes");
                 panel.keep_margin();
             }
             assert!(gap(&panel) > 2. * usual);
@@ -1430,10 +1439,12 @@ mod tests {
             assert_eq!((layout.version.0, layout.margin), (1, 80), "one change");
             assert!(panel.arranging.margin.is_none());
         }
-        window.window.dispatch().send(Message::Space(80));
-        window.window.wake();
-        window.window.advance(FRAME);
-        save(&mut window, "margin-80.png");
+        for margin in [0, 28, 80] {
+            window.window.dispatch().send(Message::Space(margin));
+            window.window.wake();
+            window.window.advance(FRAME);
+            save(&mut window, &format!("margin-{margin}.png"));
+        }
     }
 
     #[test]
