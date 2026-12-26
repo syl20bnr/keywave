@@ -245,28 +245,28 @@ impl Panel {
                 Message::Expiry(unit.map(|(unit, _, amount)| Expiry { amount, unit }))
             },
         );
-        let mut parts = vec![
-            section(tr("Delete received clipboards after")).into(),
-            choices.into(),
-        ];
+        let mut choice = row().gap(SM).child(group().child(choices));
+        let mut caption = None;
         if let (Some(Expiry { amount, unit }), Some(i)) = (expiry, chosen) {
-            let field =
+            choice = choice.child(
                 NumberField::new("expiry-amount", amount.into(), 1. ..=Expiry::LIMIT.into())
                     .label(tr(units[i].1))
                     .label_visible(false)
                     .stepper_labels(tr("Decrease"), tr("Increase"))
-                    .size(Size::Sm)
-                    .width(Length::Pixels(170.))
+                    .width(Length::Pixels(118.))
                     .on_change(move |amount| {
                         let amount = amount as u32;
                         Message::Expiry(Some(Expiry { amount, unit }))
-                    });
-            let caption = tr(
+                    }),
+            );
+            let text = tr(
                 "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay.",
             );
-            parts.extend([field.into(), Label::caption(caption).color(FAINT).into()]);
+            caption = Some(Label::caption(text).color(FAINT).into());
         }
-        parts
+        let title = section(tr("Delete received clipboards after"));
+        let parts = [title.into(), choice.into()].into_iter();
+        parts.chain(caption).collect()
     }
 
     pub(super) fn choose_folder(&mut self) {

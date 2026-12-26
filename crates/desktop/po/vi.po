@@ -844,7 +844,7 @@ msgid "Delete received clipboards after"
 msgstr "Xóa bộ nhớ tạm đã nhận sau"
 
 msgid "Never"
-msgstr "Không bao giờ"
+msgstr "Không xóa"
 
 msgid "Minutes"
 msgstr "Phút"

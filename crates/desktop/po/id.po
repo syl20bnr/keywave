@@ -844,7 +844,7 @@ msgid "Delete received clipboards after"
 msgstr "Hapus papan klip yang diterima setelah"
 
 msgid "Never"
-msgstr "Tidak pernah"
+msgstr "Jangan"
 
 msgid "Minutes"
 msgstr "Menit"
