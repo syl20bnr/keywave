@@ -1,13 +1,13 @@
 //! Arranging the computers: drag one onto another, and drop it on a side.
 use super::*;
-use relay_desktop::{Glow, text_width};
-use relay_keyboard::{HeldSound, hold_sound, play_sound};
+use relay_desktop::{Glow, SoundWave, text_width};
+use relay_keyboard::{Clip, HeldSound, Sound, Vibe, hold_sound, play_sound};
 use std::{
     cell::Cell,
     f32::consts::TAU,
     hash::{DefaultHasher, Hash, Hasher},
     rc::Rc,
-    time::Duration,
+    time::{Duration, Instant},
 };
 use ueye::{
     core::{heading::TextRole, theme::LinearGradient, token::FontSize},
@@ -32,6 +32,9 @@ const SLIDE: f32 = 0.24;
 /// Seconds that a computer stands out after a drop, and to come to rest.
 const SHOW: f32 = 1.9;
 const REST: f32 = 0.45;
+
+/// Seconds between two phrases of the held sound.
+const BEAT: f32 = 60. / 132.;
 
 const INK: [u8; 3] = [25, 29, 37];
 const WHITE: [u8; 3] = [255; 3];
@@ -67,8 +70,9 @@ pub(super) struct Arranging {
     slide: Rc<Slide>,
     /// The computer that the arrow keys move.
     chosen: Option<Id>,
-    /// Plays as long as the wave runs.
-    sound: Option<HeldSound>,
+    /// Plays as long as the wave runs. Without the sound, only the track moves.
+    sound: Option<(Option<HeldSound>, Rc<Track>)>,
+    wave: Rc<RefCell<SoundWave>>,
     /// Counts the changes of all this.
     changes: u64,
 }
@@ -96,7 +100,54 @@ struct Slide {
     from: Vec<(Id, Point)>,
     /// Shows that it was dropped once it arrives.
     dropped: Option<Id>,
+    /// Draws a wave in it.
+    track: Option<Rc<Track>>,
     start: Start,
+}
+
+/// What a wave follows.
+struct Track {
+    /// The wave still moves without the sound.
+    sound: Option<Sound>,
+    vibe: Vibe,
+    /// Goes on beat after beat.
+    held: bool,
+    /// Picks the silent clips.
+    seed: usize,
+    start: Start,
+}
+
+impl Track {
+    fn new(sound: Option<Sound>, vibe: Vibe, held: bool, seed: u64) -> Rc<Self> {
+        Rc::new(Self {
+            sound,
+            vibe,
+            held,
+            seed: seed as usize,
+            start: Start::default(),
+        })
+    }
+
+    /// The clip and when it started, on the clock of the drawing.
+    fn heard(&self, time: f64) -> Option<(Clip, f64)> {
+        if let Some(sound) = &self.sound {
+            let (clip, start) = sound.playing()?;
+            let now = Instant::now();
+            let past = now.saturating_duration_since(start).as_secs_f64();
+            let ahead = start.saturating_duration_since(now).as_secs_f64();
+            return Some((clip, time - past + ahead));
+        }
+        let since = self.start.since(time);
+        let beat = if self.held {
+            (since / BEAT).floor()
+        } else {
+            0.
+        };
+        let clips = self.vibe.clips();
+        // Three has no factor in common with the ten phrases.
+        let clip = clips[(self.seed + 3 * beat as usize) % clips.len()];
+        Some((clip, time - f64::from(since - beat * BEAT)))
+    }
 }
 
 /// Where the cells are.
@@ -199,6 +250,8 @@ impl Panel {
             size: state.size.clone(),
             drag: state.drag.clone(),
             slide: state.slide.clone(),
+            track: state.sound.as_ref().map(|(_, track)| track.clone()),
+            wave: state.wave.clone(),
             chosen: self.chosen(),
             rest: Cell::new(false),
         };
@@ -301,11 +354,11 @@ impl Panel {
                 });
                 match target {
                     Some((id, beside, side)) => self.put(id, beside, side),
-                    None if state.drag.is_some() => self.glide(None),
+                    None if state.drag.is_some() => self.settle(),
                     None => {}
                 }
             }
-            Gesture::Cancel => self.glide(None),
+            Gesture::Cancel => self.settle(),
             Gesture::Step(step) if state.drag.is_none() => self.steer(&board, step),
             Gesture::Step(_) => {}
         }
@@ -345,11 +398,15 @@ impl Panel {
 
     fn put(&mut self, id: Id, beside: Id, side: [i8; 2]) {
         let layout = self.state.arranged(id, beside, side);
+        let mut track = None;
         // The sound of the wave only has to end.
         if layout.is_some() && self.arranging.sound.is_none() {
-            play_sound(self.draft.vibe, self.volume());
+            let vibe = self.draft.vibe;
+            let sound = play_sound(vibe, self.volume());
+            let seed = self.arranging.changes;
+            track = (side == [0, 0]).then(|| Track::new(sound, vibe, false, seed));
         }
-        self.glide(layout.is_some().then_some(id));
+        self.glide(layout.is_some().then_some(id), track);
         if let Some(layout) = layout {
             // The other computers and the popup hear of it from the tray.
             self.state.layout = layout;
@@ -374,10 +431,15 @@ impl Panel {
 
     /// The wave sounds like someone who hammers the switch shortcut.
     fn sound(&mut self) {
-        let sound = self.arranging.sound.take();
-        self.arranging.sound = (self.waves())
-            .then(|| sound.or_else(|| hold_sound(self.draft.vibe, self.volume())))
-            .flatten();
+        if !self.waves() {
+            self.arranging.sound = None;
+        } else if self.arranging.sound.is_none() {
+            let vibe = self.draft.vibe;
+            let held = hold_sound(vibe, self.volume());
+            let sound = held.as_ref().map(|held| held.sound().clone());
+            let track = Track::new(sound, vibe, true, self.arranging.changes);
+            self.arranging.sound = Some((held, track));
+        }
     }
 
     /// Another page or a pause can take the picture away in the middle of a drag.
@@ -386,12 +448,12 @@ impl Panel {
         let covered = self.updates || self.support || runtime.setup || runtime.input_blocked;
         let shown = self.settings && self.tab == 2 && !covered && self.arranges();
         if self.arranging.drag.is_some() && !shown {
-            self.glide(None);
+            self.settle();
         }
     }
 
     /// Let the cards slide from where they are now to the cells they get.
-    pub(super) fn glide(&mut self, dropped: Option<Id>) {
+    fn glide(&mut self, dropped: Option<Id>, track: Option<Rc<Track>>) {
         let Some(board) = self.board() else { return };
         let mut from: Vec<_> = (board.places.iter())
             .map(|(id, cell)| (*id, board.middle(*cell)))
@@ -407,8 +469,14 @@ impl Panel {
         self.arranging.slide = Rc::new(Slide {
             from,
             dropped,
+            track,
             start: Start::default(),
         });
+    }
+
+    /// Let go of what is dragged, and slide to the cells of a new layout.
+    pub(super) fn settle(&mut self) {
+        self.glide(None, None);
     }
 }
 
@@ -440,6 +508,8 @@ struct Picture {
     size: Rc<Cell<Point>>,
     drag: Option<Drag>,
     slide: Rc<Slide>,
+    track: Option<Rc<Track>>,
+    wave: Rc<RefCell<SoundWave>>,
     chosen: Id,
     rest: Cell<bool>,
 }
@@ -469,6 +539,12 @@ impl SizedDrawing for Picture {
             0.
         };
         self.rest.set(self.drag.is_none() && landed >= ends);
+
+        let ends_at = SLIDE + ends;
+        if let Some(track) = self.track.as_ref().or(self.slide.track.as_ref()) {
+            let mut wave = self.wave.borrow_mut();
+            wave.follow(track.heard(frame.time), frame.time);
+        }
 
         // The one that was dropped stands out like the active one in the popup.
         let mut glow = Glow::default();
@@ -536,6 +612,18 @@ impl SizedDrawing for Picture {
                 draw.halo(*card, self.highlight, landed);
             }
             draw.body(*card, *id == self.local, self.highlight);
+            if self.slide.dropped == Some(*id) && self.slide.track.is_some() {
+                let side = [0.92 * card.half[0], 0.];
+                let ends = [sub(card.middle, side), add(card.middle, side)];
+                let shown = smooth(since / 0.12) * smooth((ends_at - since) / REST);
+                draw.wave(
+                    &self.wave.borrow(),
+                    ends[0],
+                    ends[1],
+                    0.8 * card.half[1],
+                    shown,
+                );
+            }
             if card.stands > 0. && self.highlight == Highlight::Beacon {
                 draw.chase(*card, landed);
             }
@@ -572,7 +660,11 @@ impl SizedDrawing for Picture {
                 Some([0, 0]) => draw.outline(card(over.id, cell), 2.5, 2., ease(grown / 0.15)),
                 Some(side) => {
                     let to = [cell[0] + i32::from(side[0]), cell[1] + i32::from(side[1])];
-                    draw.wave(from, board.middle(to), frame.time, ease(grown / 0.25));
+                    let grown = ease(grown / 0.25);
+                    let end = mix(from, board.middle(to), grown);
+                    let wave = self.wave.borrow();
+                    let tip = draw.wave(&wave, from, end, 0.27 * board.cell[1], 1.);
+                    draw.gem(end, tip);
                 }
                 None => {}
             }
@@ -628,6 +720,14 @@ impl Picture {
         }
     }
 
+    /// Whether a wave runs behind the name of a computer.
+    fn waves_in(&self, id: Id) -> bool {
+        let Some(drag) = &self.drag else {
+            return self.slide.track.is_some() && self.slide.dropped == Some(id);
+        };
+        self.track.is_some() && (drag.id == id || drag.over.as_ref().is_some_and(|o| o.id == id))
+    }
+
     /// The name on a card, above everything else on it, and the logo.
     fn label(&self, draw: &mut Drawing, id: Id, card: Card) {
         let Some(tile) = self.tile(id) else { return };
@@ -657,16 +757,29 @@ impl Picture {
         }
         let (lines, size) = fit(&tile.name, 2. * card.half[0] - 12.);
         let top = card.middle[1] - 0.6 * size * (lines.len() - 1) as f32;
-        for (i, line) in lines.into_iter().enumerate() {
-            draw.commands.push(DrawCmd::SizedText {
-                position: [card.middle[0], top + 1.2 * size * i as f32],
-                text: line,
-                role: TextRole::Title,
-                size: FontSize::Custom(size),
-                color: ColorRef::Custom(color),
-                anchor: TextAnchor::CENTER,
-            });
+        let mut write = |away: Point, color: Color| {
+            for (i, line) in lines.iter().enumerate() {
+                let place = [card.middle[0], top + 1.2 * size * i as f32];
+                draw.commands.push(DrawCmd::SizedText {
+                    position: add(place, away),
+                    text: line.clone(),
+                    role: TextRole::Title,
+                    size: FontSize::Custom(size),
+                    color: ColorRef::Custom(color),
+                    anchor: TextAnchor::CENTER,
+                });
+            }
+        };
+        // An outline keeps the name easy to read above the wave.
+        if self.waves_in(id) {
+            let [r, g, b] = if ink == INK { WHITE } else { INK };
+            let edge = Color::from_rgba_unmultiplied(r, g, b, (90. * shows).round() as u8);
+            for i in 0..8 {
+                let (y, x) = (TAU * i as f32 / 8.).sin_cos();
+                write([1.1 * x, 1.1 * y], edge);
+            }
         }
+        write([0., 0.], color);
     }
 }
 
@@ -847,75 +960,79 @@ impl Drawing {
         self.path(tip, false, Paint::None, stroke);
     }
 
-    /// The three strands of the popup, which flow from one place to another
-    /// with the light at their end.
-    fn wave(&mut self, from: Point, to: Point, time: f64, grown: f32) {
-        // How many waves fit in 100 points, how fast they run, and how high
-        // they are in points.
-        const STRANDS: [(f32, f32, f32); 3] = [(1.9, 1.5, 15.), (3.7, 2.3, 12.), (8.3, 3.4, 7.)];
-        const STEP: f32 = 1.5;
-        let way = [to[0] - from[0], to[1] - from[1]];
+    /// The waveform of the popup, which flows from one place to another. The
+    /// result is how loud it is at its end, from 0 to 1.
+    fn wave(&mut self, wave: &SoundWave, from: Point, to: Point, high: f32, shown: f32) -> f32 {
+        // Smaller than in the popup, like the cards.
+        const STEP: f32 = 0.6 * SoundWave::STEP;
+        let way = sub(to, from);
         let length = way[0].hypot(way[1]).max(1.);
         let [x, y] = way.map(|side| side / length);
-        let reach = length * grown;
-        let time = (time % 1000.) as f32;
         let point = |along: f32, across: f32| {
             [
                 from[0] + along * x - across * y,
                 from[1] + along * y + across * x,
             ]
         };
-        // Beats leave the middle one after the other.
-        let loud = |along: f32| {
-            let beat = 0.5 + 0.5 * (TAU * (along / 75. - 1.9 * time)).cos();
-            let ends = smooth(along / 16.) * smooth((reach - along) / 20.);
-            (0.3 + 0.7 * beat * beat) * ends
+        let strands = wave.strands();
+        let count = ((length / STEP) as usize + 1).min(strands[0].len());
+        // Both ends come to a point.
+        let open = |i: usize| {
+            let along = i as f32 * STEP;
+            smooth(along / 16.) * smooth((length - along) / 18.)
         };
-        let count = (reach / STEP).ceil() as usize + 1;
-        let along = |i: usize| (i as f32 * STEP).min(reach);
         let accent = custom(self.accent);
         let hot = custom(self.hot());
-        let glow = if self.light { 0.6 } else { 1. };
-        self.path(
-            vec![from, point(reach, 0.)],
-            false,
-            Paint::None,
-            Some((1., accent.alpha(0.5).into())),
-        );
-        let strands = STRANDS.map(|(waves, speed, height)| {
-            let line = (0..count).map(|i| {
-                let s = along(i);
-                let phase = TAU * (waves * s / 100. - speed * time);
-                // A second wave keeps it from repeating.
-                let sway = phase.sin() + 0.45 * (1.63 * phase + 0.7 * time).sin();
-                point(s, 0.72 * height * sway * loud(s))
+        let glow = shown * if self.light { 0.6 } else { 1. };
+        let base = Some((1., accent.alpha(0.5 * shown).into()));
+        self.path(vec![from, to], false, Paint::None, base);
+
+        // The outline of the loudness, on both sides of the traces.
+        let loud = |i: usize| strands.iter().fold(0f32, |loud, s| loud.max(s[i][1]));
+        for side in [-1., 1.] {
+            let edge = (0..count).map(|i| {
+                let across = side * open(i) * (0.78 * high * loud(i) + 1.);
+                point(i as f32 * STEP, across)
             });
-            line.collect::<Vec<_>>()
+            let line = Some((1., custom(self.line()).alpha(0.55 * shown).into()));
+            self.path(edge.collect(), false, Paint::None, line);
+        }
+        let traces = strands.map(|strand| {
+            let points = strand[..count].iter().enumerate();
+            let points =
+                points.map(|(i, [height, _])| point(i as f32 * STEP, -height * high * open(i)));
+            let peak = strand[..count].iter().fold(0f32, |peak, s| peak.max(s[1]));
+            (points.collect::<Vec<_>>(), (1.8 * peak).min(1.))
         });
         for (width, alpha) in [(9., 0.10), (4.5, 0.20)] {
-            for strand in &strands {
-                let light = Some((width, accent.alpha(alpha * glow).into()));
-                self.path(strand.clone(), false, Paint::None, light);
+            for (trace, bright) in &traces {
+                let light = Some((width, accent.alpha(alpha * glow * bright).into()));
+                self.path(trace.clone(), false, Paint::None, light);
             }
         }
-        for (i, strand) in strands.into_iter().enumerate() {
-            let light = hot.alpha(1. - 0.2 * i as f32);
-            self.path(strand, false, Paint::None, Some((1.25, light.into())));
+        for (i, (trace, bright)) in traces.into_iter().enumerate() {
+            let light = hot.alpha((1. - 0.2 * i as f32) * bright * shown);
+            self.path(trace, false, Paint::None, Some((1.25, light.into())));
         }
-        let beat = 0.5 + 0.5 * (TAU * (reach / 75. - 1.9 * time)).cos();
-        let center = point(reach, 0.);
+        loud(count - 1)
+    }
+
+    /// The light at the end of a wave.
+    fn gem(&mut self, center: Point, loud: f32) {
+        let accent = custom(self.accent);
+        let glow = if self.light { 0.6 } else { 1. };
         for (radius, alpha) in [(13., 0.10), (9., 0.16), (6., 0.3)] {
             self.commands.push(DrawCmd::Circle {
                 center,
-                radius: radius * (0.8 + 0.3 * beat),
+                radius: radius * (0.8 + 0.4 * loud),
                 fill: accent.alpha(alpha * glow).into(),
                 stroke: None,
             });
         }
-        let gem = 3. + 1.6 * beat;
+        let gem = 3. + 2. * loud;
         let gem = [[0., -gem], [gem, 0.], [0., gem], [-gem, 0.]];
         let gem = gem.map(|corner| add(center, corner)).into();
-        self.path(gem, true, hot.alpha(1.).into(), None);
+        self.path(gem, true, custom(self.hot()).alpha(1.).into(), None);
     }
 
     /// The light around a computer that stands out.
@@ -1204,7 +1321,9 @@ mod tests {
         assert!(!panel(&window).waves(), "it swaps");
         save(&mut window, &format!("{name}-1.png"));
         point(&mut window, add(free, [6., 4.]));
-        window.window.advance(Duration::from_millis(400));
+        for _ in 0..12 {
+            window.window.advance(FRAME);
+        }
         save(&mut window, &format!("{name}-2.png"));
         let drag = panel(&window).arranging.drag.clone().unwrap();
         assert_eq!(drag.over.unwrap().side, Some(side));
@@ -1228,6 +1347,13 @@ mod tests {
         save(&mut window, &format!("{name}-8.png"));
         release(&mut window);
         assert_eq!(panel(&window).state.by_place(), [STUDIO, ORION, DESK]);
+        assert!(panel(&window).arranging.slide.track.is_some());
+        for (n, frames) in [(9, 9), (10, 6), (11, 8), (12, 30)] {
+            for _ in 0..frames {
+                window.window.advance(FRAME);
+            }
+            save(&mut window, &format!("{name}-{n}.png"));
+        }
 
         // Nothing happens far from every computer.
         let before = panel(&window).state.layout.clone();

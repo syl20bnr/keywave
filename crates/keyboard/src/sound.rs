@@ -251,18 +251,24 @@ pub fn play_sound(vibe: Vibe, volume: u8) -> Option<Sound> {
 /// Plays one phrase after the other on the beat, as if someone hammered the
 /// switch shortcut. The last phrase plays to its end after the drop.
 #[derive(Debug)]
-pub struct HeldSound(());
+pub struct HeldSound(Sound);
 
 pub fn hold_sound(vibe: Vibe, volume: u8) -> Option<HeldSound> {
     let sound = play_sound(vibe, volume)?;
     sound.hold(Some((vibe, volume)));
-    Some(HeldSound(()))
+    Some(HeldSound(sound))
+}
+
+impl HeldSound {
+    pub fn sound(&self) -> &Sound {
+        &self.0
+    }
 }
 
 impl Drop for HeldSound {
     fn drop(&mut self) {
-        if let Some((wake, sound)) = player() {
-            sound.hold(None);
+        self.0.hold(None);
+        if let Some((wake, _)) = player() {
             // The device stays open for the rest of the phrase.
             let _ = wake.try_send(());
         }

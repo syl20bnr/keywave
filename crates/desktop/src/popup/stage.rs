@@ -15,6 +15,7 @@ use super::flight::{Flight, Row};
 use super::gpu::Gpu;
 use super::letters::UNLIT;
 use super::light::{Light, MOST_CARDS};
+use super::listener::Listener;
 use super::name::{Colors, Moving, Names, Pen, Place, Text};
 use super::strands::{self, COUNT, POINTS, STEP, Strands};
 use super::switch::{HEIGHT, Highlight, Look, Switch};
@@ -24,10 +25,6 @@ const RISE: f32 = 0.12;
 const FALL: f32 = 0.4;
 /// Points on both sides of the cards for their light, at a size of 100%.
 const MARGIN: f32 = 118.;
-/// Two starts further apart than this are two plays of a clip.
-const REPLAY: f64 = 0.06;
-/// Clips that stay split. A sound hands over to the next one.
-const KEPT: usize = 4;
 
 /// What the waveform follows.
 pub enum Track {
@@ -36,23 +33,13 @@ pub enum Track {
     Silent(Clip, Instant),
 }
 
-#[derive(Clone, Copy)]
-struct Playing {
-    clip: Clip,
-    /// Seconds from the start of the stage.
-    start: f64,
-}
-
 pub struct Stage {
     gpu: Gpu,
     window: super::Window,
     pen: Pen,
     /// The names of the computers, each at rest and ready to move.
     texts: HashMap<(String, u32, bool), Arc<Text>>,
-    clips: Vec<(usize, Rc<strands::Clip>)>,
-    playing: Option<Playing>,
-    /// Plays once its own start comes, so the clip before it can end.
-    next: Option<Playing>,
+    listener: Listener,
     strands: Strands,
     flight: Flight,
     switch: Option<(Switch, Track)>,
@@ -83,9 +70,7 @@ impl Stage {
             window,
             pen: Pen::new(),
             texts: HashMap::new(),
-            clips: vec![],
-            playing: None,
-            next: None,
+            listener: Listener::default(),
             strands: Strands::default(),
             flight: Flight::default(),
             switch: None,
@@ -149,8 +134,7 @@ impl Stage {
         self.moving.retain(|name| name.card != switch.to);
         if resting {
             self.strands = Strands::default();
-            self.playing = None;
-            self.next = None;
+            self.listener.rest();
             self.shown = 0.;
         }
         if switch.look == Look::Keywave {
@@ -200,41 +184,13 @@ impl Stage {
             None => None,
         };
         let Some((clip, start)) = heard else { return };
-        let start = self.seconds(start);
-        for known in [&mut self.playing, &mut self.next].into_iter().flatten() {
-            if known.clip == clip && (known.start - start).abs() < REPLAY {
-                // Follow the audio clock without copying its jitter.
-                known.start += (start - known.start) * 0.12;
-                return;
-            }
-        }
-        self.split(clip);
-        self.next = Some(Playing { clip, start });
-    }
-
-    /// The bands of a clip.
-    fn split(&mut self, clip: Clip) -> Rc<strands::Clip> {
-        let index = clip.index();
-        if let Some((_, bands)) = self.clips.iter().find(|(known, _)| *known == index) {
-            return bands.clone();
-        }
-        let bands = Rc::new(strands::Clip::from_wav(clip.wav()));
-        self.clips.insert(0, (index, bands.clone()));
-        self.clips.truncate(KEPT);
-        bands
+        self.listener.hear(clip, self.seconds(start));
     }
 
     /// The clip and the second of it that is heard at a moment.
     fn playhead(&mut self, at: Instant) -> Option<(Rc<strands::Clip>, f32)> {
         self.hear();
-        let heard = self.seconds(at);
-        if self.next.is_some_and(|next| heard >= next.start) {
-            self.playing = self.next.take();
-        }
-        let playing = self.playing?;
-        let clip = self.split(playing.clip);
-        let seconds = (heard - playing.start) as f32;
-        (seconds >= 0. && seconds < clip.seconds() + 0.5).then_some((clip, seconds))
+        self.listener.playhead(self.seconds(at))
     }
 
     /// Draw what is seen and heard `at` a moment. None once the popup is out of

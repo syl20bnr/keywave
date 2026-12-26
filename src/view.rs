@@ -1233,7 +1233,7 @@ impl Program for Panel {
                         self.updates = true;
                     }
                     if state.layout != self.state.layout {
-                        self.glide(None);
+                        self.settle();
                     }
                     self.support |= state.runtime.support && !self.state.runtime.support;
                     self.state = state;
