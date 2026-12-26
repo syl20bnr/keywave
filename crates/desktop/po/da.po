@@ -836,3 +836,33 @@ msgstr "Og det bedste: Keywave spørger kun denne ene gang på denne computer. D
 
 msgid "Keep surfing"
 msgstr "Surf videre"
+
+msgid "Open clipboard folder"
+msgstr "Åbn mappen med udklip"
+
+msgid "Delete received clipboards after"
+msgstr "Slet modtagne udklip efter"
+
+msgid "Never"
+msgstr "Aldrig"
+
+msgid "Minutes"
+msgstr "Minutter"
+
+msgid "Hours"
+msgstr "Timer"
+
+msgid "Days"
+msgstr "Dage"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave sletter permanent de filer, det har gemt, når de er så gamle. Filer, du har ændret eller flyttet, bliver."
+
+msgid "Choose a time from 1 to 999."
+msgstr "Vælg en tid fra 1 til 999."
+
+msgid "Decrease"
+msgstr "Mindre"
+
+msgid "Increase"
+msgstr "Mere"

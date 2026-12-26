@@ -836,3 +836,33 @@ msgstr "Und das Beste: Keywave fragt auf diesem Computer nur dieses eine Mal. Ve
 
 msgid "Keep surfing"
 msgstr "Weitersurfen"
+
+msgid "Open clipboard folder"
+msgstr "Ordner der Zwischenablage öffnen"
+
+msgid "Delete received clipboards after"
+msgstr "Empfangene Zwischenablagen löschen nach"
+
+msgid "Never"
+msgstr "Nie"
+
+msgid "Minutes"
+msgstr "Minuten"
+
+msgid "Hours"
+msgstr "Stunden"
+
+msgid "Days"
+msgstr "Tagen"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave löscht die von ihm gespeicherten Dateien endgültig, sobald sie so alt sind. Dateien, die Sie geändert oder verschoben haben, bleiben."
+
+msgid "Choose a time from 1 to 999."
+msgstr "Wählen Sie eine Zeit von 1 bis 999."
+
+msgid "Decrease"
+msgstr "Verringern"
+
+msgid "Increase"
+msgstr "Erhöhen"

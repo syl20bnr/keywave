@@ -209,6 +209,7 @@ pub(crate) fn build(
         }
         if !s.setup {
             append(&menu, preview, symbol("rectangle.on.rectangle"))?;
+            action(&menu, "clipboard-folder", "Open clipboard folder", "folder")?;
             for (title, icon, enabled, on, off) in [
                 (
                     "Sound on switch",

@@ -836,3 +836,33 @@ msgstr "और सबसे अच्छी बात: Keywave इस कंप�
 
 msgid "Keep surfing"
 msgstr "सर्फ़िंग जारी रखें"
+
+msgid "Open clipboard folder"
+msgstr "क्लिपबोर्ड फ़ोल्डर खोलें"
+
+msgid "Delete received clipboards after"
+msgstr "मिले हुए क्लिपबोर्ड इतने समय बाद हटाएँ"
+
+msgid "Never"
+msgstr "कभी नहीं"
+
+msgid "Minutes"
+msgstr "मिनट"
+
+msgid "Hours"
+msgstr "घंटे"
+
+msgid "Days"
+msgstr "दिन"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave अपनी सहेजी हुई फ़ाइलें इतनी पुरानी होने पर हमेशा के लिए हटा देता है। आपकी बदली या हटाकर दूसरी जगह रखी फ़ाइलें बनी रहती हैं।"
+
+msgid "Choose a time from 1 to 999."
+msgstr "1 से 999 तक का समय चुनें।"
+
+msgid "Decrease"
+msgstr "घटाएँ"
+
+msgid "Increase"
+msgstr "बढ़ाएँ"

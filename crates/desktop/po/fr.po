@@ -836,3 +836,33 @@ msgstr "Et le meilleur : c’est la seule fois que Keywave vous le demandera sur
 
 msgid "Keep surfing"
 msgstr "Continuer à surfer"
+
+msgid "Open clipboard folder"
+msgstr "Ouvrir le dossier du presse-papiers"
+
+msgid "Delete received clipboards after"
+msgstr "Supprimer les presse-papiers reçus après"
+
+msgid "Never"
+msgstr "Jamais"
+
+msgid "Minutes"
+msgstr "Minutes"
+
+msgid "Hours"
+msgstr "Heures"
+
+msgid "Days"
+msgstr "Jours"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave supprime définitivement les fichiers qu’il a enregistrés dès qu’ils ont cet âge. Les fichiers que vous avez modifiés ou déplacés restent."
+
+msgid "Choose a time from 1 to 999."
+msgstr "Choisissez une durée de 1 à 999."
+
+msgid "Decrease"
+msgstr "Diminuer"
+
+msgid "Increase"
+msgstr "Augmenter"

@@ -836,3 +836,33 @@ msgstr "Dan yang terbaik: Keywave hanya akan meminta sekali ini di komputer ini.
 
 msgid "Keep surfing"
 msgstr "Lanjut berselancar"
+
+msgid "Open clipboard folder"
+msgstr "Buka folder papan klip"
+
+msgid "Delete received clipboards after"
+msgstr "Hapus papan klip yang diterima setelah"
+
+msgid "Never"
+msgstr "Tidak pernah"
+
+msgid "Minutes"
+msgstr "Menit"
+
+msgid "Hours"
+msgstr "Jam"
+
+msgid "Days"
+msgstr "Hari"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave menghapus permanen file yang disimpannya setelah selama ini. File yang Anda ubah atau pindahkan tetap ada."
+
+msgid "Choose a time from 1 to 999."
+msgstr "Pilih waktu dari 1 hingga 999."
+
+msgid "Decrease"
+msgstr "Kurangi"
+
+msgid "Increase"
+msgstr "Tambah"

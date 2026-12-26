@@ -3,6 +3,7 @@
 mod clipboard;
 mod config;
 mod panel;
+mod received;
 mod recovery;
 mod routing;
 mod session;

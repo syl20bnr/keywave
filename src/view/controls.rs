@@ -176,7 +176,10 @@ impl Panel {
             Recipients::Selected => tr_with("{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them.", c.share),
         };
         card = card.child(Label::caption(behavior).color(FAINT));
-        if c.recipients == Recipients::None {
+        // Without the choice of a folder there is nothing to say about it, but
+        // never hide that Keywave deletes files.
+        let sends = c.recipients != Recipients::None;
+        if !sends && self.draft.clipboard_expiry.is_none() {
             return shimmer(Surface::new().padding(Size::Lg).child(card));
         }
         if c.recipients == Recipients::Selected {
@@ -189,12 +192,14 @@ impl Panel {
                 );
             }
         }
-        card = card.child(
-            Label::caption(tr(
-                "This includes text, images and files. Copied text can include passwords.",
-            ))
-            .color(FAINT),
-        );
+        if sends {
+            card = card.child(
+                Label::caption(tr(
+                    "This includes text, images and files. Copied text can include passwords.",
+                ))
+                .color(FAINT),
+            );
+        }
         let folder = self.draft.clipboard_folder();
         let home = directories::UserDirs::new();
         let shown = home
@@ -215,8 +220,53 @@ impl Panel {
                     .color(FAINT),
             )
             .child(Label::code(shown.display().to_string()).color(FAINT))
-            .child(actions);
+            .child(actions)
+            .child(Divider::new())
+            .children(self.expiry());
         shimmer(Surface::new().padding(Size::Lg).child(card))
+    }
+
+    /// When to delete received clipboards.
+    fn expiry(&self) -> Vec<View> {
+        // The amounts are where each unit starts.
+        let units = [
+            (TimeUnit::Minutes, "Minutes", 30),
+            (TimeUnit::Hours, "Hours", 24),
+            (TimeUnit::Days, "Days", 7),
+        ];
+        let expiry = self.draft.clipboard_expiry;
+        let chosen = expiry.and_then(|e| units.iter().position(|(unit, ..)| *unit == e.unit));
+        let choices = segment(
+            "expiry",
+            ["Never", units[0].1, units[1].1, units[2].1],
+            chosen.map_or(0, |i| i + 1),
+            move |i| {
+                let unit = i.checked_sub(1).map(|i| units[i]);
+                Message::Expiry(unit.map(|(unit, _, amount)| Expiry { amount, unit }))
+            },
+        );
+        let mut parts = vec![
+            section(tr("Delete received clipboards after")).into(),
+            choices.into(),
+        ];
+        if let (Some(Expiry { amount, unit }), Some(i)) = (expiry, chosen) {
+            let field =
+                NumberField::new("expiry-amount", amount.into(), 1. ..=Expiry::LIMIT.into())
+                    .label(tr(units[i].1))
+                    .label_visible(false)
+                    .stepper_labels(tr("Decrease"), tr("Increase"))
+                    .size(Size::Sm)
+                    .width(Length::Pixels(170.))
+                    .on_change(move |amount| {
+                        let amount = amount as u32;
+                        Message::Expiry(Some(Expiry { amount, unit }))
+                    });
+            let caption = tr(
+                "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay.",
+            );
+            parts.extend([field.into(), Label::caption(caption).color(FAINT).into()]);
+        }
+        parts
     }
 
     pub(super) fn choose_folder(&mut self) {

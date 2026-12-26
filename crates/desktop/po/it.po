@@ -836,3 +836,33 @@ msgstr "E il bello è che Keywave te lo chiederà solo questa volta su questo co
 
 msgid "Keep surfing"
 msgstr "Continua a fare surf"
+
+msgid "Open clipboard folder"
+msgstr "Apri la cartella degli appunti"
+
+msgid "Delete received clipboards after"
+msgstr "Elimina gli appunti ricevuti dopo"
+
+msgid "Never"
+msgstr "Mai"
+
+msgid "Minutes"
+msgstr "Minuti"
+
+msgid "Hours"
+msgstr "Ore"
+
+msgid "Days"
+msgstr "Giorni"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave elimina definitivamente i file che ha salvato quando raggiungono questa età. I file che hai modificato o spostato restano."
+
+msgid "Choose a time from 1 to 999."
+msgstr "Scegli un tempo da 1 a 999."
+
+msgid "Decrease"
+msgstr "Riduci"
+
+msgid "Increase"
+msgstr "Aumenta"

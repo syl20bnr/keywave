@@ -836,3 +836,33 @@ msgstr "И самое приятное: Keywave спрашивает об это
 
 msgid "Keep surfing"
 msgstr "Дальше по волнам"
+
+msgid "Open clipboard folder"
+msgstr "Открыть папку буфера обмена"
+
+msgid "Delete received clipboards after"
+msgstr "Удалять полученные буферы обмена через"
+
+msgid "Never"
+msgstr "Никогда"
+
+msgid "Minutes"
+msgstr "Минуты"
+
+msgid "Hours"
+msgstr "Часы"
+
+msgid "Days"
+msgstr "Дни"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave безвозвратно удаляет сохранённые им файлы, когда они достигают этого возраста. Файлы, которые вы изменили или переместили, остаются."
+
+msgid "Choose a time from 1 to 999."
+msgstr "Выберите время от 1 до 999."
+
+msgid "Decrease"
+msgstr "Уменьшить"
+
+msgid "Increase"
+msgstr "Увеличить"

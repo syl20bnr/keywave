@@ -123,6 +123,7 @@ pub enum Message {
     ChooseFolder,
     OpenFolder,
     DefaultFolder,
+    Expiry(Option<Expiry>),
     Outbound(bool),
     StartAtLogin(bool),
     ShowFocus(bool),
@@ -1075,13 +1076,12 @@ impl Program for Panel {
             Message::ChooseFolder => self.choose_folder(),
             Message::OpenFolder => {
                 let folder = self.draft.clipboard_folder();
-                // It appears with the first clipboard.
-                let made = std::fs::create_dir_all(&folder);
-                if made.and_then(|()| open::that_detached(&folder)).is_err() {
+                if Preferences::open_folder(&folder).is_err() {
                     self.error = Some("Could not open the folder.".into());
                 }
             }
             Message::DefaultFolder => self.draft.clipboard_folder = None,
+            Message::Expiry(expiry) => self.draft.clipboard_expiry = expiry,
             Message::Sound(value) => self.draft.sound = value,
             Message::Vibe(vibe) => self.draft.vibe = vibe,
             Message::Volume(volume) => self.draft.volume = volume,

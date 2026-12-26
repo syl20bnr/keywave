@@ -146,6 +146,7 @@ pub fn run(
         while let Some(outcome) = app.outbox.outcome() {
             app.shared(outcome);
         }
+        app.clean();
         if (app.choice.as_ref()).is_some_and(|choice| choice.opened.elapsed() > PICKER_TIMEOUT) {
             app.close_picker();
         }
@@ -245,6 +246,10 @@ pub fn run(
                 let target = app.router.state.target;
                 app.preview(target, &app.router.state.preferences.clone());
             }
+            Ok(Action::ClipboardFolder) => {
+                let folder = app.router.state.preferences.clipboard_folder();
+                app.outbox.open(folder);
+            }
             Ok(Action::Retry) if app.store.profile.first_run => app.open(),
             Ok(Action::Retry) if app.mesh.is_none() => app.command(Command::Retry),
             Ok(Action::Retry) => {}
@@ -332,6 +337,9 @@ type CheckResult = Result<Option<update::Release>, String>;
 /// A list nobody answers must not hold the keyboard.
 const PICKER_TIMEOUT: Duration = Duration::from_secs(15);
 
+/// How often to look for received clipboards that are too old.
+const CLEANING: Duration = Duration::from_secs(30);
+
 /// A forgotten prompt must not swallow a key much later.
 const RECORD_TIMEOUT: Duration = Duration::from_secs(10);
 
@@ -345,6 +353,8 @@ struct Choice {
 
 struct Session {
     outbox: Share,
+    /// When old clipboards were last looked for.
+    cleaned: Option<Instant>,
     /// Connected computers that take a clipboard.
     takers: HashSet<Id>,
     /// Computers that a clipboard is on its way to.
@@ -460,7 +470,8 @@ impl Session {
             notice: None,
         });
         Self {
-            outbox: Share::start(wake.clone()),
+            outbox: Share::start(wake.clone(), store.dir()),
+            cleaned: None,
             takers: HashSet::new(),
             sending: HashSet::new(),
             choice: None,
@@ -1084,6 +1095,16 @@ impl Session {
         });
     }
 
+    /// Delete received clipboards that are too old, if the user wants to.
+    fn clean(&mut self) {
+        if let Some(expiry) = self.router.state.preferences.clipboard_expiry
+            && self.cleaned.is_none_or(|at| at.elapsed() > CLEANING)
+        {
+            self.cleaned = Some(Instant::now());
+            self.outbox.clean(expiry.duration());
+        }
+    }
+
     fn not_sent(&mut self, reason: &str) {
         self.notify(tr("Clipboard not sent").into(), reason, Badge::Failed);
     }
@@ -1277,6 +1298,10 @@ impl Session {
                 Ok(()) => self.notify(from, "Clipboard received", Badge::Received),
                 Err(_) => self.notify(from, "Could not save the clipboard", Badge::Failed),
             },
+            Outcome::Unopened(folder) => {
+                let title = tr("Could not open the folder.").into();
+                self.notify(title, &folder.to_string_lossy(), Badge::Failed);
+            }
         }
     }
 

@@ -836,3 +836,33 @@ msgstr "Ja mikä parasta: Keywave kysyy tätä vain tämän kerran tällä tieto
 
 msgid "Keep surfing"
 msgstr "Jatka surffausta"
+
+msgid "Open clipboard folder"
+msgstr "Avaa leikepöydän kansio"
+
+msgid "Delete received clipboards after"
+msgstr "Poista vastaanotetut leikepöydät, kun on kulunut"
+
+msgid "Never"
+msgstr "Ei koskaan"
+
+msgid "Minutes"
+msgstr "Minuuttia"
+
+msgid "Hours"
+msgstr "Tuntia"
+
+msgid "Days"
+msgstr "Päivää"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave poistaa pysyvästi tallentamansa tiedostot, kun ne ovat näin vanhoja. Muuttamasi tai siirtämäsi tiedostot säilyvät."
+
+msgid "Choose a time from 1 to 999."
+msgstr "Valitse aika väliltä 1–999."
+
+msgid "Decrease"
+msgstr "Vähennä"
+
+msgid "Increase"
+msgstr "Lisää"

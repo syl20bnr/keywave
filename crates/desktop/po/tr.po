@@ -836,3 +836,33 @@ msgstr "En güzeli de şu: Keywave bu bilgisayarda bunu yalnızca bu kez soracak
 
 msgid "Keep surfing"
 msgstr "Sörfe devam"
+
+msgid "Open clipboard folder"
+msgstr "Pano klasörünü aç"
+
+msgid "Delete received clipboards after"
+msgstr "Alınan panoları şu süreden sonra sil"
+
+msgid "Never"
+msgstr "Asla"
+
+msgid "Minutes"
+msgstr "Dakika"
+
+msgid "Hours"
+msgstr "Saat"
+
+msgid "Days"
+msgstr "Gün"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave, kaydettiği dosyaları bu kadar eskidiklerinde kalıcı olarak siler. Değiştirdiğiniz veya taşıdığınız dosyalar kalır."
+
+msgid "Choose a time from 1 to 999."
+msgstr "1 ile 999 arasında bir süre seçin."
+
+msgid "Decrease"
+msgstr "Azalt"
+
+msgid "Increase"
+msgstr "Artır"

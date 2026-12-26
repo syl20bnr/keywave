@@ -10,7 +10,7 @@ pub use relay_desktop::{Highlight, Language, Look};
 pub use relay_keyboard::{Shortcut, Vibe};
 pub use relay_links::{DiscoveryKey, Layout, MOST_PLACES};
 use serde::{Deserialize, Serialize};
-use std::path::PathBuf;
+use std::{io, path::PathBuf, time::Duration};
 pub use view::{Panel, language_selector, run_panel, set_language};
 
 pub type Id = [u8; 32];
@@ -80,6 +80,37 @@ pub struct Preferences {
     /// folder.
     #[serde(default)]
     pub clipboard_folder: Option<PathBuf>,
+    /// When to delete clipboards from other computers, if ever.
+    #[serde(default)]
+    pub clipboard_expiry: Option<Expiry>,
+}
+
+/// How long to keep a received clipboard.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
+pub struct Expiry {
+    pub amount: u32,
+    pub unit: TimeUnit,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum TimeUnit {
+    Minutes,
+    Hours,
+    Days,
+}
+
+impl Expiry {
+    pub const LIMIT: u32 = 999;
+
+    pub fn duration(self) -> Duration {
+        let unit = match self.unit {
+            TimeUnit::Minutes => 60,
+            TimeUnit::Hours => 60 * 60,
+            TimeUnit::Days => 24 * 60 * 60,
+        };
+        Duration::from_secs(u64::from(self.amount) * unit)
+    }
 }
 
 fn enabled() -> bool {
@@ -119,6 +150,7 @@ impl Preferences {
             french: false,
             language: None,
             clipboard_folder: None,
+            clipboard_expiry: None,
         }
     }
 
@@ -145,6 +177,12 @@ impl Preferences {
             };
             folders.as_ref().map_or_else(|| "Keywave".into(), home)
         })
+    }
+
+    /// Show a folder for clipboards. It only appears with the first of them.
+    pub fn open_folder(folder: &std::path::Path) -> io::Result<()> {
+        std::fs::create_dir_all(folder)?;
+        open::that_detached(folder)
     }
 
     /// Whether to show light colors on a desktop that is light or not.
@@ -180,6 +218,9 @@ impl Preferences {
         }
         if (self.clipboard_folder.as_ref()).is_some_and(|folder| !folder.is_absolute()) {
             return Err("Choose a folder for received clipboards.".into());
+        }
+        if (self.clipboard_expiry).is_some_and(|e| !(1..=Expiry::LIMIT).contains(&e.amount)) {
+            return Err("Choose a time from 1 to 999.".into());
         }
         if self.volume > 100 {
             return Err("Volume must be between 0% and 100%.".into());
@@ -424,6 +465,16 @@ mod tests {
         p.controls.recipients = Recipients::None;
         assert!(p.validate().is_ok());
         assert!(p.clipboard_folder().ends_with("Keywave"));
+        let unit = TimeUnit::Days;
+        for (amount, valid) in [(0, false), (1, true), (999, true), (1000, false)] {
+            p.clipboard_expiry = Some(Expiry { amount, unit });
+            assert_eq!(p.validate().is_ok(), valid, "{amount}");
+        }
+        p.clipboard_expiry = Some(Expiry { amount: 2, unit });
+        assert_eq!(
+            p.clipboard_expiry.unwrap().duration(),
+            Duration::from_secs(172_800)
+        );
         p.clipboard_folder = Some("relative".into());
         assert!(p.validate().is_err());
     }

@@ -836,3 +836,33 @@ msgstr "しかも、このコンピューターで Keywave がお願いするの
 
 msgid "Keep surfing"
 msgstr "波乗りを続ける"
+
+msgid "Open clipboard folder"
+msgstr "クリップボードのフォルダを開く"
+
+msgid "Delete received clipboards after"
+msgstr "受信したクリップボードを削除するまでの時間"
+
+msgid "Never"
+msgstr "しない"
+
+msgid "Minutes"
+msgstr "分"
+
+msgid "Hours"
+msgstr "時間"
+
+msgid "Days"
+msgstr "日"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave は、保存したファイルがこの時間を過ぎると完全に削除します。変更または移動したファイルは残ります。"
+
+msgid "Choose a time from 1 to 999."
+msgstr "1 から 999 までの時間を選んでください。"
+
+msgid "Decrease"
+msgstr "減らす"
+
+msgid "Increase"
+msgstr "増やす"

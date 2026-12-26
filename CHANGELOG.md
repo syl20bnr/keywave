@@ -5,6 +5,8 @@
 ### New
 
 - Arrange your computers at the end of **Settings → Peers**: drag one onto another and drop it on one of its eight sides, or in the middle to swap them. The switch popup shows them in these places, and its light goes straight from one to the next, also up, down and diagonally. The next computer shortcut goes from left to right, and down each column. All your computers with this version share it, so you can change it on any of them. The switch sound plays along if it is on, and the waves draw its samples like the popup.
+- **Open clipboard folder** in the tray menu opens the folder with the clipboards from your other computers.
+- **Settings → Peers** can delete received clipboards after some minutes, hours or days. It is off unless you turn it on, and never touches files that you changed, moved or put there yourself. Files that an older version saved stay.
 
 ### Changed
 

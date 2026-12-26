@@ -67,6 +67,7 @@ pub enum Action {
     Pause,
     Retry,
     Preview,
+    ClipboardFolder,
     Quit,
 }
 
@@ -268,6 +269,7 @@ impl Shell {
                 "next" => Action::Next,
                 "home" => Action::Home,
                 "preview" => Action::Preview,
+                "clipboard-folder" => Action::ClipboardFolder,
                 "update" => Action::CheckUpdate,
                 "update-status" => Action::UpdateStatus,
                 "pause" => Action::Pause,

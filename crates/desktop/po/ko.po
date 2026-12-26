@@ -836,3 +836,33 @@ msgstr "그리고 가장 좋은 점은 Keywave가 이 컴퓨터에서 부탁하�
 
 msgid "Keep surfing"
 msgstr "계속 서핑하기"
+
+msgid "Open clipboard folder"
+msgstr "클립보드 폴더 열기"
+
+msgid "Delete received clipboards after"
+msgstr "받은 클립보드 삭제 시점"
+
+msgid "Never"
+msgstr "안 함"
+
+msgid "Minutes"
+msgstr "분"
+
+msgid "Hours"
+msgstr "시간"
+
+msgid "Days"
+msgstr "일"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave는 저장한 파일이 이 기간만큼 오래되면 영구적으로 삭제합니다. 변경하거나 옮긴 파일은 그대로 남습니다."
+
+msgid "Choose a time from 1 to 999."
+msgstr "1에서 999 사이의 시간을 선택하세요."
+
+msgid "Decrease"
+msgstr "줄이기"
+
+msgid "Increase"
+msgstr "늘리기"

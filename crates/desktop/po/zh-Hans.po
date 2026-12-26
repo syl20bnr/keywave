@@ -836,3 +836,33 @@ msgstr "最棒的是：Keywave 在这台电脑上只会问这一次。我保证�
 
 msgid "Keep surfing"
 msgstr "继续冲浪"
+
+msgid "Open clipboard folder"
+msgstr "打开剪贴板文件夹"
+
+msgid "Delete received clipboards after"
+msgstr "删除收到的剪贴板，保留时间"
+
+msgid "Never"
+msgstr "从不"
+
+msgid "Minutes"
+msgstr "分钟"
+
+msgid "Hours"
+msgstr "小时"
+
+msgid "Days"
+msgstr "天"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave 保存的文件达到此时间后会被永久删除。您更改或移动过的文件会保留。"
+
+msgid "Choose a time from 1 to 999."
+msgstr "请选择 1 到 999 之间的时间。"
+
+msgid "Decrease"
+msgstr "减少"
+
+msgid "Increase"
+msgstr "增加"

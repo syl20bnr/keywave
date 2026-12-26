@@ -836,3 +836,33 @@ msgstr "És a legjobb: a Keywave ezen a számítógépen csak most az egyszer k�
 
 msgid "Keep surfing"
 msgstr "Szörfözz tovább"
+
+msgid "Open clipboard folder"
+msgstr "Vágólap mappájának megnyitása"
+
+msgid "Delete received clipboards after"
+msgstr "Fogadott vágólapok törlése ennyi idő után"
+
+msgid "Never"
+msgstr "Soha"
+
+msgid "Minutes"
+msgstr "Perc"
+
+msgid "Hours"
+msgstr "Óra"
+
+msgid "Days"
+msgstr "Nap"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "A Keywave véglegesen törli az általa mentett fájlokat, amint ilyen régiek. A módosított vagy áthelyezett fájlok megmaradnak."
+
+msgid "Choose a time from 1 to 999."
+msgstr "Válasszon 1 és 999 közötti időt."
+
+msgid "Decrease"
+msgstr "Csökkentés"
+
+msgid "Increase"
+msgstr "Növelés"

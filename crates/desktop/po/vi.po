@@ -836,3 +836,33 @@ msgstr "Và điều tuyệt nhất: đây là lần duy nhất Keywave hỏi tr�
 
 msgid "Keep surfing"
 msgstr "Lướt tiếp"
+
+msgid "Open clipboard folder"
+msgstr "Mở thư mục bộ nhớ tạm"
+
+msgid "Delete received clipboards after"
+msgstr "Xóa bộ nhớ tạm đã nhận sau"
+
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgid "Minutes"
+msgstr "Phút"
+
+msgid "Hours"
+msgstr "Giờ"
+
+msgid "Days"
+msgstr "Ngày"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave xóa vĩnh viễn các tệp đã lưu khi chúng cũ đến mức này. Các tệp bạn đã thay đổi hoặc di chuyển vẫn được giữ lại."
+
+msgid "Choose a time from 1 to 999."
+msgstr "Chọn thời gian từ 1 đến 999."
+
+msgid "Decrease"
+msgstr "Giảm"
+
+msgid "Increase"
+msgstr "Tăng"

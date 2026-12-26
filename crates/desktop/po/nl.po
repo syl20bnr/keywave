@@ -836,3 +836,33 @@ msgstr "En het mooiste: dit is de enige keer dat Keywave het op deze computer vr
 
 msgid "Keep surfing"
 msgstr "Verder surfen"
+
+msgid "Open clipboard folder"
+msgstr "Klembordmap openen"
+
+msgid "Delete received clipboards after"
+msgstr "Ontvangen klemborden verwijderen na"
+
+msgid "Never"
+msgstr "Nooit"
+
+msgid "Minutes"
+msgstr "Minuten"
+
+msgid "Hours"
+msgstr "Uren"
+
+msgid "Days"
+msgstr "Dagen"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave verwijdert de bestanden die het heeft opgeslagen definitief zodra ze zo oud zijn. Bestanden die u hebt gewijzigd of verplaatst, blijven."
+
+msgid "Choose a time from 1 to 999."
+msgstr "Kies een tijd van 1 tot 999."
+
+msgid "Decrease"
+msgstr "Verlagen"
+
+msgid "Increase"
+msgstr "Verhogen"

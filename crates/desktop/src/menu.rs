@@ -260,6 +260,12 @@ pub fn build(
             menu.append(&MenuItem::with_id("pause", tr("Pause sharing"), true, None))?;
         }
         menu.append(preview)?;
+        menu.append(&MenuItem::with_id(
+            "clipboard-folder",
+            tr("Open clipboard folder"),
+            true,
+            None,
+        ))?;
     }
     menu.append(&PredefinedMenuItem::separator())?;
     if let Some(update) = status.and_then(|s| s.update_status) {
@@ -386,6 +392,10 @@ pub(crate) mod tests {
         assert_eq!(destinations[0].1, [1; 32]);
         assert!(menu.items().iter().any(|item| item.id().as_ref() == "next"));
         let items = menu.items();
+        let row = |id: &str| items.iter().find(|item| item.id().as_ref() == id).unwrap();
+        let home = row("home").as_icon_menuitem().unwrap().text();
+        assert!(home.ends_with("\tF9"), "{home}");
+        assert!(row("clipboard-folder").as_menuitem().unwrap().is_enabled());
         let others = items.iter().find_map(|item| item.as_submenu()).unwrap();
         let others = others.items();
         let devices: Vec<_> = others

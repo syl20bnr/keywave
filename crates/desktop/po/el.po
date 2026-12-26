@@ -836,3 +836,33 @@ msgstr "Και το καλύτερο: είναι η μόνη φορά που τ�
 
 msgid "Keep surfing"
 msgstr "Συνεχίστε το σερφ"
+
+msgid "Open clipboard folder"
+msgstr "Άνοιγμα φακέλου προχείρου"
+
+msgid "Delete received clipboards after"
+msgstr "Διαγραφή ληφθέντων προχείρων μετά από"
+
+msgid "Never"
+msgstr "Ποτέ"
+
+msgid "Minutes"
+msgstr "Λεπτά"
+
+msgid "Hours"
+msgstr "Ώρες"
+
+msgid "Days"
+msgstr "Ημέρες"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Το Keywave διαγράφει οριστικά τα αρχεία που αποθήκευσε μόλις φτάσουν σε αυτή την ηλικία. Τα αρχεία που αλλάξατε ή μετακινήσατε παραμένουν."
+
+msgid "Choose a time from 1 to 999."
+msgstr "Επιλέξτε χρόνο από 1 έως 999."
+
+msgid "Decrease"
+msgstr "Μείωση"
+
+msgid "Increase"
+msgstr "Αύξηση"

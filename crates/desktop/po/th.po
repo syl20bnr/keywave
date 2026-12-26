@@ -836,3 +836,33 @@ msgstr "และที่ดีที่สุดคือ Keywave จะถา
 
 msgid "Keep surfing"
 msgstr "โต้คลื่นต่อ"
+
+msgid "Open clipboard folder"
+msgstr "เปิดโฟลเดอร์คลิปบอร์ด"
+
+msgid "Delete received clipboards after"
+msgstr "ลบคลิปบอร์ดที่ได้รับหลังจาก"
+
+msgid "Never"
+msgstr "ไม่ลบ"
+
+msgid "Minutes"
+msgstr "นาที"
+
+msgid "Hours"
+msgstr "ชั่วโมง"
+
+msgid "Days"
+msgstr "วัน"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave จะลบไฟล์ที่บันทึกไว้อย่างถาวรเมื่อเก่าถึงเวลานี้ ไฟล์ที่คุณแก้ไขหรือย้ายจะยังอยู่"
+
+msgid "Choose a time from 1 to 999."
+msgstr "เลือกเวลาตั้งแต่ 1 ถึง 999"
+
+msgid "Decrease"
+msgstr "ลด"
+
+msgid "Increase"
+msgstr "เพิ่ม"

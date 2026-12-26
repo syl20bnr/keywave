@@ -71,6 +71,10 @@ Keywave sends copied text, an image or files up to 64 MB in total. It refuses fo
 
 A received clipboard is ready to paste. It is also saved under a new name in **Downloads/Keywave**, readable only by your user on macOS and Linux. To choose another place, use **Change folder…** in **Settings → Peers**, shown when **Send clipboard to** is **All** or **Selected**. A computer set to **None** can still receive clipboards, and saves them in the same folder. A computer accepts clipboards only from paired computers. **Allow this computer to control mine** can stay off.
 
+**Open clipboard folder** in the tray menu opens that folder.
+
+Received clipboards stay there until you delete them. To have Keywave do it, choose **Minutes**, **Hours** or **Days** under **Delete received clipboards after** in **Settings → Peers**, set how many, then choose **Save changes**. Keywave then permanently deletes the files that it saved once they are that old, including ones that are already in the folder. It only deletes files it saved with version 1.2.2 or later, and never one that you changed, moved or put there yourself. A copied file that you want to paste later must still be there.
+
 ## Discovery Key
 
 **Open discovery** is the default. Computers with empty keys find each other on the local network. Anyone on that network can discover your computer name. To return to this mode, choose **Settings → General → Discovery Key → Change key**, leave the field empty and select **Use open discovery**.

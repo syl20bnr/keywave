@@ -118,6 +118,11 @@ impl Store {
         }))
     }
 
+    /// The folder of the profile, for other files of Keywave.
+    pub fn dir(&self) -> &Path {
+        self.path.parent().unwrap_or(Path::new("."))
+    }
+
     pub fn commit(&mut self, profile: Profile) -> Result<()> {
         write(&self.path, &profile)?;
         self.profile = profile;

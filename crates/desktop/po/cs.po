@@ -836,3 +836,33 @@ msgstr "A to nejlepší: Keywave se na tomto počítači ptá jen tentokrát. Sl
 
 msgid "Keep surfing"
 msgstr "Surfovat dál"
+
+msgid "Open clipboard folder"
+msgstr "Otevřít složku schránky"
+
+msgid "Delete received clipboards after"
+msgstr "Smazat přijaté schránky po"
+
+msgid "Never"
+msgstr "Nikdy"
+
+msgid "Minutes"
+msgstr "Minuty"
+
+msgid "Hours"
+msgstr "Hodiny"
+
+msgid "Days"
+msgstr "Dny"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave trvale smaže soubory, které uložil, jakmile jsou takto staré. Soubory, které jste změnili nebo přesunuli, zůstanou."
+
+msgid "Choose a time from 1 to 999."
+msgstr "Zvolte dobu od 1 do 999."
+
+msgid "Decrease"
+msgstr "Snížit"
+
+msgid "Increase"
+msgstr "Zvýšit"

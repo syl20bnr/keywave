@@ -836,3 +836,33 @@ msgstr "І найкраще: Keywave запитує про це на цьому 
 
 msgid "Keep surfing"
 msgstr "Далі по хвилях"
+
+msgid "Open clipboard folder"
+msgstr "Відкрити папку буфера обміну"
+
+msgid "Delete received clipboards after"
+msgstr "Видаляти отримані буфери обміну через"
+
+msgid "Never"
+msgstr "Ніколи"
+
+msgid "Minutes"
+msgstr "Хвилини"
+
+msgid "Hours"
+msgstr "Години"
+
+msgid "Days"
+msgstr "Дні"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave остаточно видаляє збережені ним файли, коли вони досягають цього віку. Файли, які ви змінили або перемістили, залишаються."
+
+msgid "Choose a time from 1 to 999."
+msgstr "Виберіть час від 1 до 999."
+
+msgid "Decrease"
+msgstr "Зменшити"
+
+msgid "Increase"
+msgstr "Збільшити"

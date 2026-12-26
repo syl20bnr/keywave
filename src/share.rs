@@ -1,8 +1,9 @@
 //! Read the whole clipboard to send it on request, and save the ones that
 //! arrive. Both can wait on other applications or a disk, so they stay off
 //! the input loop.
+use crate::received::Received;
 use arboard::{Clipboard, ImageData};
-use keywave::Id;
+use keywave::{Id, Preferences};
 use relay_desktop::tr_with;
 use relay_links::{Content, TRANSFER_LIMIT};
 use std::{
@@ -12,6 +13,7 @@ use std::{
     path::{Path, PathBuf},
     sync::mpsc::{self, Receiver, Sender, SyncSender},
     thread,
+    time::{Duration, SystemTime},
 };
 
 /// Largest image in bytes once unpacked. A small file can hold a huge one.
@@ -24,6 +26,9 @@ enum Job {
         content: Content,
         folder: PathBuf,
     },
+    /// Delete the saved ones that are older than this.
+    Clean(Duration),
+    Open(PathBuf),
 }
 
 pub enum Outcome {
@@ -32,6 +37,7 @@ pub enum Outcome {
         from: String,
         result: io::Result<()>,
     },
+    Unopened(PathBuf),
 }
 
 pub struct Share {
@@ -40,15 +46,18 @@ pub struct Share {
 }
 
 impl Share {
-    /// Every outcome also wakes the loop that collects it.
-    pub fn start(wake: SyncSender<()>) -> Self {
+    /// Every outcome also wakes the loop that collects it. The list of saved
+    /// files is in `dir`.
+    pub fn start(wake: SyncSender<()>, dir: &Path) -> Self {
+        let mut received = Received::open(dir);
         let (jobs, work) = mpsc::channel();
         let (done, outcomes) = mpsc::channel();
         thread::spawn(move || {
             // Keep the clipboard owner alive between writes on Linux.
             let mut board = None;
             for job in work {
-                if board.is_none() {
+                let needs_board = matches!(job, Job::Read(_) | Job::Save { .. });
+                if board.is_none() && needs_board {
                     board = Clipboard::new().ok();
                 }
                 let outcome = match job {
@@ -67,8 +76,19 @@ impl Share {
                         if let Some(board) = &mut board {
                             write(board, &content, paths);
                         }
+                        received.add(paths);
                         let result = saved.map(|_| ());
                         Outcome::Saved { from, result }
+                    }
+                    Job::Clean(age) => {
+                        received.clean(age, SystemTime::now());
+                        continue;
+                    }
+                    Job::Open(folder) => {
+                        if Preferences::open_folder(&folder).is_ok() {
+                            continue;
+                        }
+                        Outcome::Unopened(folder)
                     }
                 };
                 if done.send(outcome).is_err() {
@@ -90,6 +110,14 @@ impl Share {
             content,
             folder,
         });
+    }
+
+    pub fn clean(&self, age: Duration) {
+        let _ = self.jobs.send(Job::Clean(age));
+    }
+
+    pub fn open(&self, folder: PathBuf) {
+        let _ = self.jobs.send(Job::Open(folder));
     }
 
     pub fn outcome(&self) -> Option<Outcome> {

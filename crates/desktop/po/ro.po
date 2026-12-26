@@ -836,3 +836,33 @@ msgstr "Și partea cea mai bună: Keywave întreabă doar de data aceasta pe ace
 
 msgid "Keep surfing"
 msgstr "Continuă să faci surf"
+
+msgid "Open clipboard folder"
+msgstr "Deschide folderul clipboardului"
+
+msgid "Delete received clipboards after"
+msgstr "Șterge clipboardurile primite după"
+
+msgid "Never"
+msgstr "Niciodată"
+
+msgid "Minutes"
+msgstr "Minute"
+
+msgid "Hours"
+msgstr "Ore"
+
+msgid "Days"
+msgstr "Zile"
+
+msgid "Keywave permanently deletes the files it saved once they are this old. Files you changed or moved stay."
+msgstr "Keywave șterge definitiv fișierele pe care le-a salvat când ating această vechime. Fișierele modificate sau mutate rămân."
+
+msgid "Choose a time from 1 to 999."
+msgstr "Alegeți un timp între 1 și 999."
+
+msgid "Decrease"
+msgstr "Micșorează"
+
+msgid "Increase"
+msgstr "Mărește"
