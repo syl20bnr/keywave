@@ -4,7 +4,7 @@
 
 ### Changed
 
-- With the **Keywave** and **Glow** switch overlays, <kbd>F7</kbd> shows this computer in the middle and the others around it, all equally far away. A steady wave shoots from the middle to the selected one. From **All computers** it spreads on through all the others. **Legacy**, and computers without a graphics card, keep the list.
+- With the **Keywave** and **Glow** switch overlays, <kbd>F7</kbd> shows this computer in the middle and the others around it, all equally far away. A steady wave shoots from the middle to the selected one. From **All computers** it spreads on in straight lines through all the others. **Legacy**, and computers without a graphics card, keep the list.
 
 ## 1.3.1
 

@@ -287,6 +287,7 @@ mod tests {
         let preview = std::env::var_os("KEYWAVE_PREVIEW_DIR").map(std::path::PathBuf::from);
         for (look, others, light, highlight) in [
             (Look::Glow, 4, true, Highlight::Beacon),
+            (Look::Glow, 2, false, Highlight::Beacon),
             (Look::Glow, 9, false, Highlight::Beacon),
             (Look::Keywave, 4, true, Highlight::Heartbeat),
             (Look::Keywave, 5, false, Highlight::Spotlight),

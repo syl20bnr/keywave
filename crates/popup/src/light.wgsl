@@ -97,24 +97,30 @@ fn crest(k: i32, s: f32, open: f32) -> vec4f {
     return vec4f(line, tall * q * (0.68 * cos(a) + 0.182 * cos(b)), loud, tall);
 }
 
-// Where a point is along the line through the cards of a ring, clockwise from the
-// top, and how far it is from it. The line is as far from the card in the middle
-// as the cards of the ring are from it, so it is a box with round corners.
-fn lap(d: vec2f, quarter: f32) -> vec2f {
-    let q = abs(d) - scene.card.xy;
-    let off = length(max(q, vec2f(0.0))) + min(max(q.x, q.y), 0.0) - scene.ring;
-    var at = quarter - abs(d.y);
-    if q.x > 0.0 && q.y > 0.0 {
-        at = scene.card.x + scene.ring * atan2(q.x, q.y);
-    } else if q.y > q.x {
-        at = abs(d.x);
+// The wave between two neighbors in a ring. It has gone a share `gone` of the way
+// from `a`, and from `b` too if it comes from `both` sides.
+fn link(p: vec2f, a: vec2f, b: vec2f, gone: f32, both: bool) -> vec4f {
+    let way = b - a;
+    let long = max(length(way), 1.0);
+    let x = dot(p - a, way) / long;
+    let y = dot(p - a, vec2f(-way.y, way.x)) / long;
+    if x < -110.0 || x > long + 110.0 || abs(y) > 110.0 { return vec4f(0.0); }
+    let from_end = select(x, min(x, long - x), both);
+    let end = gone * long;
+    let at = clamp(from_end, 0.0, end);
+    var shut = smoothstep(0.0, 46.0, end - at);
+    var phase = at;
+    if both {
+        // Both sides slow down where they meet, so that they join without a corner.
+        let left = 0.5 * long - at;
+        phase = at + left - sqrt(left * left + 1600.0);
+        shut = mix(shut, 1.0, smoothstep(0.45, 0.5, gone));
     }
-    if d.y > 0.0 { at = 2.0 * quarter - at; }
-    if d.x < 0.0 { at = 4.0 * quarter - at; }
-    return vec2f(at, off);
+    return flow(phase, y, smoothstep(0.0, 46.0, at) * shut, abs(from_end - at));
 }
 
-// From the middle of a ring to the card in use, and around through all the cards.
+// From the middle of a ring to the card in use, and in straight lines from the last
+// card to all the others.
 // Each look has a `flow` for the wave, `s` points along it and `y` across, as high
 // as it is `open`, and `over` points past its end. It has a way to put two together.
 fn ring(p: vec2f) -> vec4f {
@@ -138,19 +144,22 @@ fn ring(p: vec2f) -> vec4f {
         }
     }
     if scene.around > 0.0 {
-        let quarter = scene.card.x + scene.card.y + 1.5707963 * scene.ring;
-        let here = lap(d, quarter);
-        if abs(here.y) < 110.0 {
-            // It leaves the last card both ways and meets on the other side.
-            let away = abs(here.x - 4.0 * quarter * (scene.count - 2.0) / (scene.count - 1.0));
-            let round = min(away, 4.0 * quarter - away);
-            let end = 2.0 * quarter * scene.around;
-            let at = min(round, end);
-            let shut = mix(smoothstep(0.0, 46.0, end - at), 1.0, smoothstep(0.9, 1.0, scene.around));
-            // Both ways slow down where they meet, so that they join without a corner.
-            let left = 2.0 * quarter - at;
-            let phase = at + left - sqrt(left * left + 1600.0);
-            sum = joined(sum, flow(phase, here.y, smoothstep(0.0, 46.0, at) * shut, round - at));
+        // It leaves the last card both ways and meets on the other side.
+        let others = count - 1;
+        let steps = 0.5 * f32(others) * scene.around;
+        // Two cards have a single line between them.
+        let lines = select(others, others - 1, others < 3);
+        for (var i = 1; i <= lines; i++) {
+            let next = i % others + 1;
+            // How many cards both are away from the last one.
+            let here = min(i, others - i);
+            let there = min(next, others - next);
+            let gone = min(steps - f32(min(here, there)), select(1.0, 0.5, here == there));
+            if gone <= 0.0 { continue; }
+            let away = here <= there;
+            let a = spot(select(next, i, away));
+            let b = spot(select(i, next, away));
+            sum = joined(sum, link(p, a, b, gone, here == there));
         }
     }
     return sum;
