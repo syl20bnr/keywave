@@ -146,11 +146,14 @@ impl Stage {
             return Ok(None);
         };
         let size = frame.size;
+        let used = (0..switch.computers.len())
+            .map(|i| switch.uses(i))
+            .collect();
         let desk = Desk {
             size,
             grid: frame.grid,
             computers: switch.computers,
-            to: switch.to,
+            used,
             accent: switch.accent,
             light: switch.light,
             look: switch.look,
@@ -282,7 +285,7 @@ mod tests {
 
     /// Set `KEYWAVE_PREVIEW_DIR` to look at some of the frames.
     #[test]
-    fn a_ring_stays_open_turns_and_leaves() {
+    fn a_ring_stays_open_moves_on_and_leaves() {
         let Some(mut stage) = stage() else { return };
         let preview = std::env::var_os("KEYWAVE_PREVIEW_DIR").map(std::path::PathBuf::from);
         for (look, others, light, highlight) in [
@@ -297,17 +300,16 @@ mod tests {
             let systems = ["linux", "macos", "windows"];
             let mut ring = switch(look, highlight, Effect::Hop, light);
             ring.computers.truncate(1);
-            for i in 1..others {
+            for i in 1..=others {
                 let os = systems[i % 3].into();
                 ring.computers.push((names[i % 5].into(), Some(os)));
             }
-            ring.computers.push(("All computers".into(), None));
             ring.ring = true;
             ring.hold = Duration::MAX;
             let start = Instant::now();
             let mut frame = 0;
             let mut slowest = Duration::ZERO;
-            for to in [1, 2, others] {
+            for to in [0, 1, 2] {
                 ring.to = to;
                 stage.pick(ring.clone());
                 let (grid, _) = place(&ring);

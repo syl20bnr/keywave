@@ -84,6 +84,15 @@ impl Options {
         self.shortcut(code, held) == Some(Event::Share)
     }
 
+    /// What a key does in a list that the clipboard shortcut opened. With Shift,
+    /// this shortcut goes backward.
+    pub fn pick(&self, code: u16, held: Modifiers) -> Option<Pick> {
+        if self.share.is_some_and(|share| share.is_shifted(code, held)) {
+            return Some(Pick::Previous);
+        }
+        Pick::from_code(code)
+    }
+
     fn shortcuts(&self) -> impl Iterator<Item = (Shortcut, Event)> {
         [(self.home, Event::Home), (self.next, Event::Next)]
             .into_iter()
@@ -137,7 +146,7 @@ pub enum Pick {
 
 impl Pick {
     /// None for a key that has nothing to do with a list.
-    pub fn from_code(code: u16) -> Option<Self> {
+    fn from_code(code: u16) -> Option<Self> {
         Some(match code {
             103 | 105 => Self::Previous,   // Up, Left
             15 | 106 | 108 => Self::Next,  // Tab, Right, Down
@@ -514,7 +523,7 @@ impl Capture {
         if !self.route.picking.load(SeqCst) {
             return None;
         }
-        if let Some(pick) = Pick::from_code(code) {
+        if let Some(pick) = self.options.pick(code, self.held) {
             *slot = Some(TAKEN);
             self.send(0, Event::Pick(pick));
             return Some(true);
@@ -625,6 +634,39 @@ mod tests {
         assert!(capture.key(codes::NEXT, true));
         assert_eq!(events.next(), Some(Event::Next));
         assert_eq!(events.next(), None);
+    }
+
+    #[test]
+    fn shift_turns_the_clipboard_shortcut_around_in_a_list() {
+        const SHIFT: u16 = 42;
+        const F7: u16 = 65;
+        let mut shift = Modifiers::default();
+        shift.key(SHIFT, true);
+        let options = Options {
+            share: Some(f(7)),
+            // The open list comes first.
+            next: Shortcut::new(F7, shift).unwrap(),
+            ..Options::default()
+        };
+        let (mut capture, mut events) = channel_with(options.clone());
+        let mut press = |capture: &mut Capture| {
+            assert!(capture.key(F7, true) && capture.key(F7, false));
+            events.next().unwrap()
+        };
+        assert_eq!(press(&mut capture), Event::Share);
+        capture.route.picking.store(true, SeqCst);
+        assert_eq!(press(&mut capture), Event::Share);
+        assert!(!capture.key(SHIFT, true));
+        assert_eq!(press(&mut capture), Event::Pick(Pick::Previous));
+        capture.route.picking.store(false, SeqCst);
+        assert_eq!(press(&mut capture), Event::Next);
+
+        // A shortcut that has Shift already only goes forward.
+        let shifted = Options {
+            share: Shortcut::new(F7, shift),
+            ..options
+        };
+        assert_eq!(shifted.pick(F7, shift), None);
     }
 
     #[test]

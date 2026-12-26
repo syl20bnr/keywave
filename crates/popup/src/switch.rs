@@ -65,10 +65,9 @@ pub struct Switch {
     pub computers: Vec<(String, Option<String>)>,
     /// The column and the row of each. They are side by side without this.
     pub cells: Vec<[i32; 2]>,
-    /// The first card is in the middle and the others are on a circle around it,
-    /// instead of in columns and rows. The wave goes on from the middle to the
-    /// card in use, and all around the circle if that is the last one, which
-    /// stands for all the others.
+    /// The first card is in the middle with the others around it, instead of in
+    /// columns and rows. A wave goes from the middle to the card in use, or to all
+    /// the others if that is the first one.
     pub ring: bool,
     /// Points between two cards of the Keywave look at a size of 100%.
     pub margin: u8,
@@ -88,4 +87,15 @@ pub struct Switch {
     pub page: [f32; 2],
     /// Pixels per point of the sharpest monitor.
     pub scale: f32,
+}
+
+impl Switch {
+    /// Whether the light goes to a card.
+    pub fn uses(&self, card: usize) -> bool {
+        if self.ring && self.to == 0 {
+            card != 0
+        } else {
+            card == self.to
+        }
+    }
 }

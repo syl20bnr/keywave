@@ -172,7 +172,7 @@ impl Popup {
     /// Show a list with the computers around this one. False if the shell has
     /// to show the list itself.
     pub fn pick(&mut self, picker: &Picker) -> bool {
-        let Some(look) = look(picker.look).filter(|_| picker.items.len() < MOST_CARDS) else {
+        let Some(look) = look(picker.look).filter(|_| picker.items.len() <= MOST_CARDS) else {
             return false;
         };
         self.listen();
@@ -180,17 +180,18 @@ impl Popup {
             return false;
         };
         let (page, scale) = platform::screens();
-        let systems = picker
-            .systems
+        // The entry for all the computers has no card. This one stands for it.
+        let others = picker
+            .items
             .iter()
             .cloned()
-            .chain(std::iter::repeat(None));
-        let others = picker.items.iter().cloned().zip(systems);
+            .zip(picker.systems.iter().cloned());
+        let count = picker.systems.len();
         let list = Switch {
             computers: std::iter::once(picker.here.clone()).chain(others).collect(),
             ring: true,
             look,
-            to: picker.selected + 1,
+            to: (picker.selected + 1) % (count + 1),
             accent: picker.accent,
             light: picker.light,
             size: picker.size,

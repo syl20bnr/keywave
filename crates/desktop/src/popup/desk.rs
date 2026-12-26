@@ -33,7 +33,8 @@ pub struct Desk {
     pub size: [f32; 2],
     pub grid: Grid,
     pub computers: Vec<(String, Option<String>)>,
-    pub to: usize,
+    /// Which computers the light goes to.
+    pub used: Vec<bool>,
     pub accent: [u8; 3],
     pub light: bool,
     pub look: Look,
@@ -160,7 +161,7 @@ impl Desk {
     /// The logo and the name on a card, with an outline that keeps them apart
     /// from the light behind them.
     fn words(&self, i: usize, computer: &(String, Option<String>)) -> Vec<Element<Desk>> {
-        let on = i == self.to;
+        let on = self.used.get(i).is_some_and(|used| *used);
         let shows = self.cards.get(i).map_or(0., |card| card.lit);
         let accent = if self.light {
             self.accent.map(|c| (f32::from(c) * 0.72) as u8)

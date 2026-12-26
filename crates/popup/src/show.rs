@@ -81,7 +81,7 @@ impl Show {
         self.switch.as_ref()
     }
 
-    /// The light is on the computer in use.
+    /// The light is on every card that it goes to.
     pub fn landed(&self) -> bool {
         self.flight.landed
     }
@@ -119,7 +119,7 @@ impl Show {
             self.moving.clear();
         }
         // Coming back to a name starts it anew.
-        self.moving.retain(|name| name.card != switch.to);
+        self.moving.retain(|name| !switch.uses(name.card));
         if resting {
             self.strands = Strands::default();
             self.shown = 0.;
@@ -157,7 +157,7 @@ impl Show {
             for glow in [false, true] {
                 let key = (name.clone(), em.to_bits(), glow);
                 let text = old.remove(&key);
-                if (glow && i != switch.to && text.is_none()) || self.texts.contains_key(&key) {
+                if (glow && !switch.uses(i) && text.is_none()) || self.texts.contains_key(&key) {
                     continue;
                 }
                 let text = text.unwrap_or_else(|| {
@@ -225,18 +225,19 @@ impl Show {
     /// Move the name of the computer in use with the sound, and let the one
     /// before it come to rest.
     fn sing(&mut self, switch: &Switch, grid: &Grid, elapsed: f32) -> (Names, Vec<Card>) {
-        let to = switch.to;
         let find = |texts: &HashMap<(String, u32, bool), Arc<Text>>, i: usize, glow: bool| {
             let name = &switch.computers.get(i)?.0;
             let mut texts = texts.iter();
             let text = texts.find(|((text, _, glows), _)| text == name && *glows == glow);
             text.map(|(_, text)| text.clone())
         };
-        if self.flight.landed
-            && !self.moving.iter().any(|name| name.card == to)
-            && let Some(text) = find(&self.texts, to, true)
-        {
-            self.moving.push(Moving::new(text, to, switch.effect));
+        for (i, card) in self.flight.cards.iter().enumerate() {
+            if card.on
+                && !self.moving.iter().any(|name| name.card == i)
+                && let Some(text) = find(&self.texts, i, true)
+            {
+                self.moving.push(Moving::new(text, i, switch.effect));
+            }
         }
         let (strands, flight) = (&self.strands, &self.flight);
         // The sound runs from the light to both ends of the name, with the
@@ -253,7 +254,7 @@ impl Show {
         let trace = |at: f32| strands.curves[1][(at * 0.5 * POINTS as f32) as usize][0];
         let lit = |card: usize| flight.cards.get(card).map_or(0., |card| card.lit);
         self.moving.retain_mut(|name| {
-            let used = name.card == to;
+            let used = switch.uses(name.card);
             // Fades out of the name that was left.
             let share = if used { 1. } else { 0. };
             let [left, top] = grid.middle(name.card);
@@ -287,11 +288,11 @@ impl Show {
                     colors.ink = on_accent;
                     colors.edge = opposite(on_accent);
                 }
-                let share = if i == to { 1. } else { card.lit };
+                let share = if switch.uses(i) { 1. } else { card.lit };
                 name.draw(&mut names, &place(colors), card.lit, |at| trace(at) * share);
             } else if let Some(text) = find(&self.texts, i, false) {
                 // Its letters light up one by one when the light arrives.
-                let shows = if i == to { UNLIT } else { shows };
+                let shows = if switch.uses(i) { UNLIT } else { shows };
                 names.still(&text, &place(colors), shows);
             }
             let dark = spotlight && bright && card.grown > 0.5;

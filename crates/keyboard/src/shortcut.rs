@@ -140,6 +140,11 @@ impl Shortcut {
         self.is_exact(key, held) || (self.key == key && self.function_number().is_some())
     }
 
+    /// Whether this is held with Shift, which it does not have itself.
+    pub(crate) fn is_shifted(self, key: u16, held: Modifiers) -> bool {
+        self.modifiers & SHIFT == 0 && self.key == key && self.modifiers | SHIFT == held.mask()
+    }
+
     pub(crate) fn is_exact(self, key: u16, held: Modifiers) -> bool {
         self.key == key && self.modifiers == held.mask()
     }

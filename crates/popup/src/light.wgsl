@@ -18,7 +18,7 @@ struct Scene {
     highlight: f32,     // how the card in use stands out
     count: f32,         // of the cards
     ring: f32,          // points between the card in the middle and those around it, or 0
-    around: f32,        // how far the wave went around it, from 0 to 1
+    unused: f32,
     accent: vec4f,
     card: vec4f,        // width and height
     spots: array<vec4f, 8>,     // the middles of two cards each
@@ -97,30 +97,7 @@ fn crest(k: i32, s: f32, open: f32) -> vec4f {
     return vec4f(line, tall * q * (0.68 * cos(a) + 0.182 * cos(b)), loud, tall);
 }
 
-// The wave between two neighbors in a ring. It has gone a share `gone` of the way
-// from `a`, and from `b` too if it comes from `both` sides.
-fn link(p: vec2f, a: vec2f, b: vec2f, gone: f32, both: bool) -> vec4f {
-    let way = b - a;
-    let long = max(length(way), 1.0);
-    let x = dot(p - a, way) / long;
-    let y = dot(p - a, vec2f(-way.y, way.x)) / long;
-    if x < -110.0 || x > long + 110.0 || abs(y) > 110.0 { return vec4f(0.0); }
-    let from_end = select(x, min(x, long - x), both);
-    let end = gone * long;
-    let at = clamp(from_end, 0.0, end);
-    var shut = smoothstep(0.0, 46.0, end - at);
-    var phase = at;
-    if both {
-        // Both sides slow down where they meet, so that they join without a corner.
-        let left = 0.5 * long - at;
-        phase = at + left - sqrt(left * left + 1600.0);
-        shut = mix(shut, 1.0, smoothstep(0.45, 0.5, gone));
-    }
-    return flow(phase, y, smoothstep(0.0, 46.0, at) * shut, abs(from_end - at));
-}
-
-// From the middle of a ring to the card in use, and in straight lines from the last
-// card to all the others.
+// From the middle of a ring to the cards in use.
 // Each look has a `flow` for the wave, `s` points along it and `y` across, as high
 // as it is `open`, and `over` points past its end. It has a way to put two together.
 fn ring(p: vec2f) -> vec4f {
@@ -141,25 +118,6 @@ fn ring(p: vec2f) -> vec4f {
         if abs(x - s) < 110.0 && abs(y) < 110.0 {
             let open = smoothstep(0.0, 46.0, s - start) * smoothstep(0.0, 46.0, end - s);
             sum = joined(sum, flow(s, y, open, abs(x - s)));
-        }
-    }
-    if scene.around > 0.0 {
-        // It leaves the last card both ways and meets on the other side.
-        let others = count - 1;
-        let steps = 0.5 * f32(others) * scene.around;
-        // Two cards have a single line between them.
-        let lines = select(others, others - 1, others < 3);
-        for (var i = 1; i <= lines; i++) {
-            let next = i % others + 1;
-            // How many cards both are away from the last one.
-            let here = min(i, others - i);
-            let there = min(next, others - next);
-            let gone = min(steps - f32(min(here, there)), select(1.0, 0.5, here == there));
-            if gone <= 0.0 { continue; }
-            let away = here <= there;
-            let a = spot(select(next, i, away));
-            let b = spot(select(i, next, away));
-            sum = joined(sum, link(p, a, b, gone, here == there));
         }
     }
     return sum;

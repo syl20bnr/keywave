@@ -1162,8 +1162,9 @@ impl Session {
                 }
                 self.dirty = true;
                 self.choice = Some(Choice {
+                    // All of them, and then one at a time.
+                    selected: peers.len(),
                     peers,
-                    selected: 0,
                     opened: Instant::now(),
                 });
             }
@@ -1266,12 +1267,14 @@ impl Session {
             && let Some(shortcut) = Shortcut::new(code, self.held)
         {
             self.recorded(Some(shortcut));
+        } else if self.choice.is_some()
+            && let Some(pick) = options.pick(code, self.held)
+        {
+            self.pick(pick);
         } else if options.is_share(code, self.held) {
             self.share();
         } else if self.choice.is_none() {
             return false;
-        } else if let Some(pick) = Pick::from_code(code) {
-            self.pick(pick);
         } else {
             // Clicks and movement leave the list alone. A modifier can start
             // the shortcut again.
@@ -1806,12 +1809,13 @@ mod tests {
         app.share();
         let picker = app.picker().unwrap();
         assert_eq!(picker.items, ["Orion", "Studio", "All computers"]);
-        assert_eq!(picker.selected, 0);
+        assert_eq!(picker.selected, 2, "all of them first");
         assert_eq!(picker.systems.len(), 2);
         assert_eq!(picker.look, relay_desktop::Look::Keywave);
-        app.share();
-        assert_eq!(app.picker().unwrap().selected, 1);
-        app.pick(Pick::Previous);
+        for selected in [0, 1, 2, 0] {
+            app.share();
+            assert_eq!(app.picker().unwrap().selected, selected);
+        }
         app.pick(Pick::Previous);
         assert_eq!(app.picker().unwrap().selected, 2);
         app.pick(Pick::Item(7));
@@ -1828,6 +1832,7 @@ mod tests {
     #[test]
     fn the_computer_in_use_opens_its_own_list_from_a_remote_keyboard() {
         const CTRL: u16 = 29;
+        const SHIFT: u16 = 42;
         const V: u16 = 47;
         const F7: u16 = 65;
         const DOWN: u16 = 108;
@@ -1841,9 +1846,15 @@ mod tests {
         assert!(app.take_remote_key(F7, true));
         assert!(app.take_remote_key(F7, true), "repeats do nothing");
         assert!(app.take_remote_key(F7, false));
-        assert_eq!(app.picker().unwrap().selected, 0);
+        assert_eq!(app.picker().unwrap().selected, 2);
         assert!(app.take_remote_key(DOWN, true) && app.take_remote_key(DOWN, false));
+        assert_eq!(app.picker().unwrap().selected, 0);
+        assert!(app.take_remote_key(F7, true) && app.take_remote_key(F7, false));
         assert_eq!(app.picker().unwrap().selected, 1);
+        assert!(!app.take_remote_key(SHIFT, true));
+        assert!(app.take_remote_key(F7, true) && app.take_remote_key(F7, false));
+        assert_eq!(app.picker().unwrap().selected, 0, "Shift goes backward");
+        assert!(!app.take_remote_key(SHIFT, false));
         assert!(
             !app.take_remote_key(272, true),
             "clicks leave the list alone"
