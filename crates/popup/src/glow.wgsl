@@ -38,6 +38,24 @@ fn trail(p: vec2f, end: f32) -> vec2f {
     return sum;
 }
 
+// The steady wave of a ring in the parts of `trail`.
+fn flow(s: f32, y: f32, open: f32, over: f32) -> vec4f {
+    var sum = vec2f(0.0);
+    for (var k = 0; k < 3; k++) {
+        let crest = crest(k, s, open);
+        let near = length(vec2f((y - crest.x) / sqrt(1.0 + crest.y * crest.y), over));
+        let bright = 0.8 * crest.z * (1.0 - 0.2 * f32(k));
+        let line = exp(-near * near / 1.5) + 0.55 * exp(-near * 0.42);
+        sum += bright * vec2f(line + 0.16 * exp(-near * 0.075), line);
+    }
+    return vec4f(sum, 0.0, 0.0);
+}
+
+// Light that meets does not get brighter, or the ends would glare.
+fn joined(a: vec4f, b: vec4f) -> vec4f {
+    return max(a, b);
+}
+
 @fragment
 fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
     let p = pixel.xy / scene.scale;
@@ -48,16 +66,20 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
     if scene.sides.x > 0.004 { light += scene.sides.x * trail(vec2f(-q.x, q.y), scene.ends.x); }
     if scene.sides.y > 0.004 { light += scene.sides.y * trail(q, scene.ends.y); }
 
+    if scene.ring > 0.0 { light = ring(p).xy; }
+
     // The light itself, stretched over the way it went in this frame.
     let power = clamp(max(scene.energy, 0.85 * scene.level), 0.0, 1.0);
-    let far = segment(q, along(scene.before), vec2f(0.0));
+    // It turns with the wave of a ring instead.
+    let past = select(along(scene.before), vec2f(0.0), scene.ring > 0.0);
+    let far = segment(q, past, vec2f(0.0));
     let star = exp(-far * far / mix(9.0, 26.0, power));
     let flare = exp(-abs(q.y) * 0.9) * exp(-abs(q.x) * 0.045);
     light += power * vec2f(1.5 * star + 0.95 * exp(-far * 0.075) + 0.20 * exp(-far * 0.028) + 0.5 * flare,
                            1.7 * star + 0.5 * exp(-far * 0.16) + 0.4 * flare);
 
     // The line that joins the computers at rest.
-    let x = dot(p, scene.way);
+    let x = select(dot(p, scene.way), q.x, scene.ring > 0.0);
     let rest = abs(q.y - 1.2 * sin(x * 0.021 + scene.time * 1.7) * sin(x * 0.0047 - scene.time * 0.6));
     light.x += joins(q.x) * (0.24 * exp(-rest * 0.9) + 0.06 * exp(-rest * 0.12));
 

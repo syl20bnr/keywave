@@ -51,11 +51,11 @@ impl Grid {
             }
         }
         // The halo of the neon cards needs more space.
-        let (height, share) = match switch.look {
-            // As high as every other popup of the app.
-            Look::Keywave => (96., 1.),
-            Look::Glow => (124., 22. / 14.),
+        let share = match switch.look {
+            Look::Keywave => 1.,
+            Look::Glow => 22. / 14.,
         };
+        let height = Self::height(switch.look);
         let mut grid = Self {
             cells,
             origin: [0.; 2],
@@ -93,11 +93,20 @@ impl Grid {
         grid
     }
 
+    /// Of a card at a size of 100%.
+    fn height(look: Look) -> f32 {
+        match look {
+            // As high as every other popup of the app.
+            Look::Keywave => 96.,
+            Look::Glow => 124.,
+        }
+    }
+
     /// The first card in the middle and the others around it, at the same
     /// distance from it and from the next one. They go clockwise from the top.
     fn around(switch: &Switch) -> Self {
         let others = switch.computers.len().saturating_sub(1);
-        let (card, height) = (Self::CARD, 96.);
+        let (card, height) = (Self::CARD, Self::height(switch.look));
         let places = |radius: f32| {
             let other = move |i: usize| {
                 let (sin, cos) = (TAU * i as f32 / others as f32).sin_cos();
@@ -285,6 +294,8 @@ pub struct Flight {
     turn: [f32; 2],
     /// Points from the middle of a ring to the light, and their speed.
     out: [f32; 2],
+    /// How lit the card in the middle of a ring is.
+    hub: f32,
     /// How far the wave went around the ring, from 0 to 1.
     pub around: f32,
 }
@@ -351,6 +362,11 @@ impl Flight {
             let (sin, cos) = self.turn[0].sin_cos();
             self.way = [sin, -cos];
         }
+        // A neon card has nothing but its light to stand out from this one.
+        self.hub = match switch.look {
+            Look::Keywave => 0.75,
+            Look::Glow => 0.25,
+        };
         self.to = switch.to;
         self.landed = false;
     }
@@ -465,7 +481,7 @@ impl Flight {
             let hub = ring && i == 0;
             let (lit, rate) = match (i == self.to || on[i], hub) {
                 (true, _) => (1., 0.06),
-                (_, true) => (0.75, 0.06),
+                (_, true) => (self.hub, 0.06),
                 _ => (0., 0.16),
             };
             card.lit += (lit - card.lit) * near(rate);
@@ -800,11 +816,14 @@ mod tests {
         );
         for count in 2..=16 {
             for (page, size) in [(2560., 130), (1280., 200), (1920., 100)] {
-                let row = ring(count, page, size);
+                let mut row = ring(count, page, size);
+                if count % 2 == 0 {
+                    row.look = Look::Glow;
+                }
                 let grid = Grid::new(&row);
                 let (space, [wide, high]) = (0.99 * grid.gap, grid.size());
                 assert!(wide <= 0.941 * page, "{count}");
-                assert!(high + (HEIGHT - 96.) * grid.zoom <= row.page[1] + 0.1);
+                assert!(high + HEIGHT * grid.zoom - grid.height <= row.page[1] + 0.1);
                 for i in 1..count {
                     let far = length(sub(grid.middle(i), grid.middle(0)));
                     assert!((far - grid.radius()).abs() < 0.1);

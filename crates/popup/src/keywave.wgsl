@@ -59,32 +59,20 @@ fn trail(p: vec2f, end: f32) -> vec4f {
     return sum;
 }
 
-// The steady wave of a ring, which flows away from its start: `s` points along
-// it and `y` across. It is as high as it is `open`. The parts are those of `trail`.
-fn flow(s: f32, y: f32, open: f32) -> vec4f {
-    let t = scene.time;
-    let high = 0.4 * scene.reach * open * (0.75 + 0.4 * scene.level);
+// The steady wave of a ring in the parts of `trail`.
+fn flow(s: f32, y: f32, open: f32, over: f32) -> vec4f {
     var sum = vec4f(0.0);
     var edge = 0.0;
     for (var k = 0; k < 3; k++) {
-        let n = f32(k);
-        let q = 0.027 * pow(2.1, n);
-        let w = 4.6 * pow(1.75, n);
-        // Louder parts run along with it.
-        let loud = 0.66 + 0.34 * sin(0.016 * s - 3.6 * t + 2.1 * n);
-        let tall = high * loud * (1.0 - 0.27 * n);
-        let a = q * s - w * t + 1.7 * n;
-        let b = 0.57 * q * s - 0.8 * w * t;
-        let line = tall * (0.68 * sin(a) + 0.32 * sin(b));
-        let slope = tall * q * (0.68 * cos(a) + 0.182 * cos(b));
-        let near = abs(y - line) / sqrt(1.0 + slope * slope);
-        let bright = loud * (1.0 - 0.16 * n);
+        let crest = crest(k, s, open);
+        let near = length(vec2f((y - crest.x) / sqrt(1.0 + crest.y * crest.y), over));
+        let bright = crest.z * (1.0 - 0.16 * f32(k));
         sum.x = max(sum.x, min(bright * 1.8, 1.0) * clamp(1.15 - near * 0.9, 0.0, 1.0));
         sum.w += bright * (0.60 * exp(-near * near / 14.0) + 0.30 * exp(-near / 13.0));
-        edge = max(edge, tall);
+        edge = max(edge, crest.w);
     }
     let off = abs(y) - edge - 1.0;
-    let shown = smoothstep(1.5, 6.0, edge);
+    let shown = smoothstep(1.5, 6.0, edge) * step(over, 0.0);
     sum.y = shown * clamp(1.1 - abs(off) * 1.1, 0.0, 1.0);
     sum.z = shown * clamp(0.5 - off, 0.0, 1.0);
     return sum;
@@ -92,35 +80,6 @@ fn flow(s: f32, y: f32, open: f32) -> vec4f {
 
 fn joined(a: vec4f, b: vec4f) -> vec4f {
     return vec4f(max(a.xyz, b.xyz), a.w + b.w);
-}
-
-// From the middle of a ring to the light, and around through all the cards.
-fn ring(p: vec2f) -> vec4f {
-    let d = p - spot(0);
-    var sum = vec4f(0.0);
-    let long = distance(scene.head, spot(0));
-    let s = dot(d, scene.way);
-    let y = dot(d, vec2f(-scene.way.y, scene.way.x));
-    if s > -4.0 && s < long + 4.0 && abs(y) < 110.0 {
-        let open = smoothstep(0.0, 46.0, s) * smoothstep(0.0, 46.0, long - s);
-        let on = smoothstep(-4.0, 0.0, s) * (1.0 - smoothstep(long, long + 4.0, s));
-        sum = on * flow(s, y, open);
-    }
-    let far = length(d);
-    let off = far - scene.ring;
-    if scene.around > 0.0 && abs(off) < 110.0 {
-        // It leaves the last card both ways and meets on the other side.
-        let start = normalize(spot(i32(scene.count) - 1) - spot(0));
-        let at = acos(clamp(dot(d / max(far, 1.0), start), -1.0, 1.0)) * scene.ring;
-        let end = 3.1415927 * scene.ring * scene.around;
-        let shut = mix(smoothstep(0.0, 46.0, end - at), 1.0, smoothstep(0.9, 1.0, scene.around));
-        let on = 1.0 - smoothstep(end, end + 4.0, at);
-        // Both ways slow down where they meet, so that they join without a corner.
-        let left = 3.1415927 * scene.ring - at;
-        let phase = at + left - sqrt(left * left + 1600.0);
-        sum = joined(sum, on * flow(phase, off, smoothstep(0.0, 46.0, at) * shut));
-    }
-    return sum;
 }
 
 @fragment

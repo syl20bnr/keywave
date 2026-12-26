@@ -1,5 +1,5 @@
-//! A list of computers to choose from with the keyboard, for the looks without a
-//! ring of their own and for computers without a graphics card. Every computer has a
+//! A list of computers to choose from with the keyboard, for the Legacy look
+//! and for computers without a graphics card. Every computer has a
 //! card like the switch popup, and a live wave marks the selected one.
 use crate::{
     Fade, Highlight, Look, POPUP_FALL, POPUP_RISE,
@@ -20,8 +20,8 @@ pub struct Picker {
     pub systems: Vec<Option<String>>,
     /// This computer and its operating system.
     pub here: (String, Option<String>),
-    /// The Keywave look has the computers around this one, if there is a
-    /// graphics card. The others have a list.
+    /// The Legacy look has a list, and the others have the computers around this
+    /// one, if there is a graphics card.
     pub look: Look,
     pub highlight: Highlight,
     pub selected: usize,

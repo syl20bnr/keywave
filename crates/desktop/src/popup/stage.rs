@@ -285,16 +285,19 @@ mod tests {
     fn a_ring_stays_open_turns_and_leaves() {
         let Some(mut stage) = stage() else { return };
         let preview = std::env::var_os("KEYWAVE_PREVIEW_DIR").map(std::path::PathBuf::from);
-        for (others, light, highlight) in [
-            (3, false, Highlight::Beacon),
-            (4, true, Highlight::Heartbeat),
-            (5, false, Highlight::Spotlight),
-            (9, false, Highlight::Beacon),
-            (15, false, Highlight::Beacon),
+        for (look, others, light, highlight) in [
+            (Look::Glow, 3, false, Highlight::Beacon),
+            (Look::Glow, 4, true, Highlight::Beacon),
+            (Look::Glow, 9, false, Highlight::Beacon),
+            (Look::Keywave, 3, false, Highlight::Beacon),
+            (Look::Keywave, 4, true, Highlight::Heartbeat),
+            (Look::Keywave, 5, false, Highlight::Spotlight),
+            (Look::Keywave, 9, false, Highlight::Beacon),
+            (Look::Keywave, 15, false, Highlight::Beacon),
         ] {
             let names = ["Orion", "Studio", "M4 Pro", "Atelier", "Server"];
             let systems = ["linux", "macos", "windows"];
-            let mut ring = switch(Look::Keywave, highlight, Effect::Hop, light);
+            let mut ring = switch(look, highlight, Effect::Hop, light);
             ring.computers.truncate(1);
             for i in 1..others {
                 let os = systems[i % 3].into();
@@ -324,7 +327,7 @@ mod tests {
                     if let Some(folder) = &preview
                         && [6, 24, 79].contains(&n)
                     {
-                        let file = folder.join(format!("ring-{others}-{to}-{n:02}.png"));
+                        let file = folder.join(format!("ring-{look:?}-{others}-{to}-{n:02}.png"));
                         image.save_png(file).unwrap();
                     }
                 }

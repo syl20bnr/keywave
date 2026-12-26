@@ -128,7 +128,7 @@ impl Popup {
 
     /// False if the shell has to show the switch itself.
     pub fn show(&mut self, flash: &Flash, effect: switch::Effect) -> bool {
-        let Some(look) = look(flash) else {
+        let Some(look) = look(flash.look).filter(|_| !flash.row.computers.is_empty()) else {
             return false;
         };
         self.listen();
@@ -172,9 +172,9 @@ impl Popup {
     /// Show a list with the computers around this one. False if the shell has
     /// to show the list itself.
     pub fn pick(&mut self, picker: &Picker) -> bool {
-        if picker.look != crate::Look::Keywave || picker.items.len() >= MOST_CARDS {
+        let Some(look) = look(picker.look).filter(|_| picker.items.len() < MOST_CARDS) else {
             return false;
-        }
+        };
         self.listen();
         let Some(artist) = self.artist.as_ref().filter(|artist| artist.ready) else {
             return false;
@@ -189,6 +189,7 @@ impl Popup {
         let list = Switch {
             computers: std::iter::once(picker.here.clone()).chain(others).collect(),
             ring: true,
+            look,
             to: picker.selected + 1,
             accent: picker.accent,
             light: picker.light,
@@ -289,11 +290,8 @@ impl Popup {
 }
 
 /// None if the shell draws this look itself.
-fn look(flash: &Flash) -> Option<switch::Look> {
-    if flash.row.computers.is_empty() {
-        return None;
-    }
-    match flash.look {
+fn look(look: crate::Look) -> Option<switch::Look> {
+    match look {
         crate::Look::Keywave => Some(switch::Look::Keywave),
         crate::Look::Glow => Some(switch::Look::Glow),
         crate::Look::Legacy => None,

@@ -79,3 +79,51 @@ fn vignette(p: vec2f) -> f32 {
     let border = min(p, scene.size - p);
     return smoothstep(0.0, 56.0, border.y) * smoothstep(0.0, 40.0, border.x);
 }
+
+// A strand of the steady wave of a ring, which flows away from its start. `s`
+// points along the wave it has this height, slope, loudness and greatest height.
+fn crest(k: i32, s: f32, open: f32) -> vec4f {
+    let t = scene.time;
+    let n = f32(k);
+    let q = 0.027 * pow(2.1, n);
+    let w = 4.6 * pow(1.75, n);
+    // Louder parts run along with it.
+    let loud = 0.66 + 0.34 * sin(0.016 * s - 3.6 * t + 2.1 * n);
+    let tall = 0.4 * scene.reach * open * (0.75 + 0.4 * scene.level) * loud * (1.0 - 0.27 * n);
+    let a = q * s - w * t + 1.7 * n;
+    let b = 0.57 * q * s - 0.8 * w * t;
+    let line = tall * (0.68 * sin(a) + 0.32 * sin(b));
+    return vec4f(line, tall * q * (0.68 * cos(a) + 0.182 * cos(b)), loud, tall);
+}
+
+// From the middle of a ring to the light, and around through all the cards.
+// Each look has a `flow` for the wave, `s` points along it and `y` across, as high
+// as it is `open`, and `over` points past its end. It has a way to put two together.
+fn ring(p: vec2f) -> vec4f {
+    let d = p - spot(0);
+    var sum = vec4f(0.0);
+    let long = distance(scene.head, spot(0));
+    let x = dot(d, scene.way);
+    let y = dot(d, vec2f(-scene.way.y, scene.way.x));
+    let s = clamp(x, 0.0, long);
+    if abs(x - s) < 110.0 && abs(y) < 110.0 {
+        let open = smoothstep(0.0, 46.0, s) * smoothstep(0.0, 46.0, long - s);
+        sum = flow(s, y, open, abs(x - s));
+    }
+    let far = length(d);
+    let off = far - scene.ring;
+    if scene.around > 0.0 && abs(off) < 110.0 {
+        // It leaves the last card both ways and meets on the other side.
+        let start = normalize(spot(i32(scene.count) - 1) - spot(0));
+        let round = acos(clamp(dot(d / max(far, 1.0), start), -1.0, 1.0)) * scene.ring;
+        let half_way = 3.1415927 * scene.ring;
+        let end = half_way * scene.around;
+        let at = min(round, end);
+        let shut = mix(smoothstep(0.0, 46.0, end - at), 1.0, smoothstep(0.9, 1.0, scene.around));
+        // Both ways slow down where they meet, so that they join without a corner.
+        let left = half_way - at;
+        let phase = at + left - sqrt(left * left + 1600.0);
+        sum = joined(sum, flow(phase, off, smoothstep(0.0, 46.0, at) * shut, round - at));
+    }
+    return sum;
+}
