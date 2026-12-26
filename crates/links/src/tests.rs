@@ -157,6 +157,7 @@ async fn check_approvals((a, b): (Mesh, Mesh)) {
         counter: 1,
         target: b.id(),
         name: "Second".into(),
+        home: false,
     };
     a.trust(b.id(), true);
     assert!(matches!(

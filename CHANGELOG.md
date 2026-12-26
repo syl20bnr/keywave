@@ -8,6 +8,7 @@
 
 ### Fixes
 
+- <kbd>F9</kbd> shows only the computer that you return to, with the wave inside its tile, on every computer with this version.
 - **Margin between tiles** only changes the space between the tiles, in the preview and in the switch popup. The tiles keep their size, their names and their logos.
 
 ## 1.3.0

@@ -42,6 +42,10 @@ pub enum Packet {
         counter: u64,
         target: Id,
         name: String,
+        /// The sender returned to itself, instead of going on to the next
+        /// computer. Versions before this one leave it out.
+        #[serde(default)]
+        home: bool,
     },
     Key {
         counter: u64,

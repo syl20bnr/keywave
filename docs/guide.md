@@ -14,7 +14,7 @@ When Keywave starts, its banner appears on each display for two seconds. Keywave
 | Shortcut | What happens |
 | --- | --- |
 | <kbd>F8</kbd> | Move to the next connected computer, in the order of your arrangement and skipping offline peers. |
-| <kbd>F9</kbd> | Return the keyboard and mouse to their own computer. |
+| <kbd>F9</kbd> | Return the keyboard and mouse to their own computer. The switch popup shows only that computer, with the wave inside its tile. |
 | <kbd>F7</kbd> | [Send the clipboard](#send-the-clipboard) to another computer, once turned on. |
 
 You can also switch directly from the tray or menu bar. Choose a connected computer by name or select your computer to bring input home. A check mark shows the current destination. The logo beside each name identifies Windows, macOS or Linux when known. **Other computers** lists nearby, pending, receive-only and offline devices. **Preview overlay** shows the current focus without switching.

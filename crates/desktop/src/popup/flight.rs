@@ -103,6 +103,18 @@ impl Grid {
         [at(0), at(1)]
     }
 
+    /// Where the light leaves a card and where it comes to one. It crosses a
+    /// card on its own, so that the wave fills it.
+    fn stops(&self, from: usize, to: usize) -> [Point; 2] {
+        let mut stops = [from, to].map(|card| self.middle(card));
+        if self.cells.len() == 1 {
+            let side = 0.88 * self.half()[0];
+            stops[0][0] -= side;
+            stops[1][0] += side;
+        }
+        stops
+    }
+
     /// From the middle of a card to its edges.
     pub fn half(&self) -> Point {
         [self.card / 2., self.height / 2.]
@@ -202,16 +214,22 @@ impl Flight {
     pub fn launch(&mut self, switch: &Switch, grid: &Grid, resting: bool) {
         let count = switch.computers.len();
         let [from, to] = [switch.from, switch.to].map(|i| i.min(count.saturating_sub(1)));
-        if resting || self.cards.len() != count {
+        // Other cards on screen are a new start too.
+        let other = resting || self.cards.len() != count;
+        let fresh = other || count == 1;
+        if other {
             self.cards = vec![Glow::default(); count];
             if let Some(card) = self.cards.get_mut(from) {
                 card.lit = 1.;
             }
-            self.head = grid.middle(from);
+        }
+        let [leave, goal] = grid.stops(from, to);
+        if fresh {
+            self.head = leave;
             self.start = self.head;
             self.speed = [0.; 2];
             self.energy = 0.;
-            let way = sub(grid.middle(to), self.head);
+            let way = sub(goal, self.head);
             let long = length(way);
             self.way = if long > 0. {
                 way.map(|side| side / long)
@@ -220,20 +238,20 @@ impl Flight {
             };
             self.sides = [1., 0.];
         }
-        let way = sub(grid.middle(to), self.head);
+        let way = sub(goal, self.head);
         if dot(self.speed, way) <= 0. {
             self.start = self.head;
         }
         // Leave at full speed, but never lose the speed of a light in flight.
         let kick = way.map(|side| 0.6 * side / REACH);
         if dot(self.speed, way) < 0. || length(self.speed) < length(kick) {
-            self.speed = mix(self.speed, kick, if resting { 1. } else { 0.7 });
+            self.speed = mix(self.speed, kick, if fresh { 1. } else { 0.7 });
         }
         self.to = to;
         self.landed = false;
         self.stay = 0.8 * grid.half()[0];
-        if resting {
-            self.tips = self.goals(grid.middle(to));
+        if fresh {
+            self.tips = self.goals(goal);
         }
     }
 
@@ -273,7 +291,7 @@ impl Flight {
     }
 
     pub fn advance(&mut self, grid: &Grid, elapsed: f32) {
-        let goal = grid.middle(self.to);
+        let [_, goal] = grid.stops(self.to, self.to);
         // A critically damped spring, solved exactly for any frame rate.
         let w = 1. / REACH;
         let fade = (-w * elapsed).exp();
@@ -517,7 +535,7 @@ mod tests {
 
     #[test]
     fn a_light_that_stays_has_a_wave_in_its_card() {
-        let row = switch(1, 2560., Look::Keywave, 100);
+        let row = switch(2, 2560., Look::Keywave, 100);
         let grid = Grid::new(&row);
         let mut flight = Flight::default();
         flight.launch(&go(&row, 0, 0), &grid, true);
@@ -559,6 +577,34 @@ mod tests {
                     assert!(other.size()[0] <= 0.941 * page, "{count} with {margin}");
                 }
             }
+        }
+    }
+
+    #[test]
+    fn the_wave_of_a_card_on_its_own_fills_it() {
+        let mut flight = Flight::default();
+        let row = switch(3, 1280., Look::Keywave, 100);
+        let mut grid = Grid::new(&row);
+        flight.launch(&go(&row, 0, 2), &grid, true);
+        for _ in 0..5 {
+            flight.advance(&grid, 0.016);
+        }
+        // The popup of the switch before is still on screen.
+        let home = switch(1, 1280., Look::Keywave, 100);
+        grid = Grid::new(&home);
+        let half = grid.half()[0];
+        // Again before the first one is over.
+        for _ in 0..2 {
+            flight.launch(&home, &grid, false);
+            for _ in 0..60 {
+                flight.advance(&grid, 0.016);
+                let [x, y] = sub(flight.head, grid.middle(0));
+                assert!(x.abs() < half && y == 0., "{x} {y}");
+                let [behind, ahead] = flight.ends();
+                assert!(x - behind > -half && x + ahead < half);
+            }
+            assert!(flight.landed && flight.sides == [1., 0.]);
+            assert!(flight.ends()[0] > 1.7 * half, "from side to side");
         }
     }
 }

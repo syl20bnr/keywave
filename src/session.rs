@@ -1317,10 +1317,12 @@ impl Session {
         let ids = self.router.state.sharing();
         let at = ids.iter().position(|&id| id == target).unwrap_or(0);
         self.shown = ids[(at + ids.len() - 1) % ids.len()];
-        self.feedback(target, p);
+        self.feedback(target, p, false);
     }
 
-    fn feedback(&mut self, target: Id, p: &Preferences) {
+    /// Show `target` among the other computers, or `alone` with the wave inside
+    /// its tile.
+    fn feedback(&mut self, target: Id, p: &Preferences, alone: bool) {
         self.dirty = true;
         let state = &self.router.state;
         // This one was the last on screen too, such as after a restart. The
@@ -1334,6 +1336,15 @@ impl Session {
         if target == self.router.state.local {
             // A preview may have another name than the saved one.
             row.computers[row.to].0.clone_from(&p.name);
+        }
+        if alone {
+            row = Row {
+                computers: vec![row.computers.swap_remove(row.to)],
+                cells: vec![row.cells[row.to]],
+                from: 0,
+                to: 0,
+                ..row
+            };
         }
         let name = row.computers[row.to].0.clone();
         let sound = (p.sound)
@@ -1413,9 +1424,10 @@ impl Session {
                         return;
                     }
                 }
-                Effect::Feedback => {
+                Effect::Feedback | Effect::Home => {
+                    let alone = action == Effect::Home;
                     let target = self.router.state.target;
-                    self.feedback(target, &self.router.state.preferences.clone());
+                    self.feedback(target, &self.router.state.preferences.clone(), alone);
                     self.invite(SystemTime::now());
                 }
             }
@@ -1551,10 +1563,11 @@ mod tests {
                 counter,
                 target,
                 name,
+                home: false,
             };
             let actions = app.router.receive(pc, packet);
             assert!(actions.iter().any(|a| matches!(a, Effect::Feedback)));
-            app.feedback(target, &app.router.state.preferences.clone());
+            app.feedback(target, &app.router.state.preferences.clone(), false);
             let row = app.flash.take().unwrap().row;
             assert_eq!(row.computers[0].0, "MacBook");
             let tower = ("Tower".to_owned(), Some("windows".to_owned()));
@@ -1565,6 +1578,20 @@ mod tests {
         assert_eq!(switch(1, local, "MacBook"), (1, 0));
         assert_eq!(switch(2, pc, "Tower"), (0, 1));
         assert_eq!(switch(3, local, "MacBook"), (1, 0));
+        // A return home shows only that computer.
+        let home = Packet::Focus {
+            counter: 4,
+            target: pc,
+            name: "Tower".into(),
+            home: true,
+        };
+        let actions = app.router.receive(pc, home);
+        assert!(actions.contains(&Effect::Home));
+        app.feedback(pc, &app.router.state.preferences.clone(), true);
+        let row = app.flash.take().unwrap().row;
+        let tower = ("Tower".to_owned(), Some("windows".to_owned()));
+        assert_eq!((row.computers, row.from, row.to), (vec![tower], 0, 0));
+        assert_eq!(row.cells.len(), 1);
         // Neither one controls the other.
         let state = &mut app.router.state;
         let rule = keywave::Rule {
@@ -1693,7 +1720,8 @@ mod tests {
                     Packet::Focus {
                         counter: 10,
                         target: app.router.state.local,
-                        name: "Home".into()
+                        name: "Home".into(),
+                        home: false,
                     }
                 )
                 .is_empty()
@@ -1874,6 +1902,7 @@ mod tests {
                 counter: 2,
                 target: app.router.state.local,
                 name: "Home".into(),
+                home: false,
             },
         ));
         assert!(app.router.clipboard_route().is_none());

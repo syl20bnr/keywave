@@ -97,7 +97,7 @@ fn three_computers_cycle_and_only_the_selected_peer_accepts_keys() {
     let home = a.router.home();
     a.send(&home);
     for node in [&mut b, &mut c] {
-        node.until(|_, effects| effects.contains(&Effect::Feedback));
+        node.until(|_, effects| effects.contains(&Effect::Home));
         assert_eq!(node.router.state.target, a.mesh.id());
     }
     for target in [b.mesh.id(), c.mesh.id(), a.mesh.id()] {

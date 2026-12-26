@@ -444,7 +444,10 @@ mod tests {
         let Some(mut stage) = stage() else { return };
         let preview = std::env::var_os("KEYWAVE_PREVIEW_DIR").map(std::path::PathBuf::from);
         let (keywave, glow) = (Look::Keywave, Look::Glow);
-        let shows: [(_, _, _, _, &[[i32; 2]]); 6] = [
+        let shows: [(_, _, _, _, &[[i32; 2]]); 9] = [
+            ("home", keywave, Beacon, false, &[[0, 0]]),
+            ("home-light", keywave, Heartbeat, true, &[[0, 0]]),
+            ("glow-home", glow, Beacon, false, &[[0, 0]]),
             ("diagonal-up", keywave, Beacon, false, &[[0, 1], [1, 0]]),
             (
                 "diagonal-down",
@@ -464,9 +467,10 @@ mod tests {
             ("glow-diagonal", glow, Beacon, false, &[[0, 1], [1, 0]]),
             ("glow-below", glow, Beacon, true, &[[0, 0], [0, 1], [1, 1]]),
         ];
+        let clips = Vibe::SingleSaw.clips();
         for (n, (name, look, highlight, light, cells)) in shows.into_iter().enumerate() {
             let start = Instant::now();
-            let track = Track::Silent(Vibe::SingleSaw.clips()[n], start);
+            let track = Track::Silent(clips[n % clips.len()], start);
             let switch = arranged(switch(look, highlight, Effect::Hop, light), cells);
             let (grid, size) = place(&switch);
             stage.show(switch, track);

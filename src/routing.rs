@@ -11,6 +11,8 @@ pub enum Effect {
     Motion(i32, i32),
     Scroll(i32, i32),
     Feedback,
+    /// Feedback for a return home, which shows only that computer.
+    Home,
 }
 
 #[derive(Debug)]
@@ -65,6 +67,7 @@ impl Router {
                     counter: self.focus.0,
                     target: self.state.target,
                     name: self.state.target_name().to_owned(),
+                    home: false,
                 },
             ));
         }
@@ -81,10 +84,14 @@ impl Router {
     }
 
     pub fn home(&mut self) -> Vec<Effect> {
-        self.select(self.state.local)
+        self.switch(self.state.local, true)
     }
 
     pub fn select(&mut self, target: Id) -> Vec<Effect> {
+        self.switch(target, false)
+    }
+
+    fn switch(&mut self, target: Id, home: bool) -> Vec<Effect> {
         // A tray menu may have been open while the peer disconnected.
         if !self.ready(target) || !self.state.can_send(target) {
             return vec![];
@@ -111,10 +118,11 @@ impl Router {
                     counter: self.clock,
                     target,
                     name: self.state.target_name().to_owned(),
+                    home,
                 },
             ));
         }
-        actions.push(Effect::Feedback);
+        actions.push(if home { Effect::Home } else { Effect::Feedback });
         actions
     }
 
@@ -173,6 +181,7 @@ impl Router {
                 counter,
                 target,
                 name,
+                home,
             } if (counter, sender) > self.focus => {
                 self.clock = self.clock.max(counter);
                 if !allow_input {
@@ -189,7 +198,8 @@ impl Router {
                 self.state.runtime.receiving = (target == self.state.local).then_some(sender);
                 self.state.target = target;
                 self.state.announced_name = name;
-                return vec![Effect::Route(false), Effect::Feedback];
+                let feedback = if home { Effect::Home } else { Effect::Feedback };
+                return vec![Effect::Route(false), feedback];
             }
             _ if !allow_input => {}
             Packet::Key {
@@ -228,7 +238,7 @@ impl Router {
             return vec![];
         }
         if self.sending() {
-            return self.home();
+            return self.select(self.state.local);
         }
         self.state.runtime.receiving = None;
         self.focus = (self.clock, self.state.local);
@@ -413,6 +423,7 @@ mod tests {
                 counter: 3,
                 target: A,
                 name: "Desk 1".into(),
+                home: true,
             },
         );
         assert_eq!(a.state.runtime.receiving, Some(B));
@@ -428,6 +439,7 @@ mod tests {
                     counter: 8,
                     target: B,
                     name: "Desk 2".into(),
+                    home: false,
                 }
             )
             .is_empty()
@@ -470,7 +482,8 @@ mod tests {
                 Packet::Focus {
                     counter: 100,
                     target: A,
-                    name: "Desk".into()
+                    name: "Desk".into(),
+                    home: false,
                 }
             )
             .is_empty()
@@ -558,6 +571,7 @@ mod tests {
                 counter: 1,
                 target: C,
                 name: "Desk 3".into(),
+                home: false,
             },
         );
         b.receive(
@@ -566,6 +580,7 @@ mod tests {
                 counter: 1,
                 target: B,
                 name: "Desk 2".into(),
+                home: false,
             },
         );
         assert_eq!(a.state.target, b.state.target);
@@ -578,6 +593,7 @@ mod tests {
                 counter: 111,
                 target: A,
                 name: "Desk 1".into(),
+                home: true,
             }
         )));
         assert!(!a.sending());
