@@ -1,9 +1,8 @@
 //! Follows the clips that play, for the popup and for the wave in the settings.
 use std::rc::Rc;
 
+use keywave_popup::strands::{self, COUNT, STEP, Strands};
 use relay_keyboard::Clip;
-
-use super::strands::{self, COUNT, STEP, Strands};
 
 /// Two starts further apart than this are two plays of a clip.
 const REPLAY: f64 = 0.06;

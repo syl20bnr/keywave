@@ -1,30 +1,17 @@
-//! Works out and draws each frame of the popup.
-use std::{
-    collections::HashMap,
-    rc::Rc,
-    sync::Arc,
-    time::{Duration, Instant},
-};
+//! Draws each frame of the popup.
+use std::{rc::Rc, time::Instant};
 
+use keywave_popup::show::Show;
+use keywave_popup::strands;
+use keywave_popup::switch::{Look, Switch};
 use relay_keyboard::{Clip, Sound};
 use tiny_skia::Pixmap;
 
-use super::desk::{self, Card, Desk, INK, WHITE};
-use super::fit;
-use super::flight::{self, Flight, Grid};
+use super::desk::{self, Desk};
 use super::gpu::Gpu;
-use super::letters::UNLIT;
-use super::light::{Light, MOST_CARDS};
+use super::light::Lamp;
 use super::listener::Listener;
-use super::name::{Colors, Moving, Names, Pen, Place, Text};
-use super::strands::{self, COUNT, POINTS, STEP, Strands};
-use super::switch::{HEIGHT, Highlight, Look, Switch};
-
-/// Seconds to appear and to disappear.
-const RISE: f32 = 0.12;
-const FALL: f32 = 0.4;
-/// Points on both sides of the cards for their light, at a size of 100%.
-const MARGIN: f32 = 118.;
+use super::name::{Letters, Pen};
 
 /// What the waveform follows.
 pub enum Track {
@@ -37,19 +24,10 @@ pub struct Stage {
     gpu: Gpu,
     window: super::Window,
     pen: Pen,
-    /// The names of the computers, each at rest and ready to move.
-    texts: HashMap<(String, u32, bool), Arc<Text>>,
     listener: Listener,
-    strands: Strands,
-    flight: Flight,
-    switch: Option<(Switch, Track)>,
-    /// The names that move: the one in use, and the ones just left.
-    moving: Vec<Moving>,
+    show: Show,
+    track: Option<Track>,
     clock: Instant,
-    /// When the latest switch came.
-    since: Instant,
-    shown: f32,
-    last: Option<Instant>,
 }
 
 /// A frame and its opacity.
@@ -64,21 +42,14 @@ impl Stage {
     pub fn new() -> Result<Self, String> {
         let gpu = Gpu::new()?;
         let window = desk::open(&gpu);
-        let now = Instant::now();
         let mut stage = Self {
             gpu,
             window,
             pen: Pen::new(),
-            texts: HashMap::new(),
             listener: Listener::default(),
-            strands: Strands::default(),
-            flight: Flight::default(),
-            switch: None,
-            moving: vec![],
-            clock: now,
-            since: now,
-            shown: 0.,
-            last: None,
+            show: Show::default(),
+            track: None,
+            clock: Instant::now(),
         };
         stage.rehearse()?;
         Ok(stage)
@@ -106,70 +77,18 @@ impl Stage {
         Ok(())
     }
 
-    pub fn show(&mut self, mut switch: Switch, track: Track) {
-        let resting = self.last.is_none();
-        switch.computers.truncate(MOST_CARDS);
-        switch.to = switch.to.min(switch.computers.len().saturating_sub(1));
-        let (grid, _) = place(&switch);
-        // The names stay only while nothing around them changes.
-        let same = self.switch.as_ref().is_some_and(|(old, _)| {
-            (&old.computers, &old.cells, old.margin)
-                == (&switch.computers, &switch.cells, switch.margin)
-                && (old.look, old.light, old.size) == (switch.look, switch.light, switch.size)
-                && (old.page, old.scale) == (switch.page, switch.scale)
-        });
-        if !resting && !same {
-            // Another grid of cards puts the light somewhere else.
-            if let Some((old, _)) = self.switch.as_ref()
-                && switch.computers.len() == self.flight.cards.len()
-            {
-                self.flight.head = grid.middle(old.to);
-            }
-        }
-        self.flight.launch(&switch, &grid, resting);
-        if resting || !same {
-            self.moving.clear();
-        }
-        // Coming back to a name starts it anew.
-        self.moving.retain(|name| name.card != switch.to);
-        if resting {
-            self.strands = Strands::default();
+    pub fn show(&mut self, switch: Switch, track: Track) {
+        if self.show.resting() {
             self.listener.rest();
-            self.shown = 0.;
         }
-        if switch.look == Look::Keywave {
-            self.write(&switch, &grid);
-        }
-        self.since = Instant::now();
-        self.switch = Some((switch, track));
+        let now = self.seconds(Instant::now());
+        self.show.show(switch, now, &mut self.pen);
+        self.track = Some(track);
     }
 
     pub fn hide(&mut self) {
-        self.switch = None;
-        self.last = None;
-        self.moving.clear();
-    }
-
-    /// Draw the names, or keep those that did not change.
-    fn write(&mut self, switch: &Switch, grid: &Grid) {
-        let size = fit::size(switch.computers.iter().map(|(name, _)| name.as_str()));
-        let scale = (grid.card / Grid::CARD).max(0.6) * switch.scale;
-        let em = size * scale;
-        let mut old = std::mem::take(&mut self.texts);
-        for (i, (name, _)) in switch.computers.iter().enumerate() {
-            for glow in [false, true] {
-                let key = (name.clone(), em.to_bits(), glow);
-                let text = old.remove(&key);
-                if (glow && i != switch.to && text.is_none()) || self.texts.contains_key(&key) {
-                    continue;
-                }
-                let text = text.unwrap_or_else(|| {
-                    let width = fit::width(name, size).map(|width| width * scale);
-                    Arc::new(self.pen.write(name, em, width, glow))
-                });
-                self.texts.insert(key, text);
-            }
-        }
+        self.show.hide();
+        self.track = None;
     }
 
     fn seconds(&self, at: Instant) -> f64 {
@@ -178,9 +97,9 @@ impl Stage {
     }
 
     fn hear(&mut self) {
-        let heard = match &self.switch {
-            Some((_, Track::Sound(sound))) => sound.playing(),
-            Some((_, Track::Silent(clip, start))) => Some((*clip, *start)),
+        let heard = match &self.track {
+            Some(Track::Sound(sound)) => sound.playing(),
+            Some(Track::Silent(clip, start)) => Some((*clip, *start)),
             None => None,
         };
         let Some((clip, start)) = heard else { return };
@@ -196,72 +115,29 @@ impl Stage {
     /// Draw what is seen and heard `at` a moment. None once the popup is out of
     /// sight.
     pub fn frame(&mut self, at: Instant) -> Result<Option<Picture>, String> {
-        let Some((switch, _)) = self.switch.as_ref() else {
-            return Ok(None);
-        };
-        let switch = switch.clone();
-        // After a pause the light goes on from where it was, without a jump.
-        let elapsed = self.last.map_or(0., |last| {
-            let step = at.saturating_duration_since(last);
-            step.min(Duration::from_millis(34)).as_secs_f32()
-        });
-        self.last = Some(at);
-        let (grid, size) = place(&switch);
-        let before = self.flight.head;
-        self.flight.advance(&grid, elapsed);
         let playhead = self.playhead(at);
         let sound = playhead.as_ref().map(|(clip, at)| (clip.as_ref(), *at));
-        let travel = flight::length(flight::sub(self.flight.head, before)) / grid.zoom;
-        self.strands.follow(sound, elapsed, travel);
-
-        let leaving = at.saturating_duration_since(self.since) > switch.hold;
-        self.shown = if leaving {
-            (self.shown - elapsed / FALL).max(0.)
-        } else {
-            (self.shown + elapsed / RISE).min(1.)
+        let now = self.seconds(at);
+        let Some(switch) = self.show.switch().cloned() else {
+            return Ok(None);
         };
-        if leaving && self.shown == 0. {
+        let Some(frame) = self.show.frame(now, sound) else {
             self.hide();
             return Ok(None);
-        }
-        let shown = self.shown * self.shown * (3. - 2. * self.shown);
-
-        let time = (self.seconds(at) % 1000.) as f32;
-        let lamp = Light::new(
-            size,
-            &switch,
-            &grid,
-            &self.flight,
-            before,
-            &self.strands,
-            time,
-        );
-        let (names, cards) = match switch.look {
-            Look::Keywave => self.sing(&switch, &grid, elapsed),
-            Look::Glow => (Names::default(), vec![]),
         };
-        let cards = match switch.look {
-            Look::Keywave => cards,
-            Look::Glow => (self.flight.cards.iter())
-                .map(|card| Card {
-                    lit: 0.5 + 0.5 * card.lit,
-                    ..Default::default()
-                })
-                .collect(),
-        };
-        let beat = at.saturating_duration_since(self.since).as_secs_f32() / 1.06;
+        let size = frame.size;
         let desk = Desk {
             size,
-            grid,
+            grid: frame.grid,
             computers: switch.computers,
             to: switch.to,
             accent: switch.accent,
             light: switch.light,
             look: switch.look,
-            cards,
-            caret: beat.fract() < 0.55,
-            lamp: Some(lamp),
-            names,
+            cards: frame.cards,
+            caret: (frame.age / 1.06).fract() < 0.55,
+            lamp: Some(Lamp(frame.light)),
+            names: Letters(frame.names),
         };
         if self.window.size() != size.into() {
             self.window.resize(size.into());
@@ -270,139 +146,19 @@ impl Stage {
         self.window.wake();
         Ok(Some(Picture {
             image: self.gpu.picture(&mut self.window, switch.scale)?,
-            opacity: (255. * shown).round() as u8,
+            opacity: (255. * frame.opacity).round() as u8,
             scale: switch.scale,
         }))
     }
-
-    /// Move the name of the computer in use with the sound, and let the one
-    /// before it come to rest.
-    fn sing(&mut self, switch: &Switch, grid: &Grid, elapsed: f32) -> (Names, Vec<Card>) {
-        let to = switch.to;
-        let find = |texts: &HashMap<(String, u32, bool), Arc<Text>>, i: usize, glow: bool| {
-            let name = &switch.computers.get(i)?.0;
-            let mut texts = texts.iter();
-            let text = texts.find(|((text, _, glows), _)| text == name && *glows == glow);
-            text.map(|(_, text)| text.clone())
-        };
-        if self.flight.landed
-            && !self.moving.iter().any(|name| name.card == to)
-            && let Some(text) = find(&self.texts, to, true)
-        {
-            self.moving.push(Moving::new(text, to, switch.effect));
-        }
-        let (strands, flight) = (&self.strands, &self.flight);
-        // The sound runs from the light to both ends of the name, with the
-        // low notes on its left and the high ones on its right.
-        let loudness = |at: flight::Point, share: f32| {
-            let away = flight::length(flight::sub(at, flight.head));
-            let i = (away / (STEP * grid.zoom)) as usize;
-            let level = |k: usize| strands.curves[k].get(i).map_or(0., |[_, level]| *level);
-            let band = share.clamp(0., 1.) * (COUNT - 1) as f32;
-            let low = (band as usize).min(COUNT - 2);
-            let mix = band - low as f32;
-            level(low) * (1. - mix) + level(low + 1) * mix
-        };
-        let trace = |at: f32| strands.curves[1][(at * 0.5 * POINTS as f32) as usize][0];
-        let lit = |card: usize| flight.cards.get(card).map_or(0., |card| card.lit);
-        self.moving.retain_mut(|name| {
-            let used = name.card == to;
-            // Fades out of the name that was left.
-            let share = if used { 1. } else { 0. };
-            let [left, top] = grid.middle(name.card);
-            let loudness = |x: f32, at: f32| loudness([left + x / switch.scale, top], at) * share;
-            name.follow(strands.level * share, loudness, elapsed);
-            used || lit(name.card) > 0.01
-        });
-
-        let plain = if switch.light { INK } else { WHITE };
-        // Dark letters read better on a bright card.
-        let bright = bright(switch.accent);
-        let on_accent = if bright { INK } else { WHITE };
-        let spotlight = switch.highlight == Highlight::Spotlight;
-        let mut names = Names::default();
-        let mut cards = vec![];
-        for (i, card) in flight.cards.iter().enumerate() {
-            let mut colors = colors(switch, plain);
-            // A light card gets darker as it steps back, and the outline too.
-            if switch.light {
-                colors.edge = WHITE.map(|c| (f32::from(c) * (1. - 0.28 * card.dim)) as u8);
-            }
-            let place = |colors| Place {
-                middle: grid.middle(i),
-                scale: switch.scale,
-                colors,
-            };
-            let shows = (UNLIT + (1. - UNLIT) * card.lit) * (1. - 0.45 * card.dim);
-            let moving = self.moving.iter().find(|name| name.card == i);
-            if let Some(name) = moving {
-                if spotlight {
-                    colors.ink = on_accent;
-                    colors.edge = opposite(on_accent);
-                }
-                let share = if i == to { 1. } else { card.lit };
-                name.draw(&mut names, &place(colors), card.lit, |at| trace(at) * share);
-            } else if let Some(text) = find(&self.texts, i, false) {
-                // Its letters light up one by one when the light arrives.
-                let shows = if i == to { UNLIT } else { shows };
-                names.still(&text, &place(colors), shows);
-            }
-            let dark = spotlight && bright && card.grown > 0.5;
-            cards.push(Card {
-                lit: shows,
-                ink: if dark { INK } else { plain },
-                hop: moving.map_or(0., Moving::hop) / switch.scale,
-            });
-        }
-        (names, cards)
-    }
-}
-
-/// The cards in the middle of the picture, and the size of it in points.
-fn place(switch: &Switch) -> (Grid, [f32; 2]) {
-    let mut grid = Grid::new(switch);
-    let [wide, high] = grid.size();
-    // The picture never leaves a narrow monitor.
-    let width = (wide + 2. * MARGIN * grid.zoom).min(switch.page[0]).ceil();
-    let height = (HEIGHT * grid.zoom + high - grid.height).ceil();
-    grid.origin = [0.5 * (width - wide), 0.5 * (height - high)];
-    (grid, [width, height])
-}
-
-fn colors(switch: &Switch, ink: [u8; 3]) -> Colors {
-    let accent = switch.accent;
-    // The sound splits a name into the accent and its opposite.
-    let least = accent.into_iter().min().unwrap_or(0).min(254);
-    let split = |c: u8| (255. * f32::from(255 - c) / f32::from(255 - least)) as u8;
-    let near = |c: u8| c + (f32::from(255 - c) * 0.35) as u8;
-    Colors {
-        ink,
-        near: if switch.light {
-            accent
-        } else {
-            accent.map(near)
-        },
-        wide: accent,
-        split: accent.map(split),
-        edge: opposite(ink),
-    }
-}
-
-/// The outline of letters in this color.
-fn opposite(ink: [u8; 3]) -> [u8; 3] {
-    if ink == INK { WHITE } else { INK }
-}
-
-/// Whether dark letters read better on this color.
-fn bright([r, g, b]: [u8; 3]) -> bool {
-    0.3 * f32::from(r) + 0.59 * f32::from(g) + 0.11 * f32::from(b) > 140.
 }
 
 #[cfg(test)]
 mod tests {
-    use super::super::switch::Effect;
     use super::*;
+    use keywave_popup::show::place;
+    use keywave_popup::switch::{Effect, Highlight};
     use relay_keyboard::Vibe;
+    use std::time::Duration;
 
     const FRAME: Duration = Duration::from_micros(16_667);
 
@@ -494,7 +250,7 @@ mod tests {
                     image.save_png(file).unwrap();
                 }
             }
-            assert!(stage.flight.landed, "{name}");
+            assert!(stage.show.landed(), "{name}");
             stage.hide();
         }
     }

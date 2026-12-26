@@ -47,6 +47,17 @@ pub enum Effect {
     Fill,
 }
 
+impl Effect {
+    pub const ALL: [Self; 6] = [
+        Self::Hop,
+        Self::Neon,
+        Self::Glitch,
+        Self::Ripple,
+        Self::Swell,
+        Self::Fill,
+    ];
+}
+
 /// One switch.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Switch {

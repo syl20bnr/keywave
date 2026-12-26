@@ -5,91 +5,14 @@ use iced::{
     widget::shader,
 };
 use iced_wgpu::{primitive, wgpu};
+use keywave_popup::light::{Light, SCENE, SHADERS};
 
-use super::flight::{Flight, Grid, Point};
 use super::gpu;
-use super::strands::Strands;
-use super::switch::{Highlight, Look, Switch};
 
-/// As many as the shader has room for.
-pub const MOST_CARDS: usize = 16;
-/// Numbers in the scene of the shader.
-const SCENE: usize = 32 + 7 * MOST_CARDS + 2 * super::strands::COUNT * super::strands::POINTS;
-
-/// One frame of the light.
 #[derive(Clone, Debug)]
-pub struct Light {
-    look: Look,
-    scene: Vec<f32>,
-}
+pub struct Lamp(pub Light);
 
-impl Light {
-    /// `size` is the picture in points. The light was at `before` one frame ago.
-    pub fn new(
-        size: [f32; 2],
-        switch: &Switch,
-        grid: &Grid,
-        flight: &Flight,
-        before: Point,
-        strands: &Strands,
-        time: f32,
-    ) -> Self {
-        // The shaders draw at the plain size, with more pixels per point.
-        let plain = |v: f32| v / grid.zoom;
-        let mut scene = Vec::with_capacity(SCENE);
-        scene.extend(size.map(plain));
-        // `prepare` knows the pixels per point.
-        scene.extend([grid.zoom, flight.energy]);
-        scene.extend(flight.head.map(plain));
-        scene.extend(before.map(plain));
-        scene.extend(flight.way);
-        scene.extend(flight.sides);
-        scene.extend(flight.ends().map(plain));
-        scene.extend([
-            strands.level,
-            0.74 * plain(grid.height),
-            1.05 * plain(grid.card),
-            plain(flight.flown()),
-            time,
-            f32::from(u8::from(switch.light)),
-            switch.highlight as u8 as f32,
-            flight.cards.len().min(MOST_CARDS) as f32,
-            0.,
-            0.,
-        ]);
-        scene.extend(switch.accent.map(|c| f32::from(c) / 255.));
-        scene.push(1.);
-        scene.extend([plain(grid.card), plain(grid.height), 0., 0.]);
-        for i in 0..MOST_CARDS {
-            scene.extend(grid.middle(i).map(plain));
-        }
-        let busy = flight.busy();
-        let cards = || {
-            let cards = flight.cards.iter().copied().map(Some);
-            cards.chain(std::iter::repeat(None)).take(MOST_CARDS)
-        };
-        for card in cards() {
-            scene.extend(card.map_or([0.; 4], |card| {
-                let pulse = match switch.highlight {
-                    // The rings need the time itself.
-                    Highlight::Beacon => card.age,
-                    _ => card.beat(),
-                };
-                let scale = card.scale(switch.highlight, busy);
-                [card.lit, card.burst, scale, pulse]
-            }));
-        }
-        scene.extend(cards().map(|card| card.map_or(0., |card| card.dim)));
-        scene.extend(strands.curves.iter().flatten().flatten());
-        debug_assert_eq!(scene.len(), SCENE);
-        Self {
-            look: switch.look,
-            scene,
-        }
-    }
-}
-
-impl<M> shader::Program<M> for Light {
+impl<M> shader::Program<M> for Lamp {
     type State = ();
     type Primitive = Self;
 
@@ -112,11 +35,7 @@ impl primitive::Pipeline for Pipeline {
             bind_group_layouts: &[&layout],
             push_constant_ranges: &[],
         });
-        let looks = [
-            concat!(include_str!("light.wgsl"), include_str!("keywave.wgsl")),
-            concat!(include_str!("light.wgsl"), include_str!("glow.wgsl")),
-        ]
-        .map(|source| {
+        let looks = SHADERS.map(|source| {
             let module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
                 label: Some("keywave light"),
                 source: wgpu::ShaderSource::Wgsl(source.into()),
@@ -151,7 +70,7 @@ impl primitive::Pipeline for Pipeline {
     }
 }
 
-impl primitive::Primitive for Light {
+impl primitive::Primitive for Lamp {
     type Pipeline = Pipeline;
 
     fn prepare(
@@ -162,13 +81,12 @@ impl primitive::Primitive for Light {
         _: &Rectangle,
         viewport: &Viewport,
     ) {
-        let mut scene = self.scene.clone();
-        scene[2] *= viewport.scale_factor();
+        let scene = self.0.scene(viewport.scale_factor());
         queue.write_buffer(&pipeline.scene, 0, &gpu::bytes(scene));
     }
 
     fn draw(&self, pipeline: &Pipeline, pass: &mut wgpu::RenderPass<'_>) -> bool {
-        pass.set_pipeline(&pipeline.looks[self.look as usize]);
+        pass.set_pipeline(&pipeline.looks[self.0.look as usize]);
         pass.set_bind_group(0, &pipeline.group, &[]);
         pass.draw(0..3, 0..1);
         true

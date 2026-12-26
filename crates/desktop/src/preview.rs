@@ -14,7 +14,7 @@ use tiny_skia::Pixmap;
 
 use crate::{
     artwork::{HEIGHT, MARGIN, Renderer},
-    wave::{Effect, LiveWave, Playhead, SETTLE, Wave},
+    wave::{Effect, LiveWave, Moves, Playhead, SETTLE, Wave},
 };
 
 /// Time from the start of one animation to the start of the next.

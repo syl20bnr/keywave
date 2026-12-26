@@ -11,6 +11,7 @@ iced = { version = "0.14", default-features = false, features = ["advanced"] }
 iced_wgpu = { version = "0.14", default-features = false }
 serde = { version = "1", features = ["derive"] }
 sys-locale = "0.3"
+keywave-popup = { path = "../popup" }
 relay-keyboard = { path = "../keyboard" }
 resvg = { version = "0.45", default-features = false, features = ["text"] }
 tiny-skia = "0.11"

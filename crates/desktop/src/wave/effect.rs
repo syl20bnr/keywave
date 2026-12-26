@@ -37,25 +37,35 @@ pub struct Pose {
     pub fill: f32,
 }
 
-impl Effect {
-    pub const ALL: [Self; 6] = [
-        Self::Hop,
-        Self::Neon,
-        Self::Glitch,
-        Self::Ripple,
-        Self::Swell,
-        Self::Fill,
-    ];
-
+/// What an effect does to the name of the Legacy popup.
+pub trait Moves: Sized {
     /// Any effect but the `previous` one.
-    pub fn random(previous: Option<Self>) -> Self {
+    fn random(previous: Option<Self>) -> Self;
+
+    /// How far loud sounds split the colors of the name.
+    fn split(self) -> f32;
+
+    /// Whether the letters shine in the bright color of the traces instead of
+    /// the accent.
+    fn blooms(self) -> bool;
+
+    /// Change the `pose` of letter `index` at `age` seconds, with notes of
+    /// loudness `energy` behind it.
+    fn pose(self, pose: Pose, index: usize, age: f32, energy: f32) -> Pose;
+
+    /// Distort the drawn name. `trace` is the waveform from 0 to 1 across the
+    /// popup, and `level` the loudness of the sound.
+    fn warp(self, layer: &mut Pixmap, age: f32, level: f32, trace: impl Fn(f32) -> f32);
+}
+
+impl Moves for Effect {
+    fn random(previous: Option<Self>) -> Self {
         let mut others = Self::ALL.to_vec();
         others.retain(|effect| Some(*effect) != previous);
         others[fastrand::usize(..others.len())]
     }
 
-    /// How far loud sounds split the colors of the name.
-    pub fn split(self) -> f32 {
+    fn split(self) -> f32 {
         match self {
             Self::Hop => 1.,
             Self::Glitch => 1.5,
@@ -63,15 +73,11 @@ impl Effect {
         }
     }
 
-    /// Whether the letters shine in the bright color of the traces instead of
-    /// the accent.
-    pub fn blooms(self) -> bool {
+    fn blooms(self) -> bool {
         self == Self::Neon
     }
 
-    /// Change the `pose` of letter `index` at `age` seconds, with notes of
-    /// loudness `energy` behind it.
-    pub fn pose(self, pose: Pose, index: usize, age: f32, energy: f32) -> Pose {
+    fn pose(self, pose: Pose, index: usize, age: f32, energy: f32) -> Pose {
         match self {
             Self::Hop => Pose {
                 lift: HOP * energy,
@@ -101,9 +107,7 @@ impl Effect {
         }
     }
 
-    /// Distort the drawn name. `trace` is the waveform from 0 to 1 across the
-    /// popup, and `level` the loudness of the sound.
-    pub fn warp(self, layer: &mut Pixmap, age: f32, level: f32, trace: impl Fn(f32) -> f32) {
+    fn warp(self, layer: &mut Pixmap, age: f32, level: f32, trace: impl Fn(f32) -> f32) {
         match self {
             Self::Ripple if level > 0. => ripple(layer, age, level),
             Self::Glitch => slip(layer, trace),

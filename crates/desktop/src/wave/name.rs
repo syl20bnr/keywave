@@ -3,7 +3,7 @@
 use tiny_skia::{ColorU8, FilterQuality, Pixmap, PixmapPaint, Transform};
 
 use super::{
-    effect::{Effect, Pose, drain},
+    effect::{Effect, Moves, Pose, drain},
     light::Light,
 };
 

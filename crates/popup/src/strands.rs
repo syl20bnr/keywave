@@ -75,13 +75,19 @@ impl Clip {
     /// Read a WAV file with 16-bit stereo samples.
     pub fn from_wav(wav: &[u8]) -> Self {
         let (frames, _) = wav.get(44..).unwrap_or_default().as_chunks::<4>();
-        let sound: Vec<f32> = frames
-            .iter()
-            .map(|&[a, b, c, d]| {
-                let [l, r] = [[a, b], [c, d]].map(|s| f32::from(i16::from_le_bytes(s)));
-                (l + r) / 65_536.
-            })
-            .collect();
+        Self::new(
+            frames
+                .iter()
+                .map(|&[a, b, c, d]| {
+                    let [l, r] = [[a, b], [c, d]].map(|s| f32::from(i16::from_le_bytes(s)));
+                    (l + r) / 65_536.
+                })
+                .collect(),
+        )
+    }
+
+    /// Split samples from -1 to 1, [`RATE`] of them for each second.
+    pub fn new(sound: Vec<f32>) -> Self {
         let waves = BANDS.each_ref().map(|band| {
             let mut wave = sound.clone();
             // Two passes of each filter keep the bands well apart.

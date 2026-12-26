@@ -12,7 +12,7 @@ mod signal;
 
 use std::{f32::consts::FRAC_PI_2, time::Instant};
 
-pub(crate) use effect::Effect;
+pub(crate) use effect::{Effect, Moves};
 use light::Light;
 use relay_keyboard::Sound;
 use tiny_skia::{

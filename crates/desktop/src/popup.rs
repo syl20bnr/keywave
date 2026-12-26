@@ -2,6 +2,7 @@
 //! keyboard and mouse from one to the next. Its trail is the waveform of the
 //! switch sound that plays.
 //!
+//! The crate `keywave-popup` works out what each frame shows, for any renderer.
 //! Ueye draws it on its Iced backend, out of sight and on a thread of its own.
 //! The overlays of each system show the frames.
 use std::{
@@ -14,17 +15,14 @@ use crate::{Flash, TICK, platform};
 use stage::{Picture, Stage, Track};
 use switch::Switch;
 
+pub use keywave_popup::{fit, flight, switch};
+
 mod desk;
-pub mod fit;
-pub mod flight;
 mod gpu;
-mod letters;
 mod light;
 pub mod listener;
 mod name;
 mod stage;
-mod strands;
-pub mod switch;
 
 type Window = ueye_iced::headless::HeadlessWindow<desk::Desk, iced_wgpu::Renderer>;
 

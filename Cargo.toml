@@ -55,11 +55,13 @@ strip = "symbols"
 
 # The switch popup draws a frame on every tick while its sound plays.
 [profile.dev.package]
+keywave-popup = { opt-level = 3 }
 relay-desktop = { opt-level = 3 }
 tiny-skia = { opt-level = 3 }
 tiny-skia-path = { opt-level = 3 }
 
 [profile.release.package]
+keywave-popup = { opt-level = 3 }
 relay-desktop = { opt-level = 3 }
 tiny-skia = { opt-level = 3 }
 tiny-skia-path = { opt-level = 3 }

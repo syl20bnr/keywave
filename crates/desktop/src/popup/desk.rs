@@ -13,19 +13,18 @@ use ueye::primitives::{
 };
 use ueye::{Element, Program, ThemeConfig};
 
-use super::fit;
-use super::flight::Grid;
-use super::light::Light;
-use super::name::Names;
-use super::switch::Look;
+use keywave_popup::fit;
+use keywave_popup::flight::Grid;
+use keywave_popup::logos::{WATERMARK, logo, watermark};
+use keywave_popup::show::{Card, INK, WHITE};
+use keywave_popup::switch::Look;
 
-/// Strength of the logo behind a name.
-const WATERMARK: f32 = 0.15;
+use super::light::Lamp;
+use super::name::Letters;
+
 const RADIUS: f32 = 10.;
 /// Width of the outline of the words in the Glow look, in points.
 const OUTLINE: f32 = 1.2;
-pub const INK: [u8; 3] = [25, 29, 37];
-pub const WHITE: [u8; 3] = [255; 3];
 
 /// One frame of the popup.
 #[derive(Clone, Debug, Default)]
@@ -40,19 +39,9 @@ pub struct Desk {
     pub look: Look,
     pub cards: Vec<Card>,
     pub caret: bool,
-    pub lamp: Option<Light>,
+    pub lamp: Option<Lamp>,
     /// Only for the Keywave look.
-    pub names: Names,
-}
-
-/// How the text and the logo of a card look.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct Card {
-    /// Opacity of what is on the card.
-    pub lit: f32,
-    pub ink: [u8; 3],
-    /// How far the logo hops, in points.
-    pub hop: f32,
+    pub names: Letters,
 }
 
 impl Program for Desk {
@@ -82,8 +71,8 @@ impl Program for Desk {
     }
 }
 
-const LIGHT: HostRenderer<Light, ()> = HostRenderer::new("light");
-const NAMES: HostRenderer<Names, ()> = HostRenderer::new("names");
+const LIGHT: HostRenderer<Lamp, ()> = HostRenderer::new("light");
+const NAMES: HostRenderer<Letters, ()> = HostRenderer::new("names");
 
 fn slot<P: 'static>(renderer: HostRenderer<P, ()>, payload: P, size: [f32; 2]) -> Element<Desk> {
     let nothing = Stack::column()
@@ -286,21 +275,4 @@ fn tint(color: [u8; 3], alpha: f32) -> TintedColor {
 fn tinted(svg: &str) -> Vec<u8> {
     svg.replace("<path", "<path fill=\"currentColor\"")
         .into_bytes()
-}
-
-/// Only large, filled shapes still show when they are this faint.
-fn watermark(os: Option<&str>) -> Option<&'static str> {
-    match os {
-        Some("linux") => Some(include_str!("../../icons/tux.svg")),
-        os => logo(os),
-    }
-}
-
-fn logo(os: Option<&str>) -> Option<&'static str> {
-    Some(match os? {
-        "windows" => include_str!("../../icons/windows.svg"),
-        "macos" => include_str!("../../icons/macos.svg"),
-        "linux" => include_str!("../../icons/linux.svg"),
-        _ => return None,
-    })
 }

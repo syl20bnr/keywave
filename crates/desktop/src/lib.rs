@@ -34,7 +34,7 @@ pub use picker::Picker;
 pub use popup::{fit::text_width, flight::Glow, listener::SoundWave, switch::Highlight};
 pub use preview::{Preview, PreviewFrame, PreviewScene};
 pub use system::{system_light, taskbar_light};
-use wave::{Effect, LiveWave};
+use wave::{Effect, LiveWave, Moves};
 #[cfg(target_os = "linux")]
 #[path = "wayland.rs"]
 mod platform;
