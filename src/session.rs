@@ -1413,6 +1413,13 @@ fn row(state: &Snapshot, from: Id, target: Id) -> Row {
     if !ids.contains(&target) {
         ids.push(target);
     }
+    let places = state.places();
+    let cells = ids.iter().map(|who| {
+        let place = places.iter().find(|(id, _)| id == who);
+        // One that this computer doesn't trust has no place yet.
+        place.map_or([places.len() as i32, 0], |(_, cell)| *cell)
+    });
+    let cells = cells.collect();
     let to = ids.iter().position(|&id| id == target).unwrap();
     // The computer that the light leaves may be gone.
     let from = [from, state.local].map(|who| ids.iter().position(|&id| id == who));
@@ -1437,6 +1444,7 @@ fn row(state: &Snapshot, from: Id, target: Id) -> Row {
     });
     Row {
         computers: computers.collect(),
+        cells,
         from,
         to,
     }
@@ -1564,6 +1572,8 @@ mod tests {
         let latest = layout(2, [[1, 0], [0, 0], [1, -1]]);
         app.network(Event::Layout(studio, latest.clone()));
         assert_eq!(names(&app), ("Studio Orion Desk".into(), 2, 0));
+        let shown = row(&app.router.state, local, studio);
+        assert_eq!(shown.cells, [[0, 1], [1, 0], [1, 1]], "as arranged");
         // The shortcut still starts here, and goes on in the same order.
         assert_eq!(app.router.state.cycle(), [local, studio, orion]);
         // The light comes from here if its last computer left.

@@ -41,34 +41,32 @@ fn trail(p: vec2f) -> vec2f {
 @fragment
 fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
     let p = pixel.xy / scene.scale;
-    let q = p - vec2f(0.0, 0.5 * scene.size.y);
-    let row = scene.row;
-    let head = scene.head;
+    let q = along(p);
+    let ends = scene.ends;
 
     // x is the light in the accent, y is the part that burns white.
     var light = vec2f(0.0);
-    let right = row.x + scene.count * (row.y + row.z) - row.z;
-    let inside = smoothstep(row.x - 30.0, row.x + 40.0, q.x) * (1.0 - smoothstep(right - 40.0, right + 30.0, q.x));
-    if inside > 0.0 && scene.sides.x > 0.004 { light += inside * scene.sides.x * trail(vec2f(head.x - q.x, q.y)); }
-    if inside > 0.0 && scene.sides.y > 0.004 { light += inside * scene.sides.y * trail(vec2f(q.x - head.x, q.y)); }
+    let inside = smoothstep(-ends.x - 30.0, -ends.x + 40.0, q.x) * (1.0 - smoothstep(ends.y - 40.0, ends.y + 30.0, q.x));
+    if inside > 0.0 && scene.sides.x > 0.004 { light += inside * scene.sides.x * trail(vec2f(-q.x, q.y)); }
+    if inside > 0.0 && scene.sides.y > 0.004 { light += inside * scene.sides.y * trail(q); }
 
     // The light itself, stretched over the way it went in this frame.
     let power = clamp(max(scene.energy, 0.85 * scene.level), 0.0, 1.0);
-    let far = segment(q, vec2f(head.y, 0.0), vec2f(head.x, 0.0));
+    let far = segment(q, along(scene.before), vec2f(0.0));
     let star = exp(-far * far / mix(9.0, 26.0, power));
-    let flare = exp(-abs(q.y) * 0.9) * exp(-abs(q.x - head.x) * 0.045);
+    let flare = exp(-abs(q.y) * 0.9) * exp(-abs(q.x) * 0.045);
     light += power * vec2f(1.5 * star + 0.95 * exp(-far * 0.075) + 0.20 * exp(-far * 0.028) + 0.5 * flare,
                            1.7 * star + 0.5 * exp(-far * 0.16) + 0.4 * flare);
 
     // The line that joins the computers at rest.
-    let rest = abs(q.y - 1.2 * sin(q.x * 0.021 + scene.time * 1.7) * sin(q.x * 0.0047 - scene.time * 0.6));
+    let x = dot(p, scene.way);
+    let rest = abs(q.y - 1.2 * sin(x * 0.021 + scene.time * 1.7) * sin(x * 0.0047 - scene.time * 0.6));
     light.x += inside * (0.24 * exp(-rest * 0.9) + 0.06 * exp(-rest * 0.12));
 
     // The cards catch the light.
     var fill = 0.0;
     for (var i = 0; i < i32(scene.count); i++) {
-        let x = row.x + f32(i) * (row.y + row.z) + 0.5 * row.y;
-        let edge = round_box(q - vec2f(x, 0.0), 0.5 * vec2f(row.y, row.w), 10.0);
+        let edge = round_box(p - spot(i), 0.5 * scene.card.xy, 10.0);
         if edge > 110.0 { continue; }
         let lit = scene.cards[i].x;
         let burst = scene.cards[i].y;

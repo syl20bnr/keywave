@@ -62,30 +62,27 @@ fn trail(p: vec2f) -> vec4f {
 @fragment
 fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
     let p = pixel.xy / scene.scale;
-    let q = p - vec2f(0.0, 0.5 * scene.size.y);
-    let row = scene.row;
+    let q = along(p);
     let paper = scene.paper > 0.5;
     let count = i32(scene.count);
     let heartbeat = scene.highlight < 0.5;
     let beacon = scene.highlight > 1.5;
     let spotlight = !heartbeat && !beacon;
-    // The wave ends with the outer cards, which may have shrunk.
-    let left = row.x + 0.5 * row.y * (1.0 - scene.cards[0].z);
-    let right = row.x + scene.count * (row.y + row.z) - row.z
-        - 0.5 * row.y * (1.0 - scene.cards[count - 1].z);
-    let inside = smoothstep(left - 4.0, left + 30.0, q.x) * (1.0 - smoothstep(right - 30.0, right + 4.0, q.x));
+    // The wave ends with the outer cards on its way, which may have shrunk.
+    let ends = scene.ends;
+    let inside = smoothstep(-ends.x - 4.0, -ends.x + 30.0, q.x) * (1.0 - smoothstep(ends.y - 30.0, ends.y + 4.0, q.x));
 
-    let head = scene.head;
     var wave = vec4f(0.0);
-    if inside > 0.0 && scene.sides.x > 0.004 { wave += scene.sides.x * trail(vec2f(head.x - q.x, q.y)); }
-    if inside > 0.0 && scene.sides.y > 0.004 { wave += scene.sides.y * trail(vec2f(q.x - head.x, q.y)); }
+    if inside > 0.0 && scene.sides.x > 0.004 { wave += scene.sides.x * trail(vec2f(-q.x, q.y)); }
+    if inside > 0.0 && scene.sides.y > 0.004 { wave += scene.sides.y * trail(q); }
     wave *= inside;
 
     // The light is a cut gem that stretches while it flies.
     let power = clamp(max(scene.energy, 0.9 * scene.level), 0.0, 1.0);
-    let speed = abs(head.x - head.y);
-    let far = segment(q, vec2f(head.y, 0.0), vec2f(head.x, 0.0));
-    let gem = abs(q.x - 0.5 * (head.x + head.y)) / (1.5 + 0.09 * speed) + abs(q.y);
+    let past = along(scene.before);
+    let speed = length(past);
+    let far = segment(q, past, vec2f(0.0));
+    let gem = abs(q.x - 0.5 * past.x) / (1.5 + 0.09 * speed) + abs(q.y - 0.5 * past.y);
     let core = smoothstep(0.0, 0.25, power) * clamp((mix(2.5, 6.5, power) - gem) * scene.scale, 0.0, 1.0);
     wave.w += power * (1.5 * exp(-far / 7.0) + 0.55 * exp(-far / 30.0));
 
@@ -103,12 +100,12 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
     var rim = 0.0;
     var mine = 0.0;
     var rings = 0.0;
-    let cut = 16.0 * row.y / 204.0;
-    let half_size = 0.5 * vec2f(row.y, row.w);
+    let cut = 16.0 * scene.card.x / 204.0;
+    let half_size = 0.5 * scene.card.xy;
     for (var i = 0; i < count; i++) {
         let card = scene.cards[i];
         let grown = card.z;
-        let c = (q - vec2f(row.x + f32(i) * (row.y + row.z) + half_size.x, 0.0)) / grown;
+        let c = (p - spot(i)) / grown;
         let edge = cut_box(c, half_size, cut) * grown;
         if edge > 60.0 { continue; }
         let lit = card.x;
@@ -122,7 +119,7 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
         alpha = max(alpha, shade);
         let body = covers(edge);
         if body > 0.0 {
-            let t = clamp(0.5 + c.y / row.w, 0.0, 1.0);
+            let t = clamp(0.5 + c.y / scene.card.y, 0.0, 1.0);
             var bevel = mix(vec3f(0.404, 0.447, 0.510), vec3f(0.176, 0.200, 0.239), t);
             var metal = mix(vec3f(0.176, 0.204, 0.255), vec3f(0.047, 0.059, 0.082), t);
             if paper {
@@ -148,7 +145,7 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
             rim = max(rim, body - face);
             // The accent runs along the left and the lower edge, like on the
             // cards of the app, and all around as the light lands.
-            let share = c.x / row.y + 0.5;
+            let share = c.x / scene.card.x + 0.5;
             let low = max(1.0 - smoothstep(0.0, cut + 3.0, c.x + half_size.x), smoothstep(-cut - 3.0, 0.0, c.y - half_size.y));
             let run = low * exp(-1.5 * share) * smoothstep(-0.9, 0.6, c.y / half_size.y);
             let band = covers(edge) * covers(-(edge + 2.0));

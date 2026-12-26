@@ -130,6 +130,7 @@ impl Popup {
         let (page, scale) = platform::screens();
         let switch = Switch {
             computers: flash.row.computers.clone(),
+            cells: flash.row.cells.clone(),
             from: flash.row.from,
             to: flash.row.to,
             accent: flash.accent,

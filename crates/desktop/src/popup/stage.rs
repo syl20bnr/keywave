@@ -11,7 +11,7 @@ use tiny_skia::Pixmap;
 
 use super::desk::{self, Card, Desk, INK, WHITE};
 use super::fit;
-use super::flight::{Flight, Row};
+use super::flight::{self, Flight, Grid};
 use super::gpu::Gpu;
 use super::letters::UNLIT;
 use super::light::{Light, MOST_CARDS};
@@ -93,7 +93,7 @@ impl Stage {
                 computers: computers.clone().into(),
                 look,
                 size: 100,
-                page: 1280.,
+                page: [1280., 720.],
                 scale: 1.,
                 ..Default::default()
             };
@@ -110,23 +110,22 @@ impl Stage {
         let resting = self.last.is_none();
         switch.computers.truncate(MOST_CARDS);
         switch.to = switch.to.min(switch.computers.len().saturating_sub(1));
-        let (row, _) = place(&switch);
+        let (grid, _) = place(&switch);
         // The names stay only while nothing around them changes.
         let same = self.switch.as_ref().is_some_and(|(old, _)| {
-            old.computers == switch.computers
+            (&old.computers, &old.cells) == (&switch.computers, &switch.cells)
                 && (old.look, old.light, old.size) == (switch.look, switch.light, switch.size)
                 && (old.page, old.scale) == (switch.page, switch.scale)
         });
         if !resting && !same {
-            // Another row of cards puts the light somewhere else.
-            let shift = |old: &Switch| row.middle(old.to.min(row.count - 1));
+            // Another grid of cards puts the light somewhere else.
             if let Some((old, _)) = self.switch.as_ref()
-                && row.count == self.flight.cards.len()
+                && switch.computers.len() == self.flight.cards.len()
             {
-                self.flight.head = shift(old);
+                self.flight.head = grid.middle(old.to);
             }
         }
-        self.flight.launch(&switch, &row, resting);
+        self.flight.launch(&switch, &grid, resting);
         if resting || !same {
             self.moving.clear();
         }
@@ -138,7 +137,7 @@ impl Stage {
             self.shown = 0.;
         }
         if switch.look == Look::Keywave {
-            self.write(&switch, &row);
+            self.write(&switch, &grid);
         }
         self.since = Instant::now();
         self.switch = Some((switch, track));
@@ -151,9 +150,9 @@ impl Stage {
     }
 
     /// Draw the names, or keep those that did not change.
-    fn write(&mut self, switch: &Switch, row: &Row) {
+    fn write(&mut self, switch: &Switch, grid: &Grid) {
         let size = fit::size(switch.computers.iter().map(|(name, _)| name.as_str()));
-        let scale = (row.card / Row::CARD).max(0.6) * switch.scale;
+        let scale = (grid.card / Grid::CARD).max(0.6) * switch.scale;
         let em = size * scale;
         let mut old = std::mem::take(&mut self.texts);
         for (i, (name, _)) in switch.computers.iter().enumerate() {
@@ -206,12 +205,12 @@ impl Stage {
             step.min(Duration::from_millis(34)).as_secs_f32()
         });
         self.last = Some(at);
-        let (row, size) = place(&switch);
+        let (grid, size) = place(&switch);
         let before = self.flight.head;
-        self.flight.advance(&row, elapsed);
+        self.flight.advance(&grid, elapsed);
         let playhead = self.playhead(at);
         let sound = playhead.as_ref().map(|(clip, at)| (clip.as_ref(), *at));
-        let travel = (self.flight.head - before) / row.zoom;
+        let travel = flight::length(flight::sub(self.flight.head, before)) / grid.zoom;
         self.strands.follow(sound, elapsed, travel);
 
         let leaving = at.saturating_duration_since(self.since) > switch.hold;
@@ -230,14 +229,14 @@ impl Stage {
         let lamp = Light::new(
             size,
             &switch,
-            &row,
+            &grid,
             &self.flight,
             before,
             &self.strands,
             time,
         );
         let (names, cards) = match switch.look {
-            Look::Keywave => self.sing(&switch, &row, size, elapsed),
+            Look::Keywave => self.sing(&switch, &grid, elapsed),
             Look::Glow => (Names::default(), vec![]),
         };
         let cards = match switch.look {
@@ -252,7 +251,7 @@ impl Stage {
         let beat = at.saturating_duration_since(self.since).as_secs_f32() / 1.06;
         let desk = Desk {
             size,
-            row,
+            grid,
             computers: switch.computers,
             to: switch.to,
             accent: switch.accent,
@@ -277,13 +276,7 @@ impl Stage {
 
     /// Move the name of the computer in use with the sound, and let the one
     /// before it come to rest.
-    fn sing(
-        &mut self,
-        switch: &Switch,
-        row: &Row,
-        size: [f32; 2],
-        elapsed: f32,
-    ) -> (Names, Vec<Card>) {
+    fn sing(&mut self, switch: &Switch, grid: &Grid, elapsed: f32) -> (Names, Vec<Card>) {
         let to = switch.to;
         let find = |texts: &HashMap<(String, u32, bool), Arc<Text>>, i: usize, glow: bool| {
             let name = &switch.computers.get(i)?.0;
@@ -300,8 +293,9 @@ impl Stage {
         let (strands, flight) = (&self.strands, &self.flight);
         // The sound runs from the light to both ends of the name, with the
         // low notes on its left and the high ones on its right.
-        let loudness = |x: f32, share: f32| {
-            let i = ((x - flight.head).abs() / (STEP * row.zoom)) as usize;
+        let loudness = |at: flight::Point, share: f32| {
+            let away = flight::length(flight::sub(at, flight.head));
+            let i = (away / (STEP * grid.zoom)) as usize;
             let level = |k: usize| strands.curves[k].get(i).map_or(0., |[_, level]| *level);
             let band = share.clamp(0., 1.) * (COUNT - 1) as f32;
             let low = (band as usize).min(COUNT - 2);
@@ -314,8 +308,8 @@ impl Stage {
             let used = name.card == to;
             // Fades out of the name that was left.
             let share = if used { 1. } else { 0. };
-            let middle = row.middle(name.card);
-            let loudness = |x: f32, at: f32| loudness(middle + x / switch.scale, at) * share;
+            let [left, top] = grid.middle(name.card);
+            let loudness = |x: f32, at: f32| loudness([left + x / switch.scale, top], at) * share;
             name.follow(strands.level * share, loudness, elapsed);
             used || lit(name.card) > 0.01
         });
@@ -334,7 +328,7 @@ impl Stage {
                 colors.edge = WHITE.map(|c| (f32::from(c) * (1. - 0.28 * card.dim)) as u8);
             }
             let place = |colors| Place {
-                middle: [row.middle(i), 0.5 * size[1]],
+                middle: grid.middle(i),
                 scale: switch.scale,
                 colors,
             };
@@ -364,18 +358,14 @@ impl Stage {
 }
 
 /// The cards in the middle of the picture, and the size of it in points.
-fn place(switch: &Switch) -> (Row, [f32; 2]) {
-    let mut row = Row::new(
-        switch.computers.len(),
-        switch.page,
-        switch.look,
-        switch.size,
-    );
-    let wide = row.wide();
+fn place(switch: &Switch) -> (Grid, [f32; 2]) {
+    let mut grid = Grid::new(switch);
+    let [wide, high] = grid.size();
     // The picture never leaves a narrow monitor.
-    let width = (wide + 2. * MARGIN * row.zoom).min(switch.page).ceil();
-    row.left = 0.5 * (width - wide);
-    (row, [width, (HEIGHT * row.zoom).ceil()])
+    let width = (wide + 2. * MARGIN * grid.zoom).min(switch.page[0]).ceil();
+    let height = (HEIGHT * grid.zoom + high - grid.height).ceil();
+    grid.origin = [0.5 * (width - wide), 0.5 * (height - high)];
+    (grid, [width, height])
 }
 
 fn colors(switch: &Switch, ink: [u8; 3]) -> Colors {
@@ -423,6 +413,7 @@ mod tests {
         ];
         Switch {
             computers: computers.map(|(n, os)| (n.into(), Some(os.into()))).into(),
+            cells: vec![],
             from: 0,
             to: 1,
             accent: crate::artwork::SIGNAL,
@@ -432,8 +423,73 @@ mod tests {
             effect,
             highlight,
             hold: Duration::from_millis(1350),
-            page: 1512.,
+            page: [1512., 982.],
             scale: 2.,
+        }
+    }
+
+    /// The first computers of a switch, in these cells.
+    fn arranged(mut switch: Switch, cells: &[[i32; 2]]) -> Switch {
+        switch.cells = cells.to_vec();
+        switch.computers.truncate(cells.len());
+        switch
+    }
+
+    /// Set `KEYWAVE_PREVIEW_DIR` to look at some of the frames.
+    #[test]
+    fn the_light_goes_to_a_computer_in_any_direction() {
+        use Highlight::*;
+        let Some(mut stage) = stage() else { return };
+        let preview = std::env::var_os("KEYWAVE_PREVIEW_DIR").map(std::path::PathBuf::from);
+        let (keywave, glow) = (Look::Keywave, Look::Glow);
+        let shows: [(_, _, _, _, &[[i32; 2]]); 6] = [
+            ("diagonal-up", keywave, Beacon, false, &[[0, 1], [1, 0]]),
+            (
+                "diagonal-down",
+                keywave,
+                Heartbeat,
+                false,
+                &[[0, 0], [1, 1]],
+            ),
+            (
+                "below",
+                keywave,
+                Spotlight,
+                false,
+                &[[0, 0], [0, 1], [1, 0]],
+            ),
+            ("back", keywave, Beacon, true, &[[1, 0], [0, 1], [2, 1]]),
+            ("glow-diagonal", glow, Beacon, false, &[[0, 1], [1, 0]]),
+            ("glow-below", glow, Beacon, true, &[[0, 0], [0, 1], [1, 1]]),
+        ];
+        for (n, (name, look, highlight, light, cells)) in shows.into_iter().enumerate() {
+            let start = Instant::now();
+            let track = Track::Silent(Vibe::SingleSaw.clips()[n], start);
+            let switch = arranged(switch(look, highlight, Effect::Hop, light), cells);
+            let (grid, size) = place(&switch);
+            stage.show(switch, track);
+            for frame in 0..=40 {
+                let picture = stage.frame(start + frame * FRAME).unwrap().unwrap();
+                let image = picture.image;
+                assert_eq!([image.width(), image.height()], size.map(|s| 2 * s as u32));
+                assert_eq!(
+                    image.pixels()[0].alpha(),
+                    0,
+                    "The light fades before the end"
+                );
+                for i in 0..cells.len() {
+                    let [x, y] = grid.middle(i).map(|side| 2 * side as u32);
+                    assert!(image.pixel(x, y).unwrap().alpha() > 150, "{name} {i}");
+                }
+                if let Some(folder) = &preview
+                    && [4, 8, 18, 40].contains(&frame)
+                {
+                    let file = folder.join(format!("{name}-{frame}.png"));
+                    image.save_png(file).unwrap();
+                }
+            }
+            assert!(stage.flight.landed, "{name}");
+            stage.hide();
         }
     }
 

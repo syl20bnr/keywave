@@ -6,7 +6,7 @@ use iced::{
 };
 use iced_wgpu::{primitive, wgpu};
 
-use super::flight::{Flight, Row};
+use super::flight::{Flight, Grid, Point};
 use super::gpu;
 use super::strands::Strands;
 use super::switch::{Highlight, Look, Switch};
@@ -14,7 +14,7 @@ use super::switch::{Highlight, Look, Switch};
 /// As many as the shader has room for.
 pub const MOST_CARDS: usize = 16;
 /// Numbers in the scene of the shader.
-const SCENE: usize = 24 + 5 * MOST_CARDS + 2 * super::strands::COUNT * super::strands::POINTS;
+const SCENE: usize = 32 + 7 * MOST_CARDS + 2 * super::strands::COUNT * super::strands::POINTS;
 
 /// One frame of the light.
 #[derive(Clone, Debug)]
@@ -28,33 +28,41 @@ impl Light {
     pub fn new(
         size: [f32; 2],
         switch: &Switch,
-        row: &Row,
+        grid: &Grid,
         flight: &Flight,
-        before: f32,
+        before: Point,
         strands: &Strands,
         time: f32,
     ) -> Self {
         // The shaders draw at the plain size, with more pixels per point.
-        let plain = |v: f32| v / row.zoom;
+        let plain = |v: f32| v / grid.zoom;
         let mut scene = Vec::with_capacity(SCENE);
         scene.extend(size.map(plain));
         // `prepare` knows the pixels per point.
-        scene.extend([row.zoom, flight.energy]);
-        scene.extend([plain(flight.head), plain(before)]);
+        scene.extend([grid.zoom, flight.energy]);
+        scene.extend(flight.head.map(plain));
+        scene.extend(before.map(plain));
+        scene.extend(flight.way);
         scene.extend(flight.sides);
+        scene.extend(flight.ends(grid, switch.highlight).map(plain));
         scene.extend([
             strands.level,
-            0.74 * plain(row.height),
-            1.05 * plain(row.card),
+            0.74 * plain(grid.height),
+            1.05 * plain(grid.card),
             plain(flight.flown()),
             time,
             f32::from(u8::from(switch.light)),
             switch.highlight as u8 as f32,
             flight.cards.len().min(MOST_CARDS) as f32,
+            0.,
+            0.,
         ]);
         scene.extend(switch.accent.map(|c| f32::from(c) / 255.));
         scene.push(1.);
-        scene.extend([row.left, row.card, row.gap, row.height].map(plain));
+        scene.extend([plain(grid.card), plain(grid.height), 0., 0.]);
+        for i in 0..MOST_CARDS {
+            scene.extend(grid.middle(i).map(plain));
+        }
         let busy = flight.busy();
         let cards = || {
             let cards = flight.cards.iter().copied().map(Some);

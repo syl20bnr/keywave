@@ -1,4 +1,4 @@
-//! The computers side by side, drawn with Ueye. The light plays on the cards,
+//! The computers in their places, drawn with Ueye. The light plays on the cards,
 //! below the names.
 use iced::{Length as Side, Size, widget::shader};
 use iced_wgpu::Renderer;
@@ -14,7 +14,7 @@ use ueye::primitives::{
 use ueye::{Element, Program, ThemeConfig};
 
 use super::fit;
-use super::flight::Row;
+use super::flight::Grid;
 use super::light::Light;
 use super::name::Names;
 use super::switch::Look;
@@ -32,7 +32,7 @@ pub const WHITE: [u8; 3] = [255; 3];
 pub struct Desk {
     /// In points.
     pub size: [f32; 2],
-    pub row: Row,
+    pub grid: Grid,
     pub computers: Vec<(String, Option<String>)>,
     pub to: usize,
     pub accent: [u8; 3],
@@ -133,18 +133,16 @@ impl Desk {
     /// The logo behind the name on a card that the light draws.
     fn watermark(&self, i: usize, os: Option<&str>) -> Option<Element<Desk>> {
         let card = self.cards.get(i)?;
-        let side = fit::LOGO * self.row.card / Row::CARD;
+        let side = fit::LOGO * self.grid.card / Grid::CARD;
         let lift = match os {
             Some("macos") => fit::APPLE * side,
             _ => 0.,
         };
+        let [x, y] = self.grid.middle(i);
         let logo = Icon::svg(tinted(watermark(os)?))
             .size(side)
             .color(faded(card.ink, WATERMARK * card.lit))
-            .positioned([
-                self.row.middle(i) - 0.5 * side,
-                0.5 * (self.size[1] - side) - card.hop - lift,
-            ])
+            .positioned([x - 0.5 * side, y - 0.5 * side - card.hop - lift])
             .key(format!("logo-{i}"));
         Some(logo.into())
     }
@@ -155,10 +153,10 @@ impl Desk {
         self.place(i, [0., 0.], Stack::column())
             .fill(Paint::from(tint(surface, 0.96)))
             .border(Border::all(1., tint(rim, 0.55)))
-            .corners(RADIUS * self.row.zoom)
+            .corners(RADIUS * self.grid.zoom)
             // Ueye fades between two colors or shapes of a card. A new key
             // shows the new one at once.
-            .key(format!("card-{i}-{}-{}", self.light, self.row.card))
+            .key(format!("card-{i}-{}-{}", self.light, self.grid.card))
             .into()
     }
 
@@ -190,7 +188,7 @@ impl Desk {
             };
             [mix(0), mix(1), mix(2)]
         };
-        let wide = OUTLINE * self.row.zoom;
+        let wide = OUTLINE * self.grid.zoom;
         let around = (0..8).map(|n| {
             let (y, x) = (n as f32 * std::f32::consts::FRAC_PI_4).sin_cos();
             ([wide * x, wide * y], surface, surface)
@@ -216,7 +214,7 @@ impl Desk {
         ink: [u8; 3],
     ) -> Stack<Desk> {
         // The scale of a card on a narrow screen.
-        let scale = self.row.card / Row::CARD;
+        let scale = self.grid.card / Grid::CARD;
         let logo = logo(os.as_deref()).map(|svg| {
             Icon::svg(tinted(svg))
                 .size(15. * scale.max(0.8))
@@ -260,15 +258,13 @@ impl Desk {
 
     /// Something as large as a card, at a distance from it.
     fn place(&self, i: usize, [x, y]: [f32; 2], content: Stack<Desk>) -> Panel<Desk> {
-        let row = &self.row;
+        let grid = &self.grid;
+        let ([left, top], [w, h]) = (grid.middle(i), grid.half());
         Panel::new(content)
-            .padding(16. * row.card / Row::CARD)
-            .width(Length::Px(row.card))
-            .height(Length::Px(row.height))
-            .positioned([
-                row.left + i as f32 * (row.card + row.gap) + x,
-                0.5 * (self.size[1] - row.height) + y,
-            ])
+            .padding(16. * grid.card / Grid::CARD)
+            .width(Length::Px(grid.card))
+            .height(Length::Px(grid.height))
+            .positioned([left - w + x, top - h + y])
     }
 }
 

@@ -1,6 +1,6 @@
 //! Fits the names of all computers in their cards at one size, on two lines where
 //! they need it.
-use super::flight::Row;
+use super::flight::Grid;
 
 /// Height of a line as a share of the size of the text.
 pub const LINE: f32 = 1.2;
@@ -11,7 +11,7 @@ pub const LOGO: f32 = 58.;
 /// How far an apple goes up, as a share of its height. Its leaf is so light that
 /// it looks too low in the middle.
 pub const APPLE: f32 = 0.08;
-const WIDTH: f32 = Row::CARD - 2. * PADDING;
+const WIDTH: f32 = Grid::CARD - 2. * PADDING;
 /// Longest name that a computer can have. Others come from older versions.
 const LIMIT: usize = 12;
 const LARGEST: usize = 27;
@@ -19,7 +19,7 @@ const LARGEST: usize = 27;
 const SMALLEST: usize = 23;
 pub const LINES: u32 = 2;
 
-/// Size of the text of all names, at a card width of `Row::CARD`. A name that is
+/// Size of the text of all names, at a card width of `Grid::CARD`. A name that is
 /// too long ends with dots instead of making the others small.
 pub fn size<'a>(names: impl Iterator<Item = &'a str>) -> f32 {
     let names = names.filter(|name| name.chars().count() <= LIMIT);

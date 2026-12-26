@@ -196,15 +196,18 @@ impl Frames {
     }
 }
 
-/// Width of the narrowest screen in points, and pixels per point of the
-/// sharpest one.
-pub fn screens() -> (f32, f32) {
+/// The least width and the least height of all screens in points, and pixels per
+/// point of the sharpest one.
+pub fn screens() -> ([f32; 2], f32) {
     let screens = MainThreadMarker::new().map(NSScreen::screens);
     let screens = || screens.iter().flat_map(|screens| screens.iter());
-    let widths = screens().map(|screen| screen.frame().size.width as f32);
+    let sizes = screens().map(|screen| screen.frame().size);
+    let sizes = sizes.map(|size| [size.width as f32, size.height as f32]);
     let scales = screens().map(|screen| screen.backingScaleFactor() as f32);
     (
-        widths.reduce(f32::min).unwrap_or(1280.),
+        sizes
+            .reduce(|[w, h], [width, height]| [w.min(width), h.min(height)])
+            .unwrap_or([1280., 720.]),
         scales.fold(1., f32::max),
     )
 }

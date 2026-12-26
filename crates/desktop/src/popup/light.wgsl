@@ -4,8 +4,11 @@ struct Scene {
     size: vec2f,        // of the picture in points
     scale: f32,         // pixels per point
     energy: f32,        // brightness of the light without the sound
-    head: vec2f,        // where the light is now, and one frame ago
-    sides: vec2f,       // shares of the trail to the left and to the right
+    head: vec2f,        // where the light is
+    before: vec2f,      // where it was one frame ago
+    way: vec2f,         // direction of the trail
+    sides: vec2f,       // shares of the trail behind the light and ahead of it
+    ends: vec2f,        // points from the light to the last card on both sides
     level: f32,         // loudness of the moment
     reach: f32,         // height of a strand
     fall: f32,          // points for the trail to fade to a third
@@ -15,7 +18,8 @@ struct Scene {
     highlight: f32,     // how the card in use stands out
     count: f32,         // of the cards
     accent: vec4f,
-    row: vec4f,         // left edge, card width, gap, card height
+    card: vec4f,        // width and height
+    spots: array<vec4f, 8>,     // the middles of two cards each
     cards: array<vec4f, 16>,    // how lit each card is, its burst, its size and its beat
     dims: array<vec4f, 4>,      // how far each card steps back
     strands: array<vec4f, 576>, // height and loudness of two points each
@@ -35,6 +39,17 @@ fn cover(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
 fn strand(k: i32, i: i32) -> vec2f {
     let pair = scene.strands[(k * POINTS + i) / 2];
     return select(pair.xy, pair.zw, i % 2 == 1);
+}
+
+fn spot(i: i32) -> vec2f {
+    let pair = scene.spots[i / 2];
+    return select(pair.xy, pair.zw, i % 2 == 1);
+}
+
+// Along the way of the light and across it, measured from the light.
+fn along(p: vec2f) -> vec2f {
+    let q = p - scene.head;
+    return vec2f(dot(q, scene.way), dot(q, vec2f(-scene.way.y, scene.way.x)));
 }
 
 fn segment(p: vec2f, a: vec2f, b: vec2f) -> f32 {

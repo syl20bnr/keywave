@@ -74,18 +74,21 @@ fn monitors() -> Vec<(HMONITOR, RECT)> {
     monitors
 }
 
-/// Width of the narrowest monitor in points, and pixels per point of the
-/// sharpest one.
-pub fn screens() -> (f32, f32) {
+/// The least width and the least height of all monitors in points, and pixels
+/// per point of the sharpest one.
+pub fn screens() -> ([f32; 2], f32) {
     let monitors = monitors().into_iter().map(|(monitor, rect)| {
         let (mut x, mut y) = (0, 0);
         // SAFETY: the OS fills both numbers synchronously, or leaves them.
         unsafe { GetDpiForMonitor(monitor, MDT_EFFECTIVE_DPI, &mut x, &mut y) };
         let scale = x.max(96) as f32 / 96.;
-        ((rect.right - rect.left) as f32 / scale, scale)
+        let size = [rect.right - rect.left, rect.bottom - rect.top];
+        (size.map(|side| side as f32 / scale), scale)
     });
-    let all = |(width, scale): (f32, f32), (w, s)| (width.min(w), scale.max(s));
-    monitors.reduce(all).unwrap_or((1280., 1.))
+    let all = |([width, height], scale): ([f32; 2], f32), ([w, h], s): ([f32; 2], f32)| {
+        ([width.min(w), height.min(h)], scale.max(s))
+    };
+    monitors.reduce(all).unwrap_or(([1280., 720.], 1.))
 }
 
 pub fn room() -> Option<f32> {
@@ -537,6 +540,7 @@ mod tests {
                     size: 130,
                     row: crate::Row {
                         computers: vec![("Studio".into(), None), ("Zenith".into(), None)],
+                        cells: vec![],
                         from: 0,
                         to: 1,
                     },

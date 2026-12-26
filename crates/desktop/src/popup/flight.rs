@@ -1,16 +1,20 @@
 //! Where the light is, and how bright everything around it is.
-use super::switch::{Highlight, Look, Switch};
+use super::switch::{HEIGHT, Highlight, Look, Switch};
 
 /// Seconds for the light to come most of the way.
 const REACH: f32 = 0.15;
 /// Seconds for the light to turn its trail around.
 const TURN: f32 = 0.07;
 
-/// Places the cards in the middle of the page.
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
-pub struct Row {
-    pub count: usize,
-    pub left: f32,
+pub type Point = [f32; 2];
+
+/// Places the cards in columns and rows.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Grid {
+    /// The column and the row of each card. None of them is empty.
+    cells: Vec<[usize; 2]>,
+    /// The upper left corner of all the cards.
+    pub origin: Point,
     pub card: f32,
     pub gap: f32,
     pub height: f32,
@@ -18,39 +22,97 @@ pub struct Row {
     pub zoom: f32,
 }
 
-impl Row {
+impl Grid {
     pub const CARD: f32 = 204.;
 
-    pub fn new(count: usize, page: f32, look: Look, size: u32) -> Self {
-        let zoom = size as f32 / 100.;
-        let n = count.max(1) as f32;
-        let (height, gap) = match look {
+    /// In the middle of the page.
+    pub fn new(switch: &Switch) -> Self {
+        let count = switch.computers.len();
+        let mut cells: Vec<_> = (0..count).map(|i| [i, 0]).collect();
+        if switch.cells.len() == count {
+            for axis in 0..2 {
+                let mut lines: Vec<_> = switch.cells.iter().map(|cell| cell[axis]).collect();
+                lines.sort_unstable();
+                lines.dedup();
+                for (cell, at) in cells.iter_mut().zip(&switch.cells) {
+                    cell[axis] = lines.binary_search(&at[axis]).unwrap();
+                }
+            }
+        }
+        let (height, gap) = match switch.look {
             // As high as every other popup of the app.
             Look::Keywave => (96., 14.),
             Look::Glow => (124., 22.),
         };
-        let wide = n * Self::CARD + (n - 1.) * gap;
-        // Many computers share a narrow screen with smaller cards.
-        let fit = (page * 0.94 / wide).min(zoom);
-        Self {
-            count,
-            left: (page - wide * fit) / 2.,
-            card: Self::CARD * fit,
-            gap: gap * fit,
-            height: height * zoom,
-            zoom,
-        }
+        let mut grid = Self {
+            cells,
+            origin: [0.; 2],
+            card: Self::CARD,
+            gap,
+            height,
+            zoom: 1.,
+        };
+        // Many computers share a small screen with smaller cards.
+        let [wide, high] = grid.size();
+        let room = HEIGHT - height + high;
+        let zoom = (switch.size as f32 / 100.).min(switch.page[1] / room);
+        let fit = (switch.page[0] * 0.94 / wide).min(zoom);
+        grid.card *= fit;
+        grid.gap *= fit;
+        grid.height *= zoom;
+        grid.zoom = zoom;
+        let size = grid.size();
+        grid.origin = [0, 1].map(|axis| (switch.page[axis] - size[axis]) / 2.);
+        grid
     }
 
-    /// Width of all the cards together.
-    pub fn wide(&self) -> f32 {
-        let n = self.count.max(1) as f32;
-        n * self.card + (n - 1.) * self.gap
+    /// Of all the cards together.
+    pub fn size(&self) -> Point {
+        let half = self.half();
+        [0, 1].map(|axis| {
+            let last = self.cells.iter().map(|cell| cell[axis]).max();
+            let last = last.unwrap_or(0) as f32;
+            2. * half[axis] + last * (2. * half[axis] + self.gap)
+        })
     }
 
-    pub fn middle(&self, card: usize) -> f32 {
-        self.left + card as f32 * (self.card + self.gap) + self.card / 2.
+    pub fn middle(&self, card: usize) -> Point {
+        let cell = self.cells.get(card).copied().unwrap_or_default();
+        let half = self.half();
+        let at = |axis: usize| {
+            let step = 2. * half[axis] + self.gap;
+            self.origin[axis] + cell[axis] as f32 * step + half[axis]
+        };
+        [at(0), at(1)]
     }
+
+    /// From the middle of a card to its edges.
+    pub fn half(&self) -> Point {
+        [self.card / 2., self.height / 2.]
+    }
+
+    /// Whether a point is on a card, or as close as `near`.
+    fn holds(&self, card: usize, point: Point, near: f32) -> bool {
+        let (middle, half) = (self.middle(card), self.half());
+        (0..2).all(|axis| (point[axis] - middle[axis]).abs() < half[axis] + near)
+    }
+}
+
+pub fn dot(a: Point, b: Point) -> f32 {
+    a[0] * b[0] + a[1] * b[1]
+}
+
+pub fn sub(a: Point, b: Point) -> Point {
+    [a[0] - b[0], a[1] - b[1]]
+}
+
+pub fn length(a: Point) -> f32 {
+    a[0].hypot(a[1])
+}
+
+/// The point between two others at a share of the way.
+fn mix(a: Point, b: Point, share: f32) -> Point {
+    [0, 1].map(|axis| a[axis] + (b[axis] - a[axis]) * share)
 }
 
 /// One card.
@@ -100,41 +162,51 @@ impl Glow {
 pub struct Flight {
     pub cards: Vec<Glow>,
     pub to: usize,
-    pub head: f32,
-    pub speed: f32,
-    /// Shares of the trail to the left and to the right of the light.
+    pub head: Point,
+    pub speed: Point,
+    /// The direction of the trail, which has a length of 1.
+    pub way: Point,
+    /// Shares of the trail behind the light and ahead of it, along its way.
     pub sides: [f32; 2],
     /// Brightness of the light on its own, without the sound.
     pub energy: f32,
     /// Where the light left.
-    start: f32,
+    start: Point,
     /// The light is on the card of its target.
     pub landed: bool,
 }
 
 impl Flight {
     /// Head for another computer from wherever the light is.
-    pub fn launch(&mut self, switch: &Switch, row: &Row, resting: bool) {
-        let [from, to] = [switch.from, switch.to].map(|i| i.min(row.count.saturating_sub(1)));
-        if resting || self.cards.len() != row.count {
-            self.cards = vec![Glow::default(); row.count];
+    pub fn launch(&mut self, switch: &Switch, grid: &Grid, resting: bool) {
+        let count = switch.computers.len();
+        let [from, to] = [switch.from, switch.to].map(|i| i.min(count.saturating_sub(1)));
+        if resting || self.cards.len() != count {
+            self.cards = vec![Glow::default(); count];
             if let Some(card) = self.cards.get_mut(from) {
                 card.lit = 1.;
             }
-            self.head = row.middle(from);
+            self.head = grid.middle(from);
             self.start = self.head;
-            self.speed = 0.;
+            self.speed = [0.; 2];
             self.energy = 0.;
-            self.sides = if to < from { [0., 1.] } else { [1., 0.] };
+            let way = sub(grid.middle(to), self.head);
+            let long = length(way);
+            self.way = if long > 0. {
+                way.map(|side| side / long)
+            } else {
+                [1., 0.]
+            };
+            self.sides = [1., 0.];
         }
-        let way = row.middle(to) - self.head;
-        if self.speed * way <= 0. {
+        let way = sub(grid.middle(to), self.head);
+        if dot(self.speed, way) <= 0. {
             self.start = self.head;
         }
         // Leave at full speed, but never lose the speed of a light in flight.
-        let kick = 0.6 * way / REACH;
-        if self.speed * way < 0. || self.speed.abs() < kick.abs() {
-            self.speed += (kick - self.speed) * if resting { 1. } else { 0.7 };
+        let kick = way.map(|side| 0.6 * side / REACH);
+        if dot(self.speed, way) < 0. || length(self.speed) < length(kick) {
+            self.speed = mix(self.speed, kick, if resting { 1. } else { 0.7 });
         }
         self.to = to;
         self.landed = false;
@@ -148,26 +220,67 @@ impl Flight {
 
     /// How far the light is from where it left.
     pub fn flown(&self) -> f32 {
-        (self.head - self.start).abs()
+        length(sub(self.head, self.start))
     }
 
-    pub fn advance(&mut self, row: &Row, elapsed: f32) {
-        let goal = row.middle(self.to);
+    /// Points from the light to the last card on its way, behind it and ahead.
+    pub fn ends(&self, grid: &Grid, highlight: Highlight) -> [f32; 2] {
+        let busy = self.busy();
+        [-1., 1.].map(|sign| {
+            let way = self.way.map(|side| sign * side);
+            let cards = self.cards.iter().enumerate().filter_map(|(i, card)| {
+                let offset = sub(grid.middle(i), self.head);
+                let half = grid.half().map(|side| side * card.scale(highlight, busy));
+                // The part of the way that is inside the card on both axes.
+                let (mut enters, mut leaves) = (f32::MIN, f32::MAX);
+                for axis in 0..2 {
+                    if way[axis].abs() < 1e-3 {
+                        if offset[axis].abs() > half[axis] {
+                            return None;
+                        }
+                        continue;
+                    }
+                    let near = (offset[axis] - half[axis]) / way[axis];
+                    let far = (offset[axis] + half[axis]) / way[axis];
+                    enters = enters.max(near.min(far));
+                    leaves = leaves.min(near.max(far));
+                }
+                (enters < leaves).then_some(leaves)
+            });
+            cards.fold(0., f32::max)
+        })
+    }
+
+    pub fn advance(&mut self, grid: &Grid, elapsed: f32) {
+        let goal = grid.middle(self.to);
         // A critically damped spring, solved exactly for any frame rate.
-        let (w, offset) = (1. / REACH, self.head - goal);
-        let pull = self.speed + w * offset;
+        let w = 1. / REACH;
         let fade = (-w * elapsed).exp();
-        self.head = goal + (offset + pull * elapsed) * fade;
-        self.speed = (self.speed - w * pull * elapsed) * fade;
+        for axis in 0..2 {
+            let offset = self.head[axis] - goal[axis];
+            let pull = self.speed[axis] + w * offset;
+            self.head[axis] = goal[axis] + (offset + pull * elapsed) * fade;
+            self.speed[axis] = (self.speed[axis] - w * pull * elapsed) * fade;
+        }
 
         let near = |rate: f32| 1. - (-elapsed / rate).exp();
-        if self.speed.abs() > 40. {
-            let sides = if self.speed > 0. { [1., 0.] } else { [0., 1.] };
+        let way = sub(goal, self.start);
+        let long = length(way);
+        if long > 1. {
+            // The trail swings to its new way by the shorter turn. If that puts
+            // it ahead of the light, it changes sides.
+            let back = dot(way, self.way) < 0.;
+            let sign = if back { -1. } else { 1. };
+            let goal = way.map(|side| sign * side / long);
+            let turned = mix(self.way, goal, near(TURN));
+            let long = length(turned);
+            self.way = turned.map(|side| side / long);
+            let sides = if back { [0., 1.] } else { [1., 0.] };
             for (side, goal) in self.sides.iter_mut().zip(sides) {
                 *side += (goal - *side) * near(TURN);
             }
         }
-        if !self.landed && (self.head - goal).abs() < 0.5 * row.card {
+        if !self.landed && grid.holds(self.to, self.head, 0.) {
             self.landed = true;
             if let Some(card) = self.cards.get_mut(self.to) {
                 card.burst = 1.;
@@ -192,7 +305,7 @@ impl Flight {
             }
             card.age += elapsed;
             // The light wakes the cards that it passes a little.
-            let over = (self.head - row.middle(i)).abs() < 0.5 * (row.card + row.gap);
+            let over = grid.holds(i, self.head, 0.5 * grid.gap);
             let dim = match (i == self.to, over) {
                 (true, _) => 0.,
                 (false, true) => 0.3,
@@ -207,29 +320,40 @@ impl Flight {
 mod tests {
     use super::*;
 
-    fn switch(from: usize, to: usize) -> Switch {
+    fn switch(count: usize, page: f32, look: Look, size: u32) -> Switch {
+        Switch {
+            computers: vec![Default::default(); count],
+            page: [page, 0.6 * page],
+            look,
+            size,
+            ..Switch::default()
+        }
+    }
+
+    fn go(switch: &Switch, from: usize, to: usize) -> Switch {
         Switch {
             from,
             to,
-            ..Switch::default()
+            ..switch.clone()
         }
     }
 
     #[test]
     fn the_light_lands_on_the_target_at_any_frame_rate() {
-        let row = Row::new(3, 2560., Look::Glow, 100);
+        let row = switch(3, 2560., Look::Glow, 100);
+        let grid = Grid::new(&row);
         for rate in [30., 60., 119., 240.] {
             let mut flight = Flight::default();
-            flight.launch(&switch(0, 2), &row, true);
-            assert_eq!(flight.head, row.middle(0));
+            flight.launch(&go(&row, 0, 2), &grid, true);
+            assert_eq!(flight.head, grid.middle(0));
             for _ in 0..(0.35 * rate) as usize {
-                flight.advance(&row, 1. / rate);
+                flight.advance(&grid, 1. / rate);
             }
-            assert!((flight.head - row.middle(2)).abs() < row.card / 2.);
+            assert!(length(sub(flight.head, grid.middle(2))) < grid.card / 2.);
             for _ in 0..rate as usize {
-                flight.advance(&row, 1. / rate);
+                flight.advance(&grid, 1. / rate);
             }
-            assert!((flight.head - row.middle(2)).abs() < 1., "{rate} Hz");
+            assert!(length(sub(flight.head, grid.middle(2))) < 1., "{rate} Hz");
             assert!(flight.cards[2].lit > 0.99 && flight.cards[0].lit < 0.01);
             assert!(flight.cards[2].dim < 0.01 && flight.cards[0].dim > 0.99);
         }
@@ -237,20 +361,21 @@ mod tests {
 
     #[test]
     fn the_card_in_use_grows_and_beats_without_a_jump() {
-        let row = Row::new(3, 2560., Look::Keywave, 130);
+        let row = switch(3, 2560., Look::Keywave, 130);
+        let grid = Grid::new(&row);
         for highlight in [
             Highlight::Heartbeat,
             Highlight::Spotlight,
             Highlight::Beacon,
         ] {
             let mut flight = Flight::default();
-            flight.launch(&switch(0, 1), &row, true);
+            flight.launch(&go(&row, 0, 1), &grid, true);
             let mut before = [1.; 3];
             for frame in 0..400 {
                 if frame == 200 {
-                    flight.launch(&switch(1, 2), &row, false);
+                    flight.launch(&go(&row, 1, 2), &grid, false);
                 }
-                flight.advance(&row, 1. / 120.);
+                flight.advance(&grid, 1. / 120.);
                 let busy = flight.busy();
                 for (card, before) in flight.cards.iter().zip(&mut before) {
                     let scale = card.scale(highlight, busy);
@@ -265,40 +390,93 @@ mod tests {
 
     #[test]
     fn a_larger_popup_still_fits_its_screen() {
-        let row = Row::new(3, 2560., Look::Keywave, 130);
-        assert!((row.card - 1.3 * Row::CARD).abs() < 0.01);
-        assert!((row.middle(1) - 1280.).abs() < 0.01);
-        let row = Row::new(6, 1000., Look::Keywave, 200);
-        assert!(row.left > 0. && row.middle(5) + row.card / 2. < 1000.);
+        let row = switch(3, 2560., Look::Keywave, 130);
+        let grid = Grid::new(&row);
+        assert!((grid.card - 1.3 * Grid::CARD).abs() < 0.01);
+        assert!((grid.middle(1)[0] - 1280.).abs() < 0.01);
+        let row = switch(6, 1000., Look::Keywave, 200);
+        let grid = Grid::new(&row);
+        assert!(grid.origin[0] > 0. && grid.middle(5)[0] + grid.card / 2. < 1000.);
     }
 
     #[test]
     fn a_switch_in_flight_turns_the_light_without_moving_it() {
-        let row = Row::new(3, 2560., Look::Glow, 100);
+        let row = switch(3, 2560., Look::Glow, 100);
+        let grid = Grid::new(&row);
         let mut flight = Flight::default();
-        flight.launch(&switch(0, 2), &row, true);
+        flight.launch(&go(&row, 0, 2), &grid, true);
         for _ in 0..12 {
-            flight.advance(&row, 0.01);
+            flight.advance(&grid, 0.01);
         }
         let (head, cards, sides) = (flight.head, flight.cards.clone(), flight.sides);
-        flight.launch(&switch(2, 0), &row, false);
+        flight.launch(&go(&row, 2, 0), &grid, false);
         assert_eq!(
             (flight.head, &flight.cards, flight.sides),
             (head, &cards, sides)
         );
         for _ in 0..150 {
             let before = flight.head;
-            flight.advance(&row, 0.01);
-            assert!((flight.head - before).abs() < 45.);
+            flight.advance(&grid, 0.01);
+            assert!(length(sub(flight.head, before)) < 45.);
         }
-        assert!((flight.head - row.middle(0)).abs() < 1.);
+        assert!(length(sub(flight.head, grid.middle(0))) < 1.);
         assert!(flight.sides[1] > 0.95);
     }
 
     #[test]
     fn many_computers_fit_a_narrow_screen() {
-        let row = Row::new(8, 1280., Look::Keywave, 100);
-        assert!(row.left > 0. && row.middle(7) + row.card / 2. < 1280.);
-        assert_eq!(Row::new(3, 2560., Look::Glow, 100).card, Row::CARD);
+        let row = switch(8, 1280., Look::Keywave, 100);
+        let grid = Grid::new(&row);
+        assert!(grid.origin[0] > 0. && grid.middle(7)[0] + grid.card / 2. < 1280.);
+        let grid = Grid::new(&switch(3, 2560., Look::Glow, 100));
+        assert_eq!(grid.card, Grid::CARD);
+    }
+
+    #[test]
+    fn the_cards_are_where_the_computers_are() {
+        let mut row = switch(3, 2560., Look::Keywave, 100);
+        // Nobody is in the columns and rows between them.
+        row.cells = vec![[-1, 4], [3, 0], [3, 4]];
+        let grid = Grid::new(&row);
+        let [first, second, third] = [0, 1, 2].map(|i| grid.middle(i));
+        assert_eq!(sub(second, first), [218., -110.]);
+        assert_eq!(sub(third, second), [0., 110.]);
+        assert_eq!(grid.size(), [422., 206.]);
+
+        // Many rows fit a low screen.
+        let mut column = switch(8, 1280., Look::Keywave, 200);
+        column.cells = (0..8).map(|i| [0, i]).collect();
+        let grid = Grid::new(&column);
+        assert!(grid.size()[1] + (HEIGHT - 96.) * grid.zoom <= column.page[1] + 0.1);
+    }
+
+    #[test]
+    fn the_light_takes_the_straight_way_and_its_trail_follows() {
+        let mut row = switch(3, 2560., Look::Keywave, 100);
+        row.cells = vec![[0, 1], [1, 0], [1, 1]];
+        let grid = Grid::new(&row);
+        let mut flight = Flight::default();
+        flight.launch(&go(&row, 0, 1), &grid, true);
+        let way = sub(grid.middle(1), grid.middle(0));
+        for _ in 0..200 {
+            flight.advance(&grid, 0.01);
+            let [x, y] = sub(flight.head, grid.middle(0));
+            assert!((x * way[1] - y * way[0]).abs() < 1., "on the diagonal");
+        }
+        assert!((flight.way[1] / flight.way[0] - way[1] / way[0]).abs() < 0.01);
+        // It ends at the corner of the first card, and of the one in use.
+        let [behind, ahead] = flight.ends(&grid, Highlight::Beacon);
+        assert!(behind > length(way) && behind < length(way) + 115.);
+        assert!((90. ..115.).contains(&ahead));
+
+        // Straight down, the trail swings around without a jump.
+        flight.launch(&go(&row, 1, 2), &grid, false);
+        for _ in 0..200 {
+            let before = flight.way;
+            flight.advance(&grid, 0.01);
+            assert!(length(sub(flight.way, before)) < 0.3);
+        }
+        assert!(flight.way[0].abs() < 0.01 && flight.way[1].abs() > 0.99);
+        assert!(length(sub(flight.head, grid.middle(2))) < 1.);
     }
 }

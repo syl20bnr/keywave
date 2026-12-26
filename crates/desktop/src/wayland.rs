@@ -45,10 +45,11 @@ pub fn run(mut step: impl FnMut() -> Result<bool, String>) -> Result<(), String>
     Ok(())
 }
 
-/// Width of the narrowest output in points, and the pixels per point of the
-/// buffers.
-pub fn screens() -> (f32, f32) {
-    (smallest().map_or(1920., |[width, _]| width as f32), 2.)
+/// The least width and the least height of all outputs in points, and the pixels
+/// per point of the buffers.
+pub fn screens() -> ([f32; 2], f32) {
+    let size = smallest().unwrap_or([1920, 1080]);
+    (size.map(|side| side as f32), 2.)
 }
 
 pub fn room() -> Option<f32> {

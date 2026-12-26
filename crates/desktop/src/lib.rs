@@ -130,11 +130,13 @@ pub enum Look {
     Legacy,
 }
 
-/// The computers in the order of the shortcut, and the switch between them.
+/// The computers on the switch popup, and the switch between them.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Row {
     /// Names and operating systems, such as `macos`.
     pub computers: Vec<(String, Option<String>)>,
+    /// The column and the row of each. They are side by side without this.
+    pub cells: Vec<[i32; 2]>,
     pub from: usize,
     pub to: usize,
 }

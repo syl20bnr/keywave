@@ -3,7 +3,7 @@ use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 
-/// Height of the picture in points, at a size of 100%. The light needs about
+/// Height of the picture of one row in points, at a size of 100%. The light needs about
 /// 100 points around the cards.
 pub const HEIGHT: f32 = 332.;
 
@@ -52,6 +52,8 @@ pub enum Effect {
 pub struct Switch {
     /// Names, and `windows`, `macos` or `linux` when it is known.
     pub computers: Vec<(String, Option<String>)>,
+    /// The column and the row of each. They are side by side without this.
+    pub cells: Vec<[i32; 2]>,
     pub from: usize,
     pub to: usize,
     pub accent: [u8; 3],
@@ -64,8 +66,8 @@ pub struct Switch {
     pub highlight: Highlight,
     /// Time on screen before the popup fades out.
     pub hold: Duration,
-    /// Width of the narrowest monitor in points.
-    pub page: f32,
+    /// The least width and the least height of all monitors in points.
+    pub page: [f32; 2],
     /// Pixels per point of the sharpest monitor.
     pub scale: f32,
 }
