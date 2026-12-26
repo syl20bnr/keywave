@@ -16,6 +16,7 @@
 
 ### Fixes
 
+- The tray menu on Windows and Linux shows the shortcut of this computer as **F9** instead of FF9.
 - The switch popup shows the computer with the keyboard and mouse even if that computer doesn't accept input itself.
 
 ## 1.2.1

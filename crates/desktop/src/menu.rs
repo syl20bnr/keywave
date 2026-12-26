@@ -190,7 +190,7 @@ pub fn build(
             menu.append(&IconMenuItem::with_id(
                 "home",
                 format!(
-                    "{here} {}   ·   {}{gap}F{}",
+                    "{here} {}   ·   {}{gap}{}",
                     label(&s.local),
                     tr("This computer"),
                     s.home
