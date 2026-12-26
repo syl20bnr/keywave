@@ -1,6 +1,7 @@
 use crate::share::{Outcome, Share};
 use crate::{
     config::Store,
+    demo::{Content, Demo, Network},
     panel::{Page, Window},
     routing::{Effect, Router},
     smoothing::Smoother,
@@ -33,14 +34,16 @@ pub fn run(
     tray: Receiver<Action>,
     display: Sender<State>,
     restored: bool,
+    demo: Option<usize>,
 ) -> Option<Restart> {
     relay_links::prioritize_thread();
     // One pending wake covers both queues. Producers never wait for the worker.
     let (wake, ready) = mpsc::sync_channel(1);
     let mut app = Session::new(store, wake);
+    app.demo = demo;
     app.remember_first_use(SystemTime::now());
     app.connect();
-    if app.store.profile.first_run {
+    if app.store.profile.first_run || app.demo.is_some() {
         app.open();
     } else {
         app.sync_startup();
@@ -136,7 +139,7 @@ pub fn run(
             app.apply(actions);
         }
         for index in 1..=BUDGET {
-            let Some(event) = app.mesh.as_ref().and_then(Mesh::try_recv) else {
+            let Some(event) = app.mesh.as_ref().and_then(Network::try_recv) else {
                 break;
             };
             busy |= index == BUDGET;
@@ -153,7 +156,7 @@ pub fn run(
         if (app.recording).is_some_and(|(_, since)| since.elapsed() > RECORD_TIMEOUT) {
             app.recorded(None);
         }
-        if let Some(mesh) = &app.mesh {
+        if let Some(mesh) = app.mesh.as_ref().and_then(Network::mesh) {
             app.clipboard.poll(mesh);
         }
         while let Some(command) = app.window.as_ref().and_then(Window::command) {
@@ -198,7 +201,9 @@ pub fn run(
         }
         if app.dirty {
             let runtime = &mut app.router.state.runtime;
-            runtime.lan = addresses.as_ref().map(|ips| !ips.is_empty());
+            runtime.lan = addresses
+                .as_ref()
+                .map(|ips| !ips.is_empty() || app.demo.is_some());
             runtime.private = !app.store.profile.discovery_key.is_open();
             runtime.setup = app.store.profile.first_run;
             runtime
@@ -372,7 +377,9 @@ struct Session {
     wake: SyncSender<()>,
     store: Store,
     router: Router,
-    mesh: Option<Mesh>,
+    /// How many computers are made up. Nothing outside of Keywave changes then.
+    demo: Option<usize>,
+    mesh: Option<Network>,
     keyboard: Option<Keyboard>,
     pointer: Smoother,
     window: Option<Window>,
@@ -481,6 +488,7 @@ impl Session {
             wake,
             store,
             router,
+            demo: None,
             mesh: None,
             keyboard: None,
             pointer: Default::default(),
@@ -545,24 +553,30 @@ impl Session {
             Err(e) => return self.stop(e),
         };
         let ids = profile.trusted.iter().map(|(id, _)| *id).collect();
-        let mesh = match Mesh::start_with(
-            profile.secret,
-            profile.preferences.name.clone(),
-            ids,
-            &profile.discovery_key,
-            controls
-                .rules
-                .iter()
-                .filter(|(_, r)| !r.receive)
-                .map(|(id, _)| *id)
-                .collect(),
-            controls
-                .rules
-                .iter()
-                .filter(|(_, r)| r.clipboard)
-                .map(|(id, _)| *id)
-                .collect(),
-        ) {
+        let mesh = if let Some(count) = self.demo {
+            Ok(Network::Demo(Demo::start(count, profile)))
+        } else {
+            Mesh::start_with(
+                profile.secret,
+                profile.preferences.name.clone(),
+                ids,
+                &profile.discovery_key,
+                controls
+                    .rules
+                    .iter()
+                    .filter(|(_, r)| !r.receive)
+                    .map(|(id, _)| *id)
+                    .collect(),
+                controls
+                    .rules
+                    .iter()
+                    .filter(|(_, r)| r.clipboard)
+                    .map(|(id, _)| *id)
+                    .collect(),
+            )
+            .map(Network::Mesh)
+        };
+        let mesh = match mesh {
             Ok(m) => m,
             Err(e) => {
                 self.disarm();
@@ -593,7 +607,9 @@ impl Session {
             layout: profile.layout.clone(),
         });
         keyboard.wake_on_input(self.wake.clone());
-        mesh.wake_on_input(self.wake.clone());
+        if let Some(mesh) = mesh.mesh() {
+            mesh.wake_on_input(self.wake.clone());
+        }
         self.mesh = Some(mesh);
         self.keyboard = Some(keyboard);
     }
@@ -669,6 +685,9 @@ impl Session {
     }
 
     fn sync_startup(&mut self) {
+        if self.demo.is_some() {
+            return;
+        }
         if let Err(error) = crate::startup::sync(self.store.profile.preferences.start_at_login) {
             let notice = self.router.state.notice.get_or_insert_default();
             if !notice.is_empty() {
@@ -680,6 +699,9 @@ impl Session {
     }
 
     fn schedule_update_check(&mut self, now: SystemTime, check: fn() -> CheckResult) {
+        if self.demo.is_some() {
+            return;
+        }
         // Count sleep toward the interval. A long sleep or a clock correction
         // can trigger one check, never a burst of overdue requests.
         if let Some(last) = self.last_scheduled_check
@@ -744,7 +766,9 @@ impl Session {
                 self.dirty = true;
                 let runtime = &mut self.router.state.runtime;
                 runtime.check_id += 1;
-                if self.install.is_none() {
+                if self.demo.is_some() {
+                    runtime.update = UpdateStatus::Current;
+                } else if self.install.is_none() {
                     // Promote a check already in progress instead of sending
                     // a second request to GitHub.
                     runtime.update = UpdateStatus::Checking;
@@ -1153,7 +1177,7 @@ impl Session {
         peers.sort_by_cached_key(|(id, name)| (name.to_lowercase(), *id));
         match peers.len() {
             0 => self.not_sent("No computer can receive it now."),
-            1 => self.outbox.read(vec![peers[0].0]),
+            1 => self.send(vec![peers[0].0]),
             _ => {
                 if let Some(keyboard) = &mut self.keyboard
                     && let Err(error) = keyboard.set_picking(true)
@@ -1168,6 +1192,16 @@ impl Session {
                     opened: Instant::now(),
                 });
             }
+        }
+    }
+
+    fn send(&mut self, peers: Vec<Id>) {
+        if self.demo.is_some() {
+            // The real clipboard is nobody's business here.
+            let content = Content::Text(String::new().into());
+            self.shared(Outcome::Read(peers, Ok(content)));
+        } else {
+            self.outbox.read(peers);
         }
     }
 
@@ -1216,7 +1250,7 @@ impl Session {
                 None => choice.peers.iter().map(|(id, _)| *id).collect(),
             };
             self.close_picker();
-            self.outbox.read(peers);
+            self.send(peers);
         }
     }
 
@@ -1413,7 +1447,10 @@ impl Session {
                     };
                     keyboard.release_all();
                     keyboard.set_receiving(self.router.state.runtime.receiving.is_some());
-                    if let Err(e) = keyboard.set_remote(redirect) {
+                    // In a demo the keyboard and the mouse stay here.
+                    if self.demo.is_none()
+                        && let Err(e) = keyboard.set_remote(redirect)
+                    {
                         return self.stop(e);
                     }
                 }
@@ -1827,6 +1864,58 @@ mod tests {
         app.share();
         app.network(Event::Gone([3; 32]));
         assert!(app.picker().is_none());
+    }
+
+    #[test]
+    fn a_demo_switches_sends_and_pairs_without_a_network() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = crate::demo::store(dir.path(), 3).unwrap();
+        let (wake, _) = mpsc::sync_channel(1);
+        let mut app = Session::new(store, wake);
+        app.demo = Some(3);
+        // Without the keyboard, which another application may use.
+        let profile = &app.store.profile;
+        app.mesh = Some(Network::Demo(Demo::start(3, profile)));
+        app.router.state.local = app.mesh.as_ref().unwrap().id();
+        app.router.state.target = app.router.state.local;
+        fn answer(app: &mut Session) {
+            while let Some(event) = app.mesh.as_ref().and_then(Network::try_recv) {
+                app.network(event);
+            }
+        }
+        answer(&mut app);
+        assert_eq!(app.router.state.cycle().len(), 4);
+
+        let actions = app.router.next();
+        app.apply(actions);
+        assert!(app.router.sending());
+
+        app.share();
+        app.pick(Pick::Confirm);
+        assert_eq!(app.sending.len(), 3);
+        thread::sleep(Duration::from_millis(450));
+        answer(&mut app);
+        assert!(app.sending.is_empty());
+        assert_eq!(app.notices.len(), 3);
+        assert!(app.notices.iter().all(|n| n.badge == Badge::Sent));
+
+        // It stays around to pair again.
+        let id = app.router.state.peers[0].id;
+        for trust in [false, true] {
+            app.trust(id, trust, true);
+            thread::sleep(Duration::from_millis(450));
+            answer(&mut app);
+            let peer = app.router.state.peers.iter().find(|p| p.id == id).unwrap();
+            assert_eq!(
+                (peer.trusted, peer.ready, peer.online),
+                (trust, trust, true)
+            );
+        }
+
+        app.command(Command::CheckUpdate);
+        app.schedule_update_check(SystemTime::now(), || panic!("no requests"));
+        assert_eq!(app.router.state.runtime.update, UpdateStatus::Current);
+        assert!(app.check.is_none());
     }
 
     #[test]

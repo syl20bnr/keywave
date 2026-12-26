@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### New
+
+- `keywave --demo 5` starts Keywave with five made-up computers, to try it on a single one. Use any number from 1 to 31. Switching and sending the clipboard only show what would happen, and your settings stay as they are.
+
 ### Changed
 
 - <kbd>F7</kbd> now starts with all the computers that can get the clipboard, so <kbd>F7</kbd> and <kbd>Enter</kbd> send it to all of them. Press <kbd>F7</kbd> again to choose them one at a time, and <kbd>Shift</kbd>+<kbd>F7</kbd> to go backward.

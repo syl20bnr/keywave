@@ -19,6 +19,12 @@ Run `xtask package` on each target OS for an optimized build. It writes to the l
 
 The [Tracel xtask](https://github.com/tracel-ai/xtask) dispatcher detects the root Cargo workspace. The same tasks are available through `cargo xtask`, including `cargo xtask run --release`.
 
+## Demo mode
+
+`keywave --demo 5` starts Keywave with five made-up computers, already paired, to try the popups, the clipboard picker, the tray and the settings on a single computer. Use any number from 1 to 31. From the source, run `cargo xtask run --release --demo 5`.
+
+Nothing outside of Keywave changes. The keyboard and the mouse stay on this computer when you switch, the clipboard is never read, and there is no network, update or login startup. Settings are real but live in a temporary profile, which is gone once the demo ends. It runs next to an installed Keywave and takes the shortcuts they share for as long as it is open.
+
 ## Under the hood
 
 - **Discovery** uses mDNS on UDP 5353 with `_keywave._tcp.local.` and a dynamic TCP port. Each session advertises a random alias and an HMAC over the alias and port. Other LAN users can still see Keywave traffic and network addresses. The announcement carries no computer name, device public key or Discovery Key. Keywave supports private and link-local IPv4 addresses. Guest networks, VPNs and client isolation can block discovery.

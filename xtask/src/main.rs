@@ -9,6 +9,10 @@ struct RunArgs {
     /// Launch an optimized binary.
     #[arg(long)]
     release: bool,
+    /// Launch with this many made-up computers. Nothing outside of Keywave
+    /// changes, and it runs next to the installed one.
+    #[arg(long, value_name = "COMPUTERS")]
+    demo: Option<usize>,
 }
 
 #[macros::base_commands]
@@ -33,6 +37,9 @@ fn main() -> anyhow::Result<()> {
             cargo.args(["run", "--locked", "--package", "keywave"]);
             if args.release {
                 cargo.arg("--release");
+            }
+            if let Some(count) = args.demo {
+                cargo.args(["--", "--demo", &count.to_string()]);
             }
             run(&mut cargo)
         }
