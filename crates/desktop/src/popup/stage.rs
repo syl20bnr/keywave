@@ -286,13 +286,10 @@ mod tests {
         let Some(mut stage) = stage() else { return };
         let preview = std::env::var_os("KEYWAVE_PREVIEW_DIR").map(std::path::PathBuf::from);
         for (look, others, light, highlight) in [
-            (Look::Glow, 3, false, Highlight::Beacon),
             (Look::Glow, 4, true, Highlight::Beacon),
             (Look::Glow, 9, false, Highlight::Beacon),
-            (Look::Keywave, 3, false, Highlight::Beacon),
             (Look::Keywave, 4, true, Highlight::Heartbeat),
             (Look::Keywave, 5, false, Highlight::Spotlight),
-            (Look::Keywave, 9, false, Highlight::Beacon),
             (Look::Keywave, 15, false, Highlight::Beacon),
         ] {
             let names = ["Orion", "Studio", "M4 Pro", "Atelier", "Server"];

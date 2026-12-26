@@ -17,13 +17,14 @@ struct Scene {
     paper: f32,         // 1 over light cards
     highlight: f32,     // how the card in use stands out
     count: f32,         // of the cards
-    ring: f32,          // radius of the circle of cards, or 0
+    ring: f32,          // points between the card in the middle and those around it, or 0
     around: f32,        // how far the wave went around it, from 0 to 1
     accent: vec4f,
     card: vec4f,        // width and height
     spots: array<vec4f, 8>,     // the middles of two cards each
     cards: array<vec4f, 16>,    // how lit each card is, its burst, its size and its beat
     dims: array<vec4f, 4>,      // how far each card steps back
+    beams: array<vec4f, 8>,     // start and end of the waves to two cards each, from 0 to 1
     strands: array<vec4f, 576>, // height and loudness of two points each
 }
 
@@ -96,34 +97,61 @@ fn crest(k: i32, s: f32, open: f32) -> vec4f {
     return vec4f(line, tall * q * (0.68 * cos(a) + 0.182 * cos(b)), loud, tall);
 }
 
-// From the middle of a ring to the light, and around through all the cards.
+// Where a point is along the line through the cards of a ring, clockwise from the
+// top, and how far it is from it. The line is as far from the card in the middle
+// as the cards of the ring are from it, so it is a box with round corners.
+fn lap(d: vec2f, quarter: f32) -> vec2f {
+    let q = abs(d) - scene.card.xy;
+    let off = length(max(q, vec2f(0.0))) + min(max(q.x, q.y), 0.0) - scene.ring;
+    var at = quarter - abs(d.y);
+    if q.x > 0.0 && q.y > 0.0 {
+        at = scene.card.x + scene.ring * atan2(q.x, q.y);
+    } else if q.y > q.x {
+        at = abs(d.x);
+    }
+    if d.y > 0.0 { at = 2.0 * quarter - at; }
+    if d.x < 0.0 { at = 4.0 * quarter - at; }
+    return vec2f(at, off);
+}
+
+// From the middle of a ring to the card in use, and around through all the cards.
 // Each look has a `flow` for the wave, `s` points along it and `y` across, as high
 // as it is `open`, and `over` points past its end. It has a way to put two together.
 fn ring(p: vec2f) -> vec4f {
     let d = p - spot(0);
     var sum = vec4f(0.0);
-    let long = distance(scene.head, spot(0));
-    let x = dot(d, scene.way);
-    let y = dot(d, vec2f(-scene.way.y, scene.way.x));
-    let s = clamp(x, 0.0, long);
-    if abs(x - s) < 110.0 && abs(y) < 110.0 {
-        let open = smoothstep(0.0, 46.0, s) * smoothstep(0.0, 46.0, long - s);
-        sum = flow(s, y, open, abs(x - s));
+    let count = i32(scene.count);
+    for (var i = 1; i < count; i++) {
+        let pair = scene.beams[i / 2];
+        let beam = select(pair.xy, pair.zw, i % 2 == 1);
+        if beam.y <= beam.x { continue; }
+        let way = spot(i) - spot(0);
+        let long = length(way);
+        let start = beam.x * long;
+        let end = beam.y * long;
+        let x = dot(d, way) / long;
+        let y = dot(d, vec2f(-way.y, way.x)) / long;
+        let s = clamp(x, start, end);
+        if abs(x - s) < 110.0 && abs(y) < 110.0 {
+            let open = smoothstep(0.0, 46.0, s - start) * smoothstep(0.0, 46.0, end - s);
+            sum = joined(sum, flow(s, y, open, abs(x - s)));
+        }
     }
-    let far = length(d);
-    let off = far - scene.ring;
-    if scene.around > 0.0 && abs(off) < 110.0 {
-        // It leaves the last card both ways and meets on the other side.
-        let start = normalize(spot(i32(scene.count) - 1) - spot(0));
-        let round = acos(clamp(dot(d / max(far, 1.0), start), -1.0, 1.0)) * scene.ring;
-        let half_way = 3.1415927 * scene.ring;
-        let end = half_way * scene.around;
-        let at = min(round, end);
-        let shut = mix(smoothstep(0.0, 46.0, end - at), 1.0, smoothstep(0.9, 1.0, scene.around));
-        // Both ways slow down where they meet, so that they join without a corner.
-        let left = half_way - at;
-        let phase = at + left - sqrt(left * left + 1600.0);
-        sum = joined(sum, flow(phase, off, smoothstep(0.0, 46.0, at) * shut, round - at));
+    if scene.around > 0.0 {
+        let quarter = scene.card.x + scene.card.y + 1.5707963 * scene.ring;
+        let here = lap(d, quarter);
+        if abs(here.y) < 110.0 {
+            // It leaves the last card both ways and meets on the other side.
+            let away = abs(here.x - 4.0 * quarter * (scene.count - 2.0) / (scene.count - 1.0));
+            let round = min(away, 4.0 * quarter - away);
+            let end = 2.0 * quarter * scene.around;
+            let at = min(round, end);
+            let shut = mix(smoothstep(0.0, 46.0, end - at), 1.0, smoothstep(0.9, 1.0, scene.around));
+            // Both ways slow down where they meet, so that they join without a corner.
+            let left = 2.0 * quarter - at;
+            let phase = at + left - sqrt(left * left + 1600.0);
+            sum = joined(sum, flow(phase, here.y, smoothstep(0.0, 46.0, at) * shut, round - at));
+        }
     }
     return sum;
 }

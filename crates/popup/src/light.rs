@@ -6,7 +6,7 @@ use super::switch::{Highlight, Look, Switch};
 /// As many as the shader has room for.
 pub const MOST_CARDS: usize = 16;
 /// Numbers in the scene of the shader.
-pub const SCENE: usize = 32 + 7 * MOST_CARDS + 2 * super::strands::COUNT * super::strands::POINTS;
+pub const SCENE: usize = 32 + 9 * MOST_CARDS + 2 * super::strands::COUNT * super::strands::POINTS;
 
 /// One WGSL shader for each look. Its triangle `cover`s the picture and `paint`s it.
 pub const SHADERS: [&str; 2] = [
@@ -52,8 +52,8 @@ impl Light {
             f32::from(u8::from(switch.light)),
             switch.highlight as u8 as f32,
             flight.cards.len().min(MOST_CARDS) as f32,
-            plain(grid.radius()),
-            flight.around * flight.around * (3. - 2. * flight.around),
+            plain(grid.reach()),
+            flight.spread(),
         ]);
         scene.extend(switch.accent.map(|c| f32::from(c) / 255.));
         scene.push(1.);
@@ -78,6 +78,7 @@ impl Light {
             }));
         }
         scene.extend(cards().map(|card| card.map_or(0., |card| card.dim)));
+        scene.extend(cards().flat_map(|card| card.map_or([0.; 2], |card| card.beam())));
         scene.extend(strands.curves.iter().flatten().flatten());
         debug_assert_eq!(scene.len(), SCENE);
         Self {

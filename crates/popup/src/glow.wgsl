@@ -70,7 +70,7 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
 
     // The light itself, stretched over the way it went in this frame.
     let power = clamp(max(scene.energy, 0.85 * scene.level), 0.0, 1.0);
-    // It turns with the wave of a ring instead.
+    // It leads the wave of a ring instead.
     let past = select(along(scene.before), vec2f(0.0), scene.ring > 0.0);
     let far = segment(q, past, vec2f(0.0));
     let star = exp(-far * far / mix(9.0, 26.0, power));

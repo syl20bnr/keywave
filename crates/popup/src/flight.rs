@@ -1,5 +1,5 @@
 //! Where the light is, and how bright everything around it is.
-use std::f32::consts::{PI, TAU};
+use std::f32::consts::FRAC_PI_2;
 
 use super::switch::{HEIGHT, Highlight, Look, Switch};
 
@@ -7,6 +7,9 @@ use super::switch::{HEIGHT, Highlight, Look, Switch};
 const REACH: f32 = 0.15;
 /// Seconds for the light to turn its trail around.
 const TURN: f32 = 0.07;
+
+/// Seconds for the wave of a ring from its middle to a card.
+const SHOOT: f32 = 0.3;
 
 pub type Point = [f32; 2];
 
@@ -30,8 +33,10 @@ impl Grid {
     pub const CARD: f32 = 204.;
     /// The margin that the size of the cards allows for.
     const USUAL: f32 = 28.;
-    /// Least space between two cards of a ring, so that the wave shows.
-    const APART: f32 = 56.;
+    /// Least space between the card in the middle of a ring and the others, so
+    /// that the wave shows, and between two of the others.
+    const AROUND: f32 = 84.;
+    const APART: f32 = 40.;
 
     /// In the middle of the page.
     pub fn new(switch: &Switch) -> Self {
@@ -102,34 +107,57 @@ impl Grid {
         }
     }
 
-    /// The first card in the middle and the others around it, at the same
-    /// distance from it and from the next one. They go clockwise from the top.
+    /// The first card in the middle and the others around it, clockwise from the
+    /// top. Cards are wider than high, so the space between their edges is the
+    /// same, not the distance of their middles. These are on a rounded box
+    /// instead of a circle, evenly spread along it.
     fn around(switch: &Switch) -> Self {
         let others = switch.computers.len().saturating_sub(1);
         let (card, height) = (Self::CARD, Self::height(switch.look));
-        let places = |radius: f32| {
-            let other = move |i: usize| {
-                let (sin, cos) = (TAU * i as f32 / others as f32).sin_cos();
-                [radius * sin, -radius * cos]
+        let places = |gap: f32| {
+            let bend = gap * FRAC_PI_2;
+            let quarter = card + bend + height;
+            let place = move |i: usize| {
+                let along = 4. * quarter * i as f32 / others as f32;
+                let side = (along / quarter) as usize;
+                let along = along - side as f32 * quarter;
+                // Every other quarter goes from a side to the top or bottom.
+                let along = if side % 2 == 1 {
+                    quarter - along
+                } else {
+                    along
+                };
+                let [x, y] = if along < card {
+                    [along, height + gap]
+                } else if along < card + bend {
+                    let (sin, cos) = ((along - card) / gap).sin_cos();
+                    [card + gap * sin, height + gap * cos]
+                } else {
+                    [card + gap, quarter - along]
+                };
+                [
+                    if side < 2 { x } else { -x },
+                    if side.is_multiple_of(3) { -y } else { y },
+                ]
             };
-            let places = std::iter::once([0.; 2]).chain((0..others).map(other));
+            let places = std::iter::once([0.; 2]).chain((0..others).map(place));
             places.collect::<Vec<Point>>()
         };
-        let apart = |[a, b]: [&Point; 2]| {
-            let [x, y] = sub(*a, *b).map(f32::abs);
-            x >= card + Self::APART || y >= height + Self::APART
+        let near = |a: Point, b: Point| {
+            let [x, y] = sub(a, b).map(f32::abs);
+            length([(x - card).max(0.), (y - height).max(0.)]) < Self::APART
         };
-        let mut radius = height + Self::APART;
-        let mut ring = places(radius);
-        while (0..ring.len()).any(|i| (0..i).any(|j| !apart([&ring[i], &ring[j]]))) {
-            radius += 4.;
-            ring = places(radius);
+        let mut gap = Self::AROUND;
+        let mut ring = places(gap);
+        while (1..ring.len()).any(|i| (1..i).any(|j| near(ring[i], ring[j]))) {
+            gap += 4.;
+            ring = places(gap);
         }
         let mut grid = Self {
             cells: vec![],
             origin: [0.; 2],
             card,
-            gap: Self::APART,
+            gap,
             height,
             zoom: 1.,
             ring,
@@ -148,9 +176,10 @@ impl Grid {
         grid
     }
 
-    /// From the middle of the ring to its cards. 0 without a ring.
-    pub fn radius(&self) -> f32 {
-        self.ring.get(1).map_or(0., |at| length(*at))
+    /// Space between the card in the middle of a ring and each of the others. 0
+    /// without a ring.
+    pub fn reach(&self) -> f32 {
+        if self.ring.is_empty() { 0. } else { self.gap }
     }
 
     /// Of all the cards together. The first card of a ring is in its middle.
@@ -241,12 +270,20 @@ pub struct Glow {
     pub dim: f32,
     /// The wave of a ring is on it.
     on: bool,
+    /// Where the wave from the middle of a ring starts and ends on its way to
+    /// this card, from 0 to 1, before `beam` eases it.
+    wave: [f32; 2],
 }
 
 /// Seconds between two beats of the card in use.
 pub const BEAT: f32 = 0.52;
 
 impl Glow {
+    /// The part of the way from the middle of a ring that has a wave.
+    pub fn beam(&self) -> [f32; 2] {
+        self.wave.map(|share| share * (2. - share))
+    }
+
     /// Strength of a beat from 0 to 1. The first one comes with the light.
     pub fn beat(&self) -> f32 {
         let phase = (self.age / BEAT).fract();
@@ -290,14 +327,11 @@ pub struct Flight {
     stay: f32,
     /// The light is on the card of its target.
     pub landed: bool,
-    /// Where the wave of a ring points, clockwise from the top, and its speed.
-    turn: [f32; 2],
-    /// Points from the middle of a ring to the light, and their speed.
-    out: [f32; 2],
     /// How lit the card in the middle of a ring is.
     hub: f32,
-    /// How far the wave went around the ring, from 0 to 1.
-    pub around: f32,
+    /// How far the wave went around the ring, from 0 to 1, before `spread` eases
+    /// it.
+    around: f32,
 }
 
 impl Flight {
@@ -349,19 +383,20 @@ impl Flight {
         }
     }
 
-    /// Turn the wave of a ring to another card.
+    /// Send the wave of a ring to another card.
     fn point(&mut self, switch: &Switch, grid: &Grid, resting: bool) {
         let count = switch.computers.len();
         if resting || self.cards.len() != count {
             *self = Self {
                 cards: vec![Glow::default(); count],
-                head: grid.middle(0),
                 ..Self::default()
             };
-            self.turn[0] = Self::angle(grid, switch.to);
-            let (sin, cos) = self.turn[0].sin_cos();
-            self.way = [sin, -cos];
         }
+        // It shoots out of the middle again, unless it is already on its way.
+        if resting || self.to != switch.to {
+            self.cards[switch.to].wave = [0.; 2];
+        }
+        self.head = grid.middle(0);
         // A neon card has nothing but its light to stand out from this one.
         self.hub = match switch.look {
             Look::Keywave => 0.75,
@@ -371,53 +406,52 @@ impl Flight {
         self.landed = false;
     }
 
-    /// The direction of a card in a ring, clockwise from the top.
-    fn angle(grid: &Grid, card: usize) -> f32 {
-        let [x, y] = sub(grid.middle(card), grid.middle(0));
-        x.atan2(-y)
-    }
-
-    /// Follow the card in use around a ring.
+    /// Follow the waves from the middle of a ring.
     fn circle(&mut self, grid: &Grid, elapsed: f32) {
-        // The shorter way around.
-        let ahead = Self::angle(grid, self.to) - self.turn[0];
-        let ahead = (ahead + PI).rem_euclid(TAU) - PI;
-        let left = grid.radius() - self.out[0];
-        for (state, ahead, rate) in [(&mut self.turn, ahead, 0.07), (&mut self.out, left, 0.09)] {
-            // The same spring as that of a light between two cards.
-            let w = 1. / rate;
-            let fade = (-w * elapsed).exp();
-            let pull = state[1] - w * ahead;
-            state[0] += ahead + (pull * elapsed - ahead) * fade;
-            state[1] = (state[1] - w * pull * elapsed) * fade;
+        for (i, card) in self.cards.iter_mut().enumerate().skip(1) {
+            let [start, end] = &mut card.wave;
+            if i == self.to {
+                *end = (*end + elapsed / SHOOT).min(1.);
+            } else if *end > 0. {
+                // The wave before it lets go of the middle and runs out.
+                *end = (*end + elapsed / SHOOT).min(1.);
+                *start += elapsed / SHOOT;
+                if *start >= 1. {
+                    card.wave = [0.; 2];
+                }
+            }
         }
-        let (sin, cos) = self.turn[0].sin_cos();
-        let hub = grid.middle(0);
-        self.way = [sin, -cos];
-        self.head = [0, 1].map(|axis| hub[axis] + self.out[0] * self.way[axis]);
+        let [hub, goal] = [0, self.to].map(|card| grid.middle(card));
+        let way = sub(goal, hub);
+        self.way = way.map(|side| side / length(way).max(1.));
+        self.head = mix(hub, goal, self.cards[self.to].beam()[1]);
         self.start = hub;
         self.tips = [hub, self.head];
         self.landed |= grid.holds(self.to, self.head, 0.);
-        let all = self.to + 1 == self.cards.len();
-        let step = if all && self.landed {
-            elapsed / 0.6
-        } else if all {
-            0.
-        } else {
+        let step = if self.to + 1 < self.cards.len() {
             -elapsed / 0.2
+        } else if self.cards[self.to].wave[1] == 1. {
+            elapsed / 0.6
+        } else {
+            0.
         };
         self.around = (self.around + step).clamp(0., 1.);
     }
 
+    /// How far the wave went around the ring, from 0 to 1.
+    pub fn spread(&self) -> f32 {
+        self.around * self.around * (3. - 2. * self.around)
+    }
+
     /// Whether the wave of a ring reaches a card.
-    fn reaches(&self, grid: &Grid, card: usize) -> bool {
+    fn reaches(&self, card: usize) -> bool {
         if card == 0 || !self.landed {
             return false;
         }
-        let last = self.cards.len() - 1;
-        let away = Self::angle(grid, card) - Self::angle(grid, last);
-        let away = ((away + PI).rem_euclid(TAU) - PI).abs();
-        card == self.to || (self.to == last && away <= PI * self.around + 0.01)
+        let others = self.cards.len() - 1;
+        // The cards are evenly spread, and the wave goes both ways.
+        let away = 2. * card.min(others - card) as f32 / others as f32;
+        card == self.to || (self.to == others && away <= self.spread() + 0.01)
     }
 
     /// How far any card stands out.
@@ -467,7 +501,7 @@ impl Flight {
         self.energy += (energy - self.energy) * near(rate);
         let on: Vec<_> = (0..self.cards.len())
             .map(|i| match ring {
-                true => self.reaches(grid, i),
+                true => self.reaches(i),
                 false => self.landed && i == self.to,
             })
             .collect();
@@ -479,7 +513,9 @@ impl Flight {
             card.on = on[i];
             // The wave of a ring always leaves from the first card.
             let hub = ring && i == 0;
-            let (lit, rate) = match (i == self.to || on[i], hub) {
+            // The one of a ring waits for its wave.
+            let used = on[i] || (i == self.to && !ring);
+            let (lit, rate) = match (used, hub) {
                 (true, _) => (1., 0.06),
                 (_, true) => (self.hub, 0.06),
                 _ => (0., 0.16),
@@ -499,7 +535,7 @@ impl Flight {
             card.age += elapsed;
             // The light wakes the cards that it passes a little.
             let over = grid.holds(i, self.head, 0.5 * grid.gap);
-            let dim = match (i == self.to || on[i] || hub, over) {
+            let dim = match (used || hub, over) {
                 (true, _) => 0.,
                 (false, true) => 0.3,
                 (false, false) => 1.,
@@ -804,33 +840,37 @@ mod tests {
         }
     }
 
+    /// Space between the edges of two cards.
+    fn space(grid: &Grid, a: usize, b: usize) -> f32 {
+        let [x, y] = sub(grid.middle(a), grid.middle(b)).map(f32::abs);
+        length([(x - grid.card).max(0.), (y - grid.height).max(0.)])
+    }
+
     #[test]
-    fn the_cards_of_a_ring_are_even_and_apart_on_any_screen() {
+    fn the_cards_of_a_ring_are_as_far_from_the_middle_one_on_any_screen() {
         let grid = Grid::new(&ring(5, 2560., 100));
         let at = |i| sub(grid.middle(i), grid.middle(0)).map(f32::round);
-        let far = grid.radius().round();
         // A square on its tip, clockwise from the top.
         assert_eq!(
             [1, 2, 3, 4].map(at),
-            [[0., -far], [far, 0.], [0., far], [-far, 0.]]
+            [[0., -180.], [288., 0.], [0., 180.], [-288., 0.]]
         );
         for count in 2..=16 {
             for (page, size) in [(2560., 130), (1280., 200), (1920., 100)] {
-                let mut row = ring(count, page, size);
-                if count % 2 == 0 {
-                    row.look = Look::Glow;
-                }
-                let grid = Grid::new(&row);
-                let (space, [wide, high]) = (0.99 * grid.gap, grid.size());
-                assert!(wide <= 0.941 * page, "{count}");
-                assert!(high + HEIGHT * grid.zoom - grid.height <= row.page[1] + 0.1);
-                for i in 1..count {
-                    let far = length(sub(grid.middle(i), grid.middle(0)));
-                    assert!((far - grid.radius()).abs() < 0.1);
-                    for j in 0..i {
-                        let [x, y] = sub(grid.middle(i), grid.middle(j)).map(f32::abs);
-                        let apart = x > grid.card + space || y > grid.height + space;
-                        assert!(apart, "{count}: {i} {j}");
+                for look in [Look::Keywave, Look::Glow] {
+                    let row = Switch {
+                        look,
+                        ..ring(count, page, size)
+                    };
+                    let grid = Grid::new(&row);
+                    let [wide, high] = grid.size();
+                    assert!(wide <= 0.941 * page, "{count}");
+                    assert!(high + HEIGHT * grid.zoom - grid.height <= row.page[1] + 0.1);
+                    for i in 1..count {
+                        assert!((space(&grid, 0, i) - grid.reach()).abs() < 0.1);
+                        for j in 1..i {
+                            assert!(space(&grid, i, j) > 39.9 * grid.zoom, "{count}: {i} {j}");
+                        }
                     }
                 }
             }
@@ -838,26 +878,38 @@ mod tests {
     }
 
     #[test]
-    fn the_wave_of_a_ring_turns_and_goes_all_around_for_the_last_card() {
+    fn the_wave_of_a_ring_shoots_from_its_middle_and_then_spreads() {
         for rate in [30., 60., 240.] {
             let row = ring(5, 2560., 130);
             let grid = Grid::new(&row);
             let mut flight = Flight::default();
             for to in [1, 2, 3, 4, 1] {
-                flight.launch(&go(&row, 0, to), &grid, to == 1 && flight.cards.is_empty());
-                for _ in 0..(1.2 * rate) as usize {
-                    let before = flight.way;
+                let resting = flight.cards.is_empty();
+                let left = flight.to;
+                flight.launch(&go(&row, 0, to), &grid, resting);
+                flight.advance(&grid, 0.);
+                assert_eq!(flight.head, grid.middle(0));
+                let mut before = 0.;
+                for frame in 0..(1.4 * rate) as usize {
                     flight.advance(&grid, 1. / rate);
-                    assert!(length(sub(flight.way, before)) < 0.8, "{to} at {rate}");
+                    let [start, end] = flight.cards[to].beam();
+                    assert!(start == 0. && end >= before && end - before < 0.25);
+                    before = end;
+                    assert!(flight.around == 0. || end == 1. || to != 4);
+                    // The one before leaves in the same direction as it came.
+                    if !resting && frame == (0.1 * rate) as usize {
+                        let [start, end] = flight.cards[left].beam();
+                        assert!(start > 0.3 && end == 1.);
+                    }
                 }
                 assert!(length(sub(flight.head, grid.middle(to))) < 1., "{to}");
-                assert!((flight.ends()[0] - grid.radius()).abs() < 1.);
                 let all = to == 4;
-                assert_eq!(flight.around, f32::from(u8::from(all)));
+                assert_eq!(flight.spread(), f32::from(u8::from(all)));
                 for (i, card) in flight.cards.iter().enumerate().skip(1) {
                     let on = all || i == to;
                     assert_eq!((card.lit > 0.9, card.grown > 0.9), (on, on), "{to} {i}");
                     assert_eq!(card.dim < 0.1, on, "{to} {i}");
+                    assert_eq!(card.beam() == [0., 1.], i == to);
                 }
                 assert!(flight.cards[0].dim < 0.01 && flight.cards[0].lit > 0.7);
             }

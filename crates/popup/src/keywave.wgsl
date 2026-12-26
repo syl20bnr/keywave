@@ -100,7 +100,7 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
 
     // The light is a cut gem that stretches while it flies.
     let power = clamp(max(scene.energy, 0.9 * scene.level), 0.0, 1.0);
-    // It turns with the wave of a ring instead.
+    // It leads the wave of a ring instead.
     let past = select(along(scene.before), vec2f(0.0), scene.ring > 0.0);
     let speed = length(past);
     let far = segment(q, past, vec2f(0.0));
