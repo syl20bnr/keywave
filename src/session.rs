@@ -1254,7 +1254,7 @@ impl Session {
 
     /// Show a switch to `target` from the computer before it.
     fn preview(&mut self, target: Id, p: &Preferences) {
-        let ids = self.router.state.cycle();
+        let ids = self.router.state.sharing();
         let at = ids.iter().position(|&id| id == target).unwrap_or(0);
         self.shown = ids[(at + ids.len() - 1) % ids.len()];
         self.feedback(target, p);
@@ -1262,7 +1262,14 @@ impl Session {
 
     fn feedback(&mut self, target: Id, p: &Preferences) {
         self.dirty = true;
-        let mut row = row(&self.router.state, self.shown, target);
+        let state = &self.router.state;
+        // This one was the last on screen too, such as after a restart. The
+        // control still comes from the computer with the keyboard.
+        let from = match state.runtime.receiving {
+            Some(sender) if self.shown == target => sender,
+            _ => self.shown,
+        };
+        let mut row = row(state, from, target);
         self.shown = target;
         if target == self.router.state.local {
             // A preview may have another name than the saved one.
@@ -1363,9 +1370,10 @@ fn seconds(time: SystemTime) -> u64 {
         .as_secs()
 }
 
-/// The computers for the switch popup, in the order of the shortcut.
+/// The computers for the switch popup, in the order of the shortcut. The one
+/// with the keyboard is there even if this one can't switch to it.
 fn row(state: &Snapshot, from: Id, target: Id) -> Row {
-    let mut ids = state.cycle();
+    let mut ids = state.sharing();
     if !ids.contains(&target) {
         ids.push(target);
     }
@@ -1445,6 +1453,56 @@ mod tests {
         let shown = row(state, near, gone);
         assert_eq!((shown.from, shown.to), (1, 3));
         assert_eq!(shown.computers[3], ("Orion".to_owned(), None));
+    }
+
+    #[test]
+    fn popup_shows_the_computer_that_takes_or_gives_control() {
+        let (_dir, mut app) = fixture();
+        let (local, pc) = ([5; 32], [1; 32]);
+        let state = &mut app.router.state;
+        (state.local, state.target) = (local, local);
+        state.preferences.name = "MacBook".into();
+        state.peers.push(Computer {
+            id: pc,
+            name: "Tower".into(),
+            os: Some("windows".into()),
+            trusted: true,
+            online: true,
+            ready: true,
+        });
+        // It controls this one, and accepts no input itself.
+        state.runtime.receive_only.push(pc);
+        app.shown = local;
+        app.router = Router::new(app.router.state.clone());
+        assert_eq!(app.router.state.cycle(), [local]);
+        let mut switch = |counter, target, name: &str| {
+            let name = name.into();
+            let packet = Packet::Focus {
+                counter,
+                target,
+                name,
+            };
+            let actions = app.router.receive(pc, packet);
+            assert!(actions.iter().any(|a| matches!(a, Effect::Feedback)));
+            app.feedback(target, &app.router.state.preferences.clone());
+            let row = app.flash.take().unwrap().row;
+            assert_eq!(row.computers[0].0, "MacBook");
+            let tower = ("Tower".to_owned(), Some("windows".to_owned()));
+            assert_eq!(row.computers[1..], [tower]);
+            (row.from, row.to)
+        };
+        // The first switch after a start, then back and again.
+        assert_eq!(switch(1, local, "MacBook"), (1, 0));
+        assert_eq!(switch(2, pc, "Tower"), (0, 1));
+        assert_eq!(switch(3, local, "MacBook"), (1, 0));
+        // Neither one controls the other.
+        let state = &mut app.router.state;
+        let rule = keywave::Rule {
+            receive: false,
+            ..Default::default()
+        };
+        state.preferences.controls.set_rule(pc, rule);
+        assert_eq!(state.sharing(), [local]);
     }
 
     #[test]

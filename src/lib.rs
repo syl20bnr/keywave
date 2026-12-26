@@ -262,13 +262,25 @@ impl Snapshot {
         !self.runtime.receive_only.contains(&id)
     }
 
-    /// Custom order starts here. Unranked peers follow alphabetically.
+    /// The computers that the shortcut goes through.
     pub fn cycle(&self) -> Vec<Id> {
+        self.ordered(|id| self.can_send(id))
+    }
+
+    /// The computers that share a keyboard and mouse with this one. Some only
+    /// control this one, so the shortcut skips them here.
+    pub fn sharing(&self) -> Vec<Id> {
+        let controls = &self.preferences.controls;
+        self.ordered(|id| self.can_send(id) || controls.rule(id).receive)
+    }
+
+    /// Custom order starts here. Unranked peers follow alphabetically.
+    fn ordered(&self, keep: impl Fn(Id) -> bool) -> Vec<Id> {
         let mut devices = vec![(self.preferences.name.to_lowercase(), self.local)];
         devices.extend(
             self.peers
                 .iter()
-                .filter(|p| p.ready && self.can_send(p.id))
+                .filter(|p| p.ready && keep(p.id))
                 .map(|p| (p.name.to_lowercase(), p.id)),
         );
         devices.sort_unstable();
