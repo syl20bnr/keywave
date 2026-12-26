@@ -73,7 +73,7 @@ A received clipboard is ready to paste. It is also saved under a new name in **D
 
 **Open clipboard folder** in the tray menu opens that folder.
 
-Received clipboards stay there until you delete them. To have Keywave do it, choose **Minutes**, **Hours** or **Days** under **Delete received clipboards after** in **Settings → Peers**, set how many, then choose **Save changes**. Keywave then permanently deletes the files that it saved once they are that old, including ones that are already in the folder. It only deletes files it saved with version 1.2.2 or later, and never one that you changed, moved or put there yourself. A copied file that you want to paste later must still be there.
+Received clipboards stay there until you delete them. To have Keywave do it, choose **Minutes**, **Hours** or **Days** under **Delete received clipboards after** in **Settings → Peers**, set how many, then choose **Save changes**. Keywave then permanently deletes the files that it saved once they are that old, including ones that are already in the folder. It only deletes files it saved with version 1.3.0 or later, and never one that you changed, moved or put there yourself. A copied file that you want to paste later must still be there.
 
 ## Discovery Key
 
