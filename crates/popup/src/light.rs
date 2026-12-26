@@ -52,8 +52,8 @@ impl Light {
             f32::from(u8::from(switch.light)),
             switch.highlight as u8 as f32,
             flight.cards.len().min(MOST_CARDS) as f32,
-            0.,
-            0.,
+            plain(grid.radius()),
+            flight.around * flight.around * (3. - 2. * flight.around),
         ]);
         scene.extend(switch.accent.map(|c| f32::from(c) / 255.));
         scene.push(1.);

@@ -17,6 +17,8 @@ struct Scene {
     paper: f32,         // 1 over light cards
     highlight: f32,     // how the card in use stands out
     count: f32,         // of the cards
+    ring: f32,          // radius of the circle of cards, or 0
+    around: f32,        // how far the wave went around it, from 0 to 1
     accent: vec4f,
     card: vec4f,        // width and height
     spots: array<vec4f, 8>,     // the middles of two cards each

@@ -1,5 +1,5 @@
 //! Works out what each frame of the popup shows.
-use std::{collections::HashMap, sync::Arc};
+use std::{collections::HashMap, sync::Arc, time::Duration};
 
 use super::fit;
 use super::flight::{self, Flight, Grid};
@@ -87,6 +87,14 @@ impl Show {
     }
 
     pub fn show(&mut self, mut switch: Switch, now: f64, pen: &mut dyn Pen) {
+        // A ring and a row have nothing in common.
+        if self
+            .switch
+            .as_ref()
+            .is_some_and(|old| old.ring != switch.ring)
+        {
+            self.hide();
+        }
         let resting = self.resting();
         switch.computers.truncate(MOST_CARDS);
         switch.to = switch.to.min(switch.computers.len().saturating_sub(1));
@@ -121,6 +129,16 @@ impl Show {
         }
         self.since = now;
         self.switch = Some(switch);
+    }
+
+    /// Fade out from now on.
+    pub fn leave(&mut self) {
+        if let (Some(switch), Some(last)) = (&mut self.switch, self.last) {
+            switch.hold = Duration::ZERO;
+            self.since = last;
+        } else {
+            self.hide();
+        }
     }
 
     pub fn hide(&mut self) {

@@ -347,15 +347,23 @@ impl Shell {
             }
             self.notifications.announce(update.notices);
             if let Some(picker) = update.picker {
+                let listed = self.picker.as_ref().is_some_and(LivePicker::is_open);
                 let shown = self.picker.as_mut();
-                if !shown.is_some_and(|live| live.show(&mut self.renderer, &picker)) {
+                if !listed && self.popup.pick(&picker) {
+                    self.flash = None;
+                    self.wave = None;
+                    self.picker = None;
+                } else if !shown.is_some_and(|live| live.show(&mut self.renderer, &picker)) {
                     self.flash = None;
                     self.wave = None;
                     self.popup.hide();
                     self.picker = Some(LivePicker::new(&mut self.renderer, picker)?);
                 }
-            } else if let Some(live) = &mut self.picker {
-                live.close();
+            } else {
+                self.popup.close();
+                if let Some(live) = &mut self.picker {
+                    live.close();
+                }
             }
             let mut flash = update.flash;
             let effect = Effect::random(self.effect);

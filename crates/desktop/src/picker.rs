@@ -1,7 +1,8 @@
-//! A list of computers to choose from with the keyboard. Every computer has a
+//! A list of computers to choose from with the keyboard, for the looks without a
+//! ring of their own and for computers without a graphics card. Every computer has a
 //! card like the switch popup, and a live wave marks the selected one.
 use crate::{
-    Fade, POPUP_FALL, POPUP_RISE,
+    Fade, Highlight, Look, POPUP_FALL, POPUP_RISE,
     artwork::{HEIGHT, MARGIN, Renderer},
     opacity, platform,
     wave::{Effect, Playhead, Wave},
@@ -13,7 +14,16 @@ use tiny_skia::{Pixmap, PixmapPaint, Transform};
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Picker {
     pub title: String,
+    /// The computers, and an entry for all of them at the end.
     pub items: Vec<String>,
+    /// Operating systems of the computers, such as `macos`.
+    pub systems: Vec<Option<String>>,
+    /// This computer and its operating system.
+    pub here: (String, Option<String>),
+    /// The Keywave look has the computers around this one, if there is a
+    /// graphics card. The others have a list.
+    pub look: Look,
+    pub highlight: Highlight,
     pub selected: usize,
     pub accent: [u8; 3],
     pub light: bool,
@@ -126,6 +136,10 @@ impl LivePicker {
         true
     }
 
+    pub fn is_open(&self) -> bool {
+        self.closed.is_none()
+    }
+
     pub fn close(&mut self) {
         if self.closed.is_none() {
             self.closed = Some((Instant::now(), self.progress()));
@@ -186,6 +200,10 @@ mod tests {
         Picker {
             title: "Send clipboard to".into(),
             items: (0..items).map(|i| names[i % 5].into()).collect(),
+            systems: vec![],
+            here: Default::default(),
+            look: Look::Legacy,
+            highlight: Highlight::default(),
             selected,
             accent: [226, 37, 56],
             light,

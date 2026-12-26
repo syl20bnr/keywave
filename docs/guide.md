@@ -65,7 +65,7 @@ Choose an overlay size from 0.8× to 2×. It applies to the switch overlay and t
 
 Press <kbd>F7</kbd> to send the clipboard of the computer you are using. This is off by default. In **Settings → Peers → Send clipboard to**, choose **All** or **Selected** and check the computers that can get it, then choose **Save changes**. Pick another shortcut in **Settings → Input**. Each computer has its own choice, and both need a version that supports it.
 
-If only one of those computers is connected, the clipboard goes there right away. Otherwise a list opens in the style of the switch popup. Press <kbd>F7</kbd>, the arrow keys or <kbd>Tab</kbd> to move, <kbd>Enter</kbd> to send or <kbd>Esc</kbd> to cancel. A number sends to that entry directly. The last entry sends to all of them.
+If only one of those computers is connected, the clipboard goes there right away. Otherwise you choose. With the **Keywave** switch overlay, the computers are around the one you are using, and a wave points to the selected one. The other overlays show a list. Press <kbd>F7</kbd>, the arrow keys or <kbd>Tab</kbd> to move, <kbd>Enter</kbd> to send or <kbd>Esc</kbd> to cancel. A number sends to that entry directly. The last entry sends to all of them.
 
 Keywave sends copied text, an image or files up to 64 MB in total. It refuses folders and text that contains a Discovery Key. Anything else you copied goes out as it is, including passwords. The clipboard travels over the same encrypted connection as your input, only to paired computers.
 

@@ -1,5 +1,11 @@
 # Keywave changelog
 
+## Unreleased
+
+### Changed
+
+- With the **Keywave** switch overlay, <kbd>F7</kbd> shows this computer in the middle and the others evenly spread around it. A steady wave goes from the middle to the selected one. With **All computers** it runs on around the whole circle. The other overlays, and computers without a graphics card, keep the list.
+
 ## 1.3.1
 
 ### Improvements

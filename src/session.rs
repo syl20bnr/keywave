@@ -1174,13 +1174,23 @@ impl Session {
         let choice = self.choice.as_ref()?;
         let mut items: Vec<_> = choice.peers.iter().map(|(_, name)| name.clone()).collect();
         items.push(tr("All computers").into());
+        let state = &self.router.state;
+        let p = &state.preferences;
+        let systems = choice.peers.iter().map(|(id, _)| {
+            let peer = state.peers.iter().find(|peer| peer.id == *id);
+            peer.and_then(|peer| peer.os.clone())
+        });
         Some(Picker {
+            systems: systems.collect(),
+            here: (p.name.clone(), Some(std::env::consts::OS.into())),
+            look: p.look,
+            highlight: p.highlight,
             title: tr("Send clipboard to").into(),
             items,
             selected: choice.selected,
-            accent: self.router.state.preferences.accent.rgb(),
-            light: self.router.state.is_light(),
-            size: self.router.state.preferences.overlay_size,
+            accent: p.accent.rgb(),
+            light: state.is_light(),
+            size: p.overlay_size,
         })
     }
 
@@ -1797,6 +1807,8 @@ mod tests {
         let picker = app.picker().unwrap();
         assert_eq!(picker.items, ["Orion", "Studio", "All computers"]);
         assert_eq!(picker.selected, 0);
+        assert_eq!(picker.systems.len(), 2);
+        assert_eq!(picker.look, relay_desktop::Look::Keywave);
         app.share();
         assert_eq!(app.picker().unwrap().selected, 1);
         app.pick(Pick::Previous);

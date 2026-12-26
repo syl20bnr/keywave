@@ -11,10 +11,11 @@ use std::{
     time::{Duration, Instant},
 };
 
-use crate::{Flash, TICK, platform};
+use crate::{Flash, Picker, TICK, platform};
 use stage::{Picture, Stage, Track};
 use switch::Switch;
 
+use keywave_popup::light::MOST_CARDS;
 pub use keywave_popup::{fit, flight, switch};
 
 mod desk;
@@ -32,6 +33,10 @@ const DISPLAY: Duration = Duration::from_millis(25);
 
 enum Ask {
     Show(Box<(Switch, Track)>),
+    /// Open a list of computers, or show another state of it.
+    Pick(Box<Switch>),
+    /// Fade out.
+    Leave,
     Hide,
     /// The frame of this switch that is seen at a moment.
     Frame(u32, Instant),
@@ -81,6 +86,8 @@ fn draw(asked: &Receiver<Ask>, answer: &Sender<Answer>) -> Result<(), String> {
     for ask in asked {
         match ask {
             Ask::Show(show) => stage.show(show.0, show.1),
+            Ask::Pick(switch) => stage.pick(*switch),
+            Ask::Leave => stage.leave(),
             Ask::Hide => stage.hide(),
             Ask::Frame(id, at) => {
                 let _ = answer.send(Answer::Frame(id, stage.frame(at)?));
@@ -95,6 +102,8 @@ pub struct Popup {
     artist: Option<Artist>,
     /// The switch on screen.
     showing: bool,
+    /// The list of computers on screen.
+    list: Option<Switch>,
     /// Counts the switches.
     id: u32,
     overlay: Option<Screen>,
@@ -111,6 +120,7 @@ impl Popup {
         Self {
             artist: Some(Artist::new()),
             showing: false,
+            list: None,
             id: 0,
             overlay: None,
         }
@@ -129,6 +139,7 @@ impl Popup {
         let switch = Switch {
             computers: flash.row.computers.clone(),
             cells: flash.row.cells.clone(),
+            ring: false,
             margin: flash.row.margin,
             from: flash.row.from,
             to: flash.row.to,
@@ -150,6 +161,7 @@ impl Popup {
             Track::Sound,
         );
         self.id += 1;
+        self.list = None;
         self.showing = artist
             .asks
             .send(Ask::Show(Box::new((switch, track))))
@@ -157,7 +169,57 @@ impl Popup {
         self.showing
     }
 
+    /// Show a list with the computers around this one. False if the shell has
+    /// to show the list itself.
+    pub fn pick(&mut self, picker: &Picker) -> bool {
+        if picker.look != crate::Look::Keywave || picker.items.len() >= MOST_CARDS {
+            return false;
+        }
+        self.listen();
+        let Some(artist) = self.artist.as_ref().filter(|artist| artist.ready) else {
+            return false;
+        };
+        let (page, scale) = platform::screens();
+        let systems = picker
+            .systems
+            .iter()
+            .cloned()
+            .chain(std::iter::repeat(None));
+        let others = picker.items.iter().cloned().zip(systems);
+        let list = Switch {
+            computers: std::iter::once(picker.here.clone()).chain(others).collect(),
+            ring: true,
+            to: picker.selected + 1,
+            accent: picker.accent,
+            light: picker.light,
+            size: picker.size,
+            highlight: picker.highlight,
+            hold: Duration::MAX,
+            page,
+            scale,
+            ..Switch::default()
+        };
+        // The same list again must not start anew.
+        if self.showing && self.list.as_ref() == Some(&list) {
+            return true;
+        }
+        self.id += 1;
+        self.showing = artist.asks.send(Ask::Pick(Box::new(list.clone()))).is_ok();
+        self.list = self.showing.then_some(list);
+        self.showing
+    }
+
+    /// Close the list, if it is open.
+    pub fn close(&mut self) {
+        if self.list.take().is_some()
+            && let Some(artist) = &self.artist
+        {
+            let _ = artist.asks.send(Ask::Leave);
+        }
+    }
+
     pub fn hide(&mut self) {
+        self.list = None;
         if std::mem::take(&mut self.showing)
             && let Some(artist) = &self.artist
         {

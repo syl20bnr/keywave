@@ -262,6 +262,10 @@ fn showcase_clipboard() {
             items: ["Orion", "Zenith", "All computers"]
                 .map(Into::into)
                 .to_vec(),
+            systems: vec![],
+            here: Default::default(),
+            look: crate::Look::Legacy,
+            highlight: crate::Highlight::default(),
             selected,
             accent: SIGNAL,
             light: false,

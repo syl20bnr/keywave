@@ -4,7 +4,7 @@ use std::{rc::Rc, time::Instant};
 use keywave_popup::show::Show;
 use keywave_popup::strands;
 use keywave_popup::switch::{Look, Switch};
-use relay_keyboard::{Clip, Sound};
+use relay_keyboard::{Clip, Sound, Vibe};
 use tiny_skia::Pixmap;
 
 use super::desk::{self, Desk};
@@ -18,6 +18,8 @@ pub enum Track {
     Sound(Sound),
     /// The wave still moves without the sound.
     Silent(Clip, Instant),
+    /// One clip after the other, for as long as the popup is open.
+    Endless(Clip, Instant),
 }
 
 pub struct Stage {
@@ -86,6 +88,19 @@ impl Stage {
         self.track = Some(track);
     }
 
+    /// Show a list of computers, or another state of it.
+    pub fn pick(&mut self, switch: Switch) {
+        let track = match self.track.take() {
+            Some(track @ Track::Endless(..)) => track,
+            _ => Track::Endless(any(), Instant::now()),
+        };
+        self.show(switch, track);
+    }
+
+    pub fn leave(&mut self) {
+        self.show.leave();
+    }
+
     pub fn hide(&mut self) {
         self.show.hide();
         self.track = None;
@@ -97,9 +112,14 @@ impl Stage {
     }
 
     fn hear(&mut self) {
+        if let Some(Track::Endless(clip, start)) = &mut self.track
+            && start.elapsed() > clip.duration()
+        {
+            (*clip, *start) = (any(), Instant::now());
+        }
         let heard = match &self.track {
             Some(Track::Sound(sound)) => sound.playing(),
-            Some(Track::Silent(clip, start)) => Some((*clip, *start)),
+            Some(Track::Silent(clip, start) | Track::Endless(clip, start)) => Some((*clip, *start)),
             None => None,
         };
         let Some((clip, start)) = heard else { return };
@@ -152,12 +172,16 @@ impl Stage {
     }
 }
 
+fn any() -> Clip {
+    let clips = Vibe::SingleSaw.clips();
+    clips[fastrand::usize(..clips.len())]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use keywave_popup::show::place;
     use keywave_popup::switch::{Effect, Highlight};
-    use relay_keyboard::Vibe;
     use std::time::Duration;
 
     const FRAME: Duration = Duration::from_micros(16_667);
@@ -171,6 +195,7 @@ mod tests {
         Switch {
             computers: computers.map(|(n, os)| (n.into(), Some(os.into()))).into(),
             cells: vec![],
+            ring: false,
             margin: 28,
             from: 0,
             to: 1,
@@ -252,6 +277,69 @@ mod tests {
             }
             assert!(stage.show.landed(), "{name}");
             stage.hide();
+        }
+    }
+
+    /// Set `KEYWAVE_PREVIEW_DIR` to look at some of the frames.
+    #[test]
+    fn a_ring_stays_open_turns_and_leaves() {
+        let Some(mut stage) = stage() else { return };
+        let preview = std::env::var_os("KEYWAVE_PREVIEW_DIR").map(std::path::PathBuf::from);
+        for (others, light, highlight) in [
+            (3, false, Highlight::Beacon),
+            (4, true, Highlight::Heartbeat),
+            (5, false, Highlight::Spotlight),
+            (9, false, Highlight::Beacon),
+            (15, false, Highlight::Beacon),
+        ] {
+            let names = ["Orion", "Studio", "M4 Pro", "Atelier", "Server"];
+            let systems = ["linux", "macos", "windows"];
+            let mut ring = switch(Look::Keywave, highlight, Effect::Hop, light);
+            ring.computers.truncate(1);
+            for i in 1..others {
+                let os = systems[i % 3].into();
+                ring.computers.push((names[i % 5].into(), Some(os)));
+            }
+            ring.computers.push(("All computers".into(), None));
+            ring.ring = true;
+            ring.hold = Duration::MAX;
+            let start = Instant::now();
+            let mut frame = 0;
+            let mut slowest = Duration::ZERO;
+            for to in [1, 2, others] {
+                ring.to = to;
+                stage.pick(ring.clone());
+                let (grid, _) = place(&ring);
+                for n in 0..80 {
+                    let drawing = Instant::now();
+                    let picture = stage.frame(start + frame * FRAME).unwrap();
+                    slowest = slowest.max(drawing.elapsed());
+                    let image = picture.unwrap().image;
+                    frame += 1;
+                    assert_eq!(image.pixels()[0].alpha(), 0);
+                    for i in 0..=others {
+                        let [x, y] = grid.middle(i).map(|side| 2 * side as u32);
+                        assert!(image.pixel(x, y).unwrap().alpha() > 150, "{others} {i}");
+                    }
+                    if let Some(folder) = &preview
+                        && [6, 24, 79].contains(&n)
+                    {
+                        let file = folder.join(format!("ring-{others}-{to}-{n:02}.png"));
+                        image.save_png(file).unwrap();
+                    }
+                }
+                assert!(stage.show.landed());
+            }
+            eprintln!(
+                "{others}: {:?} a frame, {slowest:?} at most",
+                start.elapsed() / frame
+            );
+            stage.leave();
+            let left = (0..60).position(|n| {
+                let at = start + (frame + n) * FRAME;
+                stage.frame(at).unwrap().is_none()
+            });
+            assert!((20..30).contains(&left.unwrap()), "{left:?}");
         }
     }
 
