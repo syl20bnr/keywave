@@ -13,7 +13,7 @@ When Keywave starts, its banner appears on each display for two seconds. Keywave
 
 | Shortcut | What happens |
 | --- | --- |
-| <kbd>F8</kbd> | Move to the next connected computer, cycling alphabetically and skipping offline peers. |
+| <kbd>F8</kbd> | Move to the next connected computer, in the order of your arrangement and skipping offline peers. |
 | <kbd>F9</kbd> | Return the keyboard and mouse to their own computer. |
 | <kbd>F7</kbd> | [Send the clipboard](#send-the-clipboard) to another computer, once turned on. |
 
@@ -35,7 +35,7 @@ Drag the window by the empty space in its header. Closing the window leaves the 
 
 **Settings → Input** lets you choose which devices to send and change the shortcuts. Click a shortcut, then press any key or a combination such as <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd>. <kbd>Esc</kbd> cancels. A key you choose without modifiers no longer types on this computer, except on Linux, where applications see it too. On Linux, a shortcut runs once you release all of its keys.
 
-Arrange your computers at the end of **Settings → Peers**. Drag one onto another: arrows show the free places around it. Drop it on one of them, or in the middle to swap the two. With the keyboard, the arrow keys move the outlined computer, and <kbd>Page Up</kbd> and <kbd>Page Down</kbd> choose another one. The switch popup shows the computers from left to right, and down each column. The next computer shortcut follows the same order and skips computers that are not connected. Every change applies right away and reaches all your paired computers, so you can make it on any of them. A computer that is offline gets it once it is back. Versions before this one keep their own order.
+Arrange your computers at the end of **Settings → Peers**. Drag one onto another: arrows show the free places around it. Drop it on one of them, or in the middle to swap the two. With the keyboard, the arrow keys move the outlined computer, and <kbd>Page Up</kbd> and <kbd>Page Down</kbd> choose another one. The switch popup shows the computers from left to right, and down each column. The next computer shortcut follows the same order and skips computers that are not connected. With **Play a sound when switching**, phrases follow each other on the beat while the wave runs to a free place, and the last one plays to its end after the drop. A swap plays one phrase. Every change applies right away and reaches all your paired computers, so you can make it on any of them. A computer that is offline gets it once it is back. Versions before this one keep their own order.
 
 Turn on **Play a sound when switching** in **Settings → Input**. Choose a **Vibe** from Groove, Single Saw, Supersaw, Overdrive and Buzzsaw. Each has ten stereo phrases that Keywave picks at random. Set **Volume** and click **Preview** to try your selection before saving. **Save changes** applies it to this computer. Sound is off by default. If you haven't saved a vibe, Keywave uses Single Saw.
 

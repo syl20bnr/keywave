@@ -1247,6 +1247,7 @@ impl Program for Panel {
                 }
             }
         }
+        self.stop_hidden_drag();
         if changed {
             EventFlow::Consumed
         } else {

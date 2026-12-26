@@ -98,6 +98,7 @@ fn stream(
         {
             engine.trigger(cue);
         }
+        engine.hold(sound.held());
         let mut len = 0;
         for _ in 0..FRAMES {
             let Some(samples) = engine.next_frame() else {

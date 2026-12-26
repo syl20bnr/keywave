@@ -31,7 +31,7 @@ pub use platform::diagnostics;
 #[cfg(target_os = "macos")]
 pub use platform::{ACCESSIBILITY, INPUT_MONITORING, PERMISSIONS};
 pub use shortcut::{Modifiers, Shortcut};
-pub use sound::{Clip, RATE, Sound, Vibe, play_sound};
+pub use sound::{Clip, HeldSound, RATE, Sound, Vibe, hold_sound, play_sound};
 
 /// Shortcuts and devices shared by this sender. Shortcuts stay active when
 /// only the mouse is shared.

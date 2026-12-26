@@ -2,7 +2,7 @@
 
 use std::time::{Duration, Instant};
 
-use super::{Cue, Sound};
+use super::{Cue, Sound, Vibe};
 
 const SOURCE_RATE: u64 = super::RATE as u64;
 const SIXTEENTHS_PER_BEAT: u32 = 4;
@@ -16,6 +16,9 @@ pub(super) struct Engine {
     phase: u32,
     sixteenths: u32,
     pending: Option<Cue>,
+    /// Phrases of this vibe go on beat after beat, at this volume.
+    held: Option<(Vibe, u8)>,
+    rng: fastrand::Rng,
 }
 
 impl Engine {
@@ -27,7 +30,13 @@ impl Engine {
             phase: 0,
             sixteenths: 0,
             pending: None,
+            held: None,
+            rng: fastrand::Rng::new(),
         }
+    }
+
+    pub(super) fn hold(&mut self, held: Option<(Vibe, u8)>) {
+        self.held = held;
     }
 
     pub(super) fn trigger(&mut self, cue: Cue) {
@@ -62,7 +71,10 @@ impl Engine {
             // Keep the four-note run intact. Once only the release is left,
             // the next sixteenth is enough to bring the kick back in time.
             if self.sixteenths >= SIXTEENTHS_PER_BEAT
-                && let Some(cue) = self.pending.take()
+                && let Some(cue) = self.pending.take().or_else(|| {
+                    let (vibe, volume) = self.held?;
+                    Some(Cue::random(&mut self.rng, vibe, volume))
+                })
             {
                 self.start(cue);
             }
@@ -233,6 +245,33 @@ mod tests {
         engine.next_frame().unwrap();
         assert!(engine.pending.is_none());
         assert_eq!(engine.current.unwrap().position, SOURCE_RATE);
+    }
+
+    #[test]
+    fn a_held_sound_goes_on_and_ends_with_a_whole_phrase() {
+        let sound = Sound::default();
+        assert_eq!(sound.held(), None);
+        sound.hold(Some((Vibe::Groove, 80)));
+        assert_eq!(sound.held(), Some((Vibe::Groove, 80)));
+        let mut engine = Engine::new(48_000);
+        engine.trigger(FIRST);
+        engine.hold(sound.held());
+        // Let go in the middle of the third beat.
+        for _ in 0..55_000 {
+            engine.next_frame().unwrap();
+        }
+        let cue = engine.current.as_ref().unwrap().cue;
+        assert!(Vibe::Groove.clips().contains(&cue.clip()));
+        assert_eq!(cue.volume, 80);
+        sound.hold(None);
+        engine.hold(sound.held());
+        let mut rest = 0;
+        while engine.next_frame().is_some() {
+            rest += 1;
+            assert!(engine.current.as_ref().is_none_or(|voice| voice.cue == cue));
+        }
+        // The third phrase started after two beats.
+        assert_eq!(rest, 43_637 + cue.clip().frames() - 55_000);
     }
 
     #[test]

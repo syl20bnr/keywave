@@ -122,6 +122,8 @@ impl Clip {
 #[derive(Default, Debug)]
 struct Playback {
     request: AtomicU16,
+    /// The vibe and the volume that go on beat after beat.
+    held: AtomicU16,
     /// The index of the clip plus one, then its start in microseconds.
     playing: AtomicU64,
 }
@@ -171,6 +173,18 @@ impl Sound {
         (volume != 0).then_some(Cue { index, volume })
     }
 
+    /// Phrases of this vibe follow each other, at this volume.
+    fn hold(&self, held: Option<(Vibe, u8)>) {
+        let held = held.map_or([0; 2], |(vibe, volume)| [vibe as u8, volume]);
+        self.0.held.store(u16::from_le_bytes(held), Relaxed);
+    }
+
+    fn held(&self) -> Option<(Vibe, u8)> {
+        let [vibe, volume] = self.0.held.load(Relaxed).to_le_bytes();
+        let vibe = Vibe::ALL.get(usize::from(vibe)).copied()?;
+        (volume != 0).then_some((vibe, volume))
+    }
+
     /// Tell when the first frame of a clip is heard.
     fn publish(&self, playing: Option<(Cue, Instant)>) {
         let value = playing.map_or(0, |(cue, start)| {
@@ -203,11 +217,8 @@ impl Sound {
     }
 }
 
-/// Only the sound waits for the beat. Input routing never waits on the audio device.
-pub fn play_sound(vibe: Vibe, volume: u8) -> Option<Sound> {
-    if volume == 0 {
-        return None;
-    }
+/// The thread that owns the audio device while something plays.
+fn player() -> Option<&'static (SyncSender<()>, Sound)> {
     static PLAYER: LazyLock<Option<(SyncSender<()>, Sound)>> = LazyLock::new(|| {
         let (tx, rx) = mpsc::sync_channel(1);
         let sound = Sound::default();
@@ -223,10 +234,39 @@ pub fn play_sound(vibe: Vibe, volume: u8) -> Option<Sound> {
             .ok()
             .map(|_| (tx, sound))
     });
-    let (wake, sound) = PLAYER.as_ref()?;
+    PLAYER.as_ref()
+}
+
+/// Only the sound waits for the beat. Input routing never waits on the audio device.
+pub fn play_sound(vibe: Vibe, volume: u8) -> Option<Sound> {
+    if volume == 0 {
+        return None;
+    }
+    let (wake, sound) = player()?;
     sound.request(Cue::random(&mut fastrand::Rng::new(), vibe, volume));
     let _ = wake.try_send(());
     Some(sound.clone())
+}
+
+/// Plays one phrase after the other on the beat, as if someone hammered the
+/// switch shortcut. The last phrase plays to its end after the drop.
+#[derive(Debug)]
+pub struct HeldSound(());
+
+pub fn hold_sound(vibe: Vibe, volume: u8) -> Option<HeldSound> {
+    let sound = play_sound(vibe, volume)?;
+    sound.hold(Some((vibe, volume)));
+    Some(HeldSound(()))
+}
+
+impl Drop for HeldSound {
+    fn drop(&mut self) {
+        if let Some((wake, sound)) = player() {
+            sound.hold(None);
+            // The device stays open for the rest of the phrase.
+            let _ = wake.try_send(());
+        }
+    }
 }
 
 #[cfg(test)]

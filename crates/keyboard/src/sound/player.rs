@@ -26,7 +26,8 @@ pub(super) fn play(rx: &Receiver<()>, sound: &Sound) {
         // Longer than a pending beat plus the entire three-beat cue. Release
         // the device while idle and pick up the default output on the next burst.
         loop {
-            if rx.recv_timeout(Duration::from_secs(3)).is_err() {
+            let woken = rx.recv_timeout(Duration::from_secs(3)).is_ok();
+            if !woken && sound.held().is_none() {
                 return;
             }
             if failed.load(Relaxed) {
@@ -71,6 +72,7 @@ fn build<T: SizedSample + FromSample<f32>>(
                 if let Some(cue) = sound.take_request() {
                     engine.trigger(cue);
                 }
+                engine.hold(sound.held());
                 for frame in data.chunks_exact_mut(channels) {
                     let [l, r] = engine.next_frame().unwrap_or_default();
                     if channels == 1 {

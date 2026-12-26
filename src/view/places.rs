@@ -1,6 +1,7 @@
 //! Arranging the computers: drag one onto another, and drop it on a side.
 use super::*;
 use relay_desktop::{Glow, text_width};
+use relay_keyboard::{HeldSound, hold_sound, play_sound};
 use std::{
     cell::Cell,
     f32::consts::TAU,
@@ -66,6 +67,8 @@ pub(super) struct Arranging {
     slide: Rc<Slide>,
     /// The computer that the arrow keys move.
     chosen: Option<Id>,
+    /// Plays as long as the wave runs.
+    sound: Option<HeldSound>,
     /// Counts the changes of all this.
     changes: u64,
 }
@@ -176,8 +179,13 @@ impl Panel {
         (size[0] > 0.).then(|| Board::new(self.state.places(), size))
     }
 
+    /// Whether there is something to arrange.
+    fn arranges(&self) -> bool {
+        !self.state.runtime.paused && self.state.peers.iter().any(|p| p.trusted)
+    }
+
     pub(super) fn arrangement(&self) -> Option<View> {
-        if self.state.runtime.paused || !self.state.peers.iter().any(|p| p.trusted) {
+        if !self.arranges() {
             return None;
         }
         let state = &self.arranging;
@@ -283,6 +291,7 @@ impl Panel {
                     drag.pointer = event.position;
                     drag.over = board.over(drag.id, drag.pointer, drag.over.as_ref());
                 }
+                self.sound();
             }
             Gesture::Drop => {
                 state.begins = false;
@@ -336,11 +345,48 @@ impl Panel {
 
     fn put(&mut self, id: Id, beside: Id, side: [i8; 2]) {
         let layout = self.state.arranged(id, beside, side);
+        // The sound of the wave only has to end.
+        if layout.is_some() && self.arranging.sound.is_none() {
+            play_sound(self.draft.vibe, self.volume());
+        }
         self.glide(layout.is_some().then_some(id));
         if let Some(layout) = layout {
             // The other computers and the popup hear of it from the tray.
             self.state.layout = layout;
             self.submit(Command::Arrange(id, beside, side));
+        }
+    }
+
+    fn volume(&self) -> u8 {
+        if self.draft.sound {
+            self.draft.volume
+        } else {
+            0
+        }
+    }
+
+    /// Whether a wave runs to a free cell.
+    fn waves(&self) -> bool {
+        let over = self.arranging.drag.as_ref().and_then(|d| d.over.as_ref());
+        over.and_then(|over| over.side)
+            .is_some_and(|side| side != [0, 0])
+    }
+
+    /// The wave sounds like someone who hammers the switch shortcut.
+    fn sound(&mut self) {
+        let sound = self.arranging.sound.take();
+        self.arranging.sound = (self.waves())
+            .then(|| sound.or_else(|| hold_sound(self.draft.vibe, self.volume())))
+            .flatten();
+    }
+
+    /// Another page or a pause can take the picture away in the middle of a drag.
+    pub(super) fn stop_hidden_drag(&mut self) {
+        let runtime = &self.state.runtime;
+        let covered = self.updates || self.support || runtime.setup || runtime.input_blocked;
+        let shown = self.settings && self.tab == 2 && !covered && self.arranges();
+        if self.arranging.drag.is_some() && !shown {
+            self.glide(None);
         }
     }
 
@@ -355,6 +401,7 @@ impl Panel {
         {
             *at = drag.middle();
         }
+        self.sound();
         self.arranging.begins = false;
         self.arranging.changes += 1;
         self.arranging.slide = Rc::new(Slide {
@@ -1154,13 +1201,16 @@ mod tests {
         );
         point(&mut window, desk);
         window.window.advance(Duration::from_millis(300));
+        assert!(!panel(&window).waves(), "it swaps");
         save(&mut window, &format!("{name}-1.png"));
         point(&mut window, add(free, [6., 4.]));
         window.window.advance(Duration::from_millis(400));
         save(&mut window, &format!("{name}-2.png"));
         let drag = panel(&window).arranging.drag.clone().unwrap();
         assert_eq!(drag.over.unwrap().side, Some(side));
+        assert!(panel(&window).waves());
         release(&mut window);
+        assert!(!panel(&window).waves());
         assert_eq!(panel(&window).state.by_place(), [STUDIO, DESK, ORION]);
         for (n, wait) in [(3, 100), (4, 200), (5, 250), (6, 600)] {
             window.window.advance(Duration::from_millis(wait));
@@ -1187,6 +1237,23 @@ mod tests {
         release(&mut window);
         assert_eq!(panel(&window).state.layout, before);
         assert!(panel(&window).arranging.drag.is_none());
+    }
+
+    #[test]
+    fn a_drag_ends_when_its_page_goes_away() {
+        let mut window = window(false, Highlight::Beacon);
+        let (start, desk) = (middle(&window, [2, 0]), middle(&window, [0, 0]));
+        let free = middle(&window, [0, -1]);
+        point(&mut window, start);
+        press(&mut window);
+        point(&mut window, desk);
+        point(&mut window, free);
+        let mut panel = window.panel.borrow_mut();
+        panel.stop_hidden_drag();
+        assert!(panel.waves());
+        panel.state.runtime.paused = true;
+        panel.stop_hidden_drag();
+        assert!(!panel.waves());
     }
 
     #[test]
