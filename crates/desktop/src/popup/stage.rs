@@ -373,6 +373,10 @@ impl Stage {
         let mut cards = vec![];
         for (i, card) in flight.cards.iter().enumerate() {
             let mut colors = colors(switch, plain);
+            // A light card gets darker as it steps back, and the outline too.
+            if switch.light {
+                colors.edge = WHITE.map(|c| (f32::from(c) * (1. - 0.28 * card.dim)) as u8);
+            }
             let place = |colors| Place {
                 middle: [row.middle(i), 0.5 * size[1]],
                 scale: switch.scale,
@@ -383,6 +387,7 @@ impl Stage {
             if let Some(name) = moving {
                 if spotlight {
                     colors.ink = on_accent;
+                    colors.edge = opposite(on_accent);
                 }
                 let share = if i == to { 1. } else { card.lit };
                 name.draw(&mut names, &place(colors), card.lit, |at| trace(at) * share);
@@ -432,7 +437,13 @@ fn colors(switch: &Switch, ink: [u8; 3]) -> Colors {
         },
         wide: accent,
         split: accent.map(split),
+        edge: opposite(ink),
     }
+}
+
+/// The outline of letters in this color.
+fn opposite(ink: [u8; 3]) -> [u8; 3] {
+    if ink == INK { WHITE } else { INK }
 }
 
 /// Whether dark letters read better on this color.

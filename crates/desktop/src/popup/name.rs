@@ -34,6 +34,8 @@ const GLOW: f32 = 1.2;
 const SPLIT: f32 = 0.24;
 /// Share of the size by which the loudest sound splits the colors.
 const SPLIT_BY: f32 = 0.12;
+/// Width of the outline, as a share of the size of the text.
+const OUTLINE: f32 = 0.06;
 /// Widths of the blurs of the near and of the wide glow, as shares of the size
 /// of the text, and the strength of both.
 const NEAR: [f32; 2] = [0.05, 0.15];
@@ -63,7 +65,7 @@ struct Cell {
 #[derive(Debug)]
 pub struct Text {
     id: u64,
-    /// Coverage, near glow, wide glow and nothing, for each pixel.
+    /// Coverage, near glow, wide glow and outline, for each pixel.
     atlas: Vec<u8>,
     size: [usize; 2],
     cells: Vec<Cell>,
@@ -127,7 +129,7 @@ impl Pen {
             }
         }
         stamps.retain(|stamp| !stamp.dots.is_empty());
-        let pad = [SPLIT * em + 2., 2.];
+        let pad = [SPLIT * em + 2., OUTLINE * em + 2.];
         let pad = if glow { [GLOW * em; 2] } else { pad };
         let cells: Vec<_> = stamps.iter().map(|s| s.paint(pad, em, glow)).collect();
         let (atlas, size, cells) = pack(cells);
@@ -208,6 +210,22 @@ impl Stamp {
             // Joined strokes overlap.
             cover[i] = f32::max(cover[i], f32::from(a) / 255.);
         }
+        // The outline is round, and has a soft edge of one pixel.
+        let reach = OUTLINE * em;
+        let far = reach.ceil() as i32;
+        let around: Vec<_> = (-far..=far)
+            .flat_map(|y| (-far..=far).map(move |x| (x, y)))
+            .map(|(x, y)| (x, y, (reach + 0.5 - (x as f32).hypot(y as f32)).min(1.)))
+            .filter(|(_, _, share)| *share > 0.)
+            .collect();
+        let mut outline = vec![0.; cover.len()];
+        for &(x, y, a) in &self.dots {
+            for (right, down, share) in &around {
+                let (x, y) = (x + right - edges[0], y + down - edges[1]);
+                let i = y as usize * width + x as usize;
+                outline[i] = f32::max(outline[i], share * f32::from(a) / 255.);
+            }
+        }
         let glow = |blurs: [f32; 2]| {
             let mut clear = vec![1.; if glow { cover.len() } else { 0 }];
             for share in blurs.into_iter().filter(|_| glow) {
@@ -222,7 +240,14 @@ impl Stamp {
         let byte = |v: f32| (v * 255.).round() as u8;
         let light = |clear: &[f32], i: usize| clear.get(i).map_or(0, |c| byte(1. - c));
         let pixels = (0..cover.len())
-            .map(|i| [byte(cover[i]), light(&near, i), light(&wide, i), 0])
+            .map(|i| {
+                [
+                    byte(cover[i]),
+                    light(&near, i),
+                    light(&wide, i),
+                    byte(outline[i]),
+                ]
+            })
             .collect();
         (self.middle, edges, pixels)
     }
@@ -315,6 +340,8 @@ pub struct Colors {
     pub wide: [u8; 3],
     /// The opposite of the accent, for one side of split colors.
     pub split: [u8; 3],
+    /// The outline, which keeps the letters apart from what is behind them.
+    pub edge: [u8; 3],
 }
 
 /// The letters of a frame: one name after the other.
@@ -322,7 +349,15 @@ pub struct Colors {
 pub struct Names(Vec<(Arc<Text>, Vec<f32>)>);
 
 /// Numbers for each letter, as in `name.wgsl`.
-const LETTER: usize = 29;
+const LETTER: usize = 33;
+
+/// What to draw of a letter, from the bottom to the top.
+#[derive(Clone, Copy)]
+enum Layer {
+    Glow,
+    Outline,
+    Ink,
+}
 
 /// Where a name is and how it looks.
 pub struct Place {
@@ -338,7 +373,7 @@ impl Place {
     fn put(
         &self,
         letters: &mut Vec<f32>,
-        cell: &Cell,
+        (layer, cell): (Layer, &Cell),
         rows: [f32; 2],
         pose: [f32; 4],
         light: [f32; 4],
@@ -364,10 +399,12 @@ impl Place {
             near,
             wide,
             split,
+            edge,
         } = self.colors;
-        for [r, g, b] in [ink, near, wide, split] {
+        for [r, g, b] in [ink, near, wide, split, edge] {
             letters.extend([r, g, b].map(|c| f32::from(c) / 255.));
         }
+        letters.push(layer as u8 as f32);
     }
 }
 
@@ -375,10 +412,12 @@ impl Names {
     /// Add a name at rest.
     pub fn still(&mut self, text: &Arc<Text>, place: &Place, bright: f32) {
         let mut letters = vec![];
-        for cell in &text.cells {
+        let layers = [Layer::Outline, Layer::Ink];
+        let cells = |layer| text.cells.iter().map(move |cell| (layer, cell));
+        for (layer, cell) in layers.into_iter().flat_map(cells) {
             place.put(
                 &mut letters,
-                cell,
+                (layer, cell),
                 [f32::MIN, f32::MAX],
                 [0., 0., 0., 1.],
                 [bright, 0., 0., 0.],
@@ -438,7 +477,11 @@ impl Moving {
         };
         let tall = (text.bottom - text.top) / count as f32;
         let mut letters = vec![];
-        for n in 0..count {
+        let layers = [Layer::Glow, Layer::Outline, Layer::Ink];
+        let slices = layers
+            .into_iter()
+            .flat_map(|layer| (0..count).map(move |n| (layer, n)));
+        for (layer, n) in slices {
             let at = |n: usize| (text.top + n as f32 * tall).round();
             // The outer slices keep the glow above and below the name.
             let rows = [
@@ -465,7 +508,7 @@ impl Moving {
                 };
                 place.put(
                     &mut letters,
-                    cell,
+                    (layer, cell),
                     rows,
                     [slip, -pose.lift * em, pose.slope, scale],
                     [empty * pose.bright, full, pose.halo, split],
@@ -607,7 +650,8 @@ impl primitive::Pipeline for Pipeline {
         });
         let attributes = wgpu::vertex_attr_array![
             0 => Float32x2, 1 => Float32x4, 2 => Float32x2, 3 => Float32x4, 4 => Float32x4,
-            5 => Float32, 6 => Float32x3, 7 => Float32x3, 8 => Float32x3, 9 => Float32x3
+            5 => Float32, 6 => Float32x3, 7 => Float32x3, 8 => Float32x3, 9 => Float32x3,
+            10 => Float32x3, 11 => Float32
         ];
         let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
             label: Some("keywave name"),

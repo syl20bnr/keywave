@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Improvements
+
+- The names in the switch popup are always above the wave, with a thin outline that keeps them easy to read.
+
 ### Fixes
 
 - The switch popup shows the computer with the keyboard and mouse even if that computer doesn't accept input itself.
