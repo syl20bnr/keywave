@@ -124,8 +124,8 @@ pub fn room() -> Option<f32> {
     Some(pixels as f32 * 96. / y.max(96) as f32)
 }
 
-/// Ueye exposes the minimum size only. Keep that width on resize and
-/// maximize, and let the top and bottom edges keep adjusting the height.
+/// Ueye locks the resize grips. Windows can also resize the frameless panel
+/// through snap, the system menu or a direct window placement request.
 pub fn fix_panel_width(width_points: u32) {
     unsafe extern "system" fn attach(hwnd: HWND, width: LPARAM) -> i32 {
         let mut title = [0; 9];
@@ -136,8 +136,13 @@ pub fn fix_panel_width(width_points: u32) {
             .copied()
             .eq("Keywave".encode_utf16())
         {
-            // SAFETY: no borrowed data, and Windows removes the subclass on destroy.
-            unsafe { SetWindowSubclass(hwnd, Some(panel_frame), 1, width as usize) };
+            // SAFETY: same-thread HWND, no borrowed data. The subclass lives
+            // with this window. Keep maximize out of the system menu too.
+            unsafe {
+                let style = GetWindowLongW(hwnd, GWL_STYLE);
+                SetWindowLongW(hwnd, GWL_STYLE, style & !(WS_MAXIMIZEBOX as i32));
+                SetWindowSubclass(hwnd, Some(panel_frame), 1, width as usize);
+            }
             return 0;
         }
         1
@@ -154,6 +159,9 @@ unsafe extern "system" fn panel_frame(
     _: usize,
     width_points: usize,
 ) -> LRESULT {
+    if message == WM_SYSCOMMAND && w as u32 & 0xfff0 == SC_MAXIMIZE {
+        return 0;
+    }
     // Winit replaces the entire client rectangle of a maximized frameless
     // window with the monitor work area. Keep its vertical adjustment only.
     if message == WM_NCCALCSIZE && w != 0 && unsafe { IsZoomed(hwnd) } != 0 {
@@ -175,7 +183,6 @@ unsafe extern "system" fn panel_frame(
         WM_GETMINMAXINFO => {
             // SAFETY: Windows supplies a writable MINMAXINFO for this message.
             let limits = unsafe { &mut *(l as *mut MINMAXINFO) };
-            limits.ptMaxTrackSize.x = limits.ptMinTrackSize.x;
             limits.ptMaxSize.x = limits.ptMinTrackSize.x;
             // Vertically maximize over the current column, within the work area.
             let mut old = RECT::default();
@@ -203,33 +210,6 @@ unsafe extern "system" fn panel_frame(
                 let width = ((width_points as u32 * dpi + 48) / 96) as i32;
                 if width > 0 {
                     pos.cx = width;
-                }
-            }
-        }
-        WM_NCHITTEST => {
-            // Ueye handles a five-point resize strip inside the client area.
-            // Return a fixed border there before it can offer a horizontal drag.
-            let mut point = POINT {
-                x: l as i16 as i32,
-                y: (l >> 16) as i16 as i32,
-            };
-            let mut bounds = RECT::default();
-            // SAFETY: both output buffers live through their synchronous calls.
-            unsafe {
-                if GetClientRect(hwnd, &mut bounds) != 0 && ScreenToClient(hwnd, &mut point) != 0 {
-                    let edge = (5 * GetDpiForWindow(hwnd)).div_ceil(96) as i32;
-                    let side = point.x.min(bounds.right - 1 - point.x);
-                    if side < 2 * edge && IsZoomed(hwnd) == 0 {
-                        if point.y < 2 * edge {
-                            return HTTOP as LRESULT;
-                        }
-                        if bounds.bottom - point.y <= 2 * edge {
-                            return HTBOTTOM as LRESULT;
-                        }
-                    }
-                    if side < edge {
-                        return HTBORDER as LRESULT;
-                    }
                 }
             }
         }

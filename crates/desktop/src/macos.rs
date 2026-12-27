@@ -14,7 +14,7 @@ use objc2::{
 use objc2_app_kit::{
     NSApplication, NSApplicationActivationPolicy, NSBackingStoreType, NSColor, NSEvent,
     NSEventModifierFlags, NSEventType, NSPanel, NSPopUpMenuWindowLevel, NSScreen, NSView, NSWindow,
-    NSWindowCollectionBehavior, NSWindowDidMoveNotification, NSWindowStyleMask,
+    NSWindowButton, NSWindowCollectionBehavior, NSWindowDidMoveNotification, NSWindowStyleMask,
 };
 use objc2_foundation::{
     NSDictionary, NSNotification, NSNotificationCenter, NSNumber, NSPoint, NSRect, NSRunLoop,
@@ -255,6 +255,10 @@ pub fn center_next_window(fixed_width: bool) {
                         | NSWindowCollectionBehavior::FullScreenAuxiliary,
                 );
                 window.setCollectionBehavior(behavior | NSWindowCollectionBehavior::FullScreenNone);
+                if let Some(zoom) = window.standardWindowButton(NSWindowButton::ZoomButton) {
+                    zoom.setEnabled(false);
+                    zoom.setHidden(true);
+                }
             }
             let NSPoint { x, y } = middle(screen.frame(), screen.visibleFrame(), size);
             window.setFrameTopLeftPoint(NSPoint::new(x, y + size.height));

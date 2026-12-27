@@ -142,6 +142,13 @@ pub enum Message {
 
 type View = Element<Message>;
 
+fn panel_shell(
+    content: impl Into<View>,
+    actions: impl IntoIterator<Item = IconButton<Message>>,
+) -> View {
+    chrome::shell(content, Message::Browse(chrome::AUTHOR), actions, true)
+}
+
 fn eyebrow(text: &str) -> Label<Message> {
     Label::new(tr(text))
         .size(Size::Xxs)
@@ -1116,27 +1123,21 @@ impl Program for Panel {
 
     fn view(&self) -> View {
         let runtime = &self.state.runtime;
-        let credit = Message::Browse(chrome::AUTHOR);
         let support = self.support && !self.updates && !runtime.setup && !runtime.input_blocked;
         if !support && (self.updates || self.settings || runtime.setup || runtime.input_blocked) {
             self.show_preview(None);
         }
         if self.updates {
-            return chrome::shell(
-                scrolling_page("update-scroll", self.update_page()),
-                credit,
-                None,
-            );
+            return panel_shell(scrolling_page("update-scroll", self.update_page()), None);
         }
         if self.state.runtime.setup {
-            return chrome::shell(
+            return panel_shell(
                 scrolling_page("welcome-scroll", self.welcome()),
-                credit,
                 self.update_button(),
             );
         }
         if support {
-            return chrome::shell(self.support_page(), credit, None);
+            return panel_shell(self.support_page(), None);
         }
         let (label, icon) = if self.settings {
             ("Computers", Icon::Monitor)
@@ -1171,7 +1172,7 @@ impl Program for Panel {
             .into_iter()
             .chain([action]);
         if self.settings {
-            return chrome::shell(self.preferences(), credit, actions);
+            return panel_shell(self.preferences(), actions);
         }
         let mut noted = self.error.is_some() || self.state.notice.is_some();
         let mut notes = self.with_notice(group().gap(XL));
@@ -1193,7 +1194,7 @@ impl Program for Panel {
                     .full_width(true)
                     .on_press(Message::Send(Command::Retry)),
             );
-            return chrome::shell(scrolling_page("access-scroll", page), credit, actions);
+            return panel_shell(scrolling_page("access-scroll", page), actions);
         }
         if self.state.peers.iter().any(|p| p.online && !p.trusted)
             && !self.state.peers.iter().any(|p| p.ready)
@@ -1206,7 +1207,7 @@ impl Program for Panel {
             page = page.child(aside(notes));
         }
         let page = page.child(self.console()).child(aside(self.devices()));
-        chrome::shell(scroll("main-scroll", page), credit, actions)
+        panel_shell(scroll("main-scroll", page), actions)
     }
 
     fn window(&mut self, _event: &WindowEvent, requests: &mut Vec<WindowRequest>) -> EventFlow {

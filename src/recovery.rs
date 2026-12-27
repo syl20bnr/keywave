@@ -109,6 +109,7 @@ impl Program for Recovery {
                 ),
             Action::Author,
             None,
+            false,
         )
     }
 }

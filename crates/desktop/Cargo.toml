@@ -41,7 +41,7 @@ objc2 = "0.6"
 objc2-app-kit = { version = "0.3", default-features = false, features = [
     "std", "NSApplication", "NSColor", "NSGraphics", "NSImage", "NSImageView",
     "NSAppearance", "NSPanel", "NSScreen", "NSWindow", "NSRunningApplication", "NSGraphicsContext",
-    "NSMenu", "NSMenuItem", "NSBox", "NSView", "NSFont", "NSControl",
+    "NSMenu", "NSMenuItem", "NSBox", "NSView", "NSFont", "NSControl", "NSButton",
     "NSParagraphStyle", "NSTextField", "NSEvent", "NSCell",
     "NSBitmapImageRep", "NSColorSpace", "NSImageRep", "NSResponder",
 ] }

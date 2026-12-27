@@ -31,6 +31,7 @@ pub fn options(theme: ThemeConfig, size: (f32, f32), min_size: (f32, f32)) -> Ho
         centered: !cfg!(target_os = "macos"),
         size,
         min_size: Some(min_size),
+        fixed_width: size.0 == min_size.0,
         // Like Track, avoid a full-window multisample pass per canvas layer.
         antialiasing: false,
         theme,
@@ -115,6 +116,7 @@ pub fn shell<M: Clone + 'static>(
     content: impl Into<Element<M>>,
     browse: M,
     actions: impl IntoIterator<Item = IconButton<M>>,
+    fixed_width: bool,
 ) -> Element<M> {
     let content = Column::new()
         .width(Length::Fill)
@@ -136,8 +138,12 @@ pub fn shell<M: Clone + 'static>(
             // Ueye scales the controls and 24pt of extra drag space together.
             // Reserve just the controls. The middle of the bar still drags.
             let controls = WindowControlPosition::TopRight;
-            let (_, reserved) = controls.insets_for_drag_width_points(24.);
-            r.right * controls.strip_width_points() / reserved
+            let strip = if fixed_width {
+                2. * controls.button_width_points()
+            } else {
+                controls.strip_width_points()
+            };
+            r.right * strip / (strip + 24.)
         }
         _ => 12.,
     };
