@@ -87,10 +87,11 @@ fn check_scene(scene: &str, script: &str) -> anyhow::Result<()> {
     let read = |path: &str| -> anyhow::Result<Value> {
         Ok(serde_json::from_slice(&fs::read(root().join(path))?)?)
     };
-    let (width, height) = match scene {
-        "welcome" | "update" => (540, 584),
-        "update-notice" => (540, 616),
-        _ => (1280, 800),
+    let width = 540;
+    let height = match scene {
+        "welcome" | "update" => 584,
+        "update-notice" => 616,
+        _ => 890,
     };
     fs::write(
         &request,
