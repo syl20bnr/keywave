@@ -2,11 +2,13 @@
 
 ## Build from source
 
-Install [Rust with rustup](https://rustup.rs/) and the native build tools for the host. This repository pins Rust 1.100.1. Cargo fetches [Ueye](https://github.com/tracel-ai/ueye) at the pinned Git tag. See the [access requirements](releases.md). The app uses the `iced-minimal` renderer. Packaged apps run without a Rust toolchain.
+Install [Rust with rustup](https://rustup.rs/) and the native build tools for the host. This repository pins Rust 1.100.1. See the [access requirements](releases.md). The app uses the `iced-minimal` renderer. Packaged apps run without a Rust toolchain.
+
+This development build uses [Ueye](https://github.com/tracel-ai/ueye) from `../../tracel/ueye` with fixed-width windows on top of v0.24.4. The change is local to Ueye's `main`. Before building in CI or releasing, switch the three Ueye workspace dependencies back to a published revision that includes this change.
 
 ```sh
 cargo install tracel-xtask-cli
-xtask run
+xtask run --release
 ```
 
 Run `xtask package` on each target OS for an optimized build. It writes to the local `dist/` directory without installing anything.
@@ -47,12 +49,25 @@ xtask scenes
 `xtask scenes` exercises first launch, updates, Discovery Key setup, language selection, settings and pairing with the iced headless renderer and compares the reviewed pixel baselines. `xtask test all` covers the workspace. The screenshots in the documentation use deterministic example computers. To include a read-only GitHub update check, live mDNS, the settings window lifecycle and the Windows overlay smoke test, run the following from an interactive desktop on a private network.
 
 ```sh
-cargo test --locked --workspace -- --include-ignored --test-threads=1
+cargo test --release --locked --workspace -- --include-ignored --test-threads=1 --skip native_scroll
 ```
 
 The three-peer test stops at the OS input boundary. For a hardware check, cycle through all three computers, type in an editor, drag a window across monitors and scroll on both axes. Check that the sending pointer stays put and that reaching an outer edge keeps the same computer active. Press F9 mid-drag, then repeat with a disconnect. Check that the destination releases the button and that local typing and movement resume.
 
 CI builds and tests on Windows, macOS and Linux runners. If Ueye is private, configure the Actions secret `UEYE_READ_TOKEN` with read-only Contents access to `tracel-ai/ueye`. Fork pull requests do not receive that secret.
+
+## Settings animation and scrolling
+
+The settings window uses Ueye’s GPU renderer with a software fallback. Set `ICED_BACKEND=tiny-skia` to check the fallback. Keep the Ueye release and all four `-vendored` tags in the root manifest in sync when upgrading.
+
+The panel tests check scrolling, redraws, and scrollbar drags at a simulated 120 Hz. For the native Windows test, keep the pointer on the primary 120 Hz display and leave the panel unobscured. The test opens the release panel with sample computers, checks its width and window controls, and positions the panel under the stationary pointer. It sends wheel events directly to that panel and checks a pixel on its scrollbar to confirm movement.
+
+```sh
+cargo build --release --locked --bin keywave
+cargo test --locked --test test_panel native_scroll -- --ignored --nocapture
+```
+
+Ueye’s frame budget requires at least 118 FPS, a 95th-percentile frame interval of at most 10 ms, no interval over 25 ms and no frames drawn at a stale size.
 
 ## The switch popup
 
@@ -63,8 +78,6 @@ Ueye draws the switch popup on its Iced backend, the same way on Windows, macOS 
 The audio callback publishes the moment at which the first sample of a clip is heard. The popup draws the part of the clip that is heard when the frame appears.
 
 To see it with the sound, run `cargo run --release -p relay-desktop --example popup`. It goes through the looks and sizes and then ends. To save some frames of every look as pictures, set `KEYWAVE_PREVIEW_DIR` to a folder and run `cargo test --release -p relay-desktop every_look`.
-
-The settings window needs no graphics card. Keywave starts it with `ICED_BACKEND=tiny-skia`.
 
 ## Third-party notices
 
