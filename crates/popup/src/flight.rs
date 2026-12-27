@@ -413,7 +413,8 @@ impl Flight {
             self.sides = [1., 0.];
         }
         let way = sub(goal, self.head);
-        if dot(self.speed, way) <= 0. {
+        // A light that came to a card leaves from there, even if it still moves.
+        if self.landed || dot(self.speed, way) <= 0. {
             self.start = self.head;
         }
         // Leave at full speed, but never lose the speed of a light in flight.
@@ -788,6 +789,23 @@ mod tests {
             flight.advance(&grid, 0.01);
         }
         assert!(near(flight.ends(), [110., 0.]));
+    }
+
+    #[test]
+    fn the_next_wave_starts_at_the_card_that_the_light_left() {
+        let mut row = switch(3, 2560., Look::Keywave, 100);
+        row.cells = vec![[0, 1], [1, 0], [2, 1]];
+        let grid = Grid::new(&row);
+        let mut flight = Flight::default();
+        flight.launch(&go(&row, 0, 1), &grid, true);
+        for to in [2, 0, 1, 2] {
+            for _ in 0..200 {
+                flight.advance(&grid, 0.01);
+            }
+            let left = flight.to;
+            flight.launch(&go(&row, left, to), &grid, false);
+            assert!(length(sub(flight.start, grid.middle(left))) < 1.);
+        }
     }
 
     #[test]
