@@ -5747,6 +5747,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "objc2-io-surface",
  "objc2-quartz-core 0.3.2",
+ "rayon",
  "relay-keyboard",
  "resvg 0.45.1",
  "rustix 1.1.6",

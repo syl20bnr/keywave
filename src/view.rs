@@ -361,6 +361,13 @@ impl Panel {
         panel
     }
 
+    /// Never display the previous computer while the first new frame draws.
+    fn show_preview(&self, scene: Option<PreviewScene>) {
+        if self.preview.borrow_mut().show(scene) {
+            self.frame.borrow_mut().take();
+        }
+    }
+
     /// Whether the preview has moved on.
     fn collect_frame(&self) -> bool {
         let Some(new) = self.preview.borrow().take() else {
@@ -393,8 +400,7 @@ impl Panel {
             .map_or(540., |[width, _]| width);
         let width = window.min(PAGE_WIDTH) - 2. * (PAGE_MARGIN - Preview::MARGIN);
         let width = width.max(260.) as u32;
-        let mut preview = self.preview.borrow_mut();
-        preview.show(Some(PreviewScene {
+        self.show_preview(Some(PreviewScene {
             name: name.into(),
             accent,
             light: self.state.is_light(),
@@ -402,7 +408,6 @@ impl Panel {
             width,
             playing,
         }));
-        drop(preview);
         self.collect_frame();
         // Screen readers and the first moment before a frame get the name.
         let label = Column::new()
@@ -1114,7 +1119,7 @@ impl Program for Panel {
         let credit = Message::Browse(chrome::AUTHOR);
         let support = self.support && !self.updates && !runtime.setup && !runtime.input_blocked;
         if !support && (self.updates || self.settings || runtime.setup || runtime.input_blocked) {
-            self.preview.borrow_mut().show(None);
+            self.show_preview(None);
         }
         if self.updates {
             return chrome::shell(

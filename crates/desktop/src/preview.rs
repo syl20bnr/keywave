@@ -23,8 +23,8 @@ const REPLAY: Duration = Duration::from_secs(5);
 const BEAT: Duration = Duration::from_millis(455);
 /// An audio device can take this long to start.
 const PATIENCE: Duration = Duration::from_secs(2);
-/// The window repaints on the CPU, so draw fewer frames than the popup does.
-const FRAME: Duration = Duration::from_millis(33);
+/// A preview frame at 120 Hz, including the time spent drawing it.
+const FRAME: Duration = Duration::from_nanos(1_000_000_000 / 120);
 /// The moment of the first clip that a still shows.
 const STILL_SECONDS: f32 = 0.13;
 
@@ -49,8 +49,10 @@ pub struct PreviewFrame {
     pub rgba: Vec<u8>,
 }
 
+type Frames = Arc<Mutex<Option<PreviewFrame>>>;
+
 enum Request {
-    Show(Option<PreviewScene>),
+    Show(Option<PreviewScene>, Frames),
     /// Switch to the computer on the popup, as loud as the volume.
     Play(u8),
 }
@@ -59,7 +61,7 @@ enum Request {
 pub struct Preview {
     scene: Option<PreviewScene>,
     worker: Option<Sender<Request>>,
-    frame: Arc<Mutex<Option<PreviewFrame>>>,
+    frame: Frames,
 }
 
 impl Preview {
@@ -68,16 +70,15 @@ impl Preview {
     /// Transparent space around the card in points, for its shadow and glow.
     pub const MARGIN: f32 = MARGIN;
 
-    /// Call `wake` whenever [`Self::take`] has a new frame.
+    /// Wake once when a frame becomes available. Until [`Self::take`], a
+    /// faster renderer replaces that frame without queuing further wakes.
     pub fn start(wake: impl Fn() + Send + 'static) -> Self {
         let (worker, requests) = mpsc::channel();
-        let frame = Arc::new(Mutex::new(None));
-        let output = frame.clone();
-        thread::spawn(move || animate(&requests, &output, wake));
+        thread::spawn(move || animate(&requests, wake));
         Self {
             scene: None,
             worker: Some(worker),
-            frame,
+            frame: Arc::default(),
         }
     }
 
@@ -90,14 +91,17 @@ impl Preview {
         }
     }
 
-    /// Change the popup. `None` stops drawing while it is out of sight.
-    pub fn show(&mut self, scene: Option<PreviewScene>) {
+    /// Whether the scene changed and its last displayed frame should be
+    /// discarded. `None` stops drawing while the popup is out of sight.
+    pub fn show(&mut self, scene: Option<PreviewScene>) -> bool {
         if self.scene == scene {
-            return;
+            return false;
         }
         self.scene.clone_from(&scene);
+        // A frame already being drawn can only reach the previous scene.
+        self.frame = Arc::default();
         if let Some(worker) = &self.worker {
-            let _ = worker.send(Request::Show(scene));
+            let _ = worker.send(Request::Show(scene, self.frame.clone()));
         } else if let Some(scene) = scene {
             let mut wave = popup(&mut Renderer::new(), &scene, Effect::Hop);
             if scene.playing {
@@ -108,6 +112,7 @@ impl Preview {
             }
             *lock(&self.frame) = Some(straight(wave.frame()));
         }
+        true
     }
 
     /// Play the animation now, with a sound unless the volume is zero. Quick
@@ -201,10 +206,11 @@ impl Animator {
 
     fn play_silently(&mut self, scene: &PreviewScene) {
         let clips = scene.vibe.clips();
+        let wave = self.popup(scene);
         let now = Instant::now();
         self.next = now + REPLAY;
         self.play = Some(Play::Silent {
-            wave: self.popup(scene),
+            wave,
             clip: clips[fastrand::usize(..clips.len())],
             start: now,
             drawn: now,
@@ -214,7 +220,7 @@ impl Animator {
     /// Show another scene. Returns a still if nothing moves on it yet.
     fn show(&mut self, scene: Option<PreviewScene>) -> Option<PreviewFrame> {
         let resized = matches!((&self.scene, &scene), (Some(old), Some(new))
-            if *old == PreviewScene { width: old.width, ..new.clone() });
+            if old.width != new.width && *old == PreviewScene { width: old.width, ..new.clone() });
         self.play = None;
         self.scene = scene;
         let scene = self.scene.as_ref()?;
@@ -247,7 +253,20 @@ impl Animator {
     }
 }
 
-fn animate(requests: &Receiver<Request>, output: &Mutex<Option<PreviewFrame>>, wake: impl Fn()) {
+/// Keep a steady phase through small wake-up delays. After a pause or a
+/// missed frame, start afresh without trying to catch up.
+fn next_frame(due: Instant, now: Instant) -> Instant {
+    let next = due + FRAME;
+    if next > now { next } else { now + FRAME }
+}
+
+fn publish(output: &Frames, frame: PreviewFrame, wake: &impl Fn()) {
+    if lock(output).replace(frame).is_none() {
+        wake();
+    }
+}
+
+fn animate(requests: &Receiver<Request>, wake: impl Fn()) {
     let mut animator = Animator {
         renderer: Renderer::new(),
         scene: None,
@@ -255,15 +274,21 @@ fn animate(requests: &Receiver<Request>, output: &Mutex<Option<PreviewFrame>>, w
         play: None,
         next: Instant::now(),
     };
+    let mut due = Instant::now();
+    let mut output = Frames::default();
     loop {
         let replays = (animator.scene.as_ref()).is_some_and(|scene| scene.playing);
-        let waiting = match animator.play {
-            Some(_) => Some(Instant::now() + FRAME),
-            None => replays.then_some(animator.next),
-        };
-        let request = match waiting {
-            Some(at) => requests.recv_timeout(at.saturating_duration_since(Instant::now())),
-            None => requests.recv().map_err(|_| RecvTimeoutError::Disconnected),
+        let request = if animator.play.is_some() {
+            // As in the switch popup, use the high-resolution sleep on
+            // Windows. Sample pending input just before drawing each frame.
+            if let Some(left) = due.checked_duration_since(Instant::now()) {
+                thread::sleep(left);
+            }
+            requests.recv_timeout(Duration::ZERO)
+        } else if replays {
+            requests.recv_timeout(animator.next.saturating_duration_since(Instant::now()))
+        } else {
+            requests.recv().map_err(|_| RecvTimeoutError::Disconnected)
         };
         if matches!(request, Err(RecvTimeoutError::Disconnected)) {
             return;
@@ -273,7 +298,11 @@ fn animate(requests: &Receiver<Request>, output: &Mutex<Option<PreviewFrame>>, w
         let (mut scene, mut volume) = (None, None);
         for request in request.into_iter().chain(requests.try_iter()) {
             match request {
-                Request::Show(change) => scene = Some(change),
+                Request::Show(change, frames) => {
+                    scene = Some(change);
+                    output = frames;
+                    volume = None;
+                }
                 Request::Play(loudness) => volume = Some(loudness),
             }
         }
@@ -285,7 +314,7 @@ fn animate(requests: &Receiver<Request>, output: &Mutex<Option<PreviewFrame>>, w
             && let Some(scene) = animator.scene.clone().filter(|scene| scene.playing)
         {
             // Nobody collects frames while the window is minimized.
-            let unseen = animator.play.is_none() && lock(output).is_some();
+            let unseen = animator.play.is_none() && lock(&output).is_some();
             if unseen || matches!(animator.play, Some(Play::Live { .. })) {
                 animator.next = Instant::now() + REPLAY;
             } else {
@@ -293,6 +322,7 @@ fn animate(requests: &Receiver<Request>, output: &Mutex<Option<PreviewFrame>>, w
             }
         }
         if let Some(play) = &mut animator.play {
+            due = next_frame(due, Instant::now());
             match play.advance() {
                 Some(next) => frame = Some(next),
                 None if matches!(play, Play::Live { start, .. } if start.elapsed() < PATIENCE) => {}
@@ -300,8 +330,7 @@ fn animate(requests: &Receiver<Request>, output: &Mutex<Option<PreviewFrame>>, w
             }
         }
         if let Some(frame) = frame {
-            *lock(output) = Some(frame);
-            wake();
+            publish(&output, frame, &wake);
         }
     }
 }
@@ -319,6 +348,58 @@ mod tests {
             width: 492,
             playing: true,
         }
+    }
+
+    #[test]
+    fn drawing_and_wake_delays_do_not_add_to_the_preview_period() {
+        let start = Instant::now();
+        let mut due = start;
+        for _ in 0..120 {
+            due = next_frame(due, due + Duration::from_micros(250));
+        }
+        assert!((due - start).abs_diff(Duration::from_secs(1)) < Duration::from_micros(1));
+        let late = due + 3 * FRAME;
+        assert_eq!(next_frame(due, late), late + FRAME);
+    }
+
+    #[test]
+    fn wakes_coalesce_and_a_new_scene_supersedes_in_flight_frames() {
+        let (worker, requests) = mpsc::channel();
+        let mut preview = Preview {
+            worker: Some(worker),
+            ..Preview::still()
+        };
+        let output = || match requests.try_recv().unwrap() {
+            Request::Show(_, frames) => frames,
+            Request::Play(_) => panic!("expected a scene"),
+        };
+        let wakes = std::cell::Cell::new(0);
+        let wake = || wakes.set(wakes.get() + 1);
+        let pixel = |red| PreviewFrame {
+            width: 1,
+            height: 1,
+            rgba: vec![red, 0, 0, 255],
+        };
+
+        assert!(preview.show(Some(scene())));
+        let first = output();
+        publish(&first, pixel(1), &wake);
+        publish(&first, pixel(2), &wake);
+        assert!(!preview.show(Some(scene())));
+        assert_eq!(wakes.get(), 1);
+        assert_eq!(preview.take().unwrap().rgba[0], 2);
+        publish(&first, pixel(3), &wake);
+        assert_eq!(wakes.get(), 2);
+
+        assert!(preview.show(Some(PreviewScene {
+            name: "Desk".into(),
+            ..scene()
+        })));
+        assert!(preview.take().is_none());
+        publish(&output(), pixel(4), &wake);
+        publish(&first, pixel(5), &wake);
+        assert_eq!(preview.take().unwrap().rgba[0], 4);
+        assert!(preview.take().is_none());
     }
 
     #[test]

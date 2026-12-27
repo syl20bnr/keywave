@@ -127,34 +127,47 @@ fn tube(index: usize, age: f32) -> f32 {
 }
 
 fn ripple(layer: &mut Pixmap, age: f32, level: f32) {
-    let source = layer.clone();
     let (width, height) = (layer.width() as usize, layer.height() as usize);
+    // A ripple moves letters vertically by at most RIPPLE pixels. Leave
+    // the transparent rows beyond their reach alone.
+    let source = layer.pixels();
+    let Some(first) = source.iter().position(|p| p.alpha() != 0) else {
+        return;
+    };
+    let last = source.iter().rposition(|p| p.alpha() != 0).unwrap();
+    let top = (first / width).saturating_sub(RIPPLE as usize);
+    let bottom = (last / width + 1 + RIPPLE as usize).min(height);
+    let band = top * width..bottom * width;
+    let source = source[band.clone()].to_vec();
     let shifts: Vec<f32> = (0..width)
         .map(|x| RIPPLE * level * (x as f32 / RIPPLE_LENGTH - age * RIPPLE_SPEED).sin())
         .collect();
     let at = |x: usize, y: isize| {
-        let row = usize::try_from(y).ok().filter(|y| *y < height);
-        row.map_or(PremultipliedColorU8::TRANSPARENT, |y| {
-            source.pixels()[y * width + x]
-        })
-    };
-    for (i, pixel) in layer.pixels_mut().iter_mut().enumerate() {
-        let x = i % width;
-        let y = (i / width) as f32 + shifts[x];
-        let share = y - y.floor();
-        let (a, b) = (at(x, y.floor() as isize), at(x, y.floor() as isize + 1));
-        if a.alpha() | b.alpha() == 0 {
-            *pixel = PremultipliedColorU8::TRANSPARENT;
-            continue;
+        if (top as isize..bottom as isize).contains(&y) {
+            source[(y as usize - top) * width + x]
+        } else {
+            PremultipliedColorU8::TRANSPARENT
         }
-        let mix = |a: u8, b: u8| (f32::from(a) * (1. - share) + f32::from(b) * share) as u8;
-        *pixel = PremultipliedColorU8::from_rgba(
-            mix(a.red(), b.red()),
-            mix(a.green(), b.green()),
-            mix(a.blue(), b.blue()),
-            mix(a.alpha(), b.alpha()),
-        )
-        .unwrap();
+    };
+    let rows = layer.pixels_mut()[band].chunks_exact_mut(width);
+    for (row, pixels) in (top..).zip(rows) {
+        for (x, pixel) in pixels.iter_mut().enumerate() {
+            let y = row as f32 + shifts[x];
+            let share = y - y.floor();
+            let (a, b) = (at(x, y.floor() as isize), at(x, y.floor() as isize + 1));
+            if a.alpha() | b.alpha() == 0 {
+                *pixel = PremultipliedColorU8::TRANSPARENT;
+                continue;
+            }
+            let mix = |a: u8, b: u8| (f32::from(a) * (1. - share) + f32::from(b) * share) as u8;
+            *pixel = PremultipliedColorU8::from_rgba(
+                mix(a.red(), b.red()),
+                mix(a.green(), b.green()),
+                mix(a.blue(), b.blue()),
+                mix(a.alpha(), b.alpha()),
+            )
+            .unwrap();
+        }
     }
 }
 
@@ -202,6 +215,19 @@ mod tests {
             previous = Some(effect);
         }
         assert_eq!(seen.len(), Effect::ALL.len());
+    }
+
+    #[test]
+    fn a_ripple_reaches_into_empty_rows_without_leaving_the_previous_letter() {
+        use std::f32::consts::FRAC_PI_2;
+        for (phase, offset) in [(1., RIPPLE), (3., -RIPPLE)] {
+            let mut layer = Pixmap::new(1, 64).unwrap();
+            let ink = PremultipliedColorU8::from_rgba(255, 255, 255, 255).unwrap();
+            layer.pixels_mut()[32] = ink;
+            ripple(&mut layer, phase * FRAC_PI_2 / RIPPLE_SPEED, 1.);
+            assert_eq!(layer.pixels()[(32. + offset) as usize], ink);
+            assert_eq!(layer.pixels()[32], PremultipliedColorU8::TRANSPARENT);
+        }
     }
 
     #[test]

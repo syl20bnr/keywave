@@ -14,6 +14,7 @@ use std::{f32::consts::FRAC_PI_2, time::Instant};
 
 pub(crate) use effect::{Effect, Moves};
 use light::Light;
+use rayon::prelude::*;
 use relay_keyboard::Sound;
 use tiny_skia::{
     FillRule, LineCap, LineJoin, Mask, Path, PathBuilder, Pixmap, PremultipliedColorU8, Stroke,
@@ -141,12 +142,20 @@ impl Wave {
         let fill = |mask: &mut Mask, path: &Path| {
             mask.fill_path(path, FillRule::Winding, true, Transform::identity());
         };
-        for channel in 0..2 {
-            fill(traces, &line(&self.trace(&shape, channel), 2.6));
-            let spectrum = self.spectrum(&shape, channel);
-            fill(outline, &line(&spectrum, 1.8));
-            fill(body, &spectrum);
-        }
+        rayon::join(
+            || {
+                for channel in 0..2 {
+                    fill(traces, &line(&self.trace(&shape, channel), 2.6));
+                }
+            },
+            || {
+                for channel in 0..2 {
+                    let spectrum = self.spectrum(&shape, channel);
+                    fill(outline, &line(&spectrum, 1.8));
+                    fill(body, &spectrum);
+                }
+            },
+        );
         // The louder the sound, the brighter the lamp.
         let power = 0.3 + 0.7 * shape.level;
         self.shine(traces.data(), body.data(), power, elapsed);
@@ -234,10 +243,9 @@ impl Wave {
 
     fn paint(&mut self, traces: &[u8], outline: &[u8], body: &[u8], power: f32, split: [usize; 2]) {
         let width = self.frame.width() as usize;
-        let (mut glow, mut halo) = (vec![0.; width], vec![0.; width]);
-        for (y, frame) in self.frame.pixels_mut().chunks_exact_mut(width).enumerate() {
-            self.glow.row(y, &mut glow);
-            self.halo.row(y, &mut halo);
+        let paint = |[glow, halo]: &mut [Vec<f32>; 2], (y, frame): (usize, &mut [_])| {
+            self.glow.row(y, glow);
+            self.halo.row(y, halo);
             let row = y * width..(y + 1) * width;
             let card = &self.card.pixels()[row.clone()];
             let name = &self.name.face.pixels()[row.clone()];
@@ -289,7 +297,16 @@ impl Wave {
                 frame[x] =
                     PremultipliedColorU8::from_rgba(color[0], color[1], color[2], alpha).unwrap();
             }
-        }
+        };
+        // Independent rows, in at most four bands sharing the renderer's
+        // worker pool. Reuse the two light rows for the whole band.
+        let rows = (self.frame.height() as usize).div_ceil(4);
+        self.frame
+            .pixels_mut()
+            .par_chunks_exact_mut(width)
+            .enumerate()
+            .with_min_len(rows)
+            .for_each_init(|| [vec![0.; width], vec![0.; width]], paint);
     }
 }
 
