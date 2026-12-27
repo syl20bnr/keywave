@@ -396,6 +396,9 @@ msgstr "Mostrar el sentido del control en el icono"
 msgid "Accent"
 msgstr "Color de acento"
 
+msgid "Saturation"
+msgstr "Saturación"
+
 msgid "General"
 msgstr "General"
 
@@ -746,6 +749,9 @@ msgstr "Elige una duración."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "El volumen debe estar entre el 0 % y el 100 %."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "La saturación debe estar entre el 0 % y el 200 %."
 
 msgid "Choose another shortcut."
 msgstr "Elige otro atajo."

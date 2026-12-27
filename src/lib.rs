@@ -43,6 +43,9 @@ pub struct Preferences {
     #[serde(default = "enabled")]
     pub start_at_login: bool,
     pub accent: Accent,
+    /// Of the accent in percent. 0 is gray, 100 is the accent as it comes.
+    #[serde(default = "full_saturation")]
+    pub saturation: u8,
     /// The background unless `system_theme` is on. Earlier releases know
     /// only this field, so it always holds a usable choice.
     pub light: bool,
@@ -126,6 +129,10 @@ fn overlay_size() -> u32 {
     130
 }
 
+fn full_saturation() -> u8 {
+    100
+}
+
 fn full_volume() -> u8 {
     100
 }
@@ -136,6 +143,7 @@ impl Preferences {
             name,
             start_at_login: enabled(),
             accent: Accent::Signal,
+            saturation: full_saturation(),
             light: true,
             system_theme: true,
             duration_ms: 1350,
@@ -152,6 +160,16 @@ impl Preferences {
             clipboard_folder: None,
             clipboard_expiry: None,
         }
+    }
+
+    pub const MOST_SATURATION: u8 = 200;
+
+    /// The accent with its saturation. It stays about as bright.
+    pub fn accent_rgb(&self) -> [u8; 3] {
+        let rgb = self.accent.rgb().map(f32::from);
+        let gray = 0.3 * rgb[0] + 0.59 * rgb[1] + 0.11 * rgb[2];
+        let saturation = f32::from(self.saturation) / 100.;
+        rgb.map(|c| (gray + (c - gray) * saturation).round() as u8)
     }
 
     pub fn language(&self) -> Language {
@@ -221,6 +239,9 @@ impl Preferences {
         }
         if (self.clipboard_expiry).is_some_and(|e| !(1..=Expiry::LIMIT).contains(&e.amount)) {
             return Err("Choose a time from 1 to 999.".into());
+        }
+        if self.saturation > Self::MOST_SATURATION {
+            return Err("Saturation must be between 0% and 200%.".into());
         }
         if self.volume > 100 {
             return Err("Volume must be between 0% and 100%.".into());

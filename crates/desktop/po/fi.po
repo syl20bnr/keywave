@@ -396,6 +396,9 @@ msgstr "Näytä ohjauksen suunta kuvakkeessa"
 msgid "Accent"
 msgstr "Korostusväri"
 
+msgid "Saturation"
+msgstr "Kylläisyys"
+
 msgid "General"
 msgstr "Yleiset"
 
@@ -746,6 +749,9 @@ msgstr "Valitse kesto."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Äänenvoimakkuuden on oltava 0–100 %."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "Kylläisyyden on oltava 0–200 %."
 
 msgid "Choose another shortcut."
 msgstr "Valitse toinen pikanäppäin."

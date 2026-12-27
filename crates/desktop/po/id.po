@@ -396,6 +396,9 @@ msgstr "Tampilkan arah kendali pada ikon"
 msgid "Accent"
 msgstr "Warna aksen"
 
+msgid "Saturation"
+msgstr "Saturasi"
+
 msgid "General"
 msgstr "Umum"
 
@@ -746,6 +749,9 @@ msgstr "Pilih durasi tampilan."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Volume harus antara 0% dan 100%."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "Saturasi harus antara 0% dan 200%."
 
 msgid "Choose another shortcut."
 msgstr "Pilih pintasan lain."

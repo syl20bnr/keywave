@@ -396,6 +396,9 @@ msgstr "Zobrazovat směr ovládání na ikoně"
 msgid "Accent"
 msgstr "Barva zvýraznění"
 
+msgid "Saturation"
+msgstr "Sytost"
+
 msgid "General"
 msgstr "Obecné"
 
@@ -746,6 +749,9 @@ msgstr "Zvolte dobu zobrazení."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Hlasitost musí být mezi 0 % a 100 %."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "Sytost musí být mezi 0 % a 200 %."
 
 msgid "Choose another shortcut."
 msgstr "Zvolte jinou zkratku."

@@ -396,6 +396,9 @@ msgstr "Vis styringens retning på symbolet"
 msgid "Accent"
 msgstr "Accentfarve"
 
+msgid "Saturation"
+msgstr "Mætning"
+
 msgid "General"
 msgstr "Generelt"
 
@@ -746,6 +749,9 @@ msgstr "Vælg en varighed."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Lydstyrken skal være mellem 0 % og 100 %."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "Mætningen skal være mellem 0 % og 200 %."
 
 msgid "Choose another shortcut."
 msgstr "Vælg en anden genvej."

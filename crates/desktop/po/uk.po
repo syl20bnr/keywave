@@ -396,6 +396,9 @@ msgstr "Показувати напрямок керування на іконц
 msgid "Accent"
 msgstr "Колір акценту"
 
+msgid "Saturation"
+msgstr "Насиченість"
+
 msgid "General"
 msgstr "Загальні"
 
@@ -746,6 +749,9 @@ msgstr "Виберіть тривалість."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Гучність має бути від 0% до 100%."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "Насиченість має бути від 0% до 200%."
 
 msgid "Choose another shortcut."
 msgstr "Виберіть інше сполучення."

@@ -412,7 +412,7 @@ impl Session {
 
         let state = &self.router.state;
         Status {
-            accent: state.preferences.accent.rgb(),
+            accent: state.preferences.accent_rgb(),
             light: state.is_light(),
             tray_light: state.preferences.is_light(self.taskbar_light),
             language: state.preferences.language(),
@@ -1266,7 +1266,7 @@ impl Session {
             title: tr("Send clipboard to").into(),
             items,
             selected: choice.selected,
-            accent: p.accent.rgb(),
+            accent: p.accent_rgb(),
             light: state.is_light(),
             size: p.overlay_size,
             sound: choice.sound.as_ref().map(|held| held.sound().clone()),
@@ -1455,7 +1455,7 @@ impl Session {
             .flatten();
         self.flash = Some(Flash {
             name,
-            accent: p.accent.rgb(),
+            accent: p.accent_rgb(),
             light: p.is_light(self.router.state.runtime.system_light),
             duration_ms: p.duration_ms,
             sound,

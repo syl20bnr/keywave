@@ -20,7 +20,7 @@ use ueye::{
     },
     host::LiveFrame,
     prelude::*,
-    primitives::{HostSlot, Pressable},
+    primitives::{HostSlot, Length as Side, Panel as Swatch, Pressable, Stack},
 };
 use zeroize::Zeroizing;
 
@@ -128,6 +128,7 @@ pub enum Message {
     StartAtLogin(bool),
     ShowFocus(bool),
     Accent(Accent),
+    Saturation(u8),
     Background(usize),
     Duration(u32),
     Look(Look),
@@ -381,7 +382,7 @@ impl Panel {
         let accent = if paused {
             [143, 153, 168]
         } else {
-            self.state.preferences.accent.rgb()
+            self.state.preferences.accent_rgb()
         };
         self.popup(name, accent, !paused)
     }
@@ -731,6 +732,27 @@ impl Panel {
                         accents.iter().position(|a| a == &p.accent).unwrap(),
                         move |i| Message::Accent(accents[i]),
                     ))
+                    .child(
+                        row()
+                            .child(Label::new(tr("Saturation")))
+                            .child(
+                                Slider::new(
+                                    "saturation",
+                                    p.saturation.into(),
+                                    0. ..=Preferences::MOST_SATURATION.into(),
+                                )
+                                // On one line, so the page needs no scroll bar.
+                                .label(tr("Saturation"))
+                                .label_visible(false)
+                                .show_value(false)
+                                .step(5.)
+                                .width(Length::Fill)
+                                .on_change(|saturation| Message::Saturation(saturation as u8)),
+                            )
+                            .child(Label::new(format!("{}{}", p.saturation, tr("%"))))
+                            // The window only takes the color once it is saved.
+                            .child(swatch(p.accent_rgb())),
+                    )
                     .child(Label::new(tr("Background")))
                     .child(segment(
                         "background",
@@ -1051,6 +1073,7 @@ impl Program for Panel {
             Message::ShowFocus(enabled) => self.draft.show_focus = enabled,
             Message::StartAtLogin(enabled) => self.draft.start_at_login = enabled,
             Message::Accent(accent) => self.draft.accent = accent,
+            Message::Saturation(saturation) => self.draft.saturation = saturation,
             Message::Duration(duration) => self.draft.duration_ms = duration,
             Message::Look(look) => self.draft.look = look,
             Message::Highlight(highlight) => self.draft.highlight = highlight,
@@ -1214,7 +1237,8 @@ impl Program for Panel {
                 }
                 Ok(Update::Devices(state)) => {
                     let state = *state;
-                    let look = |state: &Snapshot| (state.preferences.accent, state.is_light());
+                    let look =
+                        |state: &Snapshot| (state.preferences.accent_rgb(), state.is_light());
                     if look(&self.state) != look(&state) {
                         let (accent, light) = look(&state);
                         requests.push(WindowRequest::Theme(Box::new(panel_theme(accent, light))));
@@ -1253,7 +1277,19 @@ impl Program for Panel {
     }
 }
 
-fn panel_theme(accent: Accent, light: bool) -> ThemeConfig {
+/// Shows a color.
+fn swatch([r, g, b]: [u8; 3]) -> View {
+    let color = ColorRef::Custom(Color::from_rgb(r, g, b));
+    Swatch::new(Stack::column())
+        .fill(Paint::from(color))
+        .corners(4.)
+        .width(Side::Px(20.))
+        .height(Side::Px(20.))
+        .key(format!("swatch-{r}-{g}-{b}"))
+        .into()
+}
+
+fn panel_theme([r, g, b]: [u8; 3], light: bool) -> ThemeConfig {
     use ueye::core::ThemeMode;
     let mut config = ThemeConfig::from_json(include_str!("../theme.json")).expect("bundled theme");
     config.appearance.theme = if light {
@@ -1261,7 +1297,6 @@ fn panel_theme(accent: Accent, light: bool) -> ThemeConfig {
     } else {
         ThemeMode::Dark
     };
-    let [r, g, b] = accent.rgb();
     config.appearance.primary = Color::from_rgb(r, g, b);
     config
 }
@@ -1269,7 +1304,7 @@ fn panel_theme(accent: Accent, light: bool) -> ThemeConfig {
 /// Nearly every settings page fits without scrolling, if a screen with this much `room`
 /// can hold the window with its frame.
 fn height(room: Option<f32>) -> f32 {
-    room.map_or(860., |room| (room - 40.).clamp(420., 860.))
+    room.map_or(890., |room| (room - 40.).clamp(420., 890.))
 }
 
 /// The window and system tray both need a native main thread. Keep the tray alive
@@ -1281,7 +1316,7 @@ pub fn run_panel() -> anyhow::Result<()> {
     let mut panel = Panel::new(serde_json::from_str(&initial)?, false, std::env::consts::OS);
     let show = Arc::new(AtomicBool::new(false));
     let activate = show.clone();
-    let theme = panel_theme(panel.state.preferences.accent, panel.state.is_light());
+    let theme = panel_theme(panel.state.preferences.accent_rgb(), panel.state.is_light());
     let height = height(relay_desktop::room());
     ueye::host::run_started_with(
         move |start| {
@@ -1335,8 +1370,8 @@ mod tests {
 
     #[test]
     fn the_window_fits_the_screen() {
-        assert_eq!(height(None), 860.);
-        assert_eq!(height(Some(1400.)), 860.);
+        assert_eq!(height(None), 890.);
+        assert_eq!(height(Some(1400.)), 890.);
         assert_eq!(height(Some(720.)), 680.);
         assert_eq!(height(Some(300.)), 420.);
     }
@@ -1473,6 +1508,7 @@ mod tests {
         assert_eq!(restored.vibe, Vibe::Groove);
         saved.as_object_mut().unwrap().remove("vibe");
         saved.as_object_mut().unwrap().remove("volume");
+        saved.as_object_mut().unwrap().remove("saturation");
         assert_eq!(serde_json::from_value::<Preferences>(saved).unwrap(), p);
         p.volume = 101;
         assert!(p.validate().is_err());
@@ -1507,13 +1543,50 @@ mod tests {
     fn hover_repaints_stay_inside_the_control() {
         // iced_tiny_skia 0.14 paints shadows outside its damage clip. Explicit
         // elevations can still cast them with material shadows switched off.
-        let theme = panel_theme(Accent::Signal, false).theme;
+        let theme = panel_theme(Accent::Signal.rgb(), false).theme;
         assert!(!theme.materials.shadows.enabled);
         for shadow in theme.scales.elevation.to_array() {
             assert_eq!(shadow.color.a(), 0);
         }
         assert!(theme.motion.hover.is_none());
         assert!(theme.motion.press.is_none());
+    }
+
+    #[test]
+    fn saturation_goes_from_gray_to_vivid_and_keeps_the_accent_as_bright() {
+        let mut p = Preferences::new("Studio".into());
+        let light =
+            |[r, g, b]: [u8; 3]| 0.3 * f32::from(r) + 0.59 * f32::from(g) + 0.11 * f32::from(b);
+        for accent in [
+            Accent::Signal,
+            Accent::Mint,
+            Accent::Iris,
+            Accent::Sunset,
+            Accent::Sky,
+        ] {
+            p.accent = accent;
+            p.saturation = 100;
+            assert_eq!(p.accent_rgb(), accent.rgb());
+            p.saturation = 0;
+            let [r, g, b] = p.accent_rgb();
+            assert!(r == g && g == b);
+            let mut before = 0;
+            for saturation in (0..=200).step_by(50) {
+                p.saturation = saturation;
+                assert!(p.validate().is_ok());
+                let rgb = p.accent_rgb();
+                let spread = rgb.iter().max().unwrap() - rgb.iter().min().unwrap();
+                assert!(
+                    spread > before || saturation == 0,
+                    "{accent:?} {saturation}"
+                );
+                before = spread;
+                // Dark letters stay on bright accents and white ones on the others.
+                assert_eq!(light(rgb) > 140., light(accent.rgb()) > 140.);
+            }
+        }
+        p.saturation = 201;
+        assert!(p.validate().is_err());
     }
 
     #[test]
@@ -1526,7 +1599,7 @@ mod tests {
                 Accent::Sunset,
                 Accent::Sky,
             ] {
-                let appearance = panel_theme(accent, light).appearance;
+                let appearance = panel_theme(accent.rgb(), light).appearance;
                 let [r, g, b] = accent.rgb();
                 assert_eq!(appearance.primary, Color::from_rgb(r, g, b));
                 assert_eq!(appearance.theme == ueye::core::ThemeMode::Light, light);

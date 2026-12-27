@@ -396,6 +396,9 @@ msgstr "Richtung der Steuerung im Symbol anzeigen"
 msgid "Accent"
 msgstr "Akzentfarbe"
 
+msgid "Saturation"
+msgstr "Sättigung"
+
 msgid "General"
 msgstr "Allgemein"
 
@@ -746,6 +749,9 @@ msgstr "Wähle eine Anzeigedauer."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Die Lautstärke muss zwischen 0 % und 100 % liegen."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "Die Sättigung muss zwischen 0 % und 200 % liegen."
 
 msgid "Choose another shortcut."
 msgstr "Wählen Sie ein anderes Tastenkürzel."

@@ -396,6 +396,9 @@ msgstr "Toon richting van bediening in het symbool"
 msgid "Accent"
 msgstr "Accentkleur"
 
+msgid "Saturation"
+msgstr "Verzadiging"
+
 msgid "General"
 msgstr "Algemeen"
 
@@ -746,6 +749,9 @@ msgstr "Kies een weergaveduur."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Het volume moet tussen 0% en 100% liggen."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "De verzadiging moet tussen 0% en 200% liggen."
 
 msgid "Choose another shortcut."
 msgstr "Kies een andere sneltoets."

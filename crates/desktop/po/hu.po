@@ -396,6 +396,9 @@ msgstr "Vezérlés irányának mutatása az ikonon"
 msgid "Accent"
 msgstr "Kiemelőszín"
 
+msgid "Saturation"
+msgstr "Telítettség"
+
 msgid "General"
 msgstr "Általános"
 
@@ -746,6 +749,9 @@ msgstr "Válasszon időtartamot."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "A hangerő 0% és 100% között lehet."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "A telítettség 0% és 200% között lehet."
 
 msgid "Choose another shortcut."
 msgstr "Válasszon másik gyorsbillentyűt."

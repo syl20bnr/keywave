@@ -1,6 +1,6 @@
 //! Arranging the computers: drag one onto another, and drop it on a side.
 use super::*;
-use relay_desktop::{Glow, SoundWave, text_width};
+use relay_desktop::{Glow, SoundWave, bright, text_width};
 use relay_keyboard::{Clip, HeldSound, Sound, Vibe, hold_sound, play_sound};
 use std::{
     cell::Cell,
@@ -259,7 +259,7 @@ impl Panel {
             places: self.state.places(),
             margin: self.margin(),
             local: self.state.local,
-            accent: self.state.preferences.accent.rgb(),
+            accent: self.state.preferences.accent_rgb(),
             light: self.state.is_light(),
             highlight: self.draft.highlight,
             size: state.size.clone(),
@@ -1185,11 +1185,6 @@ fn blend(from: [u8; 3], to: [u8; 3], share: f32) -> [u8; 3] {
     })
 }
 
-/// Whether dark letters read better on this color.
-fn bright([r, g, b]: [u8; 3]) -> bool {
-    0.3 * f32::from(r) + 0.59 * f32::from(g) + 0.11 * f32::from(b) > 140.
-}
-
 fn add(a: Point, b: Point) -> Point {
     [a[0] + b[0], a[1] + b[1]]
 }
@@ -1270,7 +1265,7 @@ mod tests {
         };
         let mut panel = Panel::scene(state, true);
         panel.tab = 2;
-        let theme = panel_theme(panel.state.preferences.accent, light);
+        let theme = panel_theme(panel.state.preferences.accent_rgb(), light);
         let panel = Rc::new(RefCell::new(panel));
         let mut window = HeadlessWindow::new(Shared(panel.clone()), (540., 1100.), theme);
         window.advance(Duration::from_millis(500));

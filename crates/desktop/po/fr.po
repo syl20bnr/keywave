@@ -396,6 +396,9 @@ msgstr "Indiquer le sens du partage sur l’icône"
 msgid "Accent"
 msgstr "Couleur d’accentuation"
 
+msgid "Saturation"
+msgstr "Saturation"
+
 msgid "General"
 msgstr "Général"
 
@@ -746,6 +749,9 @@ msgstr "Choisissez une durée d’affichage."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Le volume doit être compris entre 0 % et 100 %."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "La saturation doit être comprise entre 0 % et 200 %."
 
 msgid "Choose another shortcut."
 msgstr "Choisissez un autre raccourci."

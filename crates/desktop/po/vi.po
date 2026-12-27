@@ -396,6 +396,9 @@ msgstr "Hiển thị hướng điều khiển trên biểu tượng"
 msgid "Accent"
 msgstr "Màu nhấn"
 
+msgid "Saturation"
+msgstr "Độ bão hòa"
+
 msgid "General"
 msgstr "Chung"
 
@@ -746,6 +749,9 @@ msgstr "Chọn thời lượng hiển thị."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Âm lượng phải từ 0% đến 100%."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "Độ bão hòa phải từ 0% đến 200%."
 
 msgid "Choose another shortcut."
 msgstr "Chọn phím tắt khác."

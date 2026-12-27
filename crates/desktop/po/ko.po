@@ -396,6 +396,9 @@ msgstr "아이콘에 제어 방향 표시"
 msgid "Accent"
 msgstr "강조 색상"
 
+msgid "Saturation"
+msgstr "채도"
+
 msgid "General"
 msgstr "일반"
 
@@ -746,6 +749,9 @@ msgstr "표시 시간을 선택하십시오."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "음량은 0%에서 100% 사이여야 합니다."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "채도는 0%에서 200% 사이여야 합니다."
 
 msgid "Choose another shortcut."
 msgstr "다른 단축키를 선택하세요."

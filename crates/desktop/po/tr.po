@@ -396,6 +396,9 @@ msgstr "Denetim yönünü simgede göster"
 msgid "Accent"
 msgstr "Vurgu rengi"
 
+msgid "Saturation"
+msgstr "Doygunluk"
+
 msgid "General"
 msgstr "Genel"
 
@@ -746,6 +749,9 @@ msgstr "Bir süre seçin."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Ses düzeyi %0 ile %100 arasında olmalı."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "Doygunluk %0 ile %200 arasında olmalı."
 
 msgid "Choose another shortcut."
 msgstr "Başka bir kısayol seçin."

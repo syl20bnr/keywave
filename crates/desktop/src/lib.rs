@@ -25,7 +25,7 @@ mod system;
 mod wave;
 #[cfg(windows)]
 mod windows_menu;
-pub use artwork::{Badge, OsLogo};
+pub use artwork::{Badge, OsLogo, bright};
 pub use fonts::fonts;
 pub use i18n::{Language, connected_count, language, set_language, tr, tr_with};
 pub use menu::{Availability, Device, Status, UpdateStatus};

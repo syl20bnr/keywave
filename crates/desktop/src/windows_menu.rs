@@ -1,7 +1,7 @@
 //! Keep Win32 menu tracking, accessibility and command dispatch. Only the
 //! measurement and paint of Keywave's own popup items belong to us.
 use crate::{
-    artwork::{INK, Picture, SIGNAL, SILVER, WHITE, icon_bitmap, on_accent},
+    artwork::{INK, Picture, SIGNAL, SILVER, WHITE, bright, icon_bitmap, mix, on_accent},
     menu::{self, DETAIL, Item, Row},
     tr,
 };
@@ -190,6 +190,8 @@ impl Painter {
     fn strong(&self) -> [u8; 3] {
         if self.accent == SIGNAL {
             self.color([185, 20, 38], [255, 104, 117])
+        } else if !bright(self.accent) {
+            self.color(mix(self.accent, [0; 3], 0.18), mix(self.accent, WHITE, 0.4))
         } else {
             self.color(self.accent.map(|c| c / 2), self.accent)
         }

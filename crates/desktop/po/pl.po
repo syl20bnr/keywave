@@ -396,6 +396,9 @@ msgstr "Pokazuj kierunek sterowania na ikonie"
 msgid "Accent"
 msgstr "Kolor akcentu"
 
+msgid "Saturation"
+msgstr "Nasycenie"
+
 msgid "General"
 msgstr "Ogólne"
 
@@ -746,6 +749,9 @@ msgstr "Wybierz czas wyświetlania."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Głośność musi wynosić od 0% do 100%."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "Nasycenie musi wynosić od 0% do 200%."
 
 msgid "Choose another shortcut."
 msgstr "Wybierz inny skrót."

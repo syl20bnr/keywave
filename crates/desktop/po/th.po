@@ -396,6 +396,9 @@ msgstr "แสดงทิศทางการควบคุมบนไอค
 msgid "Accent"
 msgstr "สีเน้น"
 
+msgid "Saturation"
+msgstr "ความอิ่มตัวของสี"
+
 msgid "General"
 msgstr "ทั่วไป"
 
@@ -746,6 +749,9 @@ msgstr "เลือกระยะเวลาที่แสดง"
 
 msgid "Volume must be between 0% and 100%."
 msgstr "ระดับเสียงต้องอยู่ระหว่าง 0% ถึง 100%"
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "ความอิ่มตัวของสีต้องอยู่ระหว่าง 0% ถึง 200%"
 
 msgid "Choose another shortcut."
 msgstr "เลือกปุ่มลัดอื่น"

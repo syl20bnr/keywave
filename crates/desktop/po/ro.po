@@ -396,6 +396,9 @@ msgstr "Arată direcția controlului pe simbol"
 msgid "Accent"
 msgstr "Culoare de accent"
 
+msgid "Saturation"
+msgstr "Saturație"
+
 msgid "General"
 msgstr "General"
 
@@ -746,6 +749,9 @@ msgstr "Alege o durată."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Volumul trebuie să fie între 0% și 100%."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "Saturația trebuie să fie între 0% și 200%."
 
 msgid "Choose another shortcut."
 msgstr "Alegeți altă scurtătură."

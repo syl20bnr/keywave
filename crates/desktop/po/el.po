@@ -396,6 +396,9 @@ msgstr "Εμφάνιση κατεύθυνσης ελέγχου στο εικον
 msgid "Accent"
 msgstr "Χρώμα έμφασης"
 
+msgid "Saturation"
+msgstr "Κορεσμός"
+
 msgid "General"
 msgstr "Γενικά"
 
@@ -746,6 +749,9 @@ msgstr "Επιλέξτε διάρκεια."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Η ένταση πρέπει να είναι από 0% έως 100%."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "Ο κορεσμός πρέπει να είναι από 0% έως 200%."
 
 msgid "Choose another shortcut."
 msgstr "Επιλέξτε άλλη συντόμευση."

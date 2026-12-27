@@ -396,6 +396,9 @@ msgstr "在图标上显示控制方向"
 msgid "Accent"
 msgstr "强调色"
 
+msgid "Saturation"
+msgstr "饱和度"
+
 msgid "General"
 msgstr "通用"
 
@@ -746,6 +749,9 @@ msgstr "请选择显示时长。"
 
 msgid "Volume must be between 0% and 100%."
 msgstr "音量必须在 0% 到 100% 之间。"
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "饱和度必须在 0% 到 200% 之间。"
 
 msgid "Choose another shortcut."
 msgstr "请选择其他快捷键。"

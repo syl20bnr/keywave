@@ -22,8 +22,13 @@ pub(crate) const INK: [u8; 3] = [25, 29, 37];
 pub(crate) const SILVER: [u8; 3] = [240, 242, 245];
 pub(crate) const WHITE: [u8; 3] = [255; 3];
 
+/// Whether dark letters read better on this color.
+pub fn bright([r, g, b]: [u8; 3]) -> bool {
+    0.3 * f32::from(r) + 0.59 * f32::from(g) + 0.11 * f32::from(b) > 140.
+}
+
 pub(crate) fn on_accent(accent: [u8; 3]) -> [u8; 3] {
-    if accent == SIGNAL { WHITE } else { INK }
+    if bright(accent) { INK } else { WHITE }
 }
 
 fn solid([r, g, b]: [u8; 3], alpha: u8) -> Paint<'static> {
@@ -90,7 +95,7 @@ const RECEIVE: &str = "M90 51H60V32L29 60L60 88V69H90Z";
 /// Smaller icons are drawn on the pixel grid to stay sharp.
 const MARK_MIN: u32 = 48;
 
-fn mix(from: [u8; 3], to: [u8; 3], amount: f32) -> [u8; 3] {
+pub(crate) fn mix(from: [u8; 3], to: [u8; 3], amount: f32) -> [u8; 3] {
     std::array::from_fn(|i| {
         let [from, to] = [from[i], to[i]].map(f32::from);
         (from + (to - from) * amount).round() as u8
@@ -106,7 +111,7 @@ pub(crate) fn icon_bitmap(
     light: bool,
 ) -> Pixmap {
     // Light tiles need deeper versions of the pastel accents.
-    let accent = if light && accent != SIGNAL {
+    let accent = if light && bright(accent) {
         mix(accent, [0; 3], 0.33)
     } else {
         accent

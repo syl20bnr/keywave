@@ -396,6 +396,9 @@ msgstr "Показывать направление управления на з
 msgid "Accent"
 msgstr "Цвет акцента"
 
+msgid "Saturation"
+msgstr "Насыщенность"
+
 msgid "General"
 msgstr "Основные"
 
@@ -746,6 +749,9 @@ msgstr "Выберите длительность."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Громкость должна быть от 0 % до 100 %."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "Насыщенность должна быть от 0 % до 200 %."
 
 msgid "Choose another shortcut."
 msgstr "Выберите другое сочетание."

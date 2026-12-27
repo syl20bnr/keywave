@@ -396,6 +396,9 @@ msgstr "Visa styrningens riktning på symbolen"
 msgid "Accent"
 msgstr "Accentfärg"
 
+msgid "Saturation"
+msgstr "Mättnad"
+
 msgid "General"
 msgstr "Allmänt"
 
@@ -746,6 +749,9 @@ msgstr "Välj en visningstid."
 
 msgid "Volume must be between 0% and 100%."
 msgstr "Volymen måste vara mellan 0 % och 100 %."
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "Mättnaden måste vara mellan 0 % och 200 %."
 
 msgid "Choose another shortcut."
 msgstr "Välj ett annat kortkommando."

@@ -396,6 +396,9 @@ msgstr "アイコンに操作の方向を表示"
 msgid "Accent"
 msgstr "アクセントカラー"
 
+msgid "Saturation"
+msgstr "彩度"
+
 msgid "General"
 msgstr "一般"
 
@@ -746,6 +749,9 @@ msgstr "表示時間を選択してください。"
 
 msgid "Volume must be between 0% and 100%."
 msgstr "音量は0%から100%の間で指定してください。"
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "彩度は0%から200%の間で指定してください。"
 
 msgid "Choose another shortcut."
 msgstr "別のショートカットを選んでください。"

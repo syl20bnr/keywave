@@ -396,6 +396,9 @@ msgstr "आइकॉन पर नियंत्रण की दिशा द�
 msgid "Accent"
 msgstr "ऐक्सेंट रंग"
 
+msgid "Saturation"
+msgstr "संतृप्ति"
+
 msgid "General"
 msgstr "सामान्य"
 
@@ -746,6 +749,9 @@ msgstr "दिखाने की अवधि चुनें।"
 
 msgid "Volume must be between 0% and 100%."
 msgstr "वॉल्यूम 0% और 100% के बीच होना चाहिए।"
+
+msgid "Saturation must be between 0% and 200%."
+msgstr "संतृप्ति 0% और 200% के बीच होनी चाहिए।"
 
 msgid "Choose another shortcut."
 msgstr "कोई दूसरा शॉर्टकट चुनें।"
