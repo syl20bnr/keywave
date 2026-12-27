@@ -105,6 +105,7 @@ fn text(value: &Value) -> String {
 
 /// Adds the packages that Keywave links, without build tools and macros.
 fn collect(metadata: &Value, found: &mut BTreeMap<String, Package>) -> Result<()> {
+    let workspace: HashSet<_> = list(&metadata["workspace_members"]).map(text).collect();
     let packages: HashMap<_, _> = list(&metadata["packages"])
         .map(|package| (text(&package["id"]), package))
         .collect();
@@ -119,8 +120,9 @@ fn collect(metadata: &Value, found: &mut BTreeMap<String, Package>) -> Result<()
     let mut seen: HashSet<_> = queue.iter().cloned().collect();
     while let Some(id) = queue.pop() {
         let package = packages[&id];
-        // Packages without a source are Keywave's own.
-        if !package["source"].is_null() {
+        // An external checkout such as Ueye is still a dependency when
+        // Cargo reports it as a local path with no registry or Git source.
+        if !workspace.contains(&id) {
             let title = format!("{} {}", text(&package["name"]), text(&package["version"]));
             let authors: Vec<_> = list(&package["authors"])
                 .map(|author| text(author).split(" <").next().unwrap().to_owned())
@@ -316,6 +318,26 @@ pub fn write() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn external_path_dependencies_keep_their_notices() -> Result<()> {
+        let metadata = serde_json::json!({
+            "workspace_members": ["app"],
+            "packages": [
+                {"id": "app", "name": "keywave"},
+                {"id": "ui", "name": "ueye", "version": "1.0", "manifest_path": "ui/Cargo.toml"}
+            ],
+            "resolve": {"nodes": [
+                {"id": "app", "deps": [{"pkg": "ui", "dep_kinds": [{"kind": null}]}]},
+                {"id": "ui", "deps": []}
+            ]}
+        });
+        let mut found = BTreeMap::new();
+        collect(&metadata, &mut found)?;
+        assert_eq!(found.len(), 1);
+        assert_eq!(found.values().next().unwrap().title, "ueye 1.0");
+        Ok(())
+    }
 
     // Run `xtask notices` after changing dependencies.
     #[test]
