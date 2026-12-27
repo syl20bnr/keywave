@@ -1,6 +1,6 @@
 # Keywave changelog
 
-## Unreleased
+## 1.4.0
 
 ### New
 
@@ -13,6 +13,10 @@
 - With **Sound on switch**, the switch sound goes on from beat to beat while you choose who gets the clipboard. It plays to its end once you send or cancel.
 - A clipboard for several computers shows one notification instead of one for each.
 - With the **Keywave** and **Glow** switch overlays, the computers are around this one, all equally far away. **Keywave** has a clipboard in the middle and **Glow** the name of this computer. Waves go from there to every computer that gets the clipboard. **Legacy**, and computers without a graphics card, keep the list.
+
+### Improvements
+
+- The animated clipboard picker supports up to 16 recipients and targets 120 frames per second on Windows.
 
 ## 1.3.1
 
