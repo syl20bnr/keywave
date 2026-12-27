@@ -90,6 +90,12 @@ pub struct Switch {
 }
 
 impl Switch {
+    /// Whether a card is a clipboard, which stands for this computer in the ring
+    /// of the Keywave look. It has no name.
+    pub fn clipboard(&self, card: usize) -> bool {
+        self.ring && card == 0 && self.look == Look::Keywave
+    }
+
     /// Whether the light goes to a card.
     pub fn uses(&self, card: usize) -> bool {
         if self.ring && self.to == 0 {

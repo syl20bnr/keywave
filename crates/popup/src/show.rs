@@ -149,11 +149,18 @@ impl Show {
 
     /// Draw the names, or keep those that did not change.
     fn write(&mut self, switch: &Switch, grid: &Grid, pen: &mut dyn Pen) {
-        let size = fit::size(switch.computers.iter().map(|(name, _)| name.as_str()));
+        let named = || {
+            switch
+                .computers
+                .iter()
+                .enumerate()
+                .filter(|(i, _)| !switch.clipboard(*i))
+        };
+        let size = fit::size(named().map(|(_, (name, _))| name.as_str()));
         let scale = (grid.card / Grid::CARD).max(0.6) * switch.scale;
         let em = size * scale;
         let mut old = std::mem::take(&mut self.texts);
-        for (i, (name, _)) in switch.computers.iter().enumerate() {
+        for (i, (name, _)) in named() {
             for glow in [false, true] {
                 let key = (name.clone(), em.to_bits(), glow);
                 let text = old.remove(&key);
@@ -290,7 +297,8 @@ impl Show {
                 }
                 let share = if switch.uses(i) { 1. } else { card.lit };
                 name.draw(&mut names, &place(colors), card.lit, |at| trace(at) * share);
-            } else if let Some(text) = find(&self.texts, i, false) {
+            } else if let Some(text) = find(&self.texts, i, false).filter(|_| !switch.clipboard(i))
+            {
                 // Its letters light up one by one when the light arrives.
                 let shows = if switch.uses(i) { UNLIT } else { shows };
                 names.still(&text, &place(colors), shows);

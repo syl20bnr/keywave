@@ -150,10 +150,15 @@ impl Stage {
         let used = (0..switch.computers.len())
             .map(|i| switch.uses(i))
             .collect();
+        let mut computers = switch.computers.clone();
+        if switch.clipboard(0) {
+            // It has no logo.
+            computers[0].1 = None;
+        }
         let desk = Desk {
             size,
             grid: frame.grid,
-            computers: switch.computers,
+            computers,
             used,
             accent: switch.accent,
             light: switch.light,

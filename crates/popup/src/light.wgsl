@@ -20,7 +20,7 @@ struct Scene {
     ring: f32,          // points between the card in the middle and those around it, or 0
     unused: f32,
     accent: vec4f,
-    card: vec4f,        // width and height
+    card: vec4f,        // width and height, and half of both for a clipboard in the middle
     spots: array<vec4f, 8>,     // the middles of two cards each
     cards: array<vec4f, 16>,    // how lit each card is, its burst, its size and its beat
     dims: array<vec4f, 4>,      // how far each card steps back

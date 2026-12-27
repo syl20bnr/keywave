@@ -57,7 +57,12 @@ impl Light {
         ]);
         scene.extend(switch.accent.map(|c| f32::from(c) / 255.));
         scene.push(1.);
-        scene.extend([plain(grid.card), plain(grid.height), 0., 0.]);
+        let clipboard = match switch.clipboard(0) {
+            true => grid.hub().map(plain),
+            false => [0.; 2],
+        };
+        scene.extend([plain(grid.card), plain(grid.height)]);
+        scene.extend(clipboard);
         for i in 0..MOST_CARDS {
             scene.extend(grid.middle(i).map(plain));
         }

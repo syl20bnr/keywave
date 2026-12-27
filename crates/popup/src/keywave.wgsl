@@ -13,6 +13,17 @@ fn cut_box(p: vec2f, half_size: vec2f, cut: f32) -> f32 {
     return max(max(q.x, q.y), (q.x + q.y + cut) * 0.7071);
 }
 
+// The metal clip on the clipboard, which is as large as `half_size`.
+fn clip(p: vec2f, half_size: vec2f) -> f32 {
+    return cut_box(p + vec2f(0.0, half_size.y - 10.0), vec2f(21.0, 10.0), 6.0);
+}
+
+// A clipboard with the clip on its upper edge.
+fn clipboard(p: vec2f, half_size: vec2f) -> f32 {
+    let board = cut_box(p - vec2f(0.0, 4.0), half_size - vec2f(0.0, 4.0), 12.0);
+    return min(board, clip(p, half_size));
+}
+
 fn covers(distance: f32) -> f32 {
     return clamp(0.5 - distance * scene.scale, 0.0, 1.0);
 }
@@ -122,13 +133,16 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
     var rim = 0.0;
     var mine = 0.0;
     var rings = 0.0;
+    var held = 0.0;
     let cut = 16.0 * scene.card.x / 204.0;
-    let half_size = 0.5 * scene.card.xy;
     for (var i = 0; i < count; i++) {
         let card = scene.cards[i];
         let grown = card.z;
         let c = (p - spot(i)) / grown;
-        let edge = cut_box(c, half_size, cut) * grown;
+        let icon = i == 0 && scene.card.z > 0.0;
+        let half_size = select(0.5 * scene.card.xy, scene.card.zw, icon);
+        let below = c - vec2f(0.0, 4.0);
+        let edge = select(cut_box(c, half_size, cut), clipboard(c, half_size), icon) * grown;
         if edge > 60.0 { continue; }
         let lit = card.x;
         let burst = card.y;
@@ -137,11 +151,11 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
         let stands = clamp((grown - 1.0) / select(0.06, 0.16, spotlight), 0.0, 1.0);
         let back = scene.dims[i / 4][i % 4];
         // The shadow of every card in the app.
-        let shade = 0.42 * exp(-pow(max(cut_box(c - vec2f(0.0, 4.0), half_size, cut), 0.0) / 8.0, 1.3));
+        let shade = 0.42 * exp(-pow(max(select(cut_box(below, half_size, cut), clipboard(below, half_size), icon), 0.0) / 8.0, 1.3));
         alpha = max(alpha, shade);
         let body = covers(edge);
         if body > 0.0 {
-            let t = clamp(0.5 + c.y / scene.card.y, 0.0, 1.0);
+            let t = clamp(0.5 + 0.5 * c.y / half_size.y, 0.0, 1.0);
             var bevel = mix(vec3f(0.404, 0.447, 0.510), vec3f(0.176, 0.200, 0.239), t);
             var metal = mix(vec3f(0.176, 0.204, 0.255), vec3f(0.047, 0.059, 0.082), t);
             if paper {
@@ -163,11 +177,31 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
             metal *= 1.0 - back * select(0.62, 0.24, paper);
             bevel *= 1.0 - back * select(0.62, 0.20, paper);
             sum = mix(sum, mix(bevel, metal, face), body);
+            if icon {
+                // The waves come out from behind it.
+                held = body;
+                wave *= mix(vec4f(1.0), vec4f(0.0, 0.0, 0.0, 0.3), body);
+                // Lines of text on the paper.
+                let ink = mix(bevel, accent, 0.45 * lit);
+                for (var k = 0; k < 3; k++) {
+                    let wide = select(27.0, 17.0, k == 2);
+                    let at = c - vec2f(wide - 27.0, 21.0 * f32(k) - 13.0);
+                    sum = mix(sum, ink, 0.8 * covers(cut_box(at, vec2f(wide, 2.2), 1.6)));
+                }
+                // The clip stands out of a dark groove, with a slot in it.
+                let metal_clip = clip(c, half_size);
+                sum = mix(sum, metal * select(0.45, 0.80, paper), face * covers(metal_clip - 3.0));
+                let shine = clamp(0.5 + 0.05 * (c.y + half_size.y - 10.0), 0.0, 1.0);
+                let steel = bevel * mix(1.35, 0.75, shine);
+                sum = mix(sum, min(steel, vec3f(1.0)), covers(metal_clip));
+                let slot = cut_box(c + vec2f(0.0, half_size.y - 9.0), vec2f(8.0, 2.2), 1.6);
+                sum = mix(sum, metal * 0.6, covers(slot));
+            }
             clear = max(clear, body);
             rim = max(rim, body - face);
             // The accent runs along the left and the lower edge, like on the
             // cards of the app, and all around as the light lands.
-            let share = c.x / scene.card.x + 0.5;
+            let share = 0.5 * c.x / half_size.x + 0.5;
             let low = max(1.0 - smoothstep(0.0, cut + 3.0, c.x + half_size.x), smoothstep(-cut - 3.0, 0.0, c.y - half_size.y));
             let run = low * exp(-1.5 * share) * smoothstep(-0.9, 0.6, c.y / half_size.y);
             let band = covers(edge) * covers(-(edge + 2.0));
@@ -223,7 +257,7 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
     let under = clamp(max(max(line, inner), hair), 0.0, 1.0);
     alpha += (1.0 - alpha) * under;
     sum = mix(sum, accent * alpha, under);
-    let bright = clamp(max(wave.x, core), 0.0, 1.0);
+    let bright = clamp(max(wave.x, core * (1.0 - held)), 0.0, 1.0);
     alpha += (1.0 - alpha) * max(bright, clamp(mine, 0.0, 1.0));
     sum = mix(sum, mix(accent, hot, clamp(mine - 0.7, 0.0, 0.7)) * alpha, clamp(mine, 0.0, 1.0));
     sum = mix(sum, mix(hot, select(HOT, accent * 0.5, paper), core) * alpha, bright);

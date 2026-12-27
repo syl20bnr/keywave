@@ -27,6 +27,8 @@ pub struct Grid {
     pub zoom: f32,
     /// How far each card is from the first one, unless they are in cells.
     ring: Vec<Point>,
+    /// From the middle of a ring to the edges of what is there.
+    hub: Point,
 }
 
 impl Grid {
@@ -37,6 +39,8 @@ impl Grid {
     /// that the wave shows, and between two of the others.
     const AROUND: f32 = 84.;
     const APART: f32 = 40.;
+    /// Half the size of the clipboard in the middle of a ring.
+    const CLIPBOARD: Point = [46., 58.];
 
     /// In the middle of the page.
     pub fn new(switch: &Switch) -> Self {
@@ -69,6 +73,7 @@ impl Grid {
             height,
             zoom: 1.,
             ring: vec![],
+            hub: [0.; 2],
         };
         // Many computers share a small screen with smaller cards. The margin
         // has no part in that: it only moves the cards apart.
@@ -114,9 +119,16 @@ impl Grid {
     fn around(switch: &Switch) -> Self {
         let others = switch.computers.len().saturating_sub(1);
         let (card, height) = (Self::CARD, Self::height(switch.look));
+        let hub = if switch.clipboard(0) {
+            Self::CLIPBOARD
+        } else {
+            [card / 2., height / 2.]
+        };
+        // Between the middles of two that touch.
+        let (wide, high) = (hub[0] + card / 2., hub[1] + height / 2.);
         let places = |gap: f32| {
             let bend = gap * FRAC_PI_2;
-            let quarter = card + bend + height;
+            let quarter = wide + bend + high;
             let place = move |i: usize| {
                 let along = 4. * quarter * i as f32 / others as f32;
                 let side = (along / quarter) as usize;
@@ -127,13 +139,13 @@ impl Grid {
                 } else {
                     along
                 };
-                let [x, y] = if along < card {
-                    [along, height + gap]
-                } else if along < card + bend {
-                    let (sin, cos) = ((along - card) / gap).sin_cos();
-                    [card + gap * sin, height + gap * cos]
+                let [x, y] = if along < wide {
+                    [along, high + gap]
+                } else if along < wide + bend {
+                    let (sin, cos) = ((along - wide) / gap).sin_cos();
+                    [wide + gap * sin, high + gap * cos]
                 } else {
-                    [card + gap, quarter - along]
+                    [wide + gap, quarter - along]
                 };
                 [
                     if side < 2 { x } else { -x },
@@ -161,6 +173,7 @@ impl Grid {
             height,
             zoom: 1.,
             ring,
+            hub,
         };
         let [wide, high] = grid.size();
         let zoom = (switch.size as f32 / 100.)
@@ -170,6 +183,7 @@ impl Grid {
             *side *= zoom;
         }
         grid.zoom = zoom;
+        grid.hub = hub.map(|side| side * zoom);
         grid.ring = grid.ring.iter().map(|at| at.map(|v| v * zoom)).collect();
         let size = grid.size();
         grid.origin = [0, 1].map(|axis| (switch.page[axis] - size[axis]) / 2.);
@@ -180,6 +194,11 @@ impl Grid {
     /// without a ring.
     pub fn reach(&self) -> f32 {
         if self.ring.is_empty() { 0. } else { self.gap }
+    }
+
+    /// From the middle of a ring to the edges of what is there.
+    pub fn hub(&self) -> Point {
+        self.hub
     }
 
     /// Of all the cards together. The first card of a ring is in its middle.
@@ -842,7 +861,7 @@ mod tests {
         // A square on its tip, clockwise from the top.
         assert_eq!(
             [1, 2, 3, 4].map(at),
-            [[0., -180.], [288., 0.], [0., 180.], [-288., 0.]]
+            [[0., -190.], [232., 0.], [0., 190.], [-232., 0.]]
         );
         for count in 2..=16 {
             for (page, size) in [(2560., 130), (1280., 200), (1920., 100)] {
@@ -856,7 +875,10 @@ mod tests {
                     assert!(wide <= 0.941 * page, "{count}");
                     assert!(high + HEIGHT * grid.zoom - grid.height <= row.page[1] + 0.1);
                     for i in 1..count {
-                        assert!((space(&grid, 0, i) - grid.reach()).abs() < 0.1);
+                        let [x, y] = sub(grid.middle(i), grid.middle(0)).map(f32::abs);
+                        let ([w, h], [a, b]) = (grid.half(), grid.hub());
+                        let far = length([(x - w - a).max(0.), (y - h - b).max(0.)]);
+                        assert!((far - grid.reach()).abs() < 0.1, "{count}: {i}");
                         for j in 1..i {
                             assert!(space(&grid, i, j) > 39.9 * grid.zoom, "{count}: {i} {j}");
                         }
