@@ -4,7 +4,7 @@
 
 ### New
 
-- `keywave --demo 5` starts Keywave with five made-up computers, to try it on a single one. Use any number from 1 to 12. Switching and sending the clipboard only show what would happen, and your settings stay as they are.
+- `keywave --demo 5` starts Keywave with five made-up computers, to try it on a single one. Use any number from 1 to 16. Switching and sending the clipboard only show what would happen, and your settings stay as they are.
 - Set the **Saturation** of the accent color in **Settings → Style**, from gray to twice as vivid. The window, the tray and the overlays use it.
 
 ### Changed

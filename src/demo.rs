@@ -19,7 +19,7 @@ pub const ARG: &str = "--demo";
 /// How long they take to answer.
 const ANSWER: Duration = Duration::from_millis(400);
 
-const MOST: usize = 12;
+const MOST: usize = 16;
 const COMPUTERS: [(&str, &str); MOST] = [
     ("Orion", "linux"),
     ("Studio", "macos"),
@@ -33,6 +33,10 @@ const COMPUTERS: [(&str, &str); MOST] = [
     ("Library", "linux"),
     ("Laptop", "macos"),
     ("Garage", "windows"),
+    ("Atlas", "linux"),
+    ("Office", "macos"),
+    ("Den", "windows"),
+    ("Lab", "linux"),
 ];
 
 /// How many computers to make up. None without the argument for it.
@@ -187,8 +191,8 @@ mod tests {
         assert_eq!(count(&[]).unwrap(), None);
         assert_eq!(count(&["--panel", "3"]).unwrap(), None);
         assert_eq!(count(&[ARG, "3"]).unwrap(), Some(3));
-        assert_eq!(count(&[ARG, "12"]).unwrap(), Some(12));
-        for wrong in [&[ARG][..], &[ARG, "0"], &[ARG, "13"], &[ARG, "many"]] {
+        assert_eq!(count(&[ARG, "16"]).unwrap(), Some(16));
+        for wrong in [&[ARG][..], &[ARG, "0"], &[ARG, "17"], &[ARG, "many"]] {
             assert!(count(wrong).is_err());
         }
     }
