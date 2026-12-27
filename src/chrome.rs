@@ -21,7 +21,7 @@ pub const AUTHOR: &str = "https://github.com/syl20bnr";
 /// Options of the only window of a process, which opens right after.
 pub fn options(theme: ThemeConfig, size: (f32, f32), min_size: (f32, f32)) -> HostOptions {
     #[cfg(target_os = "macos")]
-    relay_desktop::center_next_window();
+    relay_desktop::center_next_window(size.0 == min_size.0);
     HostOptions {
         title: "Keywave".into(),
         app_id: Some("keywave".into()),

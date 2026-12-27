@@ -230,7 +230,7 @@ fn holds(screen: NSRect, point: NSPoint) -> bool {
 /// Windows that open without a position are first moved to the middle of the
 /// screen with the keyboard focus. They are still hidden then, so moving them
 /// again at that moment is never seen.
-pub fn center_next_window() {
+pub fn center_next_window(fixed_width: bool) {
     let waiting = Cell::new(true);
     let moved = RcBlock::new(move |notice: NonNull<NSNotification>| {
         let Some(mtm) = MainThreadMarker::new() else {
@@ -247,6 +247,15 @@ pub fn center_next_window() {
             // Ueye soon draws into the title bar. The window then loses that
             // height at its bottom.
             let size = window.contentRectForFrameRect(window.frame()).size;
+            if fixed_width {
+                window.setContentMaxSize(NSSize::new(size.width, window.contentMaxSize().height));
+                let mut behavior = window.collectionBehavior();
+                behavior.remove(
+                    NSWindowCollectionBehavior::FullScreenPrimary
+                        | NSWindowCollectionBehavior::FullScreenAuxiliary,
+                );
+                window.setCollectionBehavior(behavior | NSWindowCollectionBehavior::FullScreenNone);
+            }
             let NSPoint { x, y } = middle(screen.frame(), screen.visibleFrame(), size);
             window.setFrameTopLeftPoint(NSPoint::new(x, y + size.height));
         }

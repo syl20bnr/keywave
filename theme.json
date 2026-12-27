@@ -1229,8 +1229,8 @@
         "border_opacity": 0.35
       },
       "scrollbars": {
-        "width": 5.0,
-        "resting_width": 3.0,
+        "width": 10.0,
+        "resting_width": 5.0,
         "min_handle_length": 36.0,
         "margin": 0.0,
         "resting_opacity": 0.6,

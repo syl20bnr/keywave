@@ -53,6 +53,50 @@ fn settings_paint_on_each_refresh_without_relaying_out_the_page() {
 }
 
 #[test]
+fn every_part_of_the_scrollbar_drags_clear_of_the_resize_border() {
+    use iced::{Event, Point, mouse};
+    for (settings, key) in [(false, "main-scroll"), (true, "settings-scroll-0")] {
+        let mut window = scrolling_panel(settings);
+        let path = window
+            .rects()
+            .into_keys()
+            .find(|p| p.last().is_some_and(|k| k == key))
+            .unwrap();
+        let bar = window.vertical_bar(&path).unwrap();
+        let right = bar.reach.x + bar.reach.width;
+        assert!(right < window.size().0 - 5., "{bar:?}");
+        assert!(bar.reach.width >= 10.);
+        for x in [right - 1., bar.reach.x + 1.] {
+            let move_to = |y| {
+                Event::Mouse(mouse::Event::CursorMoved {
+                    position: Point::new(x, y),
+                })
+            };
+            let start = bar.handle_pt.0 + bar.handle_pt.1 / 2.;
+            let travel = bar.rail_pt.1 - bar.handle_pt.1;
+            assert!(travel > 0.);
+            window.send(&move_to(start));
+            window.send(&Event::Mouse(mouse::Event::ButtonPressed(
+                mouse::Button::Left,
+            )));
+            for step in (1..=16).chain((0..16).rev()) {
+                let delta = travel * step as f32 / 16.;
+                window.send(&move_to(start + delta));
+                window.advance(REFRESH);
+                let top = window.vertical_bar(&path).unwrap().handle_pt.0;
+                assert!(
+                    (top - bar.handle_pt.0 - delta).abs() < 0.1,
+                    "{key} {step} {top}"
+                );
+            }
+            window.send(&Event::Mouse(mouse::Event::ButtonReleased(
+                mouse::Button::Left,
+            )));
+        }
+    }
+}
+
+#[test]
 fn continuous_scrolling_moves_the_page_once_per_delta() {
     use iced::{Event, Point, mouse};
     let mut window = scrolling_panel(false);

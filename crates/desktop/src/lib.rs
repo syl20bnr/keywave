@@ -146,14 +146,15 @@ const NOTIFICATION_DURATION: Duration = Duration::from_secs(3);
 const POPUP_RISE: f32 = 0.25;
 const POPUP_FALL: f32 = 0.4;
 
-/// Call from the main thread. Keep the callback nonblocking. Native menus can
-/// run nested event loops, so input and network work belong on a worker.
 /// Open the next window of this process in the middle of the screen where the
 /// Keywave icon was clicked.
 #[cfg(target_os = "macos")]
-pub fn center_next_window() {
-    platform::center_next_window();
+pub fn center_next_window(fixed_width: bool) {
+    platform::center_next_window(fixed_width);
 }
+
+#[cfg(windows)]
+pub use platform::fix_panel_width;
 
 /// Height in points that a window can take on the screen it opens on, or on the lowest
 /// one where the system doesn't tell which one that is. None if unknown.
@@ -161,6 +162,8 @@ pub fn room() -> Option<f32> {
     platform::room()
 }
 
+/// Call from the main thread. Keep the callback nonblocking. Native menus can
+/// run nested event loops, so input and network work belong on a worker.
 pub fn run(tick: impl FnMut(Action) -> Option<State> + 'static) -> Result<(), String> {
     // AppKit requires the status item to be created after the run loop starts.
     let mut shell = None;

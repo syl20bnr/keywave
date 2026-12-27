@@ -132,7 +132,7 @@ impl Panel {
             .child(sponsors());
         let page = group()
             .gap(MD)
-            .padding_symmetric(Space::Custom(PAGE_MARGIN - Preview::MARGIN), LG)
+            .padding_symmetric(ZERO, LG)
             .child(signal_heading(tr("One week together!")))
             .child(self.popup(tr("Thank you!"), self.state.preferences.accent.rgb(), true))
             .child(aside(card(week)));
@@ -151,7 +151,7 @@ impl Panel {
                         .height(Length::Fill)
                         .child(page),
                 )
-                .child(group().padding_symmetric(XL, MD).child(close)),
+                .child(group().padding_symmetric(LG, MD).child(close)),
         )
     }
 }

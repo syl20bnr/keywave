@@ -40,9 +40,11 @@ const SM: Space = Space::Named(Size::Sm);
 const MD: Space = Space::Named(Size::Md);
 const LG: Space = Space::Named(Size::Lg);
 const XL: Space = Space::Named(Size::Xl);
-// Matches the page in Ueye.
-const PAGE_WIDTH: f32 = 720.;
-const PAGE_MARGIN: f32 = 24.;
+const PANEL_WIDTH: f32 = 540.;
+// Keep the entire thumb inside Ueye's five-point resize border. The
+// remaining 16 points of the usual 24-point inset stay inside the scroll.
+const GUTTER: f32 = 8.;
+const PAGE_WIDTH: f32 = PANEL_WIDTH - 2. * GUTTER;
 const ACCENT: ColorRef = ColorRef::Intent(Intent::Primary, IntentSlot::Text);
 const FAINT: ColorRef = ColorRef::Role(ColorRole::TextFaint);
 
@@ -155,17 +157,18 @@ fn group() -> Column<Message> {
     Column::new().width(Length::Fill).gap(SM)
 }
 
-// Keep the console and its controls together when the window is maximized.
+// Also limit the content when a tiling window manager gives us extra room.
 fn panel_page(content: impl Into<View>) -> View {
     Page::new()
+        .max_width(PAGE_WIDTH)
         .height(Length::Fill)
-        .padding(ZERO)
+        .padding_symmetric(Space::Custom(GUTTER), ZERO)
         .child(content)
         .into()
 }
 
 fn scrolling_page(key: &'static str, page: Column<Message>) -> View {
-    scroll(key, page.padding(XL))
+    scroll(key, page.padding_symmetric(LG, XL))
 }
 
 fn scroll(key: &'static str, page: Column<Message>) -> View {
@@ -180,9 +183,7 @@ fn scroll(key: &'static str, page: Column<Message>) -> View {
 
 /// Indent the content beside the preview, whose image reaches further out.
 fn aside(content: impl Into<View>) -> Column<Message> {
-    group()
-        .padding_symmetric(Space::Custom(Preview::MARGIN), ZERO)
-        .child(content)
+    group().padding_symmetric(LG, ZERO).child(content)
 }
 
 fn wave(right: bool, color: ColorRef, size: Size) -> ueye::primitives::Icon<Message> {
@@ -395,11 +396,10 @@ impl Panel {
     }
 
     fn popup(&self, name: &str, accent: [u8; 3], playing: bool) -> View {
-        let window = ueye::state::ViewThread::current()
+        let width = ueye::state::ViewThread::current()
             .viewport()
-            .map_or(540., |[width, _]| width);
-        let width = window.min(PAGE_WIDTH) - 2. * (PAGE_MARGIN - Preview::MARGIN);
-        let width = width.max(260.) as u32;
+            .map_or(PAGE_WIDTH, |[width, _]| width - 2. * GUTTER)
+            .clamp(260., PAGE_WIDTH) as u32;
         self.show_preview(Some(PreviewScene {
             name: name.into(),
             accent,
@@ -919,13 +919,13 @@ impl Panel {
             .height(Length::Fill)
             .padding_symmetric(ZERO, XL)
             .gap(ZERO)
-            .child(group().padding_symmetric(XL, ZERO).child(tabs))
+            .child(group().padding_symmetric(LG, ZERO).child(tabs))
             .child(
                 ScrollArea::new()
                     .key(format!("settings-scroll-{}", self.tab))
                     .width(Length::Fill)
                     .height(Length::Fill)
-                    .child(content.padding_symmetric(XL, LG)),
+                    .child(content.padding(LG)),
             );
         if self.tab != 4 || p != &self.state.preferences {
             let save = page_button("Save changes")
@@ -934,7 +934,7 @@ impl Panel {
                 .intent(Intent::Primary)
                 .disabled(p == &self.state.preferences || validation.is_err())
                 .on_press(Message::Send(Command::Save(p.clone())));
-            page = page.child(group().padding_symmetric(XL, ZERO).child(save));
+            page = page.child(group().padding_symmetric(LG, ZERO).child(save));
         }
         panel_page(page)
     }
@@ -1201,9 +1201,7 @@ impl Program for Panel {
             noted = true;
             notes = notes.child(Label::new(tr("Choose Pair on both computers and compare the codes. Once connected, try the next computer shortcut.")));
         }
-        let mut page = group()
-            .gap(LG)
-            .padding_symmetric(Space::Custom(PAGE_MARGIN - Preview::MARGIN), XL);
+        let mut page = group().gap(LG).padding_symmetric(ZERO, XL);
         if noted {
             page = page.child(aside(notes));
         }
@@ -1357,8 +1355,16 @@ pub fn run_panel() -> anyhow::Result<()> {
             });
             Ok(panel)
         },
-        chrome::options(theme, (540., height), (460., height.min(796.))),
+        chrome::options(
+            theme,
+            (PANEL_WIDTH, height),
+            (PANEL_WIDTH, height.min(796.)),
+        ),
         move |_, _, event| {
+            #[cfg(windows)]
+            if event == DesktopEvent::Opened {
+                relay_desktop::fix_panel_width();
+            }
             if event == DesktopEvent::Poll && show.swap(false, Ordering::AcqRel) {
                 WindowAction::Show
             } else {
