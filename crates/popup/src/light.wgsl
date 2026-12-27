@@ -17,15 +17,15 @@ struct Scene {
     paper: f32,         // 1 over light cards
     highlight: f32,     // how the card in use stands out
     count: f32,         // of the cards
-    ring: f32,          // points between the card in the middle and those around it, or 0
-    unused: f32,
+    ring: f32,          // samples per point along the wave of a ring, or 0
+    active_beams: f32,
     accent: vec4f,
     card: vec4f,        // width and height, and half of both for a clipboard in the middle
     spots: array<vec4f, 8>,     // the middles of two cards each
     cards: array<vec4f, 16>,    // how lit each card is, its burst, its size and its beat
     dims: array<vec4f, 4>,      // how far each card steps back
-    beams: array<vec4f, 8>,     // start and end of the waves to two cards each, from 0 to 1
-    strands: array<vec4f, 576>, // height and loudness of two points each
+    beams: array<vec4f, 16>,    // unit direction, start and end in points
+    strands: array<vec4f, 576>, // two points of the trail or one crest of a ring
 }
 
 @group(0) @binding(0) var<uniform> scene: Scene;
@@ -81,20 +81,15 @@ fn vignette(p: vec2f) -> f32 {
     return smoothstep(0.0, 56.0, border.y) * smoothstep(0.0, 40.0, border.x);
 }
 
-// A strand of the steady wave of a ring, which flows away from its start. `s`
-// points along the wave it has this height, slope, loudness and greatest height.
+// Rotate the same wave towards each computer. Only its ends depend on the
+// distance to that computer and how far the wave has travelled.
 fn crest(k: i32, s: f32, open: f32) -> vec4f {
-    let t = scene.time;
-    let n = f32(k);
-    let q = 0.027 * pow(2.1, n);
-    let w = 4.6 * pow(1.75, n);
-    // Louder parts run along with it.
-    let loud = 0.66 + 0.34 * sin(0.016 * s - 3.6 * t + 2.1 * n);
-    let tall = 0.4 * scene.reach * open * (0.75 + 0.4 * scene.level) * loud * (1.0 - 0.27 * n);
-    let a = q * s - w * t + 1.7 * n;
-    let b = 0.57 * q * s - 0.8 * w * t;
-    let line = tall * (0.68 * sin(a) + 0.32 * sin(b));
-    return vec4f(line, tall * q * (0.68 * cos(a) + 0.182 * cos(b)), loud, tall);
+    const CRESTS = POINTS / 2;
+    let at = s * scene.ring;
+    let left = min(i32(at), CRESTS - 2);
+    let i = k * CRESTS + left;
+    let point = mix(scene.strands[i], scene.strands[i + 1], at - f32(left));
+    return point * vec4f(open, open, 1.0, open);
 }
 
 // From the middle of a ring to the cards in use.
@@ -103,17 +98,12 @@ fn crest(k: i32, s: f32, open: f32) -> vec4f {
 fn ring(p: vec2f) -> vec4f {
     let d = p - spot(0);
     var sum = vec4f(0.0);
-    let count = i32(scene.count);
-    for (var i = 1; i < count; i++) {
-        let pair = scene.beams[i / 2];
-        let beam = select(pair.xy, pair.zw, i % 2 == 1);
-        if beam.y <= beam.x { continue; }
-        let way = spot(i) - spot(0);
-        let long = length(way);
-        let start = beam.x * long;
-        let end = beam.y * long;
-        let x = dot(d, way) / long;
-        let y = dot(d, vec2f(-way.y, way.x)) / long;
+    for (var i = 0; i < i32(scene.active_beams); i++) {
+        let beam = scene.beams[i];
+        let start = beam.z;
+        let end = beam.w;
+        let x = dot(d, beam.xy);
+        let y = dot(d, vec2f(-beam.y, beam.x));
         let s = clamp(x, start, end);
         if abs(x - s) < 110.0 && abs(y) < 110.0 {
             let open = smoothstep(0.0, 46.0, s - start) * smoothstep(0.0, 46.0, end - s);

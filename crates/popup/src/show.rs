@@ -63,6 +63,9 @@ pub struct Show {
     strands: Strands,
     flight: Flight,
     switch: Option<Switch>,
+    /// Placing the cards around the clipboard takes several passes. Nothing
+    /// moves their centers between switches.
+    layout: (Grid, [f32; 2]),
     /// The names that move: the one in use, and the ones just left.
     moving: Vec<Moving>,
     /// When the latest switch came.
@@ -98,7 +101,7 @@ impl Show {
         let resting = self.resting();
         switch.computers.truncate(MOST_CARDS);
         switch.to = switch.to.min(switch.computers.len().saturating_sub(1));
-        let (grid, _) = place(&switch);
+        let (grid, size) = place(&switch);
         // The names stay only while nothing around them changes.
         let same = self.switch.as_ref().is_some_and(|old| {
             (&old.computers, &old.cells, old.margin)
@@ -128,6 +131,7 @@ impl Show {
             self.write(&switch, &grid, pen);
         }
         self.since = now;
+        self.layout = (grid, size);
         self.switch = Some(switch);
     }
 
@@ -182,7 +186,7 @@ impl Show {
         let switch = self.switch.clone()?;
         let elapsed = self.last.map_or(0., |last| at - last).clamp(0., LONGEST) as f32;
         self.last = Some(at);
-        let (grid, size) = place(&switch);
+        let (grid, size) = self.layout.clone();
         let before = self.flight.head;
         self.flight.advance(&grid, elapsed);
         let travel = flight::length(flight::sub(self.flight.head, before)) / grid.zoom;
