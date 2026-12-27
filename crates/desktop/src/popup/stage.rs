@@ -296,6 +296,7 @@ mod tests {
             (Look::Glow, 4, true, Highlight::Beacon),
             (Look::Glow, 2, false, Highlight::Beacon),
             (Look::Glow, 9, false, Highlight::Beacon),
+            (Look::Keywave, 1, false, Highlight::Beacon),
             (Look::Keywave, 4, true, Highlight::Heartbeat),
             (Look::Keywave, 5, false, Highlight::Spotlight),
             (Look::Keywave, 16, false, Highlight::Beacon),
@@ -316,7 +317,8 @@ mod tests {
             // Replace a buffer of the wrong size once, then reuse it through
             // changes of selection, just like the overlay.
             let mut spare = Pixmap::new(1, 1).unwrap();
-            for to in [0, 1, 2] {
+            let selections: &[usize] = if others == 1 { &[1] } else { &[0, 1, 2] };
+            for &to in selections {
                 ring.to = to;
                 stage.pick(ring.clone(), None);
                 let (grid, _) = place(&ring);

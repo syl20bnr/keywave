@@ -9,7 +9,7 @@
 
 ### Changed
 
-- <kbd>F7</kbd> now starts with all the computers that can get the clipboard, so <kbd>F7</kbd> and <kbd>Enter</kbd> send it to all of them. Press <kbd>F7</kbd> again to choose them one at a time, and <kbd>Shift</kbd>+<kbd>F7</kbd> to go backward.
+- <kbd>F7</kbd> now opens the clipboard picker even when only one computer can receive the clipboard. Press <kbd>Enter</kbd> to send or <kbd>Esc</kbd> to cancel. If several computers are available, all are selected at first. Press <kbd>F7</kbd> again to choose them one at a time or <kbd>Shift</kbd>+<kbd>F7</kbd> to go backward.
 - With **Sound on switch**, the switch sound goes on from beat to beat while you choose who gets the clipboard. It plays to its end once you send or cancel.
 - A clipboard for several computers shows one notification instead of one for each.
 - With the **Keywave** and **Glow** switch overlays, the computers are around this one, all equally far away. **Keywave** has a clipboard in the middle and **Glow** the name of this computer. Waves go from there to every computer that gets the clipboard. **Legacy**, and computers without a graphics card, keep the list.

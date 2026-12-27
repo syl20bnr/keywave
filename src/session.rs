@@ -344,10 +344,11 @@ const CLEANING: Duration = Duration::from_secs(30);
 /// A forgotten prompt must not swallow a key much later.
 const RECORD_TIMEOUT: Duration = Duration::from_secs(10);
 
-/// The list of computers that can get the clipboard. The last entry stands
-/// for all of them.
+/// The list of computers that can get the clipboard.
 struct Choice {
-    peers: Vec<(Id, String)>,
+    peers: Vec<Id>,
+    /// Peer names in the same order, followed by "All computers" for multiple peers.
+    items: Vec<String>,
     selected: usize,
     opened: Instant,
     /// Goes on while the list is open. The last phrase then plays to its end.
@@ -1187,7 +1188,7 @@ impl Session {
         if self.sending.remove(&id) {
             self.sent(id, false);
         }
-        if (self.choice.as_ref()).is_some_and(|c| c.peers.iter().any(|(peer, _)| *peer == id)) {
+        if self.choice.as_ref().is_some_and(|c| c.peers.contains(&id)) {
             self.close_picker();
         }
     }
@@ -1202,8 +1203,8 @@ impl Session {
         }
     }
 
-    /// Send the clipboard, or ask who gets it. With the list already open,
-    /// move on to the next computer.
+    /// Ask who gets the clipboard. With the list already open, move on to
+    /// the next computer.
     fn share(&mut self) {
         if self.choice.is_some() {
             return self.pick(Pick::Next);
@@ -1214,28 +1215,29 @@ impl Session {
             .filter(|p| p.ready && self.takers.contains(&p.id) && controls.sends_to(p.id))
             .map(|p| (p.id, p.name.clone()))
             .collect();
-        peers.sort_by_cached_key(|(id, name)| (name.to_lowercase(), *id));
-        match peers.len() {
-            0 => self.not_sent("No computer can receive it now."),
-            1 => self.send(vec![peers[0].0]),
-            _ => {
-                if let Some(keyboard) = &mut self.keyboard
-                    && let Err(error) = keyboard.set_picking(true)
-                {
-                    return self.not_sent(&error);
-                }
-                self.dirty = true;
-                let p = &self.router.state.preferences;
-                let sound = p.sound.then(|| hold_sound(p.vibe, p.volume)).flatten();
-                self.choice = Some(Choice {
-                    sound,
-                    // All of them, and then one at a time.
-                    selected: peers.len(),
-                    peers,
-                    opened: Instant::now(),
-                });
-            }
+        if peers.is_empty() {
+            return self.not_sent("No computer can receive it now.");
         }
+        if let Some(keyboard) = &mut self.keyboard
+            && let Err(error) = keyboard.set_picking(true)
+        {
+            return self.not_sent(&error);
+        }
+        peers.sort_by_cached_key(|(id, name)| (name.to_lowercase(), *id));
+        let (peers, mut items): (Vec<_>, Vec<_>) = peers.into_iter().unzip();
+        if peers.len() > 1 {
+            items.push(tr("All computers").into());
+        }
+        self.dirty = true;
+        let p = &state.preferences;
+        let sound = p.sound.then(|| hold_sound(p.vibe, p.volume)).flatten();
+        self.choice = Some(Choice {
+            sound,
+            selected: items.len() - 1,
+            items,
+            peers,
+            opened: Instant::now(),
+        });
     }
 
     fn send(&mut self, peers: Vec<Id>) {
@@ -1250,11 +1252,9 @@ impl Session {
 
     fn picker(&self) -> Option<Picker> {
         let choice = self.choice.as_ref()?;
-        let mut items: Vec<_> = choice.peers.iter().map(|(_, name)| name.clone()).collect();
-        items.push(tr("All computers").into());
         let state = &self.router.state;
         let p = &state.preferences;
-        let systems = choice.peers.iter().map(|(id, _)| {
+        let systems = choice.peers.iter().map(|id| {
             let peer = state.peers.iter().find(|peer| peer.id == *id);
             peer.and_then(|peer| peer.os.clone())
         });
@@ -1264,7 +1264,7 @@ impl Session {
             look: p.look,
             highlight: p.highlight,
             title: tr("Send clipboard to").into(),
-            items,
+            items: choice.items.clone(),
             selected: choice.selected,
             accent: p.accent_rgb(),
             light: state.is_light(),
@@ -1277,7 +1277,7 @@ impl Session {
         let Some(choice) = &mut self.choice else {
             return;
         };
-        let count = choice.peers.len() + 1;
+        let count = choice.items.len();
         self.dirty = true;
         match pick {
             Pick::Next => choice.selected = (choice.selected + 1) % count,
@@ -1290,8 +1290,8 @@ impl Session {
         choice.opened = Instant::now();
         if matches!(pick, Pick::Confirm | Pick::Item(_)) {
             let peers = match choice.peers.get(choice.selected) {
-                Some((id, _)) => vec![*id],
-                None => choice.peers.iter().map(|(id, _)| *id).collect(),
+                Some(id) => vec![*id],
+                None => choice.peers.clone(),
             };
             self.close_picker();
             self.send(peers);
@@ -1885,7 +1885,7 @@ mod tests {
     }
 
     #[test]
-    fn the_clipboard_goes_to_the_only_choice_or_asks() {
+    fn the_clipboard_picker_only_offers_eligible_computers() {
         let (_dir, mut app) = fixture();
         let controls = &mut app.router.state.preferences.controls;
         controls.recipients = keywave::Recipients::All;
@@ -1896,6 +1896,15 @@ mod tests {
         app.network(taker([2; 32], "Studio", true));
         assert!(app.picker().is_none());
         app.share();
+        let picker = app.picker().unwrap();
+        assert_eq!(picker.items, ["Studio"]);
+        assert_eq!(picker.selected, 0);
+        assert_eq!(picker.systems.len(), 1);
+        app.share();
+        app.pick(Pick::Previous);
+        app.pick(Pick::Item(1));
+        assert_eq!(app.picker().unwrap().selected, 0);
+        app.pick(Pick::Cancel);
         assert!(app.picker().is_none() && app.notices.is_empty());
 
         app.network(taker([3; 32], "Orion", true));
@@ -1954,24 +1963,49 @@ mod tests {
         assert_eq!(app.notices.pop().unwrap().title, "Orion");
     }
 
-    #[test]
-    fn a_demo_switches_sends_and_pairs_without_a_network() {
+    fn demo_session(count: usize) -> (tempfile::TempDir, Session) {
         let dir = tempfile::tempdir().unwrap();
-        let store = crate::demo::store(dir.path(), 3).unwrap();
+        let store = crate::demo::store(dir.path(), count).unwrap();
         let (wake, _) = mpsc::sync_channel(1);
         let mut app = Session::new(store, wake);
-        app.demo = Some(3);
+        app.demo = Some(count);
         // Without the keyboard, which another application may use.
         let profile = &app.store.profile;
-        app.mesh = Some(Network::Demo(Demo::start(3, profile)));
+        app.mesh = Some(Network::Demo(Demo::start(count, profile)));
         app.router.state.local = app.mesh.as_ref().unwrap().id();
         app.router.state.target = app.router.state.local;
-        fn answer(app: &mut Session) {
-            while let Some(event) = app.mesh.as_ref().and_then(Network::try_recv) {
-                app.network(event);
-            }
-        }
         answer(&mut app);
+        (dir, app)
+    }
+
+    fn answer(app: &mut Session) {
+        while let Some(event) = app.mesh.as_ref().and_then(Network::try_recv) {
+            app.network(event);
+        }
+    }
+
+    #[test]
+    fn a_single_recipient_still_needs_confirmation() {
+        const F7: u16 = 65;
+        const ESC: u16 = 1;
+        const ENTER: u16 = 28;
+        let (_dir, mut app) = demo_session(1);
+        let recipient = app.router.state.peers[0].id;
+        app.share();
+        assert!(app.picker().is_some() && app.sending.is_empty());
+        assert!(app.take_remote_key(ESC, true) && app.take_remote_key(ESC, false));
+        assert!(app.picker().is_none() && app.sending.is_empty());
+
+        assert!(app.take_remote_key(F7, true) && app.take_remote_key(F7, false));
+        assert!(app.picker().is_some() && app.sending.is_empty());
+        assert!(app.take_remote_key(ENTER, true) && app.take_remote_key(ENTER, false));
+        assert!(app.picker().is_none());
+        assert_eq!(app.sending, HashSet::from([recipient]));
+    }
+
+    #[test]
+    fn a_demo_switches_sends_and_pairs_without_a_network() {
+        let (_dir, mut app) = demo_session(3);
         assert_eq!(app.router.state.cycle().len(), 4);
 
         let actions = app.router.next();

@@ -63,9 +63,11 @@ Choose an overlay size from 0.8× to 2×. It applies to the switch overlay and t
 
 ## Send the clipboard
 
-Press <kbd>F7</kbd> to send the clipboard of the computer you are using. This is off by default. In **Settings → Peers → Send clipboard to**, choose **All** or **Selected** and check the computers that can get it, then choose **Save changes**. Pick another shortcut in **Settings → Input**. Each computer has its own choice, and both need a version that supports it.
+Clipboard sharing is off by default. In **Settings → Peers → Send clipboard to**, choose **All** or **Selected** and check the computers that can get it, then choose **Save changes**. Pick another shortcut in **Settings → Input**. Each computer has its own choice, and both need a version that supports it.
 
-If only one of those computers is connected, the clipboard goes there right away. Otherwise you choose. All of them are selected at first, so <kbd>Enter</kbd> sends to all. Press <kbd>F7</kbd> to go through them one at a time, <kbd>Shift</kbd>+<kbd>F7</kbd> to go backward, or <kbd>Esc</kbd> to cancel. The arrow keys and <kbd>Tab</kbd> move too, and a number sends to that computer directly. With the **Keywave** and **Glow** switch overlays, the computers are around the one you are using, and waves go to those that get the clipboard. **Legacy** shows a list, where the last entry stands for all of them.
+Press <kbd>F7</kbd> to see who can receive the clipboard of the computer you are using. Even if there is only one recipient, press <kbd>Enter</kbd> to send or <kbd>Esc</kbd> to cancel.
+
+When several computers can receive the clipboard, all are selected at first. Press <kbd>F7</kbd> again to go through them one at a time or <kbd>Shift</kbd>+<kbd>F7</kbd> to go backward. The arrow keys and <kbd>Tab</kbd> move too, and a number sends to that computer directly. With the **Keywave** and **Glow** switch overlays, the computers are around the one you are using, and waves go to the selected computers. **Legacy** shows a list with an **All computers** entry when there are several recipients.
 
 Keywave sends copied text, an image or files up to 64 MB in total. It refuses folders and text that contains a Discovery Key. Anything else you copied goes out as it is, including passwords. The clipboard travels over the same encrypted connection as your input, only to paired computers.
 

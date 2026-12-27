@@ -28,7 +28,7 @@
 
 ## Copy here. Paste there.
 
-Copy text, an image, or files. Press <kbd>F7</kbd> to send your clipboard to one computer or all of them. Then paste as usual.
+Copy text, an image, or files. Press <kbd>F7</kbd> to choose who gets your clipboard, then <kbd>Enter</kbd> to send. Paste as usual.
 
 Clipboard sharing is off by default. [Choose which computers can receive your clipboard](docs/guide.md#send-the-clipboard) to get started.
 
@@ -51,7 +51,7 @@ Keywave runs on Windows 11, macOS 27 on Apple silicon, and Linux with Hyprland.
 | :-: | --- |
 | <kbd>F8</kbd> | Switch to the next connected computer |
 | <kbd>F9</kbd> | Return to your local computer |
-| <kbd>F7</kbd> | Send your clipboard |
+| <kbd>F7</kbd> | Choose who gets your clipboard |
 
 <br clear="right">
 

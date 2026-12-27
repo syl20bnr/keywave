@@ -14,7 +14,7 @@ use tiny_skia::{Pixmap, PixmapPaint, Transform};
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Picker {
     pub title: String,
-    /// The computers, and an entry for all of them at the end.
+    /// The computers, with a final "All computers" entry if there are several.
     pub items: Vec<String>,
     /// Operating systems of the computers, such as `macos`.
     pub systems: Vec<Option<String>>,
