@@ -126,8 +126,8 @@ pub fn room() -> Option<f32> {
 
 /// Ueye exposes the minimum size only. Keep that width on resize and
 /// maximize, and let the top and bottom edges keep adjusting the height.
-pub fn fix_panel_width() {
-    unsafe extern "system" fn attach(hwnd: HWND, _: LPARAM) -> i32 {
+pub fn fix_panel_width(width_points: u32) {
+    unsafe extern "system" fn attach(hwnd: HWND, width: LPARAM) -> i32 {
         let mut title = [0; 9];
         // SAFETY: the window belongs to the calling thread and title has room for the NUL.
         let len = unsafe { GetWindowTextW(hwnd, title.as_mut_ptr(), title.len() as i32) };
@@ -137,13 +137,13 @@ pub fn fix_panel_width() {
             .eq("Keywave".encode_utf16())
         {
             // SAFETY: no borrowed data, and Windows removes the subclass on destroy.
-            unsafe { SetWindowSubclass(hwnd, Some(panel_frame), 1, 0) };
+            unsafe { SetWindowSubclass(hwnd, Some(panel_frame), 1, width as usize) };
             return 0;
         }
         1
     }
     // SAFETY: the panel opens on this thread, separately from the tray.
-    unsafe { EnumThreadWindows(GetCurrentThreadId(), Some(attach), 0) };
+    unsafe { EnumThreadWindows(GetCurrentThreadId(), Some(attach), width_points as LPARAM) };
 }
 
 unsafe extern "system" fn panel_frame(
@@ -152,8 +152,22 @@ unsafe extern "system" fn panel_frame(
     w: WPARAM,
     l: LPARAM,
     _: usize,
-    _: usize,
+    width_points: usize,
 ) -> LRESULT {
+    // Winit replaces the entire client rectangle of a maximized frameless
+    // window with the monitor work area. Keep its vertical adjustment only.
+    if message == WM_NCCALCSIZE && w != 0 && unsafe { IsZoomed(hwnd) } != 0 {
+        // SAFETY: with nonzero w, Windows supplies writable NCCALCSIZE_PARAMS
+        // for the duration of this call. Don't borrow it across Winit's call.
+        unsafe {
+            let params = l as *mut NCCALCSIZE_PARAMS;
+            let proposed = (*params).rgrc[0];
+            let result = DefSubclassProc(hwnd, message, w, l);
+            (*params).rgrc[0].left = proposed.left;
+            (*params).rgrc[0].right = proposed.right;
+            return result;
+        }
+    }
     // SAFETY: called synchronously for this live window. Winit first computes
     // its minimum tracking width with the current DPI and non-client frame.
     let result = unsafe { DefSubclassProc(hwnd, message, w, l) };
@@ -163,6 +177,34 @@ unsafe extern "system" fn panel_frame(
             let limits = unsafe { &mut *(l as *mut MINMAXINFO) };
             limits.ptMaxTrackSize.x = limits.ptMinTrackSize.x;
             limits.ptMaxSize.x = limits.ptMinTrackSize.x;
+            // Vertically maximize over the current column, within the work area.
+            let mut old = RECT::default();
+            let mut info = MONITORINFO {
+                cbSize: size_of::<MONITORINFO>() as u32,
+                ..Default::default()
+            };
+            // SAFETY: these queries synchronously fill the two stack buffers.
+            unsafe {
+                let monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+                if GetMonitorInfoW(monitor, &mut info) != 0 && GetWindowRect(hwnd, &mut old) != 0 {
+                    let left = info.rcWork.left;
+                    let right = (info.rcWork.right - limits.ptMaxSize.x).max(left);
+                    limits.ptMaxPosition.x = old.left.clamp(left, right) - info.rcMonitor.left;
+                }
+            }
+        }
+        WM_WINDOWPOSCHANGING => {
+            // A frameless window can be maximized or snapped without
+            // respecting the tracking limits. Constrain it before layout.
+            // SAFETY: Windows supplies a writable WINDOWPOS for this message.
+            let pos = unsafe { &mut *(l as *mut WINDOWPOS) };
+            if pos.flags & SWP_NOSIZE == 0 && pos.cx > 0 && unsafe { IsIconic(hwnd) } == 0 {
+                let dpi = unsafe { GetDpiForWindow(hwnd) };
+                let width = ((width_points as u32 * dpi + 48) / 96) as i32;
+                if width > 0 {
+                    pos.cx = width;
+                }
+            }
         }
         WM_NCHITTEST => {
             // Ueye handles a five-point resize strip inside the client area.

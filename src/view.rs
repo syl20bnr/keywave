@@ -1363,7 +1363,7 @@ pub fn run_panel() -> anyhow::Result<()> {
         move |_, _, event| {
             #[cfg(windows)]
             if event == DesktopEvent::Opened {
-                relay_desktop::fix_panel_width();
+                relay_desktop::fix_panel_width(PANEL_WIDTH as u32);
             }
             if event == DesktopEvent::Poll && show.swap(false, Ordering::AcqRel) {
                 WindowAction::Show
