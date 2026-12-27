@@ -1,6 +1,7 @@
 use std::{
     io,
-    ptr::{copy_nonoverlapping, null, null_mut},
+    mem::MaybeUninit,
+    ptr::{null, null_mut},
 };
 
 use tiny_skia::{FilterQuality, Pixmap, PixmapPaint, Transform};
@@ -112,7 +113,8 @@ pub fn room() -> Option<f32> {
 
 pub struct Overlay {
     panels: Vec<Panel>,
-    alpha: u8,
+    /// Opacity last presented, or None when a new image awaits its opacity.
+    alpha: Option<u8>,
 }
 
 impl Overlay {
@@ -124,7 +126,10 @@ impl Overlay {
             .map(|(_, rect)| Panel::new(rect, &image, scale, None, false))
             .collect::<io::Result<_>>()
             .map_err(|e| e.to_string())?;
-        Ok(Self { panels, alpha: 0 })
+        Ok(Self {
+            panels,
+            alpha: Some(0),
+        })
     }
 
     pub fn notification(image: Pixmap, icon: &tray_icon::TrayIcon) -> Result<Self, String> {
@@ -176,7 +181,7 @@ impl Overlay {
             Panel::new(&work, &image, 2., Some(anchor), dismissible).map_err(|e| e.to_string())?;
         Ok(Self {
             panels: vec![panel],
-            alpha: 0,
+            alpha: Some(0),
         })
     }
 
@@ -188,24 +193,21 @@ impl Overlay {
             .any(|panel| unsafe { GetWindowLongPtrW(panel.hwnd, GWLP_USERDATA) != 0 })
     }
 
-    /// Replace the artwork with a frame of the same size.
+    /// Replace the artwork. Present it once, with the new opacity in `update`.
     pub fn draw(&mut self, image: &Pixmap) -> Result<(), String> {
-        for panel in &self.panels {
+        for panel in &mut self.panels {
             panel.paint(image);
-            // The next opacity change presents a panel that is still hidden.
-            if self.alpha > 0 {
-                panel.present(self.alpha).map_err(|e| e.to_string())?;
-            }
         }
+        self.alpha = None;
         Ok(())
     }
 
     pub fn update(&mut self, alpha: u8) -> Result<(), String> {
-        if alpha != self.alpha {
+        if self.alpha != Some(alpha) {
             for panel in &self.panels {
                 panel.present(alpha).map_err(|e| e.to_string())?;
             }
-            self.alpha = alpha;
+            self.alpha = Some(alpha);
         }
         Ok(())
     }
@@ -342,29 +344,31 @@ impl Panel {
         Ok(panel)
     }
 
-    fn paint(&self, image: &Pixmap) {
+    fn paint(&mut self, image: &Pixmap) {
         let size = [self.size.cx as u32, self.size.cy as u32];
-        let mut scaled = if size == [image.width(), image.height()] {
-            image.clone()
+        let mut scaled;
+        let image = if size == [image.width(), image.height()] {
+            image
         } else {
-            let mut scaled = Pixmap::new(size[0], size[1]).unwrap();
+            scaled = Pixmap::new(size[0], size[1]).unwrap();
             let filter = PixmapPaint {
                 quality: FilterQuality::Bilinear,
                 ..Default::default()
             };
             let place = Transform::from_scale(self.scale, self.scale);
             scaled.draw_pixmap(0, 0, image.as_ref(), &filter, place, None);
-            scaled
+            &scaled
         };
-        // UpdateLayeredWindow expects premultiplied BGRA, packed 32bpp.
-        for pixel in scaled.data_mut().as_chunks_mut::<4>().0 {
-            pixel.swap(0, 2);
-        }
-        // SAFETY: `new` checked the bitmap, which holds `size` pixels and lives
-        // as long as the panel. Flushing ends any GDI work on it first.
-        unsafe {
+        let (pixels, _) = image.data().as_chunks::<4>();
+        // SAFETY: The image now matches the panel's top-down 32bpp bitmap.
+        // Flushing finishes GDI's reads before we write the next frame.
+        let bitmap = unsafe {
             GdiFlush();
-            copy_nonoverlapping(scaled.data().as_ptr(), self.pixels, scaled.data().len());
+            std::slice::from_raw_parts_mut(self.pixels.cast::<MaybeUninit<[u8; 4]>>(), pixels.len())
+        };
+        // Convert premultiplied RGBA to BGRA while copying it into the bitmap.
+        for (out, &[r, g, b, a]) in bitmap.iter_mut().zip(pixels) {
+            out.write([b, g, r, a]);
         }
     }
 
@@ -432,6 +436,26 @@ mod tests {
     use crate::{Flash, Shell, State, TimedOverlay};
 
     #[test]
+    fn painting_a_frame_writes_premultiplied_bgra_without_changing_the_source() {
+        let screen = RECT {
+            right: 800,
+            bottom: 600,
+            ..Default::default()
+        };
+        let mut image = Pixmap::new(2, 1).unwrap();
+        let mut panel = Panel::new(&screen, &image, 1., None, false).unwrap();
+        // Match the bitmap even on a high-DPI test screen.
+        image = Pixmap::new(panel.size.cx as u32, panel.size.cy as u32).unwrap();
+        let source = [11, 20, 35, 60, 255, 0, 0, 255];
+        image.data_mut()[..8].copy_from_slice(&source);
+        panel.paint(&image);
+        // SAFETY: The panel's bitmap has at least two pixels, just written above.
+        let first = unsafe { std::slice::from_raw_parts(panel.pixels, 8) };
+        assert_eq!(first, [35, 20, 11, 60, 0, 0, 255, 255]);
+        assert_eq!(&image.data()[..8], &source);
+    }
+
+    #[test]
     fn only_the_update_notice_accepts_a_click_without_activation() {
         let image = Pixmap::new(80, 40).unwrap();
         let screen = RECT {
@@ -445,7 +469,7 @@ mod tests {
             let hwnd = panel.hwnd;
             let overlay = Overlay {
                 panels: vec![panel],
-                alpha: 0,
+                alpha: Some(0),
             };
             assert!(!overlay.dismissed());
             // SAFETY: send messages synchronously to our own hidden window.
@@ -578,7 +602,7 @@ mod tests {
                     // The fade starts from a hidden window. It ends with a
                     // clear one.
                     let visible = IsWindowVisible(panel.hwnd) != 0;
-                    assert!(ending || visible == (overlay.alpha > 0));
+                    assert!(ending || visible == (overlay.alpha.unwrap() > 0));
                 }
             }
             Ok(true)

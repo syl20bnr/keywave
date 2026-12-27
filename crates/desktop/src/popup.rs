@@ -234,16 +234,17 @@ impl Popup {
         self.overlay = None;
     }
 
-    /// Show the frame that is done, and ask for the next one.
+    /// Let the artist draw the next frame while we show the last one.
     pub fn tick(&mut self) -> Result<(), String> {
-        if let Some(picture) = self.listen() {
-            self.present(&picture)?;
-        }
+        let picture = self.listen();
         if self.showing
             && let Some(artist) = self.artist.as_mut().filter(|artist| !artist.busy)
         {
             let seen = Instant::now() + TICK + DISPLAY;
             artist.busy = artist.asks.send(Ask::Frame(self.id, seen)).is_ok();
+        }
+        if let Some(picture) = picture {
+            self.present(picture)?;
         }
         Ok(())
     }
@@ -275,15 +276,15 @@ impl Popup {
         None
     }
 
-    fn present(&mut self, picture: &Picture) -> Result<(), String> {
-        let image = &picture.image;
+    fn present(&mut self, picture: Picture) -> Result<(), String> {
+        let image = picture.image;
         let size = [image.width(), image.height()];
         let fits = |screen: &&mut Screen| screen.size == size && screen.scale == picture.scale;
         if let Some(screen) = self.overlay.as_mut().filter(fits) {
-            screen.overlay.draw(image)?;
+            screen.overlay.draw(&image)?;
             return screen.overlay.update(picture.opacity);
         }
-        let mut overlay = platform::Overlay::show(image.clone(), picture.scale)?;
+        let mut overlay = platform::Overlay::show(image, picture.scale)?;
         overlay.update(picture.opacity)?;
         self.overlay = Some(Screen {
             overlay,
