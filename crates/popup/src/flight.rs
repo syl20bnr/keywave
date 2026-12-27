@@ -115,7 +115,7 @@ impl Grid {
     /// The first card in the middle and the others around it, clockwise from the
     /// top. Cards are wider than high, so the space between their edges is the
     /// same, not the distance of their middles. These are on a rounded box
-    /// instead of a circle, evenly spread along it.
+    /// instead of a circle, with their middles as far from one to the next.
     fn around(switch: &Switch) -> Self {
         let others = switch.computers.len().saturating_sub(1);
         let (card, height) = (Self::CARD, Self::height(switch.look));
@@ -129,8 +129,7 @@ impl Grid {
         let places = |gap: f32| {
             let bend = gap * FRAC_PI_2;
             let quarter = wide + bend + high;
-            let place = move |i: usize| {
-                let along = 4. * quarter * i as f32 / others as f32;
+            let place = move |along: f32| {
                 let side = (along / quarter) as usize;
                 let along = along - side as f32 * quarter;
                 // Every other quarter goes from a side to the top or bottom.
@@ -152,8 +151,35 @@ impl Grid {
                     if side.is_multiple_of(3) { -y } else { y },
                 ]
             };
-            let places = std::iter::once([0.; 2]).chain((0..others).map(place));
-            places.collect::<Vec<Point>>()
+            // The same way along the box is a shorter straight line around a
+            // corner, so give each step its share until the lines are equal.
+            let around = 4. * quarter;
+            let mut steps = vec![around / others as f32; others];
+            let mut tries = 0;
+            loop {
+                let mut along = 0.;
+                let ring: Vec<Point> = (steps.iter())
+                    .map(|step| {
+                        let at = place(along);
+                        along += step;
+                        at
+                    })
+                    .collect();
+                let lines: Vec<f32> = (0..others)
+                    .map(|i| length(sub(ring[(i + 1) % others], ring[i])))
+                    .collect();
+                let mean = lines.iter().sum::<f32>() / others as f32;
+                tries += 1;
+                let done = others < 3 || tries > 20;
+                if done || lines.iter().all(|line| (line - mean).abs() < 0.1) {
+                    return std::iter::once([0.; 2]).chain(ring).collect::<Vec<_>>();
+                }
+                for (step, line) in steps.iter_mut().zip(&lines) {
+                    *step *= mean / line;
+                }
+                let share = around / steps.iter().sum::<f32>();
+                steps.iter_mut().for_each(|step| *step *= share);
+            }
         };
         let near = |a: Point, b: Point| {
             let [x, y] = sub(a, b).map(f32::abs);
@@ -874,7 +900,9 @@ mod tests {
                     let [wide, high] = grid.size();
                     assert!(wide <= 0.941 * page, "{count}");
                     assert!(high + HEIGHT * grid.zoom - grid.height <= row.page[1] + 0.1);
+                    let next = |i| length(sub(grid.middle(i % (count - 1) + 1), grid.middle(i)));
                     for i in 1..count {
+                        assert!((next(i) - next(1)).abs() < 0.5, "{count}: {i}");
                         let [x, y] = sub(grid.middle(i), grid.middle(0)).map(f32::abs);
                         let ([w, h], [a, b]) = (grid.half(), grid.hub());
                         let far = length([(x - w - a).max(0.), (y - h - b).max(0.)]);
