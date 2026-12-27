@@ -1,4 +1,6 @@
 //! The light on the cards, a shader that Iced runs inside the view of Ueye.
+use std::sync::Arc;
+
 use iced::{
     Rectangle,
     advanced::{graphics::Viewport, mouse},
@@ -10,7 +12,7 @@ use keywave_popup::light::{Light, SCENE, SHADERS};
 use super::gpu;
 
 #[derive(Clone, Debug)]
-pub struct Lamp(pub Light);
+pub struct Lamp(pub Arc<Light>);
 
 impl<M> shader::Program<M> for Lamp {
     type State = ();

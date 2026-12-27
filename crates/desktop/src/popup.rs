@@ -15,6 +15,7 @@ use crate::{Flash, Picker, TICK, platform};
 use relay_keyboard::Sound;
 use stage::{Picture, Stage, Track};
 use switch::Switch;
+use tiny_skia::Pixmap;
 
 use keywave_popup::light::MOST_CARDS;
 pub use keywave_popup::{fit, flight, switch};
@@ -31,6 +32,7 @@ type Window = ueye_iced::headless::HeadlessWindow<desk::Desk, iced_wgpu::Rendere
 /// Time from handing a frame to the system to seeing it: one frame to be shown,
 /// and half of one while the display draws it.
 const DISPLAY: Duration = Duration::from_millis(25);
+const PICKER_FRAME: Duration = Duration::from_nanos(1_000_000_000 / 120);
 
 enum Ask {
     Show(Box<(Switch, Track)>),
@@ -39,8 +41,13 @@ enum Ask {
     /// Fade out.
     Leave,
     Hide,
-    /// The frame of this switch that is seen at a moment.
-    Frame(u32, Instant),
+    Frame {
+        id: u32,
+        /// When the tray should present it, and when it will be seen.
+        due: Instant,
+        seen: Instant,
+        spare: Option<Pixmap>,
+    },
 }
 
 enum Answer {
@@ -56,14 +63,19 @@ struct Artist {
     ready: bool,
     /// It still draws the last frame that it was asked for.
     busy: bool,
+    due: Instant,
 }
 
 impl Artist {
     fn new() -> Self {
         let (asks, asked) = mpsc::channel();
         let (answer, answers) = mpsc::channel();
+        #[cfg(windows)]
+        let wake = platform::wake_tray();
+        #[cfg(not(windows))]
+        let wake = || {};
         let work = move || {
-            if let Err(error) = draw(&asked, &answer) {
+            if let Err(error) = draw(&asked, &answer, wake) {
                 eprintln!("Cannot draw the switch popup: {error}");
             }
         };
@@ -77,11 +89,12 @@ impl Artist {
             answers,
             ready: false,
             busy: false,
+            due: Instant::now(),
         }
     }
 }
 
-fn draw(asked: &Receiver<Ask>, answer: &Sender<Answer>) -> Result<(), String> {
+fn draw(asked: &Receiver<Ask>, answer: &Sender<Answer>, wake: impl Fn()) -> Result<(), String> {
     let mut stage = Stage::new()?;
     let _ = answer.send(Answer::Ready);
     for ask in asked {
@@ -90,8 +103,23 @@ fn draw(asked: &Receiver<Ask>, answer: &Sender<Answer>) -> Result<(), String> {
             Ask::Pick(list) => stage.pick(list.0, list.1),
             Ask::Leave => stage.leave(),
             Ask::Hide => stage.hide(),
-            Ask::Frame(id, at) => {
-                let _ = answer.send(Answer::Frame(id, stage.frame(at)?));
+            Ask::Frame {
+                id,
+                due,
+                seen,
+                spare,
+            } => {
+                let picture = stage.frame(seen, spare)?;
+                // Windows can present as soon as we wake the tray. Only the
+                // renderer waits, and a late frame goes out immediately.
+                if cfg!(windows)
+                    && let Some(left) = due.checked_duration_since(Instant::now())
+                {
+                    thread::sleep(left);
+                }
+                if answer.send(Answer::Frame(id, picture)).is_ok() {
+                    wake();
+                }
             }
         }
     }
@@ -101,8 +129,8 @@ fn draw(asked: &Receiver<Ask>, answer: &Sender<Answer>) -> Result<(), String> {
 pub struct Popup {
     /// None without a graphics card. The shell shows switches itself then.
     artist: Option<Artist>,
-    /// The switch on screen.
-    showing: bool,
+    /// Frame interval of the popup on screen, including its fade-out.
+    period: Option<Duration>,
     /// The list of computers on screen.
     list: Option<Switch>,
     /// Counts the switches.
@@ -114,13 +142,15 @@ struct Screen {
     overlay: platform::Overlay,
     size: [u32; 2],
     scale: f32,
+    /// Alternate two images while the renderer and tray work in parallel.
+    spare: Option<Pixmap>,
 }
 
 impl Popup {
     pub fn new() -> Self {
         Self {
             artist: Some(Artist::new()),
-            showing: false,
+            period: None,
             list: None,
             id: 0,
             overlay: None,
@@ -163,11 +193,12 @@ impl Popup {
         );
         self.id += 1;
         self.list = None;
-        self.showing = artist
+        self.period = artist
             .asks
             .send(Ask::Show(Box::new((switch, track))))
-            .is_ok();
-        self.showing
+            .is_ok()
+            .then_some(TICK);
+        self.period.is_some()
     }
 
     /// Show a list with the computers around this one. False if the shell has
@@ -203,16 +234,17 @@ impl Popup {
             ..Switch::default()
         };
         // The same list again must not start anew.
-        if self.showing && self.list.as_ref() == Some(&list) {
+        if self.period.is_some() && self.list.as_ref() == Some(&list) {
             return true;
         }
         self.id += 1;
-        self.showing = artist
+        self.period = artist
             .asks
             .send(Ask::Pick(Box::new((list.clone(), picker.sound.clone()))))
-            .is_ok();
-        self.list = self.showing.then_some(list);
-        self.showing
+            .is_ok()
+            .then_some(if cfg!(windows) { PICKER_FRAME } else { TICK });
+        self.list = self.period.is_some().then_some(list);
+        self.period.is_some()
     }
 
     /// Close the list, if it is open.
@@ -226,7 +258,7 @@ impl Popup {
 
     pub fn hide(&mut self) {
         self.list = None;
-        if std::mem::take(&mut self.showing)
+        if self.period.take().is_some()
             && let Some(artist) = &self.artist
         {
             let _ = artist.asks.send(Ask::Hide);
@@ -237,11 +269,30 @@ impl Popup {
     /// Let the artist draw the next frame while we show the last one.
     pub fn tick(&mut self) -> Result<(), String> {
         let picture = self.listen();
-        if self.showing
+        if let Some(period) = self.period
             && let Some(artist) = self.artist.as_mut().filter(|artist| !artist.busy)
         {
-            let seen = Instant::now() + TICK + DISPLAY;
-            artist.busy = artist.asks.send(Ask::Frame(self.id, seen)).is_ok();
+            let now = Instant::now();
+            // Keep the cadence through small variations in wake-up time. After
+            // a missed frame or a pause, start afresh without queueing a burst.
+            let next = artist.due + period;
+            artist.due = if cfg!(windows) && next > now {
+                next
+            } else {
+                now + period
+            };
+            let display = if period == PICKER_FRAME {
+                period + period / 2
+            } else {
+                DISPLAY
+            };
+            let ask = Ask::Frame {
+                id: self.id,
+                due: artist.due,
+                seen: artist.due + display,
+                spare: self.overlay.as_mut().and_then(|screen| screen.spare.take()),
+            };
+            artist.busy = artist.asks.send(ask).is_ok();
         }
         if let Some(picture) = picture {
             self.present(picture)?;
@@ -258,18 +309,18 @@ impl Popup {
                 artist.busy = false;
                 // A frame of the switch before this one can still be seen, but
                 // its end is not the end of this one.
-                if self.showing && picture.is_none() && id == self.id {
-                    self.showing = false;
+                if picture.is_none() && id == self.id {
+                    self.period = None;
                     self.overlay = None;
                 }
-                return picture.filter(|_| self.showing);
+                return picture.filter(|_| self.period.is_some());
             }
             Err(TryRecvError::Empty) => (),
             Err(TryRecvError::Disconnected) => {
                 // A new driver or a long sleep can end the graphics card. One
                 // that never worked is not worth another try.
                 self.artist = artist.ready.then(Artist::new);
-                self.showing = false;
+                self.period = None;
                 self.overlay = None;
             }
         }
@@ -282,6 +333,7 @@ impl Popup {
         let fits = |screen: &&mut Screen| screen.size == size && screen.scale == picture.scale;
         if let Some(screen) = self.overlay.as_mut().filter(fits) {
             screen.overlay.draw(&image)?;
+            screen.spare = Some(image);
             return screen.overlay.update(picture.opacity);
         }
         let mut overlay = platform::Overlay::show(image, picture.scale)?;
@@ -290,6 +342,7 @@ impl Popup {
             overlay,
             size,
             scale: picture.scale,
+            spare: None,
         });
         Ok(())
     }
@@ -301,5 +354,57 @@ fn look(look: crate::Look) -> Option<switch::Look> {
         crate::Look::Keywave => Some(switch::Look::Keywave),
         crate::Look::Glow => Some(switch::Look::Glow),
         crate::Look::Legacy => None,
+    }
+}
+
+#[cfg(all(test, windows))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_picker_targets_120_fps_without_queueing_frames_when_the_artist_is_busy() {
+        let (asks, requests) = mpsc::channel();
+        let (answer, answers) = mpsc::channel();
+        let mut popup = Popup {
+            artist: Some(Artist {
+                asks,
+                answers,
+                ready: true,
+                busy: false,
+                due: Instant::now() - Duration::from_secs(1),
+            }),
+            period: Some(PICKER_FRAME),
+            list: Some(Switch::default()),
+            id: 1,
+            overlay: None,
+        };
+        let start = Instant::now();
+        popup.tick().unwrap();
+        let Ask::Frame { due, seen, .. } = requests.try_recv().unwrap() else {
+            panic!("expected the first frame");
+        };
+        assert!(due >= start + PICKER_FRAME);
+        assert_eq!(seen - due, PICKER_FRAME + PICKER_FRAME / 2);
+        popup.tick().unwrap();
+        assert!(requests.try_recv().is_err());
+
+        // Keep that pace through the fade, even when a previous selection ends.
+        popup.close();
+        assert!(matches!(requests.try_recv(), Ok(Ask::Leave)));
+        popup.id = 2;
+        answer.send(Answer::Frame(1, None)).unwrap();
+        popup.tick().unwrap();
+        let Ask::Frame {
+            id,
+            due: next,
+            seen,
+            ..
+        } = requests.try_recv().unwrap()
+        else {
+            panic!("expected the next frame");
+        };
+        assert_eq!(id, 2);
+        assert_eq!(seen - next, PICKER_FRAME + PICKER_FRAME / 2);
+        assert!(next >= due + Duration::from_nanos(1_000_000_000 / 120));
     }
 }

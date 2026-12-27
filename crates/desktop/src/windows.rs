@@ -9,6 +9,7 @@ use windows_sys::{
     Win32::{
         Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, SIZE, WPARAM},
         Graphics::Gdi::*,
+        System::Threading::GetCurrentThreadId,
         UI::{
             HiDpi::*,
             Shell::{DefSubclassProc, SetWindowSubclass},
@@ -19,6 +20,18 @@ use windows_sys::{
 };
 
 use crate::TICK;
+
+/// Wake the tray's message loop when the renderer has a frame. The normal
+/// Windows timeout can round a 16 ms wait up to two system ticks.
+pub fn wake_tray() -> impl Fn() + Send + 'static {
+    // SAFETY: Called on the tray thread after it created its message queue.
+    let tray = unsafe { GetCurrentThreadId() };
+    move || {
+        // SAFETY: WM_NULL has no payload. The regular timeout still runs if
+        // the queue is full or the tray is closing.
+        unsafe { PostThreadMessageW(tray, WM_NULL, 0, 0) };
+    }
+}
 
 pub fn tray_icon_size() -> u32 {
     // SAFETY: These queries take no borrowed data and run on the DPI-aware tray thread.

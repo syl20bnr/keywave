@@ -73,7 +73,7 @@ impl Stage {
             let clip = Clip::at(0).ok_or("There is no sound")?;
             let now = Instant::now();
             self.show(switch, Track::Silent(clip, now));
-            self.frame(now)?;
+            self.frame(now, None)?;
             self.hide();
         }
         Ok(())
@@ -135,17 +135,15 @@ impl Stage {
 
     /// Draw what is seen and heard `at` a moment. None once the popup is out of
     /// sight.
-    pub fn frame(&mut self, at: Instant) -> Result<Option<Picture>, String> {
+    pub fn frame(&mut self, at: Instant, spare: Option<Pixmap>) -> Result<Option<Picture>, String> {
         let playhead = self.playhead(at);
         let sound = playhead.as_ref().map(|(clip, at)| (clip.as_ref(), *at));
         let now = self.seconds(at);
-        let Some(switch) = self.show.switch().cloned() else {
-            return Ok(None);
-        };
         let Some(frame) = self.show.frame(now, sound) else {
             self.hide();
             return Ok(None);
         };
+        let switch = self.show.switch().unwrap();
         let size = frame.size;
         let used = (0..switch.computers.len())
             .map(|i| switch.uses(i))
@@ -165,8 +163,8 @@ impl Stage {
             look: switch.look,
             cards: frame.cards,
             caret: (frame.age / 1.06).fract() < 0.55,
-            lamp: Some(Lamp(frame.light)),
-            names: Letters(frame.names),
+            lamp: Some(Lamp(frame.light.into())),
+            names: Letters(frame.names.into()),
         };
         if self.window.size() != size.into() {
             self.window.resize(size.into());
@@ -174,7 +172,7 @@ impl Stage {
         self.window.dispatch().send(desk);
         self.window.wake();
         Ok(Some(Picture {
-            image: self.gpu.picture(&mut self.window, switch.scale)?,
+            image: self.gpu.picture(&mut self.window, switch.scale, spare)?,
             opacity: (255. * frame.opacity).round() as u8,
             scale: switch.scale,
         }))
@@ -265,7 +263,7 @@ mod tests {
             let (grid, size) = place(&switch);
             stage.show(switch, track);
             for frame in 0..=40 {
-                let picture = stage.frame(start + frame * FRAME).unwrap().unwrap();
+                let picture = stage.frame(start + frame * FRAME, None).unwrap().unwrap();
                 let image = picture.image;
                 assert_eq!([image.width(), image.height()], size.map(|s| 2 * s as u32));
                 assert_eq!(
@@ -315,15 +313,22 @@ mod tests {
             let start = Instant::now();
             let mut frame = 0;
             let mut slowest = Duration::ZERO;
+            // Replace a buffer of the wrong size once, then reuse it through
+            // changes of selection, just like the overlay.
+            let mut spare = Pixmap::new(1, 1).unwrap();
             for to in [0, 1, 2] {
                 ring.to = to;
                 stage.pick(ring.clone(), None);
                 let (grid, _) = place(&ring);
                 for n in 0..80 {
+                    let buffer = spare.data().as_ptr();
                     let drawing = Instant::now();
-                    let picture = stage.frame(start + frame * FRAME).unwrap();
+                    let picture = stage.frame(start + frame * FRAME, Some(spare)).unwrap();
                     slowest = slowest.max(drawing.elapsed());
                     let image = picture.unwrap().image;
+                    if frame > 0 {
+                        assert_eq!(image.data().as_ptr(), buffer);
+                    }
                     frame += 1;
                     assert_eq!(image.pixels()[0].alpha(), 0);
                     for i in 0..=others {
@@ -336,6 +341,7 @@ mod tests {
                         let file = folder.join(format!("ring-{look:?}-{others}-{to}-{n:02}.png"));
                         image.save_png(file).unwrap();
                     }
+                    spare = image;
                 }
                 assert!(stage.show.landed());
             }
@@ -346,7 +352,7 @@ mod tests {
             stage.leave();
             let left = (0..60).position(|n| {
                 let at = start + (frame + n) * FRAME;
-                stage.frame(at).unwrap().is_none()
+                stage.frame(at, None).unwrap().is_none()
             });
             assert!((20..30).contains(&left.unwrap()), "{left:?}");
         }
@@ -383,7 +389,7 @@ mod tests {
             let mut slowest = Duration::ZERO;
             loop {
                 let drawing = Instant::now();
-                let picture = stage.frame(start + frames * FRAME).unwrap();
+                let picture = stage.frame(start + frames * FRAME, None).unwrap();
                 slowest = slowest.max(drawing.elapsed());
                 let Some(picture) = picture else { break };
                 let pixels = picture.image.pixels();

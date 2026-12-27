@@ -99,7 +99,7 @@ impl keywave_popup::show::Pen for Pen {
 }
 
 #[derive(Clone, Debug, Default)]
-pub struct Letters(pub Names);
+pub struct Letters(pub Arc<Names>);
 
 impl<M> shader::Program<M> for Letters {
     type State = ();
@@ -107,7 +107,7 @@ impl<M> shader::Program<M> for Letters {
 
     fn draw(&self, (): &(), _: mouse::Cursor, _: Rectangle) -> Frame {
         Frame {
-            names: self.0.0.clone(),
+            names: self.0.clone(),
             groups: Mutex::default(),
         }
     }
@@ -115,7 +115,7 @@ impl<M> shader::Program<M> for Letters {
 
 #[derive(Debug)]
 pub struct Frame {
-    names: Vec<(Arc<Text>, Vec<f32>)>,
+    names: Arc<Names>,
     /// The atlas and the count of letters of each name.
     groups: Mutex<Vec<(wgpu::BindGroup, u32)>>,
 }
@@ -284,13 +284,14 @@ impl primitive::Primitive for Frame {
         let size = viewport.physical_size();
         let size = [size.width as f32, size.height as f32, 0., 0.];
         queue.write_buffer(&pipeline.size, 0, &gpu::bytes(size));
-        let letters = gpu::bytes(self.names.iter().flat_map(|(_, letters)| letters).copied());
+        let names = &self.names.0;
+        let letters = gpu::bytes(names.iter().flat_map(|(_, letters)| letters).copied());
         if letters.len() as u64 > pipeline.letters.size() {
             pipeline.letters = room(device, (letters.len() as u64).next_power_of_two());
         }
         queue.write_buffer(&pipeline.letters, 0, &letters);
         let old = std::mem::take(&mut pipeline.atlases);
-        for (text, _) in &self.names {
+        for (text, _) in names {
             let known = old.iter().find(|(id, _)| *id == text.id);
             let group = known.map_or_else(
                 || pipeline.load(device, queue, text),
@@ -298,7 +299,9 @@ impl primitive::Primitive for Frame {
             );
             pipeline.atlases.push((text.id, group));
         }
-        let counts = (self.names.iter()).map(|(_, letters)| (letters.len() / LETTER) as u32);
+        let counts = names
+            .iter()
+            .map(|(_, letters)| (letters.len() / LETTER) as u32);
         let groups = pipeline.atlases.iter().map(|(_, group)| group.clone());
         *self.groups.lock().unwrap_or_else(PoisonError::into_inner) = groups.zip(counts).collect();
     }

@@ -138,9 +138,12 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
     for (var i = 0; i < count; i++) {
         let card = scene.cards[i];
         let grown = card.z;
-        let c = (p - spot(i)) / grown;
+        let delta = p - spot(i);
         let icon = i == 0 && scene.card.z > 0.0;
         let half_size = select(0.5 * scene.card.xy, scene.card.zw, icon);
+        // Most pixels are beyond this card's shadow, even at the peak of a beat.
+        if any(abs(delta) > half_size * grown + vec2f(60.0)) { continue; }
+        let c = delta / grown;
         let below = c - vec2f(0.0, 4.0);
         let edge = select(cut_box(c, half_size, cut), clipboard(c, half_size), icon) * grown;
         if edge > 60.0 { continue; }

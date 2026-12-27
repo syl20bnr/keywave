@@ -90,6 +90,7 @@ impl Gpu {
         &mut self,
         window: &mut HeadlessWindow<P, Renderer>,
         scale: f32,
+        spare: Option<Pixmap>,
     ) -> Result<Pixmap, String> {
         let points: [f32; 2] = window.size().into();
         let size = points.map(|side| ((side * scale).round() as u32).max(1));
@@ -101,7 +102,7 @@ impl Gpu {
         window
             .renderer_mut()
             .present(Some(Color::TRANSPARENT), FORMAT, &screen.view, &viewport);
-        self.read(screen)
+        self.read(screen, spare)
     }
 
     fn screen(&self, [width, height]: [u32; 2]) -> Screen {
@@ -130,8 +131,12 @@ impl Gpu {
         }
     }
 
-    fn read(&self, screen: &Screen) -> Result<Pixmap, String> {
+    fn read(&self, screen: &Screen, spare: Option<Pixmap>) -> Result<Pixmap, String> {
         let [width, height] = screen.size;
+        let mut picture = spare
+            .filter(|image| [image.width(), image.height()] == screen.size)
+            .or_else(|| Pixmap::new(width, height))
+            .ok_or("Invalid popup size")?;
         let mut encoder = self.device.create_command_encoder(&Default::default());
         encoder.copy_texture_to_buffer(
             screen.texture.as_image_copy(),
@@ -158,7 +163,6 @@ impl Gpu {
             .recv()
             .map_err(|e| e.to_string())?
             .map_err(|e| e.to_string())?;
-        let mut picture = Pixmap::new(width, height).ok_or("Invalid popup size")?;
         // The renderer blends onto a clear picture, so its colors are already
         // multiplied by their opacity, as a Pixmap has them.
         let rows = picture.data_mut().chunks_exact_mut(width as usize * 4);
