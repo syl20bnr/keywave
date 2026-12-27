@@ -2120,7 +2120,7 @@ dependencies = [
 [[package]]
 name = "egui"
 version = "0.37.0"
-source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.4-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
 dependencies = [
  "accesskit 0.25.2",
  "ahash",
@@ -2139,7 +2139,7 @@ dependencies = [
 [[package]]
 name = "egui_extras"
 version = "0.37.0"
-source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.4-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
 dependencies = [
  "ahash",
  "egui",
@@ -2291,7 +2291,7 @@ dependencies = [
 [[package]]
 name = "epaint"
 version = "0.37.0"
-source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.4-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
 dependencies = [
  "ahash",
  "ecolor",
@@ -3168,7 +3168,7 @@ dependencies = [
 [[package]]
 name = "iced_graphics"
 version = "0.14.0"
-source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.4-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
 dependencies = [
  "bitflags 2.13.2",
  "bytemuck",
@@ -3243,7 +3243,7 @@ dependencies = [
 [[package]]
 name = "iced_wgpu"
 version = "0.14.0"
-source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.4-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
 dependencies = [
  "bitflags 2.13.2",
  "bytemuck",
@@ -6769,7 +6769,7 @@ dependencies = [
 [[package]]
 name = "taffy"
 version = "0.16.0"
-source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.4-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
 dependencies = [
  "rustc-hash 2.1.5",
  "serde",
@@ -7270,7 +7270,8 @@ dependencies = [
 
 [[package]]
 name = "ueye"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "rfd",
  "ueye-core",
@@ -7286,14 +7287,16 @@ dependencies = [
 
 [[package]]
 name = "ueye-accessibility"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "ueye-appkit"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
@@ -7302,7 +7305,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-catalog"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "serde",
  "serde_json",
@@ -7314,7 +7318,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-core"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "log",
  "serde",
@@ -7325,7 +7330,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-dioxus"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "base64 0.22.1",
  "dioxus",
@@ -7344,7 +7350,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-egui"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "egui",
  "egui_extras",
@@ -7366,7 +7373,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-gpu"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "naga 30.0.1",
  "ueye-core",
@@ -7374,7 +7382,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-iced"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "accesskit 0.24.1",
  "bytemuck",
@@ -7402,7 +7411,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-iced-accesskit"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "accesskit 0.24.1",
  "accesskit_macos",
@@ -7413,7 +7423,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-iced-display"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "block2 0.6.2",
  "objc2 0.6.5",
@@ -7429,7 +7440,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-iced-testkit"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "accesskit 0.24.1",
  "anyhow",
@@ -7446,7 +7458,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-layout"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "serde",
  "taffy",
@@ -7454,7 +7467,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-macros"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -7464,7 +7478,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-query"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "futures",
  "web-time",
@@ -7472,7 +7487,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-ratatui"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "ratatui",
  "ueye-core",
@@ -7485,7 +7501,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-scene3d"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "render3d",
  "ueye-core",
@@ -7494,7 +7511,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-testkit"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "accesskit 0.24.1",
  "anyhow",
@@ -7510,11 +7528,13 @@ dependencies = [
 
 [[package]]
 name = "ueye-themes"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 
 [[package]]
 name = "ueye-ui"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "image",
  "jiff 0.2.35",
@@ -7531,7 +7551,8 @@ dependencies = [
 
 [[package]]
 name = "ueye-win32"
-version = "0.24.4"
+version = "0.24.5"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5#a54e838f8e82326b566d4fa971e113d1244f922e"
 dependencies = [
  "raw-window-handle",
  "ueye-core",
@@ -8303,7 +8324,7 @@ dependencies = [
 [[package]]
 name = "wgpu-hal"
 version = "27.0.4"
-source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.4-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
 dependencies = [
  "android_system_properties",
  "arrayvec",
@@ -8791,7 +8812,7 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 [[package]]
 name = "winit"
 version = "0.30.13"
-source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.4-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
+source = "git+https://github.com/tracel-ai/ueye?tag=v0.24.5-vendored#409366d2d054ef2b3bb32651cb815c9661d03610"
 dependencies = [
  "ahash",
  "android-activity",

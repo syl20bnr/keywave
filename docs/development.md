@@ -4,7 +4,7 @@
 
 Install [Rust with rustup](https://rustup.rs/) and the native build tools for the host. This repository pins Rust 1.100.1. See the [access requirements](releases.md). The app uses the `iced-minimal` renderer. Packaged apps run without a Rust toolchain.
 
-This development build uses [Ueye](https://github.com/tracel-ai/ueye) from `../../tracel/ueye` with fixed-width windows on top of v0.24.4. The change is local to Ueye's `main`. Before building in CI or releasing, switch the three Ueye workspace dependencies back to a published revision that includes this change.
+Cargo fetches [Ueye](https://github.com/tracel-ai/ueye) and its matching rendering patches from the Git tags pinned in the root `Cargo.toml`.
 
 ```sh
 cargo install tracel-xtask-cli

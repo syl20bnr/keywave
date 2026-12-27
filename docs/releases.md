@@ -2,7 +2,7 @@
 
 The [release workflow](../.github/workflows/release.yml) builds seven packages from a tag matching the Keywave version in the root Cargo manifest. Use a tag like `v1.0.0`. Configure the read-only `UEYE_READ_TOKEN` Actions secret if the build needs private Ueye sources.
 
-Cargo fetches Ueye directly from GitHub. When upgrading Ueye, update the tag and exact version in both [Cargo.toml](../Cargo.toml) and [scenes/Cargo.toml](../scenes/Cargo.toml), then commit the updated `Cargo.lock`. The [setup action](../.github/actions/setup/action.yml) fetches the locked revisions before building.
+Cargo fetches Ueye directly from GitHub. When upgrading Ueye, update the tag and exact version of all three Ueye workspace dependencies in the root [Cargo.toml](../Cargo.toml). Set the four rendering patches to the matching `-vendored` tag. Refresh `Cargo.lock`, run `cargo xtask notices`, and commit the updated files. The [setup action](../.github/actions/setup/action.yml) fetches the locked revisions before building.
 
 ## Release notes
 
