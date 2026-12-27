@@ -21,7 +21,7 @@ The [Tracel xtask](https://github.com/tracel-ai/xtask) dispatcher detects the ro
 
 ## Demo mode
 
-`keywave --demo 5` starts Keywave with five made-up computers, already paired, to try the popups, the clipboard picker, the tray and the settings on a single computer. Use any number from 1 to 31. From the source, run `cargo xtask run --release --demo 5`.
+`keywave --demo 5` starts Keywave with five made-up computers, already paired, to try the popups, the clipboard picker, the tray and the settings on a single computer. Use any number from 1 to 12. From the source, run `cargo xtask run --release --demo 5`.
 
 Nothing outside of Keywave changes. The keyboard and the mouse stay on this computer when you switch, the clipboard is never read, and there is no network, update or login startup. Settings are real but live in a temporary profile, which is gone once the demo ends. It runs next to an installed Keywave and takes the shortcuts they share for as long as it is open.
 

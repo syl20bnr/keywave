@@ -2,7 +2,7 @@
 //! paired computers, but nothing leaves this one.
 use crate::config::{Profile, Store};
 use anyhow::{Context, Result};
-use keywave::{Id, Layout, MOST_PLACES, Recipients};
+use keywave::{Id, Layout, Recipients};
 use relay_links::{Event, Mesh, Packet};
 use std::{
     cell::RefCell,
@@ -16,12 +16,11 @@ pub use relay_links::Content;
 
 /// The argument that starts Keywave with a number of them.
 pub const ARG: &str = "--demo";
-/// This one needs a place too.
-const MOST: usize = MOST_PLACES - 1;
 /// How long they take to answer.
 const ANSWER: Duration = Duration::from_millis(400);
 
-const COMPUTERS: [(&str, &str); 8] = [
+const MOST: usize = 12;
+const COMPUTERS: [(&str, &str); MOST] = [
     ("Orion", "linux"),
     ("Studio", "macos"),
     ("Atelier", "windows"),
@@ -30,6 +29,10 @@ const COMPUTERS: [(&str, &str); 8] = [
     ("鍵盤", "windows"),
     ("Server", "linux"),
     ("Kitchen", "macos"),
+    ("Workshop", "windows"),
+    ("Library", "linux"),
+    ("Laptop", "macos"),
+    ("Garage", "windows"),
 ];
 
 /// How many computers to make up. None without the argument for it.
@@ -44,13 +47,8 @@ pub fn count(mut args: impl Iterator<Item = OsString>) -> Result<Option<usize>> 
 }
 
 fn computer(index: usize) -> (Id, String, String) {
-    let (name, os) = COMPUTERS[index % COMPUTERS.len()];
-    let round = index / COMPUTERS.len();
-    let name = match round {
-        0 => name.into(),
-        _ => format!("{name} {}", round + 1),
-    };
-    ([index as u8 + 1; 32], name, os.into())
+    let (name, os) = COMPUTERS[index];
+    ([index as u8 + 1; 32], name.into(), os.into())
 }
 
 /// A profile of its own in `dir`, with the computers already paired.
@@ -189,8 +187,8 @@ mod tests {
         assert_eq!(count(&[]).unwrap(), None);
         assert_eq!(count(&["--panel", "3"]).unwrap(), None);
         assert_eq!(count(&[ARG, "3"]).unwrap(), Some(3));
-        assert_eq!(count(&[ARG, "31"]).unwrap(), Some(31));
-        for wrong in [&[ARG][..], &[ARG, "0"], &[ARG, "32"], &[ARG, "many"]] {
+        assert_eq!(count(&[ARG, "12"]).unwrap(), Some(12));
+        for wrong in [&[ARG][..], &[ARG, "0"], &[ARG, "13"], &[ARG, "many"]] {
             assert!(count(wrong).is_err());
         }
     }
