@@ -3,10 +3,11 @@ use super::flight::{Flight, Grid, Point, length, sub};
 use super::strands::{COUNT, POINTS, Strands};
 use super::switch::{Highlight, Look, Switch};
 
-/// As many as the shader has room for.
-pub const MOST_CARDS: usize = 16;
+/// One spot for the clipboard and one for each computer.
+pub const MOST_CARDS: usize = 17;
+const BEAMS: usize = MOST_CARDS - 1;
 /// Numbers in the scene of the shader.
-pub const SCENE: usize = 32 + 11 * MOST_CARDS + 2 * COUNT * POINTS;
+pub const SCENE: usize = 32 + 8 * MOST_CARDS + 4 * BEAMS + 2 * COUNT * POINTS;
 
 /// The same space holds two numbers per point of a switch or four per crest
 /// of the wave shared by every direction in the clipboard picker.
@@ -39,7 +40,7 @@ impl Light {
         // The shaders draw at the plain size, with more pixels per point.
         let plain = |v: f32| v / grid.zoom;
         let reach = 0.74 * plain(grid.height);
-        let mut beams = [[0.; 4]; MOST_CARDS];
+        let mut beams = [[0.; 4]; BEAMS];
         let mut active = 0;
         let mut density = 0.;
         if switch.ring {
@@ -90,14 +91,11 @@ impl Light {
         scene.extend(clipboard);
         for i in 0..MOST_CARDS {
             scene.extend(grid.middle(i).map(plain));
+            scene.extend([flight.cards.get(i).map_or(0., |card| card.dim), 0.]);
         }
         let busy = flight.busy();
-        let cards = || {
-            let cards = flight.cards.iter().copied().map(Some);
-            cards.chain(std::iter::repeat(None)).take(MOST_CARDS)
-        };
-        for card in cards() {
-            scene.extend(card.map_or([0.; 4], |card| {
+        for i in 0..MOST_CARDS {
+            scene.extend(flight.cards.get(i).map_or([0.; 4], |card| {
                 let pulse = match switch.highlight {
                     // The rings need the time itself.
                     Highlight::Beacon => card.age,
@@ -107,7 +105,6 @@ impl Light {
                 [card.lit, card.burst, scale, pulse]
             }));
         }
-        scene.extend(cards().map(|card| card.map_or(0., |card| card.dim)));
         scene.extend(beams.into_iter().flatten());
         if switch.ring {
             for k in 0..COUNT {
@@ -176,8 +173,8 @@ mod tests {
             flight.launch(&switch, &grid, true);
             flight.advance(&grid, 0.4);
             let all = scene(&switch, &flight);
-            let beams = 32 + 7 * MOST_CARDS;
-            let wave = beams + 4 * MOST_CARDS;
+            let beams = 32 + 8 * MOST_CARDS;
+            let wave = beams + 4 * BEAMS;
             assert_eq!(all.len(), SCENE);
             assert_eq!(all[23] as usize, MOST_CARDS - 1);
             for i in 1..MOST_CARDS {

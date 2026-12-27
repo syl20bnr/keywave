@@ -21,9 +21,8 @@ struct Scene {
     active_beams: f32,
     accent: vec4f,
     card: vec4f,        // width and height, and half of both for a clipboard in the middle
-    spots: array<vec4f, 8>,     // the middles of two cards each
-    cards: array<vec4f, 16>,    // how lit each card is, its burst, its size and its beat
-    dims: array<vec4f, 4>,      // how far each card steps back
+    spots: array<vec4f, 17>,    // middle of each card and how far it steps back
+    cards: array<vec4f, 17>,    // how lit each card is, its burst, its size and its beat
     beams: array<vec4f, 16>,    // unit direction, start and end in points
     strands: array<vec4f, 576>, // two points of the trail or one crest of a ring
 }
@@ -45,8 +44,7 @@ fn strand(k: i32, i: i32) -> vec2f {
 }
 
 fn spot(i: i32) -> vec2f {
-    let pair = scene.spots[i / 2];
-    return select(pair.xy, pair.zw, i % 2 == 1);
+    return scene.spots[i].xy;
 }
 
 // Along the way of the light and across it, measured from the light.

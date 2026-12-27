@@ -149,7 +149,7 @@ fn paint(@builtin(position) pixel: vec4f) -> @location(0) vec4f {
         let beat = card.w;
         // How far this card stands out, and how far it steps back.
         let stands = clamp((grown - 1.0) / select(0.06, 0.16, spotlight), 0.0, 1.0);
-        let back = scene.dims[i / 4][i % 4];
+        let back = scene.spots[i].z;
         // The shadow of every card in the app.
         let shade = 0.42 * exp(-pow(max(select(cut_box(below, half_size, cut), clipboard(below, half_size), icon), 0.0) / 8.0, 1.3));
         alpha = max(alpha, shade);

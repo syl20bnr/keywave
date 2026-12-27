@@ -889,7 +889,7 @@ mod tests {
             [1, 2, 3, 4].map(at),
             [[0., -190.], [232., 0.], [0., 190.], [-232., 0.]]
         );
-        for count in 2..=16 {
+        for count in 2..=crate::light::MOST_CARDS {
             for (page, size) in [(2560., 130), (1280., 200), (1920., 100)] {
                 for look in [Look::Keywave, Look::Glow] {
                     let row = Switch {

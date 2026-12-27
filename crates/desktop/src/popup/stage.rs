@@ -300,7 +300,7 @@ mod tests {
             (Look::Glow, 9, false, Highlight::Beacon),
             (Look::Keywave, 4, true, Highlight::Heartbeat),
             (Look::Keywave, 5, false, Highlight::Spotlight),
-            (Look::Keywave, 15, false, Highlight::Beacon),
+            (Look::Keywave, 16, false, Highlight::Beacon),
         ] {
             let names = ["Orion", "Studio", "M4 Pro", "Atelier", "Server"];
             let systems = ["linux", "macos", "windows"];
