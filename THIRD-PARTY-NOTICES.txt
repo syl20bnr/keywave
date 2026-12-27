@@ -9,7 +9,7 @@ Copyright (c) 2006-2009 Graydon Hoare
 Copyright (c) 2009-2013 Mozilla Foundation
 Copyright (c) 2016 Artyom Pavlov
 
-metal 0.32.0
+metal 0.32.0, rayon 1.12.0, rayon-core 1.13.0
 Copyright (c) 2010 The Rust Project Developers
 
 core-foundation 0.10.1, core-foundation 0.9.4, core-foundation-sys 0.8.7, core-graphics 0.23.2, core-graphics 0.25.0, core-graphics-types 0.1.3, core-graphics-types 0.2.0, euclid 0.22.14
@@ -391,7 +391,7 @@ Copyright (c) 2019 Peter Glotfelty
 xmlwriter 0.1.0
 Copyright (c) 2019 Reizner Evgeniy
 
-crossbeam-channel 0.5.17, crossbeam-queue 0.3.14, crossbeam-utils 0.8.23
+crossbeam-channel 0.5.17, crossbeam-deque 0.8.8, crossbeam-epoch 0.9.21, crossbeam-queue 0.3.14, crossbeam-utils 0.8.23
 Copyright (c) 2019 The Crossbeam Project Developers
 
 ppv-lite86 0.2.21
@@ -599,7 +599,7 @@ Copyright (c) 2018-2025 `group` crate developers
 bit-set 0.10.0
 Copyright (c) 2026 The Rust Project Developers
 
-ueye 0.22.26, ueye-appkit 0.22.26, ueye-core 0.22.26, ueye-dioxus 0.22.26, ueye-egui 0.22.26, ueye-gpu 0.22.26, ueye-iced 0.22.26, ueye-iced-accesskit 0.22.26, ueye-iced-display 0.22.26, ueye-layout 0.22.26, ueye-ratatui 0.22.26, ueye-scene3d 0.22.26, ueye-ui 0.22.26, ueye-win32 0.22.26
+ueye 0.24.4, ueye-appkit 0.24.4, ueye-core 0.24.4, ueye-dioxus 0.24.4, ueye-egui 0.24.4, ueye-gpu 0.24.4, ueye-iced 0.24.4, ueye-iced-accesskit 0.24.4, ueye-iced-display 0.24.4, ueye-layout 0.24.4, ueye-ratatui 0.24.4, ueye-scene3d 0.24.4, ueye-ui 0.24.4, ueye-win32 0.24.4
 Copyright (c) 2026 Tracel
 
 zcheapstr 1.4.0
@@ -732,8 +732,8 @@ Copyright (c) the objc2-quartz-core 0.3.2 contributors
 render3d 0.1.0
 Copyright (c) the render3d 0.1.0 contributors
 
-ueye-query 0.22.26
-Copyright (c) the ueye-query 0.22.26 contributors
+ueye-query 0.24.4
+Copyright (c) the ueye-query 0.24.4 contributors
 
 zune-core 0.4.12
 Copyright (c) the zune-core 0.4.12 contributors

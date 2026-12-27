@@ -17,9 +17,8 @@ resvg = { version = "0.45", default-features = false, features = ["text"] }
 tiny-skia = "0.11"
 tray-icon = { version = "0.28", default-features = false }
 unicode-script = "0.5"
-# As in the app, but with the graphics card for the switch popup.
-ueye = { default-features = false, features = ["iced-minimal", "iced-font-sans"], git = "https://github.com/tracel-ai/ueye", tag = "v0.22.26", version = "=0.22.26" }
-ueye-iced = { default-features = false, features = ["wgpu"], git = "https://github.com/tracel-ai/ueye", tag = "v0.22.26", version = "=0.22.26" }
+ueye.workspace = true
+ueye-iced = { workspace = true, features = ["wgpu"] }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = [

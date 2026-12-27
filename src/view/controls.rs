@@ -278,7 +278,7 @@ impl Panel {
         self.folder = Some(folder);
         let (title, wake) = (tr("Save received clipboards in"), self.wake.clone());
         std::thread::spawn(move || {
-            if let Some(folder) = ueye::FolderPicker::pick(title) {
+            if let Some(folder) = ueye::FolderPicker::pick_titled(title) {
                 let _ = chosen.send(folder);
             }
             drop(chosen);

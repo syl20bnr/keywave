@@ -6,7 +6,7 @@ publish = false
 build = "../build.rs"
 
 [dependencies]
-ueye-iced-testkit = { default-features = false, git = "https://github.com/tracel-ai/ueye", tag = "v0.22.26", version = "=0.22.26" }
+ueye-iced-testkit = { default-features = false, git = "https://github.com/tracel-ai/ueye", tag = "v0.24.4", version = "=0.24.4" }
 app = { package = "keywave", path = ".." }
 
 [target.'cfg(windows)'.build-dependencies]

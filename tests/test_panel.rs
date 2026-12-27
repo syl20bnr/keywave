@@ -49,7 +49,7 @@ fn check_settings_button(position: WindowControlPosition) {
             ViewThread::current().with_window_titlebar(Some(self.1), || self.0.view())
         }
     }
-    let (left, right) = position.insets_for_drag_width_pt(24.);
+    let (left, right) = position.insets_for_drag_width_points(24.);
     let room = WindowTitlebar {
         left,
         right,
@@ -88,7 +88,7 @@ fn check_settings_button(position: WindowControlPosition) {
     let margin = if position.is_left() {
         12.
     } else {
-        position.strip_width_pt()
+        position.strip_width_points()
     };
     assert!((button.x + button.width - (header.width - margin)).abs() < 0.01);
     assert_eq!(button.width, button.height);

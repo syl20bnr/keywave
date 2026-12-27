@@ -134,8 +134,8 @@ pub fn shell<M: Clone + 'static>(
             // Ueye scales the controls and 24pt of extra drag space together.
             // Reserve just the controls. The middle of the bar still drags.
             let controls = WindowControlPosition::TopRight;
-            let (_, reserved) = controls.insets_for_drag_width_pt(24.);
-            r.right * controls.strip_width_pt() / reserved
+            let (_, reserved) = controls.insets_for_drag_width_points(24.);
+            r.right * controls.strip_width_points() / reserved
         }
         _ => 12.,
     };
