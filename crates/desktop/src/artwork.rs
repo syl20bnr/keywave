@@ -17,6 +17,7 @@ use ueye::core::{glyphs::TRACED_AT, semantic::Icon};
 
 use crate::wave::{Effect, Letter, Scene, Wave};
 
+#[cfg(any(not(target_os = "macos"), test))]
 pub(crate) const SIGNAL: [u8; 3] = [226, 37, 56];
 pub(crate) const INK: [u8; 3] = [25, 29, 37];
 pub(crate) const SILVER: [u8; 3] = [240, 242, 245];
