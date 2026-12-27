@@ -21,7 +21,6 @@ const TURN: f64 = 4.;
 const BENDS: usize = 6;
 /// Lines that draw a circle.
 const CIRCLE: usize = 48;
-const FRAME: Duration = Duration::from_millis(33);
 /// Speed of the light around a card in points per second.
 const SPEED: f32 = 150.;
 /// Seconds that the light takes around the window. A speed would make it jump
@@ -64,7 +63,7 @@ fn light<M: Clone + 'static>(light: Light) -> Element<M> {
         Light::Ring(place) => 2 + place as u64,
     };
     Canvas::sized(light, revision)
-        .animate(FRAME)
+        .animate(Duration::ZERO)
         .decorative()
         .width(Extent::FILL)
         .height(Extent::FILL)
@@ -83,11 +82,9 @@ impl SizedDrawing for Light {
         let (outline, head) = match self {
             Self::Card => {
                 let outline = Outline::new(frame.size, 1);
-                // Cards further down lag behind, so the light cascades through
-                // a page.
-                let lag = -frame.window[1] / 700.;
+                // Keep the light attached to the card as it scrolls.
                 let laps = frame.time * f64::from(SPEED / outline.length);
-                (outline, laps.fract() as f32 - lag)
+                (outline, laps.fract() as f32)
             }
             Self::Window => {
                 // Other systems have round windows.
@@ -225,6 +222,16 @@ impl Outline {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn scrolling_a_card_does_not_advance_its_light() {
+        let mut frame = DrawingFrame::new([380., 120.], 0.7);
+        let before = Light::Card.draw(&frame);
+        frame.window[1] += 70.;
+        assert_eq!(Light::Card.draw(&frame), before);
+        frame.time += 1. / 120.;
+        assert_ne!(Light::Card.draw(&frame), before);
+    }
 
     #[test]
     fn the_light_follows_the_edge_all_the_way_around() {

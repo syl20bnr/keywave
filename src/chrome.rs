@@ -31,6 +31,8 @@ pub fn options(theme: ThemeConfig, size: (f32, f32), min_size: (f32, f32)) -> Ho
         centered: !cfg!(target_os = "macos"),
         size,
         min_size: Some(min_size),
+        // Like Track, avoid a full-window multisample pass per canvas layer.
+        antialiasing: false,
         theme,
         #[cfg(windows)]
         windows_corner_cut: 12,

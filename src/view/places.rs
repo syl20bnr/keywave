@@ -28,7 +28,6 @@ const RATIO: f32 = 0.55;
 const TILE: f32 = 204.;
 /// How long a new margin has to stay before the other computers hear of it.
 const PAUSE: Duration = Duration::from_millis(300);
-const FRAME: Duration = Duration::from_millis(33);
 /// Seconds for a card to slide into its cell.
 const SLIDE: f32 = 0.24;
 /// Seconds that a computer stands out after a drop, and to come to rest.
@@ -278,7 +277,7 @@ impl Panel {
         let title = tr("Arrange computers");
         let chosen = picture.name(self.chosen()).unwrap_or_default();
         let canvas = Canvas::sized(picture, hash.finish())
-            .animate(FRAME)
+            .animate(Duration::ZERO)
             // The way of a card to its new cell is no decoration.
             .live_input(state.drag.is_none())
             .decorative()
@@ -1214,6 +1213,8 @@ mod tests {
     use std::cell::Ref;
     use ueye_iced::headless::HeadlessWindow;
 
+    const FRAME: Duration = Duration::from_nanos(1_000_000_000 / 120);
+
     /// A window with a panel that the tests can look into.
     struct Window {
         window: HeadlessWindow<Shared>,
@@ -1268,6 +1269,7 @@ mod tests {
         let theme = panel_theme(panel.state.preferences.accent_rgb(), light);
         let panel = Rc::new(RefCell::new(panel));
         let mut window = HeadlessWindow::new(Shared(panel.clone()), (540., 1100.), theme);
+        window.set_frame_interval(FRAME);
         window.advance(Duration::from_millis(500));
         Window { window, panel }
     }
@@ -1366,9 +1368,7 @@ mod tests {
         assert!(!panel(&window).waves(), "it swaps");
         save(&mut window, &format!("{name}-1.png"));
         point(&mut window, add(free, [6., 4.]));
-        for _ in 0..12 {
-            window.window.advance(FRAME);
-        }
+        window.window.advance(Duration::from_millis(400));
         save(&mut window, &format!("{name}-2.png"));
         let drag = panel(&window).arranging.drag.clone().unwrap();
         assert_eq!(drag.over.unwrap().side, Some(side));
@@ -1393,10 +1393,8 @@ mod tests {
         release(&mut window);
         assert_eq!(panel(&window).state.by_place(), [STUDIO, ORION, DESK]);
         assert!(panel(&window).arranging.slide.track.is_some());
-        for (n, frames) in [(9, 9), (10, 6), (11, 8), (12, 30)] {
-            for _ in 0..frames {
-                window.window.advance(FRAME);
-            }
+        for (n, wait) in [(9, 300), (10, 200), (11, 267), (12, 1000)] {
+            window.window.advance(Duration::from_millis(wait));
             save(&mut window, &format!("{name}-{n}.png"));
         }
 

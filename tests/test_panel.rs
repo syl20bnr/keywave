@@ -9,6 +9,83 @@ use std::{
 };
 use ueye::state::WindowControlPosition;
 
+fn scrolling_panel(settings: bool) -> ueye_iced::headless::HeadlessWindow<keywave::Panel> {
+    let state = Snapshot {
+        layout: Default::default(),
+        local: [1; 32],
+        preferences: Preferences::new("Studio".into()),
+        target: [1; 32],
+        announced_name: String::new(),
+        peers: (2..=9)
+            .map(|id| keywave::Computer {
+                id: [id; 32],
+                name: format!("Desk {id}"),
+                os: None,
+                trusted: true,
+                online: true,
+                ready: true,
+            })
+            .collect(),
+        runtime: Default::default(),
+        notice: None,
+    };
+    let theme = ueye::core::ThemeConfig::from_json(include_str!("../theme.json")).unwrap();
+    let mut window = ueye_iced::headless::HeadlessWindow::new(
+        keywave::Panel::scene(state, settings),
+        (540., 540.),
+        theme,
+    );
+    window.set_frame_interval(REFRESH);
+    window.advance(Duration::from_millis(500));
+    window
+}
+
+const REFRESH: Duration = Duration::from_nanos(1_000_000_000 / 120);
+
+#[test]
+fn settings_paint_on_each_refresh_without_relaying_out_the_page() {
+    let mut window = scrolling_panel(true);
+    let before = window.frame_stats().clone();
+    window.advance(REFRESH * 120);
+    let frames = window.frame_stats().since(&before);
+    assert_eq!(frames.present_count, 120);
+    assert_eq!(frames.ui_pass_count, 0);
+}
+
+#[test]
+fn continuous_scrolling_moves_the_page_once_per_delta() {
+    use iced::{Event, Point, mouse};
+    let mut window = scrolling_panel(false);
+    let paths = window.rects();
+    let path = |name: &str| {
+        paths
+            .keys()
+            .find(|p| p.last().is_some_and(|k| k == name))
+            .unwrap()
+    };
+    let scroll = path("main-scroll");
+    let preview = path("play-preview");
+    let mut previous = paths[preview].y;
+    window.send(&Event::Mouse(mouse::Event::CursorMoved {
+        position: Point::new(16., 250.),
+    }));
+    let before = window.frame_stats().clone();
+    for _ in 0..120 {
+        window.send(&Event::Mouse(mouse::Event::WheelScrolled {
+            delta: mouse::ScrollDelta::Pixels { x: 0., y: -2. },
+        }));
+        window.advance(REFRESH);
+        let offset = window.scroll_displaced(scroll).unwrap().1;
+        let shown = window.rects()[preview].y + offset;
+        assert!(
+            (previous - shown - 2.).abs() < 0.01,
+            "{previous} -> {shown}"
+        );
+        previous = shown;
+    }
+    assert_eq!(window.frame_stats().since(&before).ui_pass_count, 0);
+}
+
 #[test]
 fn settings_button_stays_stable_on_hover_and_click() {
     check_settings_button(WindowControlPosition::TopRight);
@@ -110,7 +187,7 @@ fn check_settings_button(position: WindowControlPosition) {
     // tiny-skia draws a quad's shadow outside the damage clip, even on a
     // partial repaint. A full-frame screenshot alone misses this defect.
     let iced::Renderer::Secondary(software) = window.renderer_mut() else {
-        panic!("The settings window draws without the graphics card");
+        panic!("This test exercises the software fallback");
     };
     for layer in software.layers() {
         for (quad, _) in &layer.quads {

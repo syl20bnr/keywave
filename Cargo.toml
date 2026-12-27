@@ -70,6 +70,13 @@ tiny-skia = { opt-level = 3 }
 tiny-skia-path = { opt-level = 3 }
 
 [profile.release.package]
+# Keep the settings window's layout, animation and paint paths within 8.33 ms.
+keywave = { opt-level = 3 }
+ueye-iced = { opt-level = 3 }
+ueye-layout = { opt-level = 3 }
+ueye-ui = { opt-level = 3 }
+ueye-gpu = { opt-level = 3 }
+iced_wgpu = { opt-level = 3 }
 keywave-popup = { opt-level = 3 }
 relay-desktop = { opt-level = 3 }
 tiny-skia = { opt-level = 3 }
