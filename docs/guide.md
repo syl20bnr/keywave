@@ -31,7 +31,7 @@ Drag the window by the empty space in its header. Closing the window leaves the 
 
 ### Can’t find a computer?
 
-If no other computer connects after about eight seconds, **Computers** and **Settings → Peers** show how far discovery got. Keywave keeps looking automatically.
+If no other computer connects after about eight seconds, open **Computers** to see how far discovery got. Keywave keeps looking automatically.
 
 - **No announcements** — Check that Keywave is running on both computers and sharing is active. On macOS, use **Local network** to open **System Settings → Privacy & Security → Local Network** and enable Keywave. Input access is a separate permission.
 - **Missing address** — Check whether the network allows Bonjour (mDNS). Guest Wi-Fi, client isolation and VPNs can prevent computers from reaching one another.

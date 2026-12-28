@@ -865,18 +865,6 @@ impl Panel {
                 .child(section(tr("Discovery stopped.")))
                 .child(page_soft("Resume sharing", Message::Send(Command::Retry)))
                 .child(self.diagnostics());
-        } else if !self.state.peers.iter().any(|p| p.online) {
-            page = page
-                .child(
-                    group()
-                        .gap(SM)
-                        .child(section(tr("Looking for computers")))
-                        .child(Label::new(tr(
-                            "Open Keywave on your other computer, then choose Pair on both.",
-                        )))
-                        .child(self.search_advice()),
-                )
-                .child(self.diagnostics());
         } else {
             let nearby = self.state.peers.iter().filter(|p| p.online && !p.trusted);
             page = page

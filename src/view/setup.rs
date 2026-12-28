@@ -272,8 +272,8 @@ impl Panel {
                 && !r.paused
                 && !self.state.peers.iter().any(|p| p.online)
             {
-                // Computers and Peers already show the hint above the button.
-                if self.settings && self.tab == 4 {
+                // The Computers page already shows the hint above the button.
+                if self.settings {
                     facts = facts.child(self.search_advice());
                 }
             } else {
