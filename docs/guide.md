@@ -7,7 +7,7 @@ When Keywave starts, its banner appears on each display for two seconds. Keywave
 1. [Install Keywave and set up the desktop](setup.md) on each computer. Use the same private IPv4 network.
 2. On first launch, check the language Keywave took from your system, give this computer a distinctive name and review **Input access**. Choose **Find computers** to start discovery. Use **Open Keywave** in the tray to return to the window.
 3. New installations use open discovery. Leave the Discovery Key empty on both computers or [set up a shared key](#discovery-key) in Settings.
-4. Return to **Computers**. Once the other computer appears as **Nearby**, choose **Pair** on both. For a one-way connection, clear **Allow this computer to control mine** on the sending computer and keep it checked on the receiving computer.
+4. Open **Computers** or **Settings → Peers**. The other computer should appear automatically as **Nearby** before you pair. Choose **Pair** on both. For a one-way connection, clear **Allow this computer to control mine** on the sending computer and keep it checked on the receiving computer.
 5. Compare the entire code on both screens. If the codes match, choose **Codes match** on each computer.
 6. When the sending computer shows **Connected** next to the destination, press <kbd>F8</kbd> on the sender. For a one-way connection, the receiving computer shows **Receive only** next to the sender.
 
@@ -29,7 +29,16 @@ After its first launch, Keywave starts in the tray or menu bar when you log in b
 
 Drag the window by the empty space in its header. Closing the window leaves the tray running. **Pause sharing** returns input home and stops both incoming and outgoing connections, even after a restart. Choose **Resume sharing** in the tray to reconnect. **Quit Keywave** closes the app.
 
-**Can’t find a computer?** Open **Connection diagnostics** on the Computers page or in **Settings → About**. Check the network and input permissions, then choose **Retry discovery**. This reconnects all peers and returns control home. A version warning appears when a nearby advertisement declares a different protocol. Older versions may omit the version entirely. Offline trusted computers show the time since they last connected when available.
+### Can’t find a computer?
+
+If no other computer connects after about eight seconds, **Computers** and **Settings → Peers** show how far discovery got. Keywave keeps looking automatically.
+
+- **No announcements** — Check that Keywave is running on both computers and sharing is active. On macOS, use **Local network** to open **System Settings → Privacy & Security → Local Network** and enable Keywave. Input access is a separate permission.
+- **Missing address** — Check whether the network allows Bonjour (mDNS). Guest Wi-Fi, client isolation and VPNs can prevent computers from reaching one another.
+- **Unverified announcement** — Check that both computers use open discovery or the same private key. If you see a protocol warning, update Keywave on both computers.
+- **Matching announcement** — Keywave is trying to connect. Check that the firewall allows Keywave on the private network. Both computers need the new connection fallback for it to work in either direction.
+
+For more detail, open **Connection diagnostics** on **Computers** or in **Settings → About**. **Retry discovery** reconnects all peers immediately and returns control home. Offline trusted computers show the time since they last connected when available.
 
 ## Make the switch yours
 
