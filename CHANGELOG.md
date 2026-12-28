@@ -1,5 +1,15 @@
 # Keywave changelog
 
+## 1.5.1
+
+### Fixes
+
+- When no computers are online, **Settings → Peers** no longer repeats the “Looking for computers” prompt. You can still find discovery tips on **Computers**.
+
+### Maintenance
+
+- Updated Ueye to 0.25.1.
+
 ## 1.5.0
 
 ### New
