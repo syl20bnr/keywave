@@ -298,7 +298,14 @@ fn check_settings_button(position: WindowControlPosition) {
     let header = bounds("titlebar");
     let button = bounds("settings");
     assert_eq!((header.x, header.y, header.width), (0., 0., 460.));
-    let margin = if position.is_left() { 12. } else { strip };
+    let margin = if position.is_left() {
+        12.
+    } else if cfg!(target_os = "macos") {
+        // AppKit reports its own button metrics and margins.
+        right
+    } else {
+        strip
+    };
     assert!((button.x + button.width - (header.width - margin)).abs() < 0.01);
     assert_eq!(button.width, button.height);
     let idle = screenshot(&mut window);

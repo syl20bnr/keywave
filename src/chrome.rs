@@ -35,8 +35,8 @@ pub fn options(theme: ThemeConfig, size: (f32, f32), min_size: (f32, f32)) -> Ho
         // Like Track, avoid a full-window multisample pass per canvas layer.
         antialiasing: false,
         theme,
-        #[cfg(windows)]
-        windows_corner_cut: 12,
+        window_control_position: WindowControlPosition::TopRight,
+        window_corner_cut: shimmer::CUT,
         ..Default::default()
     }
 }
@@ -132,6 +132,9 @@ pub fn shell<M: Clone + 'static>(
     // are inset, so the caption buttons stay put as the page scrolls.
     let left = room.map_or(24., |r| (r.left + 12.).max(24.));
     let right = match room {
+        // AppKit measures its own buttons, including their outer margins.
+        #[cfg(target_os = "macos")]
+        Some(r) if r.left == 0. && r.right > 0. => r.right,
         Some(r) if r.left == 0. && r.right > 0. => {
             // Ueye scales the controls and 24pt of extra drag space together.
             // Reserve just the controls. The middle of the bar still drags.

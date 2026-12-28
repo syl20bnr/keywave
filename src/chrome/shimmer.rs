@@ -1,9 +1,6 @@
 //! A light that runs around the frame of a card or window. Ueye's own animated
 //! border follows round corners and would leave the bevel.
-use std::{
-    f32::consts::{FRAC_PI_2, PI},
-    time::Duration,
-};
+use std::{f32::consts::PI, time::Duration};
 use ueye::{
     core::theme::{ColorRole, Paint},
     prelude::*,
@@ -13,13 +10,10 @@ use ueye::{
     },
 };
 
-/// Matches the corner marks of a surface in theme.json, and the corners that
-/// Windows cuts off the window.
-const CUT: f32 = 12.;
+/// Same bevel as the surface marks in theme.json, in display points.
+pub(super) const CUT: u16 = 12;
 /// Seconds that the light takes around a picture.
 const TURN: f64 = 4.;
-/// Lines that draw one round corner.
-const BENDS: usize = 6;
 /// Lines that draw a circle.
 const CIRCLE: usize = 48;
 /// Speed of the light around a card in points per second.
@@ -84,16 +78,14 @@ impl SizedDrawing for Light {
     fn draw(&self, frame: &DrawingFrame) -> CanvasPicture {
         let (outline, head) = match self {
             Self::Card => {
-                let outline = Outline::new(frame.size, 1);
+                let outline = Outline::new(frame.size);
                 // Keep the light attached to the card as it scrolls.
                 let laps = frame.time * f64::from(SPEED / outline.length);
                 (outline, laps.fract() as f32)
             }
             Self::Window => {
-                // Other systems have round windows.
-                let bends = if cfg!(windows) { 1 } else { BENDS };
                 let head = (frame.time / LAP).fract() as f32;
-                (Outline::new(frame.size, bends), head)
+                (Outline::new(frame.size), head)
             }
             Self::Ring(place) => {
                 // The light passes from one picture to the next.
@@ -138,36 +130,21 @@ struct Outline {
 }
 
 impl Outline {
-    /// One line per corner cuts it off. More of them make it round.
-    fn new([width, height]: [f32; 2], bends: usize) -> Self {
+    fn new([width, height]: [f32; 2]) -> Self {
         let inset = EDGE / 2.;
-        let cut = CUT.min(width / 2.).min(height / 2.);
+        let cut = f32::from(CUT).min(width / 2.).min(height / 2.);
         // Move the slanted edges inward by the same distance as the others.
-        let near = if bends == 1 {
-            cut + inset * (std::f32::consts::SQRT_2 - 1.)
-        } else {
-            cut
-        };
-        let radius = near - inset;
-        let centers = [
-            [width - near, near],
-            [width - near, height - near],
-            [near, height - near],
-            [near, near],
-        ];
-        let mut corners: Vec<_> = (0..4)
-            .flat_map(|side| {
-                (0..=bends).map(move |bend| {
-                    let turn = side as f32 - 1. + bend as f32 / bends as f32;
-                    let (sin, cos) = (turn * FRAC_PI_2).sin_cos();
-                    let [x, y] = centers[side];
-                    [x + radius * cos, y + radius * sin]
-                })
-            })
-            .collect();
-        // The last corner ends where the top starts.
-        corners.rotate_right(1);
-        Self::through(corners)
+        let near = cut + inset * (std::f32::consts::SQRT_2 - 1.);
+        Self::through(vec![
+            [near, inset],
+            [width - near, inset],
+            [width - inset, near],
+            [width - inset, height - near],
+            [width - near, height - inset],
+            [near, height - inset],
+            [inset, height - near],
+            [inset, near],
+        ])
     }
 
     fn circle([width, height]: [f32; 2]) -> Self {
@@ -239,19 +216,17 @@ mod tests {
     #[test]
     fn the_light_follows_the_edge_all_the_way_around() {
         // How close the light comes to a corner of the box, along both axes.
-        for (bends, nearest) in [(1, CUT), (BENDS, 7.)] {
-            let outline = Outline::new([400., 80.], bends);
-            for i in 0..200 {
-                let share = i as f32 / 200. - 0.5;
-                for [x, y] in outline.between(share, share + 0.01) {
-                    assert!((0. ..=400.).contains(&x) && (0. ..=80.).contains(&y));
-                    let corner = x.min(400. - x) + y.min(80. - y);
-                    assert!(corner >= nearest, "{x} {y}");
-                }
+        let outline = Outline::new([400., 80.]);
+        for i in 0..200 {
+            let share = i as f32 / 200. - 0.5;
+            for [x, y] in outline.between(share, share + 0.01) {
+                assert!((0. ..=400.).contains(&x) && (0. ..=80.).contains(&y));
+                let corner = x.min(400. - x) + y.min(80. - y);
+                assert!(corner >= f32::from(CUT), "{x} {y}");
             }
-            let whole = outline.between(0., 0.999);
-            assert_eq!(whole.len(), 4 * (bends + 1) + 2);
         }
+        let whole = outline.between(0., 0.999);
+        assert_eq!(whole.len(), 10);
         let circle = Outline::circle([56., 56.]);
         for [x, y] in circle.between(0.3, 1.2) {
             assert!(((x - 28.).hypot(y - 28.) - 26.).abs() < 0.1);
