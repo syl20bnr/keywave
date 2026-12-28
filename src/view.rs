@@ -1455,6 +1455,18 @@ mod tests {
             let theme = ThemeConfig::from_json(include_str!("../theme.json")).unwrap();
             let mut window = HeadlessWindow::new(panel, (540., height(None)), theme);
             window.advance(std::time::Duration::from_millis(500));
+            if tab == 1 {
+                let rects = window.rects();
+                let center = |key: &str| {
+                    rects
+                        .iter()
+                        .find(|(path, _)| path.last().is_some_and(|s| s == key))
+                        .unwrap_or_else(|| panic!("missing {key} in {rects:?}"))
+                        .1
+                        .center_y()
+                };
+                assert!((center("volume") - center("preview-sound")).abs() < 1.);
+            }
             let key = format!("settings-scroll-{tab}");
             let mut paths = window.rects().into_keys();
             let path = paths.find(|path| path.last() == Some(&key)).unwrap();

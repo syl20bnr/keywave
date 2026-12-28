@@ -128,9 +128,12 @@ impl Panel {
             )
             .child(
                 row()
+                    .child(Label::new(tr("Volume")))
                     .child(
                         Slider::new("volume", self.draft.volume.into(), 0.0..=100.)
                             .label(tr("Volume"))
+                            .label_visible(false)
+                            .show_value(false)
                             .step(5.)
                             .decimals(0)
                             .suffix(tr("%"))
@@ -138,6 +141,12 @@ impl Panel {
                             .disabled(!self.draft.sound)
                             .on_change(|volume| Message::Volume(volume as u8)),
                     )
+                    // Keep the rail the same length as the percentage changes.
+                    .child(group().width(Length::Pixels(48.)).child(Label::new(format!(
+                        "{}{}",
+                        self.draft.volume,
+                        tr("%")
+                    ))))
                     .child(
                         soft(
                             "Preview",
