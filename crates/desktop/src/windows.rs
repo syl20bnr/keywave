@@ -642,6 +642,7 @@ mod tests {
                     accent: [98, 245, 202],
                     light: false,
                     tray_light: false,
+                    monochrome_tray: false,
                     local: "Desk".into(),
                     target: "Studio".into(),
                     sending: Some([1; 32]),

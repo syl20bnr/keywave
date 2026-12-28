@@ -34,6 +34,7 @@ pub struct Status {
     pub light: bool,
     /// Whether the taskbar that holds the tray icon is light.
     pub tray_light: bool,
+    pub monochrome_tray: bool,
     pub language: crate::Language,
     pub update_status: Option<UpdateStatus>,
     /// The version whose desktop notification has not been dismissed yet.
@@ -472,6 +473,7 @@ pub(crate) mod tests {
             accent: [100, 200, 255],
             light: true,
             tray_light: false,
+            monochrome_tray: false,
             language: Default::default(),
             update_status: None,
             update_notice: None,

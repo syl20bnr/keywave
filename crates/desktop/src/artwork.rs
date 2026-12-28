@@ -17,7 +17,6 @@ use ueye::core::{glyphs::TRACED_AT, semantic::Icon};
 
 use crate::wave::{Effect, Letter, Scene, Wave};
 
-#[cfg(any(not(target_os = "macos"), test))]
 pub(crate) const SIGNAL: [u8; 3] = [226, 37, 56];
 pub(crate) const INK: [u8; 3] = [25, 29, 37];
 pub(crate) const SILVER: [u8; 3] = [240, 242, 245];
@@ -413,8 +412,11 @@ pub(crate) fn native_icon(image: &Pixmap) -> tray_icon::menu::Icon {
         .expect("square RGBA menu icon")
 }
 
-#[cfg(any(not(target_os = "macos"), test))]
 fn tray_bitmap(status: Option<&crate::Status>, size: u32) -> Pixmap {
+    #[cfg(not(target_os = "macos"))]
+    if status.map_or_else(crate::default_monochrome_tray, |s| s.monochrome_tray) {
+        return crate::monochrome::square(status, size);
+    }
     let (direction, accent) = status.map_or((Direction::Local, SIGNAL), crate::Status::icon);
     let light = status.is_some_and(|s| s.tray_light);
     let mut image = icon_bitmap(direction, size, accent, light);
@@ -425,13 +427,15 @@ fn tray_bitmap(status: Option<&crate::Status>, size: u32) -> Pixmap {
     image
 }
 
-#[cfg(not(target_os = "macos"))]
 pub fn icon(status: Option<&crate::Status>) -> tray_icon::Icon {
     #[cfg(windows)]
     let size = crate::platform::tray_icon_size();
-    #[cfg(not(windows))]
+    #[cfg(target_os = "linux")]
     let size = 64;
-    tray_icon::Icon::from_rgba(rgba(&tray_bitmap(status, size)), size, size)
+    #[cfg(target_os = "macos")]
+    let size = 36;
+    let scale = if cfg!(target_os = "macos") { 2.0 } else { 1.0 };
+    tray_icon::Icon::from_rgba_with_scale(rgba(&tray_bitmap(status, size)), size, size, scale)
         .expect("square RGBA tray icon")
 }
 

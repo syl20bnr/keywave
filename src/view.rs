@@ -139,6 +139,7 @@ pub enum Message {
     Outbound(bool),
     StartAtLogin(bool),
     ShowFocus(bool),
+    MonochromeTray(bool),
     Accent(Accent),
     Saturation(u8),
     Background(usize),
@@ -745,9 +746,17 @@ impl Panel {
                             ),
                     )
                     .child(
-                        Checkbox::new("show-focus", p.show_focus)
-                            .label(tr("Show input direction in the tray"))
-                            .on_change(Message::ShowFocus),
+                        row()
+                            .child(
+                                Checkbox::new("monochrome-tray", p.monochrome_tray)
+                                    .label(tr("Monochrome tray icon"))
+                                    .on_change(Message::MonochromeTray),
+                            )
+                            .child(
+                                Checkbox::new("show-focus", p.show_focus)
+                                    .label(tr("Show input direction in the tray"))
+                                    .on_change(Message::ShowFocus),
+                            ),
                     )
                     .child(Label::new(tr("Accent")))
                     .child(segment(
@@ -1103,6 +1112,7 @@ impl Program for Panel {
                 self.draft.set_language(language);
                 set_language(language);
             }
+            Message::MonochromeTray(enabled) => self.draft.monochrome_tray = enabled,
             Message::ShowFocus(enabled) => self.draft.show_focus = enabled,
             Message::StartAtLogin(enabled) => self.draft.start_at_login = enabled,
             Message::Accent(accent) => self.draft.accent = accent,

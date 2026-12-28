@@ -64,6 +64,8 @@ pub struct Preferences {
     pub overlay_size: u32,
     #[serde(default = "enabled")]
     pub show_focus: bool,
+    #[serde(default = "relay_desktop::default_monochrome_tray")]
+    pub monochrome_tray: bool,
     #[serde(default)]
     pub controls: Controls,
     #[serde(default)]
@@ -151,6 +153,7 @@ impl Preferences {
             highlight: Highlight::default(),
             overlay_size: overlay_size(),
             show_focus: true,
+            monochrome_tray: relay_desktop::default_monochrome_tray(),
             controls: Controls::default(),
             sound: false,
             vibe: Vibe::default(),
@@ -520,6 +523,17 @@ mod tests {
                 [true, false]
             );
         }
+    }
+
+    #[test]
+    fn old_profiles_use_the_platform_tray_default_until_overridden() {
+        let mut profile = serde_json::to_value(Preferences::new("Desk".into())).unwrap();
+        profile.as_object_mut().unwrap().remove("monochrome_tray");
+        let mut p: Preferences = serde_json::from_value(profile).unwrap();
+        assert_eq!(p.monochrome_tray, relay_desktop::default_monochrome_tray());
+        p.monochrome_tray = !p.monochrome_tray;
+        let saved: Preferences = serde_json::from_value(serde_json::to_value(&p).unwrap()).unwrap();
+        assert_eq!(saved.monochrome_tray, p.monochrome_tray);
     }
 
     #[test]

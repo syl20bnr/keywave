@@ -16,6 +16,7 @@ mod artwork;
 mod fonts;
 mod i18n;
 mod menu;
+mod monochrome;
 mod picker;
 mod popup;
 mod preview;
@@ -33,7 +34,7 @@ use picker::LivePicker;
 pub use picker::Picker;
 pub use popup::{fit::text_width, flight::Glow, listener::SoundWave, switch::Highlight};
 pub use preview::{Preview, PreviewFrame, PreviewScene};
-pub use system::{system_light, taskbar_light};
+pub use system::{default_monochrome_tray, system_light, taskbar_light};
 use wave::{Effect, LiveWave, Moves};
 #[cfg(target_os = "linux")]
 #[path = "wayland.rs"]
@@ -332,13 +333,17 @@ impl Shell {
                         if self.status.as_ref().is_none_or(|old| {
                             old.icon() != status.icon()
                                 || old.tray_light != status.tray_light
+                                || old.monochrome_tray != status.monochrome_tray
                                 || old.paused != status.paused
                                 || old.update_available() != status.update_available()
                         }) {
                             #[cfg(target_os = "macos")]
-                            let _ = self
-                                .icon
-                                .set_icon_templated(Some(platform::icon::icon(Some(&status))));
+                            let _ = if status.monochrome_tray {
+                                self.icon
+                                    .set_icon_templated(Some(platform::icon::icon(Some(&status))))
+                            } else {
+                                self.icon.set_icon(Some(artwork::icon(Some(&status))))
+                            };
                             #[cfg(not(target_os = "macos"))]
                             let _ = self.icon.set_icon(Some(artwork::icon(Some(&status))));
                         }

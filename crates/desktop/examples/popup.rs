@@ -68,6 +68,7 @@ fn state(flash: Option<Flash>, exit: bool) -> State {
             accent: [226, 37, 56],
             light: false,
             tray_light: false,
+            monochrome_tray: false,
             language: Language::default(),
             update_status: None,
             update_notice: None,

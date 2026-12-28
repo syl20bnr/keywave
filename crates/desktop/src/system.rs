@@ -1,5 +1,24 @@
 //! The color scheme chosen in the settings of the desktop.
 
+/// Follow the menu bar convention on macOS and Omarchy. Other desktops
+/// keep the colored tile unless the user opts into monochrome.
+pub fn default_monochrome_tray() -> bool {
+    #[cfg(target_os = "linux")]
+    {
+        static OMARCHY: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+        *OMARCHY.get_or_init(|| {
+            std::env::var_os("OMARCHY_PATH").is_some()
+                || std::fs::read_to_string("/etc/os-release").is_ok_and(|release| {
+                    release
+                        .lines()
+                        .any(|line| matches!(line, "ID=omarchy" | "ID=\"omarchy\""))
+                })
+        })
+    }
+    #[cfg(not(target_os = "linux"))]
+    cfg!(target_os = "macos")
+}
+
 /// Whether the desktop uses light windows. Reads the setting anew each time,
 /// so call it from a thread that may wait.
 pub fn system_light() -> bool {

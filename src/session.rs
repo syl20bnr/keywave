@@ -415,7 +415,12 @@ impl Session {
         Status {
             accent: state.preferences.accent_rgb(),
             light: state.is_light(),
-            tray_light: state.preferences.is_light(self.taskbar_light),
+            tray_light: if state.preferences.monochrome_tray {
+                self.taskbar_light
+            } else {
+                state.preferences.is_light(self.taskbar_light)
+            },
+            monochrome_tray: state.preferences.monochrome_tray,
             language: state.preferences.language(),
             update_status: match state.runtime.update {
                 UpdateStatus::Idle | UpdateStatus::Current => None,
