@@ -845,20 +845,35 @@ impl Panel {
         )
     }
 
-    fn trusted(&self) -> View {
+    fn peer_settings(&self) -> View {
+        let mut page = group().gap(LG);
+        if self.state.runtime.paused {
+            page = page
+                .child(section(tr("Discovery stopped.")))
+                .child(page_soft("Resume sharing", Message::Send(Command::Retry)))
+                .child(self.diagnostics());
+        } else if !self.state.peers.iter().any(|p| p.online) {
+            page = page
+                .child(group().gap(SM)
+                    .child(section(tr("Looking for computers")))
+                    .child(Label::new(tr("Open Keywave on your other computer, then choose Pair on both.")))
+                    .child(Label::caption(tr("Leave both Discovery Keys empty or use the same key on both computers.")).color(FAINT)))
+                .child(self.diagnostics());
+        } else {
+            let nearby = self.state.peers.iter().filter(|p| p.online && !p.trusted);
+            page = page
+                .keyed_children(nearby.map(|p| self.computer(p).key(format!("peer-{:02x?}", p.id))))
+                .unwrap();
+        }
+        page.child(self.sharing())
+            .children(self.trusted())
+            .children(self.arrangement())
+            .into()
+    }
+
+    fn trusted(&self) -> Option<View> {
         let peers: Vec<_> = self.state.peers.iter().filter(|p| p.trusted).collect();
-        let Some(first) = peers.first() else {
-            return shimmer(
-                Surface::new().padding(Size::Xl).child(
-                    group()
-                        .align(Align::Center)
-                        .child(section(tr("Trusted computers")))
-                        .child(Label::new(tr(
-                            "Pair another computer to customize its controls.",
-                        ))),
-                ),
-            );
-        };
+        let first = peers.first()?;
         let selected = peers
             .iter()
             .copied()
@@ -886,15 +901,17 @@ impl Panel {
                         .copied(),
                 )
             });
-        group()
-            .gap(MD)
-            .child(
-                row()
-                    .child(group().child(section(tr("Trusted computers"))))
-                    .child(selector),
-            )
-            .child(self.computer(selected))
-            .into()
+        Some(
+            group()
+                .gap(MD)
+                .child(
+                    row()
+                        .child(group().child(section(tr("Trusted computers"))))
+                        .child(selector),
+                )
+                .child(self.computer(selected))
+                .into(),
+        )
     }
 
     fn with_notice(&self, mut page: Column<Message>) -> Column<Message> {
@@ -921,12 +938,7 @@ impl Panel {
         );
         let mut content = self.with_notice(group().gap(LG)).child(match self.tab {
             1 => self.controls(),
-            2 => group()
-                .gap(LG)
-                .child(self.sharing())
-                .child(self.trusted())
-                .children(self.arrangement())
-                .into(),
+            2 => self.peer_settings(),
             3 => self.style(),
             4 => group()
                 .gap(LG)
@@ -983,10 +995,18 @@ impl Panel {
         if before == saved {
             return;
         }
-        // A menu toggle can arrive while unrelated settings are being edited.
+        // A menu toggle or a one-way pairing can arrive during unrelated edits.
         let mut feedback = before.clone();
         feedback.sound = saved.sound;
         feedback.show_focus = saved.show_focus;
+        if let Some(id) = self.edit_peer
+            && before.controls.rule(id) != saved.controls.rule(id)
+        {
+            feedback.controls.set_rule(id, saved.controls.rule(id));
+            if &feedback == saved {
+                self.draft.controls.set_rule(id, saved.controls.rule(id));
+            }
+        }
         if &feedback == saved {
             if before.sound != saved.sound {
                 self.draft.sound = saved.sound;
@@ -1006,6 +1026,9 @@ impl Panel {
         {
             self.error = Some(error.to_string());
             return;
+        }
+        if let Command::Trust(id, true) | Command::PairOutbound(id) = &command {
+            self.edit_peer = Some(*id);
         }
         if !matches!(command, Command::DismissUpdate(_)) {
             self.confirm = None;
@@ -1527,6 +1550,18 @@ mod tests {
         saved.sound = true;
         panel.sync_draft(&saved);
         assert!(panel.draft.sound);
+        assert!(!panel.draft.show_focus);
+        let id = [2; 32];
+        panel.submit(Command::PairOutbound(id));
+        saved.controls.set_rule(
+            id,
+            Rule {
+                receive: false,
+                ..Default::default()
+            },
+        );
+        panel.sync_draft(&saved);
+        assert!(!panel.draft.controls.rule(id).receive);
         assert!(!panel.draft.show_focus);
         panel.state.runtime.input_blocked = true;
         panel.navigate(false);

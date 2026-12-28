@@ -10,5 +10,10 @@
   {"action":"assert","role":"Button","name":"Generate key"},
   {"action":"click","role":"Button","name":"Cancel"},
   {"action":"assert","role":"Button","name":"Change key"},
+  {"action":"click","role":"Tab","name":"Peers"},
+  {"action":"assert","role":"Label","name":"Looking for computers"},
+  {"action":"click","role":"Button","name":"Connection diagnostics"},
+  {"action":"assert","role":"Button","name":"Retry discovery"},
+  {"action":"click","role":"Button","name":"Connection diagnostics"},
   {"action":"click","role":"Button","name":"Computers"}
 ]

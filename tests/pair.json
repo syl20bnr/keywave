@@ -6,5 +6,13 @@
   {"action":"click","role":"Button","name":"Pair"},
   {"action":"assert","role":"Button","name":"Codes match"},
   {"action":"click","role":"Button","name":"Cancel"},
+  {"action":"click","role":"Button","name":"Settings"},
+  {"action":"click","role":"Tab","name":"Peers"},
+  {"action":"assert","role":"Label","name":"Nearby"},
+  {"action":"click","role":"Button","name":"Pair"},
+  {"action":"assert","role":"Checkbox","name":"Allow this computer to control mine"},
+  {"action":"assert","role":"Button","name":"Codes match"},
+  {"action":"click","role":"Button","name":"Cancel"},
+  {"action":"click","role":"Button","name":"Computers"},
   {"action":"assert","role":"Label","name":"Nearby"}
 ]
