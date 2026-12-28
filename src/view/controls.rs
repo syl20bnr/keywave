@@ -157,7 +157,16 @@ impl Panel {
                         .disabled(!self.draft.sound),
                     ),
             );
-        shimmer(Surface::new().padding(Size::Lg).child(controls))
+        let switching = shimmer(Surface::new().padding(Size::Lg).child(controls));
+        #[cfg(target_os = "linux")]
+        if self.local_os == "linux" {
+            return group()
+                .gap(LG)
+                .child(switching)
+                .child(self.access.settings(c))
+                .into();
+        }
+        switching
     }
 
     /// Who gets the clipboard of this computer, and where others arrive.

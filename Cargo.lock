@@ -3768,6 +3768,7 @@ dependencies = [
  "relay-desktop",
  "relay-keyboard",
  "relay-links",
+ "rustix 1.1.6",
  "semver",
  "serde",
  "serde_json",

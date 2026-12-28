@@ -117,7 +117,9 @@ pub enum Message {
     #[cfg(target_os = "linux")]
     SelectInput(String, bool),
     #[cfg(target_os = "linux")]
-    AllowInputs,
+    UseInput(String, bool),
+    #[cfg(target_os = "linux")]
+    AllowInputs(Option<String>),
     #[cfg(target_os = "linux")]
     CheckInputs,
     Discovery(KeyAction),
@@ -356,7 +358,7 @@ impl Panel {
             updates: state.runtime.check_id > 0,
             support: state.runtime.support,
             #[cfg(target_os = "linux")]
-            access: input_access::InputAccess::scan(&state.runtime.permissions),
+            access: input_access::InputAccess::scan(),
             troubleshooting: false,
             state,
             settings,
@@ -1062,10 +1064,23 @@ impl Program for Panel {
             #[cfg(target_os = "linux")]
             Message::SelectInput(id, selected) => self.access.select(&id, selected),
             #[cfg(target_os = "linux")]
-            Message::AllowInputs => self.access.request(self.wake.clone()),
+            Message::UseInput(id, enabled) => {
+                let ignored = &mut self.draft.controls.ignored_inputs;
+                if enabled {
+                    ignored.remove(&id);
+                } else {
+                    ignored.insert(id);
+                }
+            }
+            #[cfg(target_os = "linux")]
+            Message::AllowInputs(id) => self.access.request(
+                id.as_deref(),
+                &self.state.runtime.permissions,
+                self.wake.clone(),
+            ),
             #[cfg(target_os = "linux")]
             Message::CheckInputs => {
-                self.access.refresh(&self.state.runtime.permissions);
+                self.access.refresh();
                 self.submit(Command::CheckAccess);
             }
             Message::Browse(url) => {
@@ -1080,6 +1095,10 @@ impl Program for Panel {
             }
             Message::CloseSupport => self.support = false,
             Message::Tab(tab) => {
+                #[cfg(target_os = "linux")]
+                if tab == 1 {
+                    self.access.refresh();
+                }
                 self.tab = tab;
                 self.confirm = None;
             }
@@ -1251,6 +1270,7 @@ impl Program for Panel {
         let mut changed = self.collect_frame();
         #[cfg(target_os = "linux")]
         if self.access.finished() {
+            self.access.refresh();
             self.submit(Command::CheckAccess);
             changed = true;
         }
@@ -1298,7 +1318,7 @@ impl Program for Panel {
                     self.support |= state.runtime.support && !self.state.runtime.support;
                     #[cfg(target_os = "linux")]
                     if self.state.runtime.permissions != state.runtime.permissions {
-                        self.access.refresh(&state.runtime.permissions);
+                        self.access.refresh();
                     }
                     self.state = state;
                     self.collect_shortcut();
