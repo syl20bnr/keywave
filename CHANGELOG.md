@@ -17,6 +17,7 @@
 ### Fixes
 
 - If a firewall blocks the first connection attempt, Keywave tries connecting from the other computer. Update both computers to use this fallback.
+- Restarting Keywave immediately after quitting could leave the profile briefly locked on Linux and macOS. Keywave now releases it as the session ends.
 - Clicks on text fields now reach them through animated borders.
 - The next switch animation starts where the previous wave ended.
 

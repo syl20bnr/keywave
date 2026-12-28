@@ -57,8 +57,18 @@ impl Profile {
     }
 }
 
+struct SessionLock(File);
+
+impl Drop for SessionLock {
+    fn drop(&mut self) {
+        // A child between fork and exec can still hold a duplicate descriptor.
+        // End the lock with this session instead of waiting for the last close.
+        let _ = self.0.unlock();
+    }
+}
+
 pub struct Store {
-    _lock: File,
+    _lock: SessionLock,
     path: PathBuf,
     pub profile: Profile,
 }
@@ -84,6 +94,7 @@ impl Store {
             .open(dir.join("session.lock"))?;
         lock.try_lock()
             .context("Keywave is already running or the profile is locked")?;
+        let lock = SessionLock(lock);
         let path = dir.join("profile.json");
         let (profile, persist) = match fs::read(&path) {
             Ok(bytes) => {
@@ -201,6 +212,22 @@ fn write(path: &Path, profile: &Profile) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(unix)]
+    #[test]
+    fn an_inherited_descriptor_does_not_keep_the_session_locked() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let store = Store::open(dir.path())?;
+        // Model a child between fork and exec without relying on timing.
+        let inherited = store._lock.0.try_clone()?;
+        assert!(Store::open(dir.path()).is_err());
+        drop(store);
+        let next = Store::open(dir.path())?;
+        drop(inherited);
+        assert!(Store::open(dir.path()).is_err());
+        drop(next);
+        Ok(())
+    }
 
     #[test]
     fn profile_survives_restart_and_excludes_another_process() {
