@@ -63,7 +63,7 @@ async fn handshake(
     stream: &mut Stream,
     hub: &Hub,
     mut expected: Option<Alias>,
-) -> Result<(Id, snow::TransportState), LinkError> {
+) -> Result<(Id, Alias, snow::TransportState), LinkError> {
     let initiator = expected.is_some();
     let builder = snow::Builder::new(PROTOCOL.parse()?)
         .prologue(b"keywave/3")?
@@ -83,12 +83,9 @@ async fn handshake(
             let frame = stream.next().await.ok_or("closed")??;
             let n = noise.read_message(&frame, &mut buffer)?;
             let alias: Alias = buffer[..n].try_into()?;
-            // Bind the discovery record to the handshake. Only the lower
-            // ephemeral alias dials, even on hosts with multiple interfaces.
-            if expected.is_some_and(|a| a != alias)
-                || alias == hub.alias
-                || initiator != (hub.alias < alias)
-            {
+            // Bind the discovery record and every handshake frame to one
+            // peer, whichever side could open the TCP connection.
+            if expected.is_some_and(|a| a != alias) || alias == hub.alias {
                 return Err("unexpected discovery alias".into());
             }
             expected = Some(alias);
@@ -98,7 +95,11 @@ async fn handshake(
         .get_remote_static()
         .ok_or("missing peer key")?
         .try_into()?;
-    Ok((id, noise.into_transport_mode()?))
+    Ok((
+        id,
+        expected.ok_or("missing discovery alias")?,
+        noise.into_transport_mode()?,
+    ))
 }
 
 /// Trust and duplicate suppression use only the authenticated static key.
@@ -112,7 +113,8 @@ pub(super) async fn connect(
         .length_field_type::<u16>()
         .max_frame_length(MAX_FRAME)
         .new_framed(socket);
-    let (id, transport) = timeout(DEADLINE, handshake(&mut stream, &hub, expected)).await??;
+    let (id, alias, transport) =
+        timeout(DEADLINE, handshake(&mut stream, &hub, expected)).await??;
     if id == hub.id {
         return Err("duplicate local identity".into());
     }
@@ -125,6 +127,7 @@ pub(super) async fn connect(
             return Err("already connected".into());
         };
         slot.insert(Link {
+            alias,
             outgoing: outgoing.clone(),
             stop: Some(Arc::new(stop)),
             remote: None,

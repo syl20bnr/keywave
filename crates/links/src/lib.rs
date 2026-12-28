@@ -351,6 +351,8 @@ struct Peers {
 }
 
 struct Link {
+    /// Used only to suppress redundant discovery attempts.
+    alias: Alias,
     outgoing: Arc<Outbox>,
     stop: Option<Arc<oneshot::Sender<()>>>,
     remote: Option<Hello>,

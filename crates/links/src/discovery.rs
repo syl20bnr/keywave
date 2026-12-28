@@ -93,7 +93,7 @@ impl Discovery {
                         }) else {
                             continue;
                         };
-                        if alias <= hub.alias || info.port < 1024 {
+                        if alias == hub.alias || info.port < 1024 {
                             continue;
                         }
                         let addresses = info.get_addresses_v4().into_iter()
@@ -130,7 +130,7 @@ impl Discovery {
                 }
                 _ = retry.tick() => {
                     for (alias, addresses) in found.values() {
-                        if active.len() < MAX_CONNECTIONS && active.insert(*alias) {
+                        if active.len() < MAX_CONNECTIONS && !connected(&hub, *alias) && active.insert(*alias) {
                             outgoing.spawn(dial(hub.clone(), *alias, addresses.clone()));
                         }
                     }
@@ -140,8 +140,26 @@ impl Discovery {
     }
 }
 
+fn connected(hub: &Hub, alias: Alias) -> bool {
+    hub.peers
+        .lock()
+        .unwrap()
+        .links
+        .values()
+        .any(|link| link.alias == alias)
+}
+
 async fn dial(hub: Arc<Hub>, alias: Alias, addresses: Vec<SocketAddr>) -> Alias {
+    // Give the smaller alias the first attempt, as in earlier versions.
+    // If only one host accepts inbound TCP (or only one sees mDNS), the
+    // other direction must still be able to establish the link.
+    if hub.alias > alias {
+        time::sleep(Duration::from_secs(3)).await;
+    }
     for addr in addresses {
+        if connected(&hub, alias) {
+            break;
+        }
         if let Ok(Ok(socket)) = timeout(Duration::from_secs(1), TcpStream::connect(addr)).await
             && wire::connect(hub.clone(), socket, Some(alias))
                 .await
@@ -183,6 +201,51 @@ fn is_lan(ip: IpAddr) -> bool {
 mod tests {
     use super::*;
     use crate::{DiscoveryKey, Mesh, generate_secret};
+
+    #[tokio::test]
+    async fn only_the_larger_alias_can_reach_the_other_listener() {
+        let node = || {
+            Mesh::new(
+                generate_secret().unwrap(),
+                "Desk".into(),
+                vec![],
+                &DiscoveryKey::open(),
+            )
+            .unwrap()
+            .0
+        };
+        let (mut a, mut b) = (node(), node());
+        if a.hub.alias > b.hub.alias {
+            std::mem::swap(&mut a, &mut b);
+        }
+        // Only A listens. Previously B would wait forever for A to dial.
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(dial(b.hub.clone(), a.hub.alias, vec![addr]));
+        let (socket, _) = timeout(Duration::from_secs(6), listener.accept())
+            .await
+            .unwrap()
+            .unwrap();
+        tokio::spawn(wire::connect(a.hub.clone(), socket, None));
+        for (local, remote) in [(&a, &b), (&b, &a)] {
+            let event = timeout(Duration::from_secs(4), local.events.recv_async())
+                .await
+                .unwrap()
+                .unwrap();
+            assert!(
+                matches!(event.current(), Some(Event::Peer { id, ready: false, trusted: false, .. }) if id == remote.id())
+            );
+            assert!(connected(&local.hub, remote.hub.alias));
+            assert!(!local.send(remote.id(), crate::Packet::Clock { counter: 1 }));
+        }
+        // A's next retry must leave the existing inbound connection alone.
+        timeout(
+            Duration::from_secs(1),
+            dial(a.hub.clone(), b.hub.alias, vec![addr]),
+        )
+        .await
+        .unwrap();
+    }
 
     #[test]
     fn announcements_are_ephemeral_and_bound_to_the_alias_port_and_group() {
