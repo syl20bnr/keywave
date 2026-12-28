@@ -80,11 +80,20 @@ fn draw(
         };
         image.stroke_path(&letter.finish().unwrap(), &ink, &bold, upright, None);
 
-        // The inner wave and the flanking bars stay visually separate.
-        let inner = right - 0.75;
+        // Align the inner wave with the tips of the K. Space the bars
+        // from the visible edges so the heavier stem gets the same gap.
+        let inset = (bold.width - stroke.width) / 2.;
+        let inner = if paused { right - inset } else { right + inset };
         line(&[(inner, middle - 1.), (inner, middle + 1.)]);
         if !paused {
-            for (x, half) in [(1., 2.), (3.5, 4.5), (17.5, 4.5), (20., 2.)] {
+            let step = stroke.width + 1.;
+            let left = x - inset;
+            for (x, half) in [
+                (left - 2. * step, 2.),
+                (left - step, 4.5),
+                (inner + step, 4.5),
+                (inner + 2. * step, 2.),
+            ] {
                 line(&[(x, middle - half), (x, middle + half)]);
             }
         }
@@ -145,17 +154,30 @@ mod tests {
     fn the_letter_is_bolder_than_the_waves_and_keeps_the_inner_bar_separate() {
         let image = square(None, 84);
         let alpha = |x, y| image.pixel(x, y).unwrap().alpha();
-        for y in [16, 42, 68] {
+        for y in [16, 68] {
             assert_eq!(alpha(28, y), 255);
             assert_eq!(alpha(53, y), 255);
         }
-        for x in [20, 44, 64] {
-            assert_eq!(alpha(x, 42), 0);
-        }
+        assert_eq!(alpha(44, 42), 0);
+        assert_eq!(alpha(60, 42), 255);
         let weight =
             |range: std::ops::Range<u32>| range.map(|x| u32::from(alpha(x, 34))).sum::<u32>();
         assert!(weight(21..34) * 2 > weight(10..21) * 3);
         assert_eq!(alpha(56, 29), 0);
+    }
+
+    #[test]
+    fn vertical_bars_have_equal_clear_space_on_both_sides_of_the_letter() {
+        let image = square(None, 84);
+        // Four pixels per point. Measure from the left edge of the stem
+        // and the right edge of the inner wave out toward the tray edges.
+        for x in [7, 17, 63, 73] {
+            assert_eq!(image.pixel(x - 1, 42).unwrap().alpha(), 255);
+            for gap in x..x + 4 {
+                assert_eq!(image.pixel(gap, 42).unwrap().alpha(), 0);
+            }
+            assert_eq!(image.pixel(x + 4, 42).unwrap().alpha(), 255);
+        }
     }
 
     #[test]
