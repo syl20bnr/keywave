@@ -43,36 +43,48 @@ fn draw(
             path.line_to(x, y);
         }
     };
-    // AppKit has a wide 21 × 18 point slot. In a square tray the old
-    // 11.5-point letter only used half the available height. Draw taller
-    // stems there while keeping the badges circular and the stroke uniform.
+    // The same letter fits the 21 × 18 point AppKit template and the
+    // square tray. Give it a heavier stroke than the surrounding waves
+    // so it stays legible when a tray scales the whole mark to 12 pixels.
     let square = width == height;
-    let middle = if square { 10.5 } else { 8.75 };
-    let half_letter = if square { 8. } else { 5. };
-    let letter = |x: f32| {
-        let (top, bottom) = (middle - half_letter, middle + half_letter);
-        let right = x + 5.5;
-        [
-            vec![(x, top), (x, bottom)],
-            vec![(right, top), (x + 0.75, middle), (right, bottom)],
-            // A short wave inside the open side of the K.
-            vec![(right, middle - 1.), (right, middle + 1.)],
-        ]
-    };
+    let middle = if square { 10.5 } else { 9. };
     let scale = width as f32 / (WIDTH as f32 / 2.);
     let upright = Transform::from_scale(scale, scale);
     let mut transform = upright;
-    if paused {
-        letter(2.75).iter().for_each(|points| line(points));
-    } else if direction == Direction::Local {
-        letter(7.75).iter().for_each(|points| line(points));
-        let bars = if square {
-            [(1.125, 2.25), (4.375, 5.25), (16.625, 5.25), (19.875, 2.25)]
-        } else {
-            [(1.75, 1.), (4.75, 3.), (16.25, 3.), (19.25, 1.)]
+    let show_letter = paused || direction == Direction::Local;
+    let stroke = Stroke {
+        width: if square && !show_letter { 2. } else { 1.5 },
+        line_cap: LineCap::Round,
+        line_join: LineJoin::Round,
+        ..Stroke::default()
+    };
+    let mut ink = Paint::default();
+    if !black {
+        ink.set_color(tiny_skia::Color::WHITE);
+    }
+    if show_letter {
+        let x = if paused { 2. } else { 7. };
+        let right = x + 7.;
+        let (top, bottom) = (middle - 6.5, middle + 6.5);
+        let mut letter = PathBuilder::new();
+        letter.move_to(x, top);
+        letter.line_to(x, bottom);
+        letter.move_to(right, top);
+        letter.line_to(x + 0.75, middle);
+        letter.line_to(right, bottom);
+        let bold = Stroke {
+            width: 2.75,
+            ..stroke.clone()
         };
-        for (x, half) in bars {
-            line(&[(x, middle - half), (x, middle + half)]);
+        image.stroke_path(&letter.finish().unwrap(), &ink, &bold, upright, None);
+
+        // The inner wave and the flanking bars stay visually separate.
+        let inner = right - 0.75;
+        line(&[(inner, middle - 1.), (inner, middle + 1.)]);
+        if !paused {
+            for (x, half) in [(1., 1.75), (3.75, 4.), (17.25, 4.), (20., 1.75)] {
+                line(&[(x, middle - half), (x, middle + half)]);
+            }
         }
     } else {
         let bars = if square {
@@ -93,16 +105,6 @@ fn draw(
         if direction == Direction::Receiving {
             transform = Transform::from_row(-scale, 0., 0., scale, width as f32, 0.);
         }
-    }
-    let stroke = Stroke {
-        width: if square { 2. } else { 1.5 },
-        line_cap: LineCap::Round,
-        line_join: LineJoin::Round,
-        ..Stroke::default()
-    };
-    let mut ink = Paint::default();
-    if !black {
-        ink.set_color(tiny_skia::Color::WHITE);
     }
     let clear = Paint {
         blend_mode: BlendMode::Clear,
@@ -138,19 +140,34 @@ mod tests {
     use Direction::*;
 
     #[test]
-    fn the_square_mark_fills_the_tray_and_keeps_the_inner_bar_separate() {
+    fn the_letter_is_bolder_than_the_waves_and_keeps_the_inner_bar_separate() {
         let image = square(None, 84);
         let alpha = |x, y| image.pixel(x, y).unwrap().alpha();
-        for y in [10, 42, 74] {
-            assert_eq!(alpha(31, y), 255);
+        for y in [16, 42, 68] {
+            assert_eq!(alpha(28, y), 255);
+            assert_eq!(alpha(53, y), 255);
         }
-        assert_eq!(alpha(53, 42), 255);
-        for x in [43, 60] {
+        for x in [20, 44, 64] {
             assert_eq!(alpha(x, 42), 0);
         }
-        assert_eq!(alpha(53, 26), 0);
+        let weight =
+            |range: std::ops::Range<u32>| range.map(|x| u32::from(alpha(x, 34))).sum::<u32>();
+        assert!(weight(21..34) * 2 > weight(10..21) * 3);
+        assert_eq!(alpha(56, 29), 0);
+    }
+
+    #[test]
+    fn mac_and_square_trays_have_the_same_centered_mark() {
         let mac = bitmap(Local, false, false);
-        assert_eq!(mac.pixel(26, 17).unwrap().alpha(), 255);
+        let tray = square(None, WIDTH);
+        for y in 0..HEIGHT {
+            for x in 0..WIDTH {
+                assert_eq!(
+                    mac.pixel(x, y).unwrap().alpha(),
+                    tray.pixel(x, y + 3).unwrap().alpha()
+                );
+            }
+        }
     }
 
     #[test]
@@ -172,6 +189,9 @@ mod tests {
     #[test]
     fn all_states_are_distinct_black_masks_with_transparent_margins() {
         if let Some(dir) = std::env::var_os("KEYWAVE_PREVIEW_DIR") {
+            square(None, 64)
+                .save_png(std::path::Path::new(&dir).join("tray-local.png"))
+                .unwrap();
             for (name, direction, paused, update) in [
                 ("local", Local, false, false),
                 ("sending", Sending, false, false),
