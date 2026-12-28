@@ -1,5 +1,29 @@
 # Keywave changelog
 
+## 1.5.0
+
+### New
+
+- Pair nearby computers from **Settings → Peers** or **Computers**. Choose **Pair** on both computers and compare the codes before approving.
+- On Linux, choose which keyboards and mice to share in **Settings → Input → Input devices**. Keywave remembers your choices when you reconnect a device with the same ID.
+- Choose a monochrome or color tray icon in **Settings → Style**.
+
+### Improvements
+
+- If no computer connects, Keywave shows how far discovery got and suggests what to check. On macOS, you can open **Local Network** settings from the hint.
+- Keywave automatically refreshes discovery every 30 seconds while it has no connections.
+- The settings window uses the GPU for smoother scrolling and animations. You can resize it vertically while the controls stay at a fixed width.
+
+### Fixes
+
+- If a firewall blocks the first connection attempt, Keywave tries connecting from the other computer. Update both computers to use this fallback.
+- Clicks on text fields now reach them through animated borders.
+- The next switch animation starts where the previous wave ended.
+
+### Maintenance
+
+- Updated Ueye to 0.25.0.
+
 ## 1.4.0
 
 ### New
