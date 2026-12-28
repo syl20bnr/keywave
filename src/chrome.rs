@@ -37,8 +37,6 @@ pub fn options(theme: ThemeConfig, size: (f32, f32), min_size: (f32, f32)) -> Ho
         theme,
         #[cfg(windows)]
         windows_corner_cut: 12,
-        #[cfg(target_os = "linux")]
-        window_control_position: WindowControlPosition::TopLeft,
         ..Default::default()
     }
 }
