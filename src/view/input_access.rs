@@ -12,6 +12,7 @@ const FAILED: &str = "Couldn’t save access. Check that the devices are connect
 #[derive(Default)]
 pub(super) struct InputAccess {
     devices: Vec<Device>,
+    show_all: bool,
     pending: Option<Receiver<Result<(), &'static str>>>,
     feedback: Option<&'static str>,
 }
@@ -21,6 +22,41 @@ struct Device {
     name: String,
     kind: &'static str,
     selected: bool,
+    auxiliary: bool,
+}
+
+// A keyboard can emulate a mouse and a mouse can send keyboard macros.
+// Only hide a non-boot HID interface when its own USB device advertises
+// the opposite role as a boot interface. Unknown hardware stays visible.
+fn auxiliary_interface(input: &Path, kind: &str) -> bool {
+    let Some(interface) = input
+        .ancestors()
+        .find(|path| path.join("bInterfaceClass").is_file())
+    else {
+        return false;
+    };
+    let attribute = |path: &Path, name: &str, value: &str| {
+        fs::read_to_string(path.join(name)).is_ok_and(|s| s.trim() == value)
+    };
+    if !attribute(interface, "bInterfaceClass", "03")
+        || !attribute(interface, "bInterfaceSubClass", "00")
+    {
+        return false;
+    }
+    let Some(siblings) = interface.parent().and_then(|p| fs::read_dir(p).ok()) else {
+        return false;
+    };
+    // USB HID boot protocol 01 is keyboard, 02 is mouse.
+    let opposite = if kind == NEEDS_KEYBOARD { "02" } else { "01" };
+    siblings
+        .flatten()
+        .filter(|entry| entry.file_type().is_ok_and(|t| t.is_dir()))
+        .any(|entry| {
+            let path = entry.path();
+            attribute(&path, "bInterfaceClass", "03")
+                && attribute(&path, "bInterfaceSubClass", "01")
+                && attribute(&path, "bInterfaceProtocol", opposite)
+        })
 }
 
 impl Device {
@@ -47,17 +83,18 @@ impl Device {
         let node = link.path().canonicalize().ok()?;
         let event = node.file_name()?.to_str()?;
         event.strip_prefix("event")?.parse::<u32>().ok()?;
-        let name = fs::read_to_string(
-            Path::new("/sys/class/input")
-                .join(event)
-                .join("device/name"),
-        )
-        .ok()?;
+        let input = Path::new("/sys/class/input")
+            .join(event)
+            .join("device")
+            .canonicalize()
+            .ok()?;
+        let name = fs::read_to_string(input.join("name")).ok()?;
         Some(Self {
             id,
             name: name.trim().to_owned(),
             kind,
             selected: false,
+            auxiliary: auxiliary_interface(&input, kind),
         })
     }
 }
@@ -82,7 +119,9 @@ impl InputAccess {
 
     fn from_devices(mut devices: Vec<Device>) -> Self {
         for kind in [NEEDS_KEYBOARD, NEEDS_MOUSE] {
-            let mut matching = devices.iter_mut().filter(|d| d.kind == kind);
+            let mut matching = devices
+                .iter_mut()
+                .filter(|d| d.kind == kind && !d.auxiliary);
             if let Some(only) = matching.next()
                 && matching.next().is_none()
             {
@@ -105,6 +144,24 @@ impl InputAccess {
         self.devices = updated.devices;
     }
 
+    fn visible(&self) -> impl Iterator<Item = &Device> {
+        self.devices
+            .iter()
+            .filter(|d| self.show_all || !d.auxiliary)
+    }
+
+    pub(super) fn show_all(&mut self, enabled: bool) {
+        if self.pending.is_some() {
+            return;
+        }
+        self.show_all = enabled;
+        if !enabled {
+            for device in self.devices.iter_mut().filter(|d| d.auxiliary) {
+                device.selected = false;
+            }
+        }
+    }
+
     pub(super) fn select(&mut self, id: &str, selected: bool) {
         if self.pending.is_none()
             && let Some(d) = self.devices.iter_mut().find(|d| d.id == id)
@@ -116,8 +173,7 @@ impl InputAccess {
 
     pub(super) fn request(&mut self, wake: Option<Arc<dyn Fn() + Send + Sync>>) {
         let ids: Vec<_> = self
-            .devices
-            .iter()
+            .visible()
             .filter(|d| d.selected)
             .map(|d| d.id.clone())
             .collect();
@@ -160,8 +216,15 @@ impl InputAccess {
                     continue;
                 }
             };
-            let mut choices = self.devices.iter().filter(|d| d.kind == issue).peekable();
+            let mut choices = self.visible().filter(|d| d.kind == issue).peekable();
             if choices.peek().is_none() {
+                if self.devices.iter().any(|d| d.kind == issue) {
+                    body = body.child(
+                        Label::caption(tr("Show additional devices to see other input options."))
+                            .color(FAINT),
+                    );
+                    continue;
+                }
                 body = body.child(Label::new(tr(if issue == NEEDS_KEYBOARD {
                     "Connect a keyboard for shortcuts, then check again."
                 } else {
@@ -180,6 +243,14 @@ impl InputAccess {
                 );
             }
         }
+        if self.devices.iter().any(|d| d.auxiliary) {
+            body = body.child(
+                Checkbox::new("show-additional-inputs", self.show_all)
+                    .label(tr("Show additional devices"))
+                    .disabled(busy)
+                    .on_change(Message::ShowAdditionalInputs),
+            );
+        }
         if !self.devices.is_empty() {
             body = body.child(Label::caption(tr("All apps running as you can read these devices, including keystrokes. Access stays after updates and restarts.")).color(FAINT));
         }
@@ -196,7 +267,7 @@ impl InputAccess {
                 })
                 .key("allow-input")
                 .intent(Intent::Primary)
-                .disabled(busy || !self.devices.iter().any(|d| d.selected))
+                .disabled(busy || !self.visible().any(|d| d.selected))
                 .on_press(Message::AllowInputs),
             );
         }
@@ -254,6 +325,55 @@ mod tests {
     }
 
     #[test]
+    fn composite_usb_devices_show_their_main_role_and_keep_other_interfaces_optional() {
+        let root = tempfile::tempdir().unwrap();
+        let interface = |name: &str, subclass: &str, protocol: &str| {
+            let path = root.path().join(name);
+            fs::create_dir_all(&path).unwrap();
+            for (file, value) in [
+                ("bInterfaceClass", "03"),
+                ("bInterfaceSubClass", subclass),
+                ("bInterfaceProtocol", protocol),
+            ] {
+                fs::write(path.join(file), format!("{value}\n")).unwrap();
+            }
+            path.join("input/input1")
+        };
+        let devices = [
+            ("keyboard/main", "01", "01", NEEDS_KEYBOARD),
+            ("keyboard/mouse", "00", "00", NEEDS_MOUSE),
+            ("mouse/main", "01", "02", NEEDS_MOUSE),
+            ("mouse/macros", "00", "01", NEEDS_KEYBOARD),
+        ]
+        .map(|(id, subclass, protocol, kind)| Device {
+            id: id.into(),
+            name: id.into(),
+            kind,
+            selected: false,
+            auxiliary: auxiliary_interface(&interface(id, subclass, protocol), kind),
+        });
+        let mut access = InputAccess::from_devices(devices.into());
+        assert_eq!(
+            access.visible().map(|d| d.id.as_str()).collect::<Vec<_>>(),
+            ["keyboard/main", "mouse/main"]
+        );
+        assert!(access.visible().all(|d| d.selected));
+        access.show_all(true);
+        assert_eq!(access.visible().count(), 4);
+        access.select("mouse/macros", true);
+        access.show_all(false);
+        assert!(!access.devices[3].selected);
+        assert!(!auxiliary_interface(
+            &interface("other/mouse", "00", "00"),
+            NEEDS_MOUSE
+        ));
+        assert!(!auxiliary_interface(
+            &interface("keyboard/second", "01", "02"),
+            NEEDS_MOUSE
+        ));
+    }
+
+    #[test]
     fn ambiguous_interfaces_require_an_explicit_choice() {
         let devices = [
             "usb-one-event-kbd",
@@ -265,6 +385,7 @@ mod tests {
             name: id.into(),
             kind: Device::kind(id).unwrap(),
             selected: false,
+            auxiliary: false,
         });
         let mut access = InputAccess::from_devices(devices.into());
         assert!(!access.devices[0].selected && !access.devices[1].selected);
