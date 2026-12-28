@@ -63,9 +63,11 @@ fn draw(
         ink.set_color(tiny_skia::Color::WHITE);
     }
     if show_letter {
-        let x = if paused { 2. } else { 7. };
-        let right = x + 7.;
-        let (top, bottom) = (middle - 6.5, middle + 6.5);
+        // At 2× the rounded ends leave one clear pixel above and below
+        // the K in the menu bar. The outer waves already span the slot.
+        let x = if paused { 2. } else { 6.75 };
+        let right = x + 7.5;
+        let (top, bottom) = (middle - 7., middle + 7.);
         let mut letter = PathBuilder::new();
         letter.move_to(x, top);
         letter.line_to(x, bottom);
@@ -73,7 +75,7 @@ fn draw(
         letter.line_to(x + 0.75, middle);
         letter.line_to(right, bottom);
         let bold = Stroke {
-            width: 2.75,
+            width: 3.,
             ..stroke.clone()
         };
         image.stroke_path(&letter.finish().unwrap(), &ink, &bold, upright, None);
@@ -82,7 +84,7 @@ fn draw(
         let inner = right - 0.75;
         line(&[(inner, middle - 1.), (inner, middle + 1.)]);
         if !paused {
-            for (x, half) in [(1., 1.75), (3.75, 4.), (17.25, 4.), (20., 1.75)] {
+            for (x, half) in [(1., 2.), (3.5, 4.5), (17.5, 4.5), (20., 2.)] {
                 line(&[(x, middle - half), (x, middle + half)]);
             }
         }
@@ -160,6 +162,9 @@ mod tests {
     fn mac_and_square_trays_have_the_same_centered_mark() {
         let mac = bitmap(Local, false, false);
         let tray = square(None, WIDTH);
+        for y in [1, HEIGHT - 2] {
+            assert!((0..WIDTH).any(|x| mac.pixel(x, y).unwrap().alpha() > 0));
+        }
         for y in 0..HEIGHT {
             for x in 0..WIDTH {
                 assert_eq!(
@@ -214,8 +219,9 @@ mod tests {
         ];
         for (i, image) in images.iter().enumerate() {
             assert!(!images[..i].contains(image));
+            // Sample the center of the update dot, clear of the taller wave.
             assert_eq!(
-                image.pixel(35, 7).unwrap().alpha(),
+                image.pixel(36, 5).unwrap().alpha(),
                 if i >= 4 { 255 } else { 0 }
             );
             let pixels = image.pixels();
