@@ -15,9 +15,9 @@ resolver = "3"
 anyhow = "1"
 strum = { version = "0.28", features = ["derive"] }
 tracel-xtask = { version = "5.3", default-features = false }
-ueye = { default-features = false, features = ["iced-minimal", "iced-font-sans"], git = "https://github.com/tracel-ai/ueye", tag = "v0.24.5", version = "=0.24.5" }
-ueye-iced = { default-features = false, git = "https://github.com/tracel-ai/ueye", tag = "v0.24.5", version = "=0.24.5" }
-ueye-iced-testkit = { default-features = false, git = "https://github.com/tracel-ai/ueye", tag = "v0.24.5", version = "=0.24.5" }
+ueye = { default-features = false, features = ["iced-minimal", "iced-font-sans"], path = "../../tracel/ueye/toolkit/crates/ueye", version = "=0.24.5" }
+ueye-iced = { default-features = false, path = "../../tracel/ueye/toolkit/crates/ueye-iced", version = "=0.24.5" }
+ueye-iced-testkit = { default-features = false, path = "../../tracel/ueye/toolkit/crates/ueye-iced-testkit", version = "=0.24.5" }
 
 # Ueye's Iced backend requires these patches at the matching vendored tag.
 [patch.crates-io]
