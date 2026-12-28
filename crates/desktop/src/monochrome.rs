@@ -7,6 +7,7 @@ use tiny_skia::{
 use crate::artwork::Direction;
 
 pub(crate) const WIDTH: u32 = 42;
+#[cfg(any(target_os = "macos", test))]
 pub(crate) const HEIGHT: u32 = 36;
 
 #[cfg(any(target_os = "macos", test))]
