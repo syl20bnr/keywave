@@ -42,3 +42,20 @@ Run `keywave` after installing a package, `./keywave-linux/bin/keywave` after ex
 Those permissions apply to other processes running as your user, too. Avoid granting everyone access or running Keywave as root. Device permissions may reset on reboot or reconnect. For persistent access, use a device-specific [udev rule](https://wiki.archlinux.org/title/Udev).
 
 On Linux, the next-computer shortcut switches on release while local. Local applications can also see the two shortcuts before Keywave grabs the keyboard. Release other keys and mouse buttons before switching. Keywave shares relative mice. Absolute touchpads and tablets stay local. Keep a keyboard available for shortcuts in mouse-only mode. Single-device modes require separate input nodes. The optional switch sounds use `pw-play`, `paplay` or `aplay`.
+
+### Floating window on Omarchy
+
+If Keywave opens tiled or has two title bars, add this [window rule](https://wiki.hypr.land/configuring/core/rules/window-rules/) at the end of `~/.config/hypr/hyprland.lua`. It centers Keywave as a floating window and keeps only its own frame.
+
+```lua
+o.window("^keywave$", {
+  float = true,
+  center = true,
+  decorate = false,
+  border_size = 0,
+  no_shadow = true,
+  ["hyprbars:no_bar"] = hl.plugin and hl.plugin.hyprbars and true or nil,
+})
+```
+
+Run `hyprctl reload` and check `hyprctl configerrors`. Close the Keywave window and reopen it from the tray to apply the floating rule.
