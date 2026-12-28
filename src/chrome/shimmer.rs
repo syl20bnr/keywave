@@ -8,7 +8,8 @@ use ueye::{
     core::theme::{ColorRole, Paint},
     prelude::*,
     primitives::{
-        Canvas, CanvasPicture, DrawCmd, DrawingFrame, Length as Extent, SizedDrawing, Stack,
+        Canvas, CanvasPicture, DrawCmd, DrawingFrame, Length as Extent, PointerTarget,
+        SizedDrawing, Stack,
     },
 };
 
@@ -65,6 +66,8 @@ fn light<M: Clone + 'static>(light: Light) -> Element<M> {
     Canvas::sized(light, revision)
         .animate(Duration::ZERO)
         .decorative()
+        // The canvas covers the whole card or window, including text fields.
+        .pointer(PointerTarget::PassesThrough)
         .width(Extent::FILL)
         .height(Extent::FILL)
         .into()

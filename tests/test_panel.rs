@@ -63,6 +63,39 @@ fn path(window: &PanelWindow, key: &str) -> Vec<String> {
 }
 
 #[test]
+fn clicking_the_computer_name_focuses_the_editor_in_settings_and_setup() {
+    for setup in [false, true] {
+        let mut state = many_computers();
+        state.runtime.setup = setup;
+        let theme = ueye::core::ThemeConfig::from_json(include_str!("../theme.json")).unwrap();
+        let mut window =
+            PanelWindow::new(keywave::Panel::scene(state, !setup), (540., 890.), theme);
+        window.advance(Duration::from_millis(500));
+        let field = path(&window, "computer-name");
+        let editor = window
+            .focus_order()
+            .into_iter()
+            .find(|key| key.starts_with(&field))
+            .unwrap();
+        let center = window.rects()[&editor].center();
+        window.send(&move_to(center.x, center.y));
+        window.send(&Event::Mouse(mouse::Event::ButtonPressed(
+            mouse::Button::Left,
+        )));
+        window.send(&Event::Mouse(mouse::Event::ButtonReleased(
+            mouse::Button::Left,
+        )));
+        assert_eq!(window.focused().as_ref(), Some(&editor), "setup = {setup}");
+        window.send(&Event::InputMethod(
+            iced::advanced::input_method::Event::Commit("X".into()),
+        ));
+        let nodes = window.accessible_nodes();
+        let (_, input) = nodes.iter().find(|(key, _)| key == &editor).unwrap();
+        assert_eq!(input.value(), Some("StudioX"));
+    }
+}
+
+#[test]
 fn settings_paint_on_each_refresh_without_repeating_layout() {
     let mut window = scrolling_panel(true);
     let before = window.frame_stats().clone();
