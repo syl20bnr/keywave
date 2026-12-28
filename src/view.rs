@@ -117,8 +117,6 @@ pub enum Message {
     #[cfg(target_os = "linux")]
     SelectInput(String, bool),
     #[cfg(target_os = "linux")]
-    ShowAdditionalInputs(bool),
-    #[cfg(target_os = "linux")]
     AllowInputs,
     #[cfg(target_os = "linux")]
     CheckInputs,
@@ -1063,8 +1061,6 @@ impl Program for Panel {
             }
             #[cfg(target_os = "linux")]
             Message::SelectInput(id, selected) => self.access.select(&id, selected),
-            #[cfg(target_os = "linux")]
-            Message::ShowAdditionalInputs(enabled) => self.access.show_all(enabled),
             #[cfg(target_os = "linux")]
             Message::AllowInputs => self.access.request(self.wake.clone()),
             #[cfg(target_os = "linux")]

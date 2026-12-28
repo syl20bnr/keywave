@@ -22,7 +22,7 @@ Move **Keywave.app** into Applications before granting access. In Keywave, click
 
 Run in a Hyprland session with the [system tray](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/bar/README.md) enabled. The icon may live in the tray drawer. Keywave uses Wayland layer-shell for feedback, evdev for physical keyboards and mice, and [uinput](https://docs.kernel.org/input/uinput.html) for a virtual keyboard and mouse.
 
-Under **Input access**, select the keyboard and mouse you want to share, then choose **Allow selected devices**. Approve the system prompt. Keywave hides secondary interfaces when it can identify a USB keyboard or mouse. Choose **Show additional devices** to include a keyboard’s mouse controls or a mouse’s keyboard shortcuts. Choose **Check again** after plugging in a device.
+Under **Input access**, select the keyboard and mouse you want to share, then choose **Allow selected devices**. Approve the system prompt. If a keyboard or mouse also appears under the other heading, choose the interface you actually use. Choose **Check again** after plugging in a device.
 
 The grant lets **all processes running as your user** read the selected devices, including keystrokes. The prompt uses [Polkit](https://polkit.pages.freedesktop.org/polkit/pkexec.1.html). The Linux packages install a named Keywave action. Source and standalone builds may show the system shell and the fixed setup command instead. Keywave itself stays unprivileged.
 
