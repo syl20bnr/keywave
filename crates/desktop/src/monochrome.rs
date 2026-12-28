@@ -63,11 +63,13 @@ fn draw(
         ink.set_color(tiny_skia::Color::WHITE);
     }
     if show_letter {
-        // At 2× the rounded ends leave one clear pixel above and below
-        // the K in the menu bar. Shift it left for the pause badge.
-        let x = if paused { 2. } else { 7.25 };
-        let right = x + 6.8;
-        let (top, bottom) = (middle - 7., middle + 7.);
+        // Omarchy fits the entire square into its 12 px slot, including
+        // padding. Let the round caps reach both edges. AppKit's wider
+        // template keeps its one-pixel margin at 2×.
+        let half_letter = if square { 9. } else { 7. };
+        let x = if paused { 2. } else { 6.75 };
+        let right = x + 7.5;
+        let (top, bottom) = (middle - half_letter, middle + half_letter);
         let mut letter = PathBuilder::new();
         letter.move_to(x, top);
         letter.line_to(x, bottom);
@@ -80,19 +82,26 @@ fn draw(
         };
         image.stroke_path(&letter.finish().unwrap(), &ink, &bold, upright, None);
 
-        // Nest a single bar between the diagonals. Measure the other
-        // bars from the edges of this bar and the heavier stem.
-        let inner = x + 6.25;
-        line(&[(inner, middle - 1.875), (inner, middle + 1.875)]);
-        if !paused {
-            let step = stroke.width + 1.25;
-            let left = x - (bold.width - stroke.width) / 2.;
+        let inset = (bold.width - stroke.width) / 2.;
+        if paused {
+            // Make room for the pause badge.
+            let inner = right - inset;
+            line(&[(inner, middle - 1.), (inner, middle + 1.)]);
+        } else {
+            // Step two bars into the K. Grow the bars with the letter
+            // while keeping their caps round and the gaps one point wide.
+            let step = stroke.width + 1.;
+            let left = x - inset;
+            let inner = right + inset;
             for (x, half) in [
                 (left - 2. * step, 2.),
                 (left - step, 4.5),
+                (inner - step, 0.875),
+                (inner, 3.25),
                 (inner + step, 4.5),
                 (inner + 2. * step, 2.),
             ] {
+                let half = half * (half_letter / 7.);
                 line(&[(x, middle - half), (x, middle + half)]);
             }
         }
@@ -153,47 +162,42 @@ mod tests {
     fn the_letter_is_bolder_than_the_waves_and_keeps_the_inner_bar_separate() {
         let image = square(None, 84);
         let alpha = |x, y| image.pixel(x, y).unwrap().alpha();
-        for y in [16, 68] {
+        for y in [6, 77] {
             assert_eq!(alpha(28, y), 255);
-            assert_eq!(alpha(53, y), 255);
+            assert_eq!(alpha(56, y), 255);
         }
         assert_eq!(alpha(44, 42), 0);
-        for y in [34, 42, 49] {
-            assert_eq!(alpha(54, y), 255);
-        }
+        assert_eq!(alpha(50, 42), 255);
+        assert_eq!(alpha(60, 30), 255);
         let weight =
             |range: std::ops::Range<u32>| range.map(|x| u32::from(alpha(x, 34))).sum::<u32>();
         assert!(weight(21..34) * 2 > weight(10..21) * 3);
-        assert_eq!(alpha(56, 29), 0);
+        assert_eq!(alpha(50, 29), 0);
     }
 
     #[test]
     fn vertical_bars_have_equal_clear_space_on_both_sides_of_the_letter() {
         let image = square(None, 84);
-        // At four pixels per point every gap is five transparent pixels.
-        for x in [7, 18, 57, 68] {
+        // At four pixels per point every gap is four transparent pixels.
+        for x in [7, 17, 53, 63, 73] {
             assert_eq!(image.pixel(x - 1, 42).unwrap().alpha(), 255);
-            for gap in x..x + 5 {
+            for gap in x..x + 4 {
                 assert_eq!(image.pixel(gap, 42).unwrap().alpha(), 0);
             }
-            assert_eq!(image.pixel(x + 5, 42).unwrap().alpha(), 255);
+            assert_eq!(image.pixel(x + 4, 42).unwrap().alpha(), 255);
         }
     }
 
     #[test]
-    fn mac_and_square_trays_have_the_same_centered_mark() {
+    fn the_mark_fills_the_omarchy_slot_and_keeps_the_mac_template_margin() {
+        let tray = square(None, 12);
+        for edge in [0, 11] {
+            assert!((0..12).any(|x| tray.pixel(x, edge).unwrap().alpha() > 100));
+            assert!((0..12).any(|y| tray.pixel(edge, y).unwrap().alpha() > 100));
+        }
         let mac = bitmap(Local, false, false);
-        let tray = square(None, WIDTH);
         for y in [1, HEIGHT - 2] {
             assert!((0..WIDTH).any(|x| mac.pixel(x, y).unwrap().alpha() > 0));
-        }
-        for y in 0..HEIGHT {
-            for x in 0..WIDTH {
-                assert_eq!(
-                    mac.pixel(x, y).unwrap().alpha(),
-                    tray.pixel(x, y + 3).unwrap().alpha()
-                );
-            }
         }
     }
 
