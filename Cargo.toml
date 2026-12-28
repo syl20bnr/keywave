@@ -15,16 +15,16 @@ resolver = "3"
 anyhow = "1"
 strum = { version = "0.28", features = ["derive"] }
 tracel-xtask = { version = "5.3", default-features = false }
-ueye = { default-features = false, features = ["iced-minimal", "iced-font-sans"], git = "https://github.com/tracel-ai/ueye", tag = "v0.25.0", version = "=0.25.0" }
-ueye-iced = { default-features = false, git = "https://github.com/tracel-ai/ueye", tag = "v0.25.0", version = "=0.25.0" }
-ueye-iced-testkit = { default-features = false, git = "https://github.com/tracel-ai/ueye", tag = "v0.25.0", version = "=0.25.0" }
+ueye = { default-features = false, features = ["iced-minimal", "iced-font-sans"], git = "https://github.com/tracel-ai/ueye", tag = "v0.25.1", version = "=0.25.1" }
+ueye-iced = { default-features = false, git = "https://github.com/tracel-ai/ueye", tag = "v0.25.1", version = "=0.25.1" }
+ueye-iced-testkit = { default-features = false, git = "https://github.com/tracel-ai/ueye", tag = "v0.25.1", version = "=0.25.1" }
 
 # Ueye's Iced backend requires these patches at the matching vendored tag.
 [patch.crates-io]
-wgpu-hal = { git = "https://github.com/tracel-ai/ueye", tag = "v0.25.0-vendored" }
-iced_graphics = { git = "https://github.com/tracel-ai/ueye", tag = "v0.25.0-vendored" }
-iced_wgpu = { git = "https://github.com/tracel-ai/ueye", tag = "v0.25.0-vendored" }
-winit = { git = "https://github.com/tracel-ai/ueye", tag = "v0.25.0-vendored" }
+wgpu-hal = { git = "https://github.com/tracel-ai/ueye", tag = "v0.25.1-vendored" }
+iced_graphics = { git = "https://github.com/tracel-ai/ueye", tag = "v0.25.1-vendored" }
+iced_wgpu = { git = "https://github.com/tracel-ai/ueye", tag = "v0.25.1-vendored" }
+winit = { git = "https://github.com/tracel-ai/ueye", tag = "v0.25.1-vendored" }
 
 [dependencies]
 anyhow.workspace = true
