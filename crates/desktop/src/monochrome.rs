@@ -64,9 +64,9 @@ fn draw(
     }
     if show_letter {
         // At 2× the rounded ends leave one clear pixel above and below
-        // the K in the menu bar. The outer waves already span the slot.
-        let x = if paused { 2. } else { 6.75 };
-        let right = x + 7.5;
+        // the K in the menu bar. Shift it left for the pause badge.
+        let x = if paused { 2. } else { 7.25 };
+        let right = x + 6.8;
         let (top, bottom) = (middle - 7., middle + 7.);
         let mut letter = PathBuilder::new();
         letter.move_to(x, top);
@@ -80,14 +80,13 @@ fn draw(
         };
         image.stroke_path(&letter.finish().unwrap(), &ink, &bold, upright, None);
 
-        // Align the inner wave with the tips of the K. Space the bars
-        // from the visible edges so the heavier stem gets the same gap.
-        let inset = (bold.width - stroke.width) / 2.;
-        let inner = if paused { right - inset } else { right + inset };
-        line(&[(inner, middle - 1.), (inner, middle + 1.)]);
+        // Nest a single bar between the diagonals. Measure the other
+        // bars from the edges of this bar and the heavier stem.
+        let inner = x + 6.25;
+        line(&[(inner, middle - 1.875), (inner, middle + 1.875)]);
         if !paused {
-            let step = stroke.width + 1.;
-            let left = x - inset;
+            let step = stroke.width + 1.25;
+            let left = x - (bold.width - stroke.width) / 2.;
             for (x, half) in [
                 (left - 2. * step, 2.),
                 (left - step, 4.5),
@@ -159,7 +158,9 @@ mod tests {
             assert_eq!(alpha(53, y), 255);
         }
         assert_eq!(alpha(44, 42), 0);
-        assert_eq!(alpha(60, 42), 255);
+        for y in [34, 42, 49] {
+            assert_eq!(alpha(54, y), 255);
+        }
         let weight =
             |range: std::ops::Range<u32>| range.map(|x| u32::from(alpha(x, 34))).sum::<u32>();
         assert!(weight(21..34) * 2 > weight(10..21) * 3);
@@ -169,14 +170,13 @@ mod tests {
     #[test]
     fn vertical_bars_have_equal_clear_space_on_both_sides_of_the_letter() {
         let image = square(None, 84);
-        // Four pixels per point. Measure from the left edge of the stem
-        // and the right edge of the inner wave out toward the tray edges.
-        for x in [7, 17, 63, 73] {
+        // At four pixels per point every gap is five transparent pixels.
+        for x in [7, 18, 57, 68] {
             assert_eq!(image.pixel(x - 1, 42).unwrap().alpha(), 255);
-            for gap in x..x + 4 {
+            for gap in x..x + 5 {
                 assert_eq!(image.pixel(gap, 42).unwrap().alpha(), 0);
             }
-            assert_eq!(image.pixel(x + 4, 42).unwrap().alpha(), 255);
+            assert_eq!(image.pixel(x + 5, 42).unwrap().alpha(), 255);
         }
     }
 
