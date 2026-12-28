@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<policyconfig>
+  <vendor>Keywave</vendor>
+  <action id="com.syl20bnr.keywave.input">
+    <description>Remember input device access</description>
+    <message>Allow your account to read the input devices selected in Keywave, including after restart?</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/keywave/keywave-input-access</annotate>
+  </action>
+</policyconfig>

@@ -22,7 +22,15 @@ Move **Keywave.app** into Applications before granting access. In Keywave, click
 
 Run in a Hyprland session with the [system tray](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/bar/README.md) enabled. The icon may live in the tray drawer. Keywave uses Wayland layer-shell for feedback, evdev for physical keyboards and mice, and [uinput](https://docs.kernel.org/input/uinput.html) for a virtual keyboard and mouse.
 
-Your desktop user needs read/write access to `/dev/uinput` and read access to each keyboard and mouse you want to share. For a temporary setup, load the module and identify the devices.
+Under **Input access**, select the keyboard and mouse you want to share, then choose **Allow selected devices**. Approve the system prompt. If a keyboard or mouse also appears under the other heading, choose the interface you actually use. Choose **Check again** after plugging in a device.
+
+The grant lets **all processes running as your user** read the selected devices, including keystrokes. The prompt uses [Polkit](https://polkit.pages.freedesktop.org/polkit/pkexec.1.html). The Linux packages install a named Keywave action. Source and standalone builds may show the system shell and the fixed setup command instead. Keywave itself stays unprivileged.
+
+The grant applies immediately. A separate [udev rule](https://man.archlinux.org/man/udev.7.en) for each selected `/dev/input/by-id` link restores read access after reconnection or reboot. The rule belongs to your numeric user ID and the device link, independent of the Keywave version. Identical devices without unique serial numbers may share an ID. To revoke access, remove the corresponding `/etc/udev/rules.d/99-keywave-*.rules` file after checking its device name, then reload udev rules and reconnect the device. Uninstalling Keywave leaves these local rules in place.
+
+### Manual setup
+
+Your desktop user also needs read/write access to `/dev/uinput`. If the module is missing, your devices have no stable ID, or the desktop prompt is unavailable, you can set up temporary permissions manually.
 
 ```sh
 sudo modprobe uinput
@@ -39,7 +47,7 @@ sudo setfacl -m "u:$(id -un):r" /dev/input/by-id/YOUR-MOUSE-event-mouse
 
 Run `keywave` after installing a package, `./keywave-linux/bin/keywave` after extracting the tarball, or `./dist/keywave-linux/bin/keywave` after building from source.
 
-Those permissions apply to other processes running as your user, too. Avoid granting everyone access or running Keywave as root. Device permissions may reset on reboot or reconnect. For persistent access, use a device-specific [udev rule](https://wiki.archlinux.org/title/Udev).
+These manual grants also apply to other processes running as your user. Avoid granting everyone access or running Keywave as root. Device permissions may reset on reboot or reconnect. For persistent access, use a device-specific [udev rule](https://wiki.archlinux.org/title/Udev).
 
 On Linux, the next-computer shortcut switches on release while local. Local applications can also see the two shortcuts before Keywave grabs the keyboard. Release other keys and mouse buttons before switching. Keywave shares relative mice. Absolute touchpads and tablets stay local. Keep a keyboard available for shortcuts in mouse-only mode. Single-device modes require separate input nodes. The optional switch sounds use `pw-play`, `paplay` or `aplay`.
 

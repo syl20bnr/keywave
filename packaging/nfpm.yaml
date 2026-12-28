@@ -11,6 +11,12 @@ archlinux:
   packager: *maintainer
 
 contents:
+  - src: packaging/keywave-input-access
+    dst: /usr/lib/keywave/keywave-input-access
+    file_info:
+      mode: 0755
+  - src: packaging/com.syl20bnr.keywave.input.policy
+    dst: /usr/share/polkit-1/actions/com.syl20bnr.keywave.input.policy
   - src: dist/keywave-linux/bin/keywave
     dst: /usr/bin/keywave
     file_info:
@@ -27,12 +33,16 @@ contents:
 overrides:
   archlinux:
     depends:
+      - acl
+      - polkit
       - glibc
       - gcc-libs
       - wayland
       - libxkbcommon
   deb:
     depends:
+      - acl
+      - pkexec
       - libc6 (>= 2.39)
       - libgcc-s1
       - libwayland-client0

@@ -29,6 +29,10 @@ const SEND: u8 = 1;
 const PICK: u8 = 2;
 const PICKED: u8 = 3;
 
+pub const NEEDS_KEYBOARD: &str = "Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/.";
+
+pub const NEEDS_MOUSE: &str = "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/.";
+
 /// Check the same device permissions used by the input worker, without
 /// creating virtual devices, grabbing physical ones or reading input.
 pub fn diagnostics(options: &Options) -> Vec<String> {
@@ -60,10 +64,10 @@ pub fn diagnostics(options: &Options) -> Vec<String> {
     }
     issues.extend(combined);
     if !found_keyboard {
-        issues.push("Connect a keyboard for shortcuts and grant read access to its event-kbd device under /dev/input/by-id/.".into());
+        issues.push(NEEDS_KEYBOARD.into());
     }
     if options.mouse && !found_mouse {
-        issues.push("Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/.".into());
+        issues.push(NEEDS_MOUSE.into());
     }
     issues
 }

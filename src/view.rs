@@ -26,6 +26,8 @@ use zeroize::Zeroizing;
 
 mod controls;
 mod discovery;
+#[cfg(target_os = "linux")]
+mod input_access;
 mod places;
 mod setup;
 mod sponsors;
@@ -70,6 +72,8 @@ pub struct Panel {
     prompts: u64,
     /// The folder dialog runs on its own thread.
     folder: Option<Receiver<PathBuf>>,
+    #[cfg(target_os = "linux")]
+    access: input_access::InputAccess,
     wake: Option<Arc<dyn Fn() + Send + Sync>>,
     /// The view decides what the preview shows and how wide it is.
     preview: RefCell<Preview>,
@@ -110,6 +114,12 @@ pub enum Message {
     Browse(&'static str),
     #[cfg(target_os = "macos")]
     OpenPrivacy(&'static str),
+    #[cfg(target_os = "linux")]
+    SelectInput(String, bool),
+    #[cfg(target_os = "linux")]
+    AllowInputs,
+    #[cfg(target_os = "linux")]
+    CheckInputs,
     Discovery(KeyAction),
     Name(String),
     Language(Language),
@@ -344,6 +354,8 @@ impl Panel {
             draft: state.preferences.clone(),
             updates: state.runtime.check_id > 0,
             support: state.runtime.support,
+            #[cfg(target_os = "linux")]
+            access: input_access::InputAccess::scan(&state.runtime.permissions),
             troubleshooting: false,
             state,
             settings,
@@ -1038,6 +1050,15 @@ impl Program for Panel {
                     self.error = Some("Open System Settings → Privacy & Security and select the permission manually.".into());
                 }
             }
+            #[cfg(target_os = "linux")]
+            Message::SelectInput(id, selected) => self.access.select(&id, selected),
+            #[cfg(target_os = "linux")]
+            Message::AllowInputs => self.access.request(self.wake.clone()),
+            #[cfg(target_os = "linux")]
+            Message::CheckInputs => {
+                self.access.refresh(&self.state.runtime.permissions);
+                self.submit(Command::CheckAccess);
+            }
             Message::Browse(url) => {
                 if open::that_detached(url).is_err() {
                     self.error = Some(format!("{} {url}", tr("Open this link in your browser.")));
@@ -1218,6 +1239,11 @@ impl Program for Panel {
             self.submit(Command::CheckAccess);
         }
         let mut changed = self.collect_frame();
+        #[cfg(target_os = "linux")]
+        if self.access.finished() {
+            self.submit(Command::CheckAccess);
+            changed = true;
+        }
         match self.folder.as_ref().map(Receiver::try_recv) {
             Some(Ok(folder)) => {
                 self.draft.clipboard_folder = Some(folder);
@@ -1260,6 +1286,10 @@ impl Program for Panel {
                         self.settle();
                     }
                     self.support |= state.runtime.support && !self.state.runtime.support;
+                    #[cfg(target_os = "linux")]
+                    if self.state.runtime.permissions != state.runtime.permissions {
+                        self.access.refresh(&state.runtime.permissions);
+                    }
                     self.state = state;
                     self.collect_shortcut();
                     changed = true;

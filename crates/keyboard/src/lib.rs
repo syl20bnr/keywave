@@ -30,6 +30,8 @@ pub use codes::button as is_button;
 pub use platform::diagnostics;
 #[cfg(target_os = "macos")]
 pub use platform::{ACCESSIBILITY, INPUT_MONITORING, PERMISSIONS};
+#[cfg(target_os = "linux")]
+pub use platform::{NEEDS_KEYBOARD, NEEDS_MOUSE};
 pub use shortcut::{Modifiers, Shortcut};
 pub use sound::{Clip, HeldSound, RATE, Sound, Vibe, hold_sound, play_sound};
 

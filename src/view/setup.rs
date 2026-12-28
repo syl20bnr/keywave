@@ -108,6 +108,10 @@ impl Panel {
             return self.mac_access();
         }
         let ready = self.state.runtime.permissions.is_empty();
+        #[cfg(target_os = "linux")]
+        if !ready {
+            return self.access.view(&self.state.runtime.permissions);
+        }
         let (icon, intent) = if ready {
             (Icon::Check, Intent::Primary)
         } else {
