@@ -599,7 +599,7 @@ Copyright (c) 2018-2025 `group` crate developers
 bit-set 0.10.0
 Copyright (c) 2026 The Rust Project Developers
 
-ueye 0.24.5, ueye-appkit 0.24.5, ueye-core 0.24.5, ueye-dioxus 0.24.5, ueye-egui 0.24.5, ueye-gpu 0.24.5, ueye-iced 0.24.5, ueye-iced-accesskit 0.24.5, ueye-iced-display 0.24.5, ueye-layout 0.24.5, ueye-ratatui 0.24.5, ueye-scene3d 0.24.5, ueye-ui 0.24.5, ueye-win32 0.24.5
+ueye 0.25.0, ueye-appkit 0.25.0, ueye-core 0.25.0, ueye-dioxus 0.25.0, ueye-egui 0.25.0, ueye-gpu 0.25.0, ueye-iced 0.25.0, ueye-iced-accesskit 0.25.0, ueye-iced-display 0.25.0, ueye-layout 0.25.0, ueye-ratatui 0.25.0, ueye-scene3d 0.25.0, ueye-ui 0.25.0, ueye-win32 0.25.0
 Copyright (c) 2026 Tracel
 
 zcheapstr 1.4.0
@@ -732,8 +732,8 @@ Copyright (c) the objc2-quartz-core 0.3.2 contributors
 render3d 0.1.0
 Copyright (c) the render3d 0.1.0 contributors
 
-ueye-query 0.24.5
-Copyright (c) the ueye-query 0.24.5 contributors
+ueye-query 0.25.0
+Copyright (c) the ueye-query 0.25.0 contributors
 
 zune-core 0.4.12
 Copyright (c) the zune-core 0.4.12 contributors
