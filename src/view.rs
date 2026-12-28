@@ -551,16 +551,29 @@ impl Panel {
         }
         let looking = !self.state.peers.iter().any(|p| p.online);
         if looking {
-            page = page.child(
-                shimmer(Surface::new().padding(Size::Lg).child(
-                    group().gap(SM)
+            page = page.child(shimmer(
+                Surface::new().padding(Size::Lg).child(
+                    group()
+                        .gap(SM)
                         .child(Label::new(tr("Looking for computers")).weight(Weight::Semibold))
-                        .child(Label::caption(tr("Leave both Discovery Keys empty or use the same key on both computers.")).color(FAINT))
-                        .child(row().gap(SM)
-                            .child(Button::new(tr("Set up Discovery Key")).on_press(Message::Settings(true)).intent(Intent::Primary).key("set-up-discovery").full_width(true))
-                            .child(soft("Connection diagnostics", Message::Diagnostics).full_width(true))),
-                )),
-            );
+                        .child(self.search_advice())
+                        .child(
+                            row()
+                                .gap(SM)
+                                .child(
+                                    Button::new(tr("Set up Discovery Key"))
+                                        .on_press(Message::Settings(true))
+                                        .intent(Intent::Primary)
+                                        .key("set-up-discovery")
+                                        .full_width(true),
+                                )
+                                .child(
+                                    soft("Connection diagnostics", Message::Diagnostics)
+                                        .full_width(true),
+                                ),
+                        ),
+                ),
+            ));
         }
         if (!looking && ready == 0)
             || self.troubleshooting
@@ -854,10 +867,15 @@ impl Panel {
                 .child(self.diagnostics());
         } else if !self.state.peers.iter().any(|p| p.online) {
             page = page
-                .child(group().gap(SM)
-                    .child(section(tr("Looking for computers")))
-                    .child(Label::new(tr("Open Keywave on your other computer, then choose Pair on both.")))
-                    .child(Label::caption(tr("Leave both Discovery Keys empty or use the same key on both computers.")).color(FAINT)))
+                .child(
+                    group()
+                        .gap(SM)
+                        .child(section(tr("Looking for computers")))
+                        .child(Label::new(tr(
+                            "Open Keywave on your other computer, then choose Pair on both.",
+                        )))
+                        .child(self.search_advice()),
+                )
                 .child(self.diagnostics());
         } else {
             let nearby = self.state.peers.iter().filter(|p| p.online && !p.trusted);

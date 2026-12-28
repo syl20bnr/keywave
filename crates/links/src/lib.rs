@@ -33,6 +33,15 @@ pub type Id = [u8; 32];
 /// Fresh at every mesh start, even when the same Discovery Key is reused.
 type Alias = [u8; 16];
 
+/// Observations from the current browse. None of these establish identity.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum DiscoveryIssue {
+    Silent,
+    Unresolved,
+    NoMatch,
+    Unreachable,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Packet {
     Clock {
@@ -96,6 +105,7 @@ pub enum Event {
     Sent(Id, bool),
     /// Where the computers are, as another one knows it.
     Layout(Id, Layout),
+    Discovery(Option<DiscoveryIssue>),
     Incompatible,
     Error(String),
 }

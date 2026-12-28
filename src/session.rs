@@ -1022,6 +1022,11 @@ impl Session {
                 return;
             }
             Event::Received(sender, packet) => self.router.receive(sender, packet),
+            Event::Discovery(issue) => {
+                self.router.state.runtime.discovery_issue = issue;
+                self.dirty = true;
+                return;
+            }
             Event::Incompatible => {
                 self.router.state.runtime.incompatible = true;
                 self.dirty = true;

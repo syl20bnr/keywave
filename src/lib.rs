@@ -8,7 +8,7 @@ mod view;
 pub use controls::{Controls, Mode, Recipients, Rule};
 pub use relay_desktop::{Highlight, Language, Look};
 pub use relay_keyboard::{Shortcut, Vibe};
-pub use relay_links::{DiscoveryKey, Layout, MOST_PLACES};
+pub use relay_links::{DiscoveryIssue, DiscoveryKey, Layout, MOST_PLACES};
 use serde::{Deserialize, Serialize};
 use std::{io, path::PathBuf, time::Duration};
 pub use view::{Panel, language_selector, run_panel, set_language};
@@ -300,6 +300,8 @@ pub struct Runtime {
     pub permissions: Vec<String>,
     pub last_connected: Vec<(Id, u64)>,
     pub lan: Option<bool>,
+    #[serde(default)]
+    pub discovery_issue: Option<DiscoveryIssue>,
     pub incompatible: bool,
     pub private: bool,
     /// Whether the desktop uses light windows.

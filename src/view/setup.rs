@@ -185,6 +185,43 @@ impl Panel {
         )
     }
 
+    pub(super) fn search_advice(&self) -> View {
+        let runtime = &self.state.runtime;
+        let Some(issue) = runtime.discovery_issue else {
+            return Label::caption(tr(
+                "Leave both Discovery Keys empty or use the same key on both computers.",
+            ))
+            .color(FAINT)
+            .into();
+        };
+        let text = if runtime.lan == Some(false) {
+            "Join a private IPv4 network on both computers."
+        } else {
+            match issue {
+                DiscoveryIssue::Silent => {
+                    "No other Keywave announcements received. Check that both computers use the same network and allow local network access."
+                }
+                DiscoveryIssue::Unresolved => {
+                    "Keywave found a service but couldn’t get its address. Check that your network allows Bonjour (mDNS)."
+                }
+                DiscoveryIssue::NoMatch => {
+                    "Keywave received an announcement it couldn’t verify. Check the Discovery Key and version on both computers."
+                }
+                DiscoveryIssue::Unreachable => {
+                    "Keywave found a match and is still trying to connect. Check that the firewall allows Keywave on your private network."
+                }
+            }
+        };
+        let hint = group().gap(SM).child(Label::new(tr(text)));
+        #[cfg(target_os = "macos")]
+        let hint = hint.child(
+            page_soft("Local network", Message::OpenPrivacy("LocalNetwork"))
+                .icon(Icon::ExternalLink)
+                .full_width(true),
+        );
+        hint.into()
+    }
+
     pub(super) fn diagnostics(&self) -> View {
         let r = &self.state.runtime;
         let mut body = group();
@@ -231,7 +268,17 @@ impl Panel {
             if r.incompatible {
                 facts = facts.child(Label::new(tr("Another protocol version was advertised nearby. Update Keywave on every computer.")));
             }
-            facts = facts.child(Label::new(tr("Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery.")).color(FAINT));
+            if r.discovery_issue.is_some()
+                && !r.paused
+                && !self.state.peers.iter().any(|p| p.online)
+            {
+                // Computers and Peers already show the hint above the button.
+                if self.settings && self.tab == 4 {
+                    facts = facts.child(self.search_advice());
+                }
+            } else {
+                facts = facts.child(Label::new(tr("Check that Discovery Keys match. Allow Keywave through the firewall on private networks. VPNs and guest Wi-Fi can block discovery.")).color(FAINT));
+            }
             for peer in self
                 .state
                 .peers
