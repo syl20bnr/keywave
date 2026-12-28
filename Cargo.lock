@@ -5781,6 +5781,7 @@ dependencies = [
  "objc2-core-graphics",
  "objc2-foundation 0.3.2",
  "serde",
+ "tempfile",
  "windows-sys 0.61.2",
 ]
 

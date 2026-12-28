@@ -2,6 +2,8 @@
 use crate::Id;
 use relay_keyboard::Shortcut;
 use serde::{Deserialize, Serialize};
+#[cfg(target_os = "linux")]
+use std::collections::BTreeSet;
 
 fn function(number: u8) -> Shortcut {
     Shortcut::function(number).expect("a key from F1 to F12")
@@ -13,6 +15,9 @@ pub struct Controls {
     pub next: Shortcut,
     pub home: Shortcut,
     pub mode: Mode,
+    /// Stable udev links disabled in Keywave, independent of Linux grants.
+    #[cfg(target_os = "linux")]
+    pub ignored_inputs: BTreeSet<String>,
     /// Shortcut that sends the clipboard, while `recipients` allows any.
     pub share: Shortcut,
     pub recipients: Recipients,
@@ -65,6 +70,8 @@ impl Default for Controls {
             next: function(8),
             home: function(9),
             mode: Mode::Both,
+            #[cfg(target_os = "linux")]
+            ignored_inputs: BTreeSet::new(),
             share: function(7),
             recipients: Recipients::None,
             order: vec![],
@@ -83,6 +90,8 @@ impl Controls {
             share: (self.recipients != Recipients::None).then_some(self.share),
             keyboard: self.mode != Mode::Mouse,
             mouse: self.mode != Mode::Keyboard,
+            #[cfg(target_os = "linux")]
+            ignored_inputs: self.ignored_inputs.clone(),
         }
     }
 
@@ -118,6 +127,9 @@ struct Stored {
     next: u8,
     home: u8,
     mode: Mode,
+    #[cfg(target_os = "linux")]
+    #[serde(skip_serializing_if = "BTreeSet::is_empty")]
+    ignored_inputs: BTreeSet<String>,
     share: u8,
     recipients: Recipients,
     order: Vec<Id>,
@@ -194,6 +206,8 @@ impl From<Controls> for Stored {
             share,
             keys: Some(keys),
             mode: controls.mode,
+            #[cfg(target_os = "linux")]
+            ignored_inputs: controls.ignored_inputs,
             recipients: controls.recipients,
             order: controls.order,
             rules: (controls.rules.into_iter())
@@ -229,6 +243,8 @@ impl TryFrom<Stored> for Controls {
             home: keys.home,
             share: keys.share,
             mode: stored.mode,
+            #[cfg(target_os = "linux")]
+            ignored_inputs: stored.ignored_inputs,
             recipients: stored.recipients,
             order: stored.order,
             rules,
@@ -280,6 +296,23 @@ mod tests {
         let mut held = Modifiers::default();
         held.key(29, true);
         Shortcut::new(key, held).unwrap()
+    }
+
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn ignored_inputs_survive_a_profile_reload_without_changing_old_profiles() {
+        let mut controls: Controls = serde_json::from_value(json!({})).unwrap();
+        assert!(controls.options().ignored_inputs.is_empty());
+        assert!(
+            serde_json::to_value(&controls)
+                .unwrap()
+                .get("ignored_inputs")
+                .is_none()
+        );
+        controls.ignored_inputs.insert("usb-board-event-kbd".into());
+        let saved = serde_json::to_value(&controls).unwrap();
+        let restored: Controls = serde_json::from_value(saved).unwrap();
+        assert_eq!(restored.options().ignored_inputs, controls.ignored_inputs);
     }
 
     #[test]

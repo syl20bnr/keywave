@@ -6,7 +6,7 @@ use std::{
     io::{self, Read, Write},
     net::Shutdown,
     os::{fd::AsRawFd, unix::net::UnixStream},
-    path::PathBuf,
+    path::{Path, PathBuf},
     sync::{atomic::Ordering::SeqCst, mpsc},
     thread::{self, JoinHandle},
     time::{Duration, Instant},
@@ -33,6 +33,48 @@ pub const NEEDS_KEYBOARD: &str = "Connect a keyboard for shortcuts and grant rea
 
 pub const NEEDS_MOUSE: &str = "Connect a relative mouse and grant read access to its event-mouse device under /dev/input/by-id/.";
 
+// Resolve the links again on every scan. Event numbers can change on
+// reconnect and an unrelated device may inherit the old number.
+fn ignored_nodes(directory: &Path, ignored: &BTreeSet<String>) -> BTreeSet<PathBuf> {
+    if ignored.is_empty() {
+        return BTreeSet::new();
+    }
+    std::fs::read_dir(directory)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter_map(|entry| {
+            let id = entry.file_name().into_string().ok()?;
+            if !ignored.contains(&id) {
+                return None;
+            }
+            entry.path().canonicalize().ok()
+        })
+        .collect()
+}
+
+fn inputs(options: &Options) -> impl Iterator<Item = (PathBuf, Device)> + use<> {
+    let ignored = ignored_nodes(Path::new("/dev/input/by-id"), &options.ignored_inputs);
+    std::fs::read_dir("/dev/input")
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter_map(move |entry| {
+            let path = entry.path();
+            entry
+                .file_name()
+                .to_str()?
+                .strip_prefix("event")?
+                .parse::<u32>()
+                .ok()?;
+            if ignored.contains(&path) {
+                return None;
+            }
+            let device = Device::open(&path).ok()?;
+            Some((path, device))
+        })
+}
+
 /// Check the same device permissions used by the input worker, without
 /// creating virtual devices, grabbing physical ones or reading input.
 pub fn diagnostics(options: &Options) -> Vec<String> {
@@ -52,7 +94,7 @@ pub fn diagnostics(options: &Options) -> Vec<String> {
     let mut found_keyboard = false;
     let mut found_mouse = false;
     let mut combined = None;
-    for (_, device) in evdev::enumerate() {
+    for (_, device) in inputs(options) {
         if matches!(device.name(), Some(KEYBOARD | MOUSE)) {
             continue;
         }
@@ -405,7 +447,7 @@ impl Seat {
     }
 
     fn scan(&mut self) {
-        for (path, mut device) in evdev::enumerate() {
+        for (path, mut device) in inputs(&self.capture.options) {
             if self.devices.iter().any(|(known, _)| known == &path)
                 || matches!(device.name(), Some(KEYBOARD | MOUSE))
                 || !(keyboard(&device)
@@ -607,6 +649,31 @@ fn poll_fd(device: &impl AsRawFd) -> libc::pollfd {
 mod tests {
     use super::*;
     use crate::{Event, channel};
+
+    #[test]
+    fn ignoring_one_interface_follows_its_link_after_reconnection() -> io::Result<()> {
+        use std::os::unix::fs::symlink;
+        let root = tempfile::tempdir()?;
+        let links = root.path().join("by-id");
+        std::fs::create_dir(&links)?;
+        let keyboard = "usb-board-event-kbd";
+        let mouse = "usb-board-if01-event-mouse";
+        let ignored = BTreeSet::from([keyboard.to_owned()]);
+        let event = |number| root.path().join(format!("event{number}"));
+        std::fs::write(event(2), [])?;
+        symlink(event(2), links.join(mouse))?;
+        for number in [3, 9] {
+            std::fs::write(event(number), [])?;
+            symlink(event(number), links.join(keyboard))?;
+            assert_eq!(
+                ignored_nodes(&links, &ignored),
+                BTreeSet::from([event(number)])
+            );
+            std::fs::remove_file(links.join(keyboard))?;
+            assert!(ignored_nodes(&links, &ignored).is_empty());
+        }
+        Ok(())
+    }
 
     fn sync() -> InputEvent {
         InputEvent::new(

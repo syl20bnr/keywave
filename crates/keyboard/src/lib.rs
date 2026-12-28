@@ -47,6 +47,9 @@ pub struct Options {
     pub share: Option<Shortcut>,
     pub keyboard: bool,
     pub mouse: bool,
+    /// Names under /dev/input/by-id to skip, even when readable.
+    #[cfg(target_os = "linux")]
+    pub ignored_inputs: std::collections::BTreeSet<String>,
 }
 
 impl Default for Options {
@@ -58,6 +61,8 @@ impl Default for Options {
             share: None,
             keyboard: true,
             mouse: true,
+            #[cfg(target_os = "linux")]
+            ignored_inputs: Default::default(),
         }
     }
 }
