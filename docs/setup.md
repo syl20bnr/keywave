@@ -24,6 +24,8 @@ Run in a Hyprland session with the [system tray](https://github.com/omacom/omarc
 
 Under **Input access**, select the keyboard and mouse you want to share, then choose **Allow selected devices**. Approve the system prompt. If a keyboard or mouse also appears under the other heading, choose the interface you actually use. Choose **Check again** after plugging in a device.
 
+To [change your selection](guide.md#make-the-switch-yours) later, open **Settings → Input → Input devices**. Disabled devices keep their Linux permissions and stay disabled in Keywave when reconnected with the same device ID.
+
 The grant lets **all processes running as your user** read the selected devices, including keystrokes. The prompt uses [Polkit](https://polkit.pages.freedesktop.org/polkit/pkexec.1.html). The Linux packages install a named Keywave action. Source and standalone builds may show the system shell and the fixed setup command instead. Keywave itself stays unprivileged.
 
 The grant applies immediately. A separate [udev rule](https://man.archlinux.org/man/udev.7.en) for each selected `/dev/input/by-id` link restores read access after reconnection or reboot. The rule belongs to your numeric user ID and the device link, independent of the Keywave version. Identical devices without unique serial numbers may share an ID. To revoke access, remove the corresponding `/etc/udev/rules.d/99-keywave-*.rules` file after checking its device name, then reload udev rules and reconnect the device. Uninstalling Keywave leaves these local rules in place.
