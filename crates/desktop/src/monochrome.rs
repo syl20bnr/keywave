@@ -42,41 +42,59 @@ fn draw(
             path.line_to(x, y);
         }
     };
-    // The K of the logo between two bars of its wave on either side. An
-    // arrow or the pause badge takes the place of what it covers. Strokes are
-    // 1.5 points wide with as much space between them, like the symbols of
-    // macOS. Centers on odd quarters of a point put their edges on pixels.
-    const MIDDLE: f32 = 8.75;
+    // AppKit has a wide 21 × 18 point slot. In a square tray the old
+    // 11.5-point letter only used half the available height. Draw taller
+    // stems there while keeping the badges circular and the stroke uniform.
+    let square = width == height;
+    let middle = if square { 10.5 } else { 8.75 };
+    let half_letter = if square { 8. } else { 5. };
     let letter = |x: f32| {
-        let (top, bottom) = (MIDDLE - 5., MIDDLE + 5.);
+        let (top, bottom) = (middle - half_letter, middle + half_letter);
+        let right = x + 5.5;
         [
             vec![(x, top), (x, bottom)],
-            vec![(x + 5.5, top), (x + 0.75, MIDDLE), (x + 5.5, bottom)],
+            vec![(right, top), (x + 0.75, middle), (right, bottom)],
+            // A short wave inside the open side of the K.
+            vec![(right, middle - 1.), (right, middle + 1.)],
         ]
     };
     let scale = width as f32 / (WIDTH as f32 / 2.);
-    let top = (height as f32 - scale * (HEIGHT as f32 / 2.)) / 2.;
-    let upright = Transform::from_row(scale, 0., 0., scale, 0., top);
+    let upright = Transform::from_scale(scale, scale);
     let mut transform = upright;
     if paused {
         letter(2.75).iter().for_each(|points| line(points));
     } else if direction == Direction::Local {
         letter(7.75).iter().for_each(|points| line(points));
-        for (x, half) in [(1.75, 1.), (4.75, 3.), (16.25, 3.), (19.25, 1.)] {
-            line(&[(x, MIDDLE - half), (x, MIDDLE + half)]);
+        let bars = if square {
+            [(1.125, 2.25), (4.375, 5.25), (16.625, 5.25), (19.875, 2.25)]
+        } else {
+            [(1.75, 1.), (4.75, 3.), (16.25, 3.), (19.25, 1.)]
+        };
+        for (x, half) in bars {
+            line(&[(x, middle - half), (x, middle + half)]);
         }
     } else {
-        for (x, half) in [(1.75, 1.), (4.75, 2.), (7.75, 3.)] {
-            line(&[(x, MIDDLE - half), (x, MIDDLE + half)]);
+        let bars = if square {
+            [(1.125, 2.25), (4.375, 4.25), (7.75, 6.25)]
+        } else {
+            [(1.75, 1.), (4.75, 2.), (7.75, 3.)]
+        };
+        for (x, half) in bars {
+            line(&[(x, middle - half), (x, middle + half)]);
         }
-        line(&[(10.75, MIDDLE), (19.25, MIDDLE)]);
-        line(&[(15.25, MIDDLE - 4.), (19.25, MIDDLE), (15.25, MIDDLE + 4.)]);
+        let (tip, half) = if square { (19.875, 6.25) } else { (19.25, 4.) };
+        line(&[(10.75, middle), (tip, middle)]);
+        line(&[
+            (15.25, middle - half),
+            (tip, middle),
+            (15.25, middle + half),
+        ]);
         if direction == Direction::Receiving {
-            transform = Transform::from_row(-scale, 0., 0., scale, width as f32, top);
+            transform = Transform::from_row(-scale, 0., 0., scale, width as f32, 0.);
         }
     }
     let stroke = Stroke {
-        width: 1.5,
+        width: if square { 2. } else { 1.5 },
         line_cap: LineCap::Round,
         line_join: LineJoin::Round,
         ..Stroke::default()
@@ -92,12 +110,13 @@ fn draw(
     image.stroke_path(&path.finish().unwrap(), &ink, &stroke, transform, None);
     if paused {
         // Knock out the pause bars so the badge works on any wallpaper.
-        let badge = PathBuilder::from_circle(15.25, 11.75, 4.75).unwrap();
+        let y = middle + 3.;
+        let badge = PathBuilder::from_circle(15.25, y, 4.75).unwrap();
         image.fill_path(&badge, &ink, FillRule::Winding, transform, None);
         let mut bars = PathBuilder::new();
         for x in [13.75, 16.75] {
-            bars.move_to(x, 10.25);
-            bars.line_to(x, 13.25);
+            bars.move_to(x, y - 1.5);
+            bars.line_to(x, y + 1.5);
         }
         image.stroke_path(&bars.finish().unwrap(), &clear, &stroke, transform, None);
     }
@@ -116,6 +135,22 @@ fn draw(
 mod tests {
     use super::*;
     use Direction::*;
+
+    #[test]
+    fn the_square_mark_fills_the_tray_and_keeps_the_inner_bar_separate() {
+        let image = square(None, 84);
+        let alpha = |x, y| image.pixel(x, y).unwrap().alpha();
+        for y in [10, 42, 74] {
+            assert_eq!(alpha(31, y), 255);
+        }
+        assert_eq!(alpha(53, 42), 255);
+        for x in [43, 60] {
+            assert_eq!(alpha(x, 42), 0);
+        }
+        assert_eq!(alpha(53, 26), 0);
+        let mac = bitmap(Local, false, false);
+        assert_eq!(mac.pixel(26, 17).unwrap().alpha(), 255);
+    }
 
     #[test]
     fn square_masks_follow_the_tray_contrast_at_every_size() {
