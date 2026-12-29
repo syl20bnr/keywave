@@ -94,7 +94,7 @@ Translations are gettext files in `crates/desktop/po`, one per language, with th
 
 ## Publish a release
 
-Push a tag matching the root `Cargo.toml` version, such as `v1.0.0` for version `1.0.0`. The [release workflow](../.github/workflows/release.yml) accepts `vMAJOR.MINOR.PATCH` tags and uses the same `UEYE_READ_TOKEN` as CI. It regenerates the macOS icon from `brand/mark-macos.svg` with `xtask icons` and `iconutil`. Once all three builds succeed, it publishes seven downloads, SHA-256 checksums and the matching [changelog](../CHANGELOG.md) entry or generated notes. See the [publishing guide](releases.md) for signing and notarization.
+Push a tag matching the root `Cargo.toml` version, such as `v1.0.0` for version `1.0.0`. The [release workflow](../.github/workflows/release.yml) accepts `vMAJOR.MINOR.PATCH` tags and uses the same `UEYE_READ_TOKEN` as CI. It regenerates the macOS icon from `brand/mark-macos.svg` with `xtask icons` and `iconutil`. Once all three builds succeed, it publishes eight downloads, SHA-256 checksums and the matching [changelog](../CHANGELOG.md) entry or generated notes. See the [publishing guide](releases.md) for signing and notarization.
 
 ## README animations
 

@@ -47,3 +47,12 @@ overrides:
       - libgcc-s1
       - libwayland-client0
       - libxkbcommon0
+  rpm:
+    depends:
+      - acl
+      - polkit
+      - systemd-udev
+      - glibc >= 2.39
+      - libgcc
+      - libwayland-client
+      - libxkbcommon

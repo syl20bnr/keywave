@@ -59,6 +59,7 @@ impl Target {
             let name = match package {
                 Some(Package::Debian) => "Keywave-linux-x86_64.deb",
                 Some(Package::Arch) => "Keywave-linux-x86_64.pkg.tar.zst",
+                Some(Package::Fedora) => "Keywave-linux-x86_64.rpm",
                 None => "Keywave-linux-x86_64.tar.gz",
             };
             Ok(Self {
@@ -211,6 +212,7 @@ fn unpack(path: &Path, _current: &Path) -> Result<PathBuf> {
 enum Package {
     Debian,
     Arch,
+    Fedora,
 }
 
 #[cfg(target_os = "linux")]
@@ -223,6 +225,7 @@ impl Package {
         for (program, query, package) in [
             ("/usr/bin/dpkg-query", "-W", Self::Debian),
             ("/usr/bin/pacman", "-Q", Self::Arch),
+            ("/usr/bin/rpm", "-q", Self::Fedora),
         ] {
             if Command::new(program)
                 .args([query, "keywave"])
@@ -242,6 +245,7 @@ impl Package {
         match self {
             Self::Debian => command.args(["/usr/bin/dpkg", "--install"]),
             Self::Arch => command.args(["/usr/bin/pacman", "--noconfirm", "-U"]),
+            Self::Fedora => command.args(["/usr/bin/dnf", "-y", "install"]),
         };
         let status = command.arg(path).status()?;
         ensure!(

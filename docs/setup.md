@@ -6,7 +6,7 @@ Download a package from [GitHub Releases](https://github.com/syl20bnr/keywave/re
 | --- | --- | --- |
 | Windows x64 | Run the per-user `-setup.exe` installer. | Standalone `.exe` |
 | macOS on Apple silicon | Open the `.dmg` and drag Keywave to Applications. | Zipped `Keywave.app` |
-| Linux x86-64 | Use `sudo pacman -U ./Keywave-linux-x86_64.pkg.tar.zst` on Omarchy or Arch, or `sudo apt install ./Keywave-linux-x86_64.deb` on Ubuntu 24.04 or compatible systems. | Extract the `.tar.gz` and run `./keywave-linux/bin/keywave`. |
+| Linux x86-64 | Follow the [Linux instructions](#linux) for Arch, Debian-based systems or Fedora. | Extract the `.tar.gz` and run `./keywave-linux/bin/keywave`. |
 
 See [release signing and checksums](releases.md) for how packages are built. Releases without signing credentials use unsigned Windows binaries and ad-hoc macOS signatures.
 
@@ -18,9 +18,17 @@ Launch **Keywave.exe** and look in the notification area, including hidden icons
 
 Move **Keywave.app** into Applications before granting access. In Keywave, click **Open** beside **Accessibility** and [Input Monitoring](https://support.apple.com/guide/mac-help/mchl4cedafb6/27/mac/27). Turn on Keywave in each pane, then return to Keywave to refresh the status. If access doesn’t update, quit and reopen the app. Allow [Local Network](https://support.apple.com/guide/mac-help/mchla4f49138/27/mac/27) when macOS asks. If the top row controls media, hold <kbd>Fn</kbd> with <kbd>F8</kbd>, <kbd>F9</kbd> or <kbd>F10</kbd>.
 
-## Linux (Omarchy 4)
+## Linux
 
-Run in a Hyprland session with the [system tray](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/bar/README.md) enabled. The icon may live in the tray drawer. Keywave uses Wayland layer-shell for feedback, evdev for physical keyboards and mice, and [uinput](https://docs.kernel.org/input/uinput.html) for a virtual keyboard and mouse.
+Run Keywave in a Hyprland session with a system tray. To install it, open a terminal in the download folder and run the command for your distribution.
+
+| Distribution (x86-64) | Install |
+| --- | --- |
+| Arch or Omarchy | `sudo pacman -U ./Keywave-linux-x86_64.pkg.tar.zst` |
+| Ubuntu 24.04 or compatible Debian-based systems | `sudo apt install ./Keywave-linux-x86_64.deb` |
+| Fedora | `sudo dnf install ./Keywave-linux-x86_64.rpm` |
+
+Launch `keywave` as your regular user. On Omarchy 4, the icon may be in the [system tray](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/bar/README.md) drawer. Keywave uses Wayland layer-shell for feedback, evdev for physical keyboards and mice, and [uinput](https://docs.kernel.org/input/uinput.html) for a virtual keyboard and mouse.
 
 Under **Input access**, select the keyboard and mouse you want to share, then choose **Allow selected devices**. Approve the system prompt. If a keyboard or mouse also appears under the other heading, choose the interface you actually use. Choose **Check again** after plugging in a device.
 

@@ -1,5 +1,11 @@
 # Keywave changelog
 
+## Unreleased
+
+### New
+
+- On Fedora x86-64, install Keywave with the RPM package and get updates through the app.
+
 ## 1.5.1
 
 ### Fixes

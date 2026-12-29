@@ -72,7 +72,7 @@ jobs:
           MACOS_SELF_SIGNED_P12_PASSWORD: ${{ secrets.MACOS_SELF_SIGNED_P12_PASSWORD }}
         run: bash packaging/release-macos.sh
 
-      - name: Create Arch, Debian and portable Linux packages
+      - name: Create Arch, Debian, Fedora and portable Linux packages
         if: runner.os == 'Linux'
         run: |
           tar -czf release/Keywave-linux-x86_64.tar.gz -C dist keywave-linux
@@ -82,6 +82,7 @@ jobs:
           tar -xzf nfpm.tar.gz nfpm
           ./nfpm package --config packaging/nfpm.yaml --packager archlinux --target release/Keywave-linux-x86_64.pkg.tar.zst
           ./nfpm package --config packaging/nfpm.yaml --packager deb --target release/Keywave-linux-x86_64.deb
+          ./nfpm package --config packaging/nfpm.yaml --packager rpm --target release/Keywave-linux-x86_64.rpm
 
       - uses: actions/upload-artifact@v7
         with:
@@ -116,8 +117,8 @@ jobs:
         run: |
           cd release
           assets=(*)
-          if (( ${#assets[@]} != 7 )); then
-            echo "::error::Expected two Windows, two macOS and three Linux packages"
+          if (( ${#assets[@]} != 8 )); then
+            echo "::error::Expected two Windows, two macOS and four Linux packages"
             exit 1
           fi
           sha256sum -- "${assets[@]}" > SHA256SUMS
