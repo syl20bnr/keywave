@@ -27,6 +27,30 @@ pub(crate) fn square(status: Option<&crate::Status>, size: u32) -> Pixmap {
     )
 }
 
+/// The 46 × 58 outline from brand/mark.svg, scaled uniformly to half
+/// the tray width. Coordinates are relative to the left edge at mid-height.
+fn logo_k(left: f32, middle: f32) -> tiny_skia::Path {
+    let unit = 10.5 / 46.;
+    let mut k = PathBuilder::new();
+    k.move_to(left, middle - 29. * unit);
+    for (x, y) in [
+        (14., -29.),
+        (14., -7.),
+        (29., -29.),
+        (46., -29.),
+        (26., 0.),
+        (46., 29.),
+        (29., 29.),
+        (14., 7.),
+        (14., 29.),
+        (0., 29.),
+    ] {
+        k.line_to(left + x * unit, middle + y * unit);
+    }
+    k.close();
+    k.finish().unwrap()
+}
+
 fn draw(
     direction: Direction,
     paused: bool,
@@ -43,9 +67,7 @@ fn draw(
             path.line_to(x, y);
         }
     };
-    // The same letter fits the 21 × 18 point AppKit template and the
-    // square tray. Give it a heavier stroke than the surrounding waves
-    // so it stays legible when a tray scales the whole mark to 12 pixels.
+    // Center the same mark in the 21 × 18 point AppKit template and square tray.
     let square = width == height;
     let middle = if square { 10.5 } else { 9. };
     let scale = width as f32 / (WIDTH as f32 / 2.);
@@ -63,47 +85,19 @@ fn draw(
         ink.set_color(tiny_skia::Color::WHITE);
     }
     if show_letter {
-        // Omarchy fits the entire square into its 12 px slot, including
-        // padding. Let the round caps reach both edges. AppKit's wider
-        // template keeps its one-pixel margin at 2×.
-        let half_letter = if square { 9. } else { 7. };
-        let x = if paused { 2. } else { 6.75 };
-        let right = x + 7.5;
-        let (top, bottom) = (middle - half_letter, middle + half_letter);
-        let mut letter = PathBuilder::new();
-        letter.move_to(x, top);
-        letter.line_to(x, bottom);
-        letter.move_to(right, top);
-        letter.line_to(x + 0.75, middle);
-        letter.line_to(right, bottom);
-        let bold = Stroke {
-            width: 3.,
-            ..stroke.clone()
-        };
-        image.stroke_path(&letter.finish().unwrap(), &ink, &bold, upright, None);
+        let left = if paused { 0.5 } else { 5.25 };
+        let letter = logo_k(left, middle);
+        image.fill_path(&letter, &ink, FillRule::Winding, upright, None);
 
-        let inset = (bold.width - stroke.width) / 2.;
-        if paused {
-            // Make room for the pause badge.
-            let inner = right - inset;
-            line(&[(inner, middle - 1.), (inner, middle + 1.)]);
+        // Keep one short bar between the arms of the K. When paused,
+        // shift the letter left and make room for the badge on the right.
+        let bars: &[(f32, f32)] = if paused {
+            &[(9.35, 0.9)]
         } else {
-            // Step two bars into the K. Grow the bars with the letter
-            // while keeping their caps round and the gaps one point wide.
-            let step = stroke.width + 1.;
-            let left = x - inset;
-            let inner = right + inset;
-            for (x, half) in [
-                (left - 2. * step, 2.),
-                (left - step, 4.5),
-                (inner - step, 0.875),
-                (inner, 3.25),
-                (inner + step, 4.5),
-                (inner + 2. * step, 2.),
-            ] {
-                let half = half * (half_letter / 7.);
-                line(&[(x, middle - half), (x, middle + half)]);
-            }
+            &[(1., 2.), (20., 2.), (3.5, 4.5), (17.5, 4.5), (15., 1.65)]
+        };
+        for &(x, half) in bars {
+            line(&[(x, middle - half), (x, middle + half)]);
         }
     } else {
         let bars = if square {
@@ -132,11 +126,11 @@ fn draw(
     image.stroke_path(&path.finish().unwrap(), &ink, &stroke, transform, None);
     if paused {
         // Knock out the pause bars so the badge works on any wallpaper.
-        let y = middle + 3.;
-        let badge = PathBuilder::from_circle(15.25, y, 4.75).unwrap();
+        let (center, y) = (15.75, middle + 2.5);
+        let badge = PathBuilder::from_circle(center, y, 4.75).unwrap();
         image.fill_path(&badge, &ink, FillRule::Winding, transform, None);
         let mut bars = PathBuilder::new();
-        for x in [13.75, 16.75] {
+        for x in [center - 1.5, center + 1.5] {
             bars.move_to(x, y - 1.5);
             bars.line_to(x, y + 1.5);
         }
@@ -162,24 +156,25 @@ mod tests {
     fn the_letter_is_bolder_than_the_waves_and_keeps_the_inner_bar_separate() {
         let image = square(None, 84);
         let alpha = |x, y| image.pixel(x, y).unwrap().alpha();
-        for y in [6, 77] {
-            assert_eq!(alpha(28, y), 255);
-            assert_eq!(alpha(56, y), 255);
+        // Both ends of the stem and arms are flat like the logo.
+        for y in [16, 67] {
+            assert!((21..33).all(|x| alpha(x, y) == 255));
+            assert_eq!(alpha(40, y), 0);
+            assert!((48..62).all(|x| alpha(x, y) == 255));
         }
-        assert_eq!(alpha(44, 42), 0);
-        assert_eq!(alpha(50, 42), 255);
-        assert_eq!(alpha(60, 30), 255);
+        assert_eq!(alpha(50, 42), 0);
+        assert_eq!(alpha(60, 42), 255);
+        assert_eq!(alpha(60, 30), 0);
         let weight =
             |range: std::ops::Range<u32>| range.map(|x| u32::from(alpha(x, 34))).sum::<u32>();
         assert!(weight(21..34) * 2 > weight(10..21) * 3);
-        assert_eq!(alpha(50, 29), 0);
     }
 
     #[test]
     fn vertical_bars_have_equal_clear_space_on_both_sides_of_the_letter() {
         let image = square(None, 84);
         // At four pixels per point every gap is four transparent pixels.
-        for x in [7, 17, 53, 63, 73] {
+        for x in [7, 17, 63, 73] {
             assert_eq!(image.pixel(x - 1, 42).unwrap().alpha(), 255);
             for gap in x..x + 4 {
                 assert_eq!(image.pixel(gap, 42).unwrap().alpha(), 0);
@@ -189,15 +184,17 @@ mod tests {
     }
 
     #[test]
-    fn the_mark_fills_the_omarchy_slot_and_keeps_the_mac_template_margin() {
-        let tray = square(None, 12);
-        for edge in [0, 11] {
-            assert!((0..12).any(|x| tray.pixel(x, edge).unwrap().alpha() > 100));
-            assert!((0..12).any(|y| tray.pixel(edge, y).unwrap().alpha() > 100));
-        }
-        let mac = bitmap(Local, false, false);
-        for y in [1, HEIGHT - 2] {
-            assert!((0..WIDTH).any(|x| mac.pixel(x, y).unwrap().alpha() > 0));
+    fn the_waves_span_the_tray_and_the_shorter_k_is_centered() {
+        for (image, margin) in [(square(None, 12), 2), (bitmap(Local, false, false), 4)] {
+            let (w, h) = (image.width(), image.height());
+            for x in [0, w - 1] {
+                assert!(image.pixel(x, h / 2).unwrap().alpha() > 100);
+            }
+            let rows = margin..h - margin;
+            for y in 0..h {
+                let visible = (0..w).any(|x| image.pixel(x, y).unwrap().alpha() > 0);
+                assert_eq!(visible, rows.contains(&y), "{w}×{h} row {y}");
+            }
         }
     }
 
