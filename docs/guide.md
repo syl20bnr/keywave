@@ -60,7 +60,7 @@ Tap **F8** or click the popup quickly and the sounds play together at 132 BPM. C
 
 In **Settings → Peers**, select a trusted computer and choose a direct shortcut and pointer speed for each destination. Shortcuts must be unique even for offline computers. You can also revoke incoming control for an individual computer. Choose **Save changes**. Changing input or trust settings can reconnect your peers and return control home.
 
-**Share clipboard text when switching** is off by default. Enable it on both computers for each pair you want to use. Switching sends a single snapshot of plain text up to 8 KiB to the destination. Keywave skips empty text and text containing a Discovery Key prefix. Other copied secrets, including passwords, can still reach the other computer and its clipboard history. Clipboard access depends on OS and compositor support.
+**Share clipboard text when switching** is off by default. Enable it on both computers for each pair you want to use. Switching sends a single snapshot of plain text up to 8 KiB to the destination. Switching back to the computer with your keyboard brings back the other computer’s clipboard text, even with one-way control. Update both computers for this to work. Keywave skips empty text and text containing a Discovery Key prefix. Other copied secrets, including passwords, can still reach the other computer and its clipboard history. Clipboard access depends on OS and compositor support.
 
 The icon shows a **K** over a sound wave. A right arrow means sending and a left arrow means receiving. Hover where supported to see the destination or source. Turn off **Show input direction in the tray** to keep the normal icon during sharing.
 

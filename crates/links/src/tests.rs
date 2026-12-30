@@ -97,7 +97,7 @@ async fn encrypted_links_require_both_approvals_then_preserve_order() {
 }
 
 #[tokio::test]
-async fn clipboard_needs_both_opt_ins_and_respects_one_way_approval() {
+async fn clipboard_needs_both_opt_ins_but_input_can_be_one_way() {
     for mutual in [false, true] {
         let (a, b) = pair();
         a.approve(b.id(), true, false);
@@ -114,7 +114,7 @@ async fn clipboard_needs_both_opt_ins_and_respects_one_way_approval() {
         }
         let text = "☕".repeat(2000);
         a.send_clipboard(b.id(), 5, &text);
-        b.send_clipboard(a.id(), 5, "wrong direction");
+        b.send_clipboard(a.id(), 6, "return trip");
         let after = Packet::Clock { counter: 6 };
         assert!(a.send(b.id(), after.clone()));
         assert!(b.send(a.id(), after.clone()));
@@ -134,6 +134,17 @@ async fn clipboard_needs_both_opt_ins_and_respects_one_way_approval() {
             }
         }
         assert_eq!(next(&b).await, Event::Received(a.id(), after.clone()));
+        if mutual {
+            let Event::Received(sender, Packet::Clipboard { counter: 6, chunk }) = next(&a).await
+            else {
+                panic!("missing return clipboard")
+            };
+            assert_eq!(sender, b.id());
+            assert_eq!(
+                *ClipboardBuffer::default().push(chunk).unwrap(),
+                "return trip"
+            );
+        }
         assert_eq!(next(&a).await, Event::Received(b.id(), after));
     }
 }

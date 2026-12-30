@@ -21,6 +21,8 @@ pub struct Router {
     // Logical time breaks simultaneous switches consistently without NTP.
     clock: u64,
     focus: (u64, Id),
+    // Returning to the controller transfers text without reversing input.
+    return_clipboard: Option<(Id, bool)>,
     remainder: [i64; 2],
 }
 
@@ -29,6 +31,7 @@ impl Router {
         Self {
             clock: 0,
             focus: (0, state.local),
+            return_clipboard: None,
             remainder: [0; 2],
             state,
         }
@@ -39,6 +42,9 @@ impl Router {
     }
 
     pub fn clipboard_route(&self) -> Option<(Id, u64, bool)> {
+        if let Some((peer, send)) = self.return_clipboard {
+            return Some((peer, self.focus.0, send));
+        }
         if self.sending() {
             Some((self.state.target, self.focus.0, true))
         } else {
@@ -97,6 +103,9 @@ impl Router {
             return vec![];
         }
         let mut actions = vec![];
+        self.return_clipboard =
+            (self.sending() && target == self.state.local && self.ready(self.state.target))
+                .then_some((self.state.target, false));
         if self.sending() {
             actions.push(Effect::Send(
                 self.state.target,
@@ -194,6 +203,10 @@ impl Router {
                     }
                     return vec![];
                 }
+                self.return_clipboard = (self.focus.1 == sender
+                    && self.state.target == self.state.local
+                    && target == sender)
+                    .then_some((sender, true));
                 self.focus = (counter, sender);
                 self.state.runtime.receiving = (target == self.state.local).then_some(sender);
                 self.state.target = target;
@@ -216,8 +229,8 @@ impl Router {
                 return vec![Effect::Scroll(dx, dy)];
             }
             Packet::Release { counter } if self.accepts(sender, counter) => {
-                // No more input for this epoch, even if a stale packet follows.
-                self.focus.1 = self.state.local;
+                // Keep the focus owner until the following Focus tells us
+                // whether the controller went home. Stop input immediately.
                 self.state.runtime.receiving = None;
                 return vec![Effect::Route(false)];
             }
@@ -227,10 +240,13 @@ impl Router {
     }
 
     fn accepts(&self, sender: Id, counter: u64) -> bool {
-        self.focus == (counter, sender) && self.state.target == self.state.local
+        self.focus == (counter, sender) && self.state.runtime.receiving == Some(sender)
     }
 
     pub fn lost(&mut self, id: Id) -> Vec<Effect> {
+        if matches!(self.return_clipboard, Some((peer, _)) if peer == id) {
+            self.return_clipboard = None;
+        }
         if let Some(peer) = self.state.peers.iter_mut().find(|p| p.id == id) {
             peer.ready = false;
         }
@@ -240,6 +256,7 @@ impl Router {
         if self.sending() {
             return self.select(self.state.local);
         }
+        self.return_clipboard = None;
         self.state.runtime.receiving = None;
         self.focus = (self.clock, self.state.local);
         self.state.target = self.state.local;
@@ -523,6 +540,76 @@ mod tests {
         a.next();
         assert_eq!(a.state.target, B);
         assert!(!a.motion(1, 1).is_empty());
+    }
+
+    #[test]
+    fn returning_home_brings_back_text_without_reversing_input() {
+        for receive in [false, true] {
+            let (mut a, mut b) = (desk(A), desk(B));
+            a.state.peers.retain(|p| p.id == B);
+            a.state.preferences.controls.set_rule(
+                B,
+                keywave::Rule {
+                    receive,
+                    clipboard: true,
+                    ..Default::default()
+                },
+            );
+            if !receive {
+                b.state.runtime.receive_only.push(A);
+            }
+            let deliver = |actions: Vec<Effect>, receiver: &mut Router| {
+                for action in actions {
+                    if let Effect::Send(B, packet) = action {
+                        receiver.receive(A, packet);
+                    }
+                }
+            };
+            for (home, counter) in [(false, 2), (true, 4)] {
+                deliver(a.next(), &mut b);
+                assert_eq!(a.clipboard_route(), Some((B, counter - 1, true)));
+                assert_eq!(b.clipboard_route(), Some((A, counter - 1, false)));
+                deliver(if home { a.home() } else { a.next() }, &mut b);
+                assert_eq!(a.clipboard_route(), Some((B, counter, false)));
+                assert_eq!(b.clipboard_route(), Some((A, counter, true)));
+                assert!(a.state.runtime.receiving.is_none());
+                assert!(!b.sending());
+                assert!(
+                    a.receive(
+                        B,
+                        Packet::Motion {
+                            counter,
+                            dx: 1,
+                            dy: 1
+                        }
+                    )
+                    .is_empty()
+                );
+            }
+            a.lost(B);
+            b.lost(A);
+            assert_eq!(a.clipboard_route(), None);
+            assert_eq!(b.clipboard_route(), None);
+        }
+    }
+
+    #[test]
+    fn only_the_previous_controller_can_get_return_text() {
+        let mut b = desk(B);
+        for (counter, sender, target) in [(1, A, A), (2, A, B), (3, C, C), (4, A, A)] {
+            b.receive(
+                sender,
+                Packet::Focus {
+                    counter,
+                    target,
+                    name: String::new(),
+                    home: true,
+                },
+            );
+            if target != B {
+                assert_eq!(b.clipboard_route(), None);
+            }
+        }
     }
 
     #[test]

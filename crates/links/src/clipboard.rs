@@ -56,9 +56,7 @@ impl Mesh {
         let link = peers.links.get_mut(&id).unwrap();
         // A slow link needs room for input and releases. Skip the whole
         // transfer if it would occupy more than half the queue.
-        if link.remote.as_ref().is_some_and(|r| r.receive_only)
-            || link.outgoing.len() + text.len().div_ceil(CHUNK) > CAPACITY / 2
-        {
+        if link.outgoing.len() + text.len().div_ceil(CHUNK) > CAPACITY / 2 {
             return;
         }
         for chunk in chunks(text) {

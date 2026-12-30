@@ -991,10 +991,21 @@ impl Session {
             return self.connect();
         }
         if !trust {
-            self.clipboard_peers.remove(&id);
+            self.forget_clipboard_peer(id);
             self.router.state.peers.retain(|p| p.id != id);
             let actions = self.router.lost(id);
             self.apply(actions);
+        }
+    }
+
+    fn forget_clipboard_peer(&mut self, id: Id) {
+        self.clipboard_peers.remove(&id);
+        if self
+            .router
+            .clipboard_route()
+            .is_some_and(|(peer, ..)| peer == id)
+        {
+            self.clipboard.route(None);
         }
     }
 
@@ -1038,7 +1049,7 @@ impl Session {
                 return;
             }
             Event::Gone(id) => {
-                self.clipboard_peers.remove(&id);
+                self.forget_clipboard_peer(id);
                 self.leave(id);
                 self.dirty = true;
                 self.router.state.peers.retain_mut(|p| {
@@ -1066,15 +1077,10 @@ impl Session {
                 } else {
                     self.leave(id);
                 }
-                self.clipboard_peers.remove(&id);
                 if clipboard && ready {
                     self.clipboard_peers.insert(id);
-                } else if self
-                    .router
-                    .clipboard_route()
-                    .is_some_and(|(peer, ..)| peer == id)
-                {
-                    self.clipboard.route(None);
+                } else {
+                    self.forget_clipboard_peer(id);
                 }
                 self.router
                     .state

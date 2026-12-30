@@ -467,9 +467,7 @@ impl Hub {
                 }
             }
             Message::Data(mut packet) if peers.ready(id) => {
-                if matches!(packet, Packet::Clipboard { .. })
-                    && (!peers.shares_clipboard(id) || peers.outbound_only.contains(&id))
-                {
+                if matches!(packet, Packet::Clipboard { .. }) && !peers.shares_clipboard(id) {
                     return Ok(());
                 }
                 if let Packet::Focus { name, .. } = &mut packet {
