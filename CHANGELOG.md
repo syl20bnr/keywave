@@ -2,9 +2,19 @@
 
 ## Unreleased
 
+## 1.5.2
+
 ### New
 
 - On Fedora x86-64, install Keywave with the RPM package and get updates through the app.
+
+### Improvements
+
+- The monochrome tray icon now matches the Keywave logo.
+
+### Fixes
+
+- Switching back to the computer with your keyboard now brings back text copied on the other computer, even with one-way control. Update both computers and enable **Share clipboard text when switching** on both.
 
 ## 1.5.1
 
