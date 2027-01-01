@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 1.5.3
+
+### Improvements
+
+- On macOS, the Keywave and Glow switch popups and computer picker now animate at up to 120 FPS on supported displays.
+
+### Fixes
+
+- Keywave now opens as a regular macOS app at login, fixing sluggish switch animations after a restart.
+
 ## 1.5.2
 
 ### New
