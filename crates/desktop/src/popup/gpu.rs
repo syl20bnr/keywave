@@ -49,7 +49,12 @@ impl Image {
             .chunks_exact(self.row as usize)
             .zip(image.data_mut().chunks_exact_mut(width as usize * 4))
         {
-            for (src, dst) in from.chunks_exact(4).zip(to.chunks_exact_mut(4)) {
+            for (src, dst) in from
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .zip(to.as_chunks_mut::<4>().0)
+            {
                 dst.copy_from_slice(&[src[2], src[1], src[0], src[3]]);
             }
         }
