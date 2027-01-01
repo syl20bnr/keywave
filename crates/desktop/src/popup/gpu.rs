@@ -8,10 +8,61 @@ use iced::{
     futures::executor::block_on,
 };
 use iced_wgpu::{Engine, Renderer, wgpu};
-use tiny_skia::Pixmap;
 use ueye::{Program, ThemeConfig};
 use ueye_iced::headless::HeadlessWindow;
 
+#[cfg(not(target_os = "macos"))]
+pub type Image = tiny_skia::Pixmap;
+
+#[cfg(target_os = "macos")]
+pub struct Image {
+    size: [u32; 2],
+    row: u32,
+    view: wgpu::BufferView,
+    buffer: wgpu::Buffer,
+}
+
+#[cfg(target_os = "macos")]
+impl crate::platform::Pixels for Image {
+    fn width(&self) -> u32 {
+        self.size[0]
+    }
+    fn height(&self) -> u32 {
+        self.size[1]
+    }
+    fn data(&self) -> &[u8] {
+        &self.view
+    }
+    fn stride(&self) -> usize {
+        self.row as usize
+    }
+    const BGRA: bool = true;
+}
+
+#[cfg(all(test, target_os = "macos"))]
+impl Image {
+    pub fn snapshot(&self) -> tiny_skia::Pixmap {
+        let [width, height] = self.size;
+        let mut image = tiny_skia::Pixmap::new(width, height).unwrap();
+        for (from, to) in self
+            .view
+            .chunks_exact(self.row as usize)
+            .zip(image.data_mut().chunks_exact_mut(width as usize * 4))
+        {
+            for (src, dst) in from.chunks_exact(4).zip(to.chunks_exact_mut(4)) {
+                dst.copy_from_slice(&[src[2], src[1], src[0], src[3]]);
+            }
+        }
+        image
+    }
+    pub fn buffer(&self) -> wgpu::Buffer {
+        self.buffer.clone()
+    }
+}
+
+#[cfg(target_os = "macos")]
+const FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Bgra8Unorm;
+#[cfg(not(target_os = "macos"))]
 const FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8Unorm;
 
 pub struct Gpu {
@@ -26,8 +77,9 @@ struct Screen {
     size: [u32; 2],
     texture: wgpu::Texture,
     view: wgpu::TextureView,
+    #[cfg(not(target_os = "macos"))]
     copy: wgpu::Buffer,
-    /// Bytes of a row of `copy`, which the graphics card aligns.
+    /// Bytes per readback row, including GPU alignment padding.
     row: u32,
 }
 
@@ -90,8 +142,8 @@ impl Gpu {
         &mut self,
         window: &mut HeadlessWindow<P, Renderer>,
         scale: f32,
-        spare: Option<Pixmap>,
-    ) -> Result<Pixmap, String> {
+        spare: Option<Image>,
+    ) -> Result<Image, String> {
         let points: [f32; 2] = window.size().into();
         let size = points.map(|side| ((side * scale).round() as u32).max(1));
         if self.screen.as_ref().is_none_or(|old| old.size != size) {
@@ -121,27 +173,42 @@ impl Gpu {
             size: [width, height],
             view: texture.create_view(&wgpu::TextureViewDescriptor::default()),
             texture,
-            copy: self.device.create_buffer(&wgpu::BufferDescriptor {
-                label: Some("keywave popup"),
-                size: u64::from(row) * u64::from(height),
-                usage: wgpu::BufferUsages::MAP_READ | wgpu::BufferUsages::COPY_DST,
-                mapped_at_creation: false,
-            }),
+            #[cfg(not(target_os = "macos"))]
+            copy: self.readback(row, height),
             row,
         }
     }
 
-    fn read(&self, screen: &Screen, spare: Option<Pixmap>) -> Result<Pixmap, String> {
-        let [width, height] = screen.size;
-        let mut picture = spare
-            .filter(|image| [image.width(), image.height()] == screen.size)
-            .or_else(|| Pixmap::new(width, height))
-            .ok_or("Invalid popup size")?;
+    fn readback(&self, row: u32, height: u32) -> wgpu::Buffer {
+        self.device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("popup pixels"),
+            size: u64::from(row) * u64::from(height),
+            usage: wgpu::BufferUsages::MAP_READ | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        })
+    }
+
+    fn read(&self, screen: &Screen, spare: Option<Image>) -> Result<Image, String> {
+        // Keep the mapping alive until the main thread has copied it into its
+        // IOSurface. Only a returned buffer can be used by the GPU again.
+        #[cfg(target_os = "macos")]
+        let mapped = match spare.filter(|image| image.size == screen.size) {
+            Some(Image { view, buffer, .. }) => {
+                drop(view);
+                buffer.unmap();
+                buffer
+            }
+            None => self.readback(screen.row, screen.size[1]),
+        };
+        #[cfg(not(target_os = "macos"))]
+        let copy = &screen.copy;
+        #[cfg(target_os = "macos")]
+        let copy = &mapped;
         let mut encoder = self.device.create_command_encoder(&Default::default());
         encoder.copy_texture_to_buffer(
             screen.texture.as_image_copy(),
             wgpu::TexelCopyBufferInfo {
-                buffer: &screen.copy,
+                buffer: copy,
                 layout: wgpu::TexelCopyBufferLayout {
                     offset: 0,
                     bytes_per_row: Some(screen.row),
@@ -152,7 +219,7 @@ impl Gpu {
         );
         self.queue.submit([encoder.finish()]);
         let (done, ready) = mpsc::channel();
-        let slice = screen.copy.slice(..);
+        let slice = copy.slice(..);
         slice.map_async(wgpu::MapMode::Read, move |result| {
             let _ = done.send(result);
         });
@@ -163,14 +230,31 @@ impl Gpu {
             .recv()
             .map_err(|e| e.to_string())?
             .map_err(|e| e.to_string())?;
-        // The renderer blends onto a clear picture, so its colors are already
-        // multiplied by their opacity, as a Pixmap has them.
-        let rows = picture.data_mut().chunks_exact_mut(width as usize * 4);
-        for (to, from) in rows.zip(slice.get_mapped_range().chunks(screen.row as usize)) {
-            to.copy_from_slice(&from[..to.len()]);
+        #[cfg(target_os = "macos")]
+        {
+            Ok(Image {
+                size: screen.size,
+                row: screen.row,
+                view: slice.get_mapped_range(),
+                buffer: mapped,
+            })
         }
-        screen.copy.unmap();
-        Ok(picture)
+        #[cfg(not(target_os = "macos"))]
+        {
+            let [width, height] = screen.size;
+            let mut picture = spare
+                .filter(|image| [image.width(), image.height()] == screen.size)
+                .or_else(|| Image::new(width, height))
+                .ok_or("Invalid popup size")?;
+            // The renderer blends onto a clear picture, so its colors are already
+            // multiplied by their opacity, as a Pixmap has them.
+            let rows = picture.data_mut().chunks_exact_mut(width as usize * 4);
+            for (to, from) in rows.zip(slice.get_mapped_range().chunks(screen.row as usize)) {
+                to.copy_from_slice(&from[..to.len()]);
+            }
+            screen.copy.unmap();
+            Ok(picture)
+        }
     }
 }
 

@@ -1,11 +1,11 @@
 //! Draws each frame of the popup.
 use std::{rc::Rc, time::Instant};
 
+use super::gpu::Image;
 use keywave_popup::show::Show;
 use keywave_popup::strands;
 use keywave_popup::switch::{Look, Switch};
 use relay_keyboard::{Clip, Sound, Vibe};
-use tiny_skia::Pixmap;
 
 use super::desk::{self, Desk};
 use super::gpu::Gpu;
@@ -34,7 +34,7 @@ pub struct Stage {
 
 /// A frame and its opacity.
 pub struct Picture {
-    pub image: Pixmap,
+    pub image: Image,
     pub opacity: u8,
     /// Pixels per point.
     pub scale: f32,
@@ -135,7 +135,7 @@ impl Stage {
 
     /// Draw what is seen and heard `at` a moment. None once the popup is out of
     /// sight.
-    pub fn frame(&mut self, at: Instant, spare: Option<Pixmap>) -> Result<Option<Picture>, String> {
+    pub fn frame(&mut self, at: Instant, spare: Option<Image>) -> Result<Option<Picture>, String> {
         let playhead = self.playhead(at);
         let sound = playhead.as_ref().map(|(clip, at)| (clip.as_ref(), *at));
         let now = self.seconds(at);
@@ -225,6 +225,36 @@ mod tests {
         switch
     }
 
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn changing_screen_width_replaces_the_mapped_buffer_and_preserves_row_padding() {
+        let Some(mut stage) = stage() else { return };
+        let mut spare: Option<Image> = None;
+        for width in [1512, 390] {
+            let mut list = switch(Look::Keywave, Highlight::Beacon, Effect::Hop, false);
+            list.page = [width as f32, 844.];
+            let (grid, size) = place(&list);
+            let start = Instant::now();
+            stage.show(list, Track::Silent(Vibe::SingleSaw.clips()[0], start));
+            let old = spare.as_ref().map(Image::buffer);
+            let frame = stage.frame(start + 18 * FRAME, spare).unwrap().unwrap();
+            assert_ne!(old, Some(frame.image.buffer()));
+            let image = frame.image.snapshot();
+            assert_eq!([image.width(), image.height()], size.map(|s| 2 * s as u32));
+            assert!(image.width() <= 2 * width);
+            for i in 0..3 {
+                let [x, y] = grid.middle(i).map(|side| 2 * side as u32);
+                assert!(image.pixel(x, y).unwrap().alpha() > 150);
+            }
+            if let Some(path) = std::env::var_os("KEYWAVE_PREVIEW_DIR") {
+                image
+                    .save_png(std::path::PathBuf::from(path).join(format!("screen-{width}.png")))
+                    .unwrap();
+            }
+            spare = Some(frame.image);
+        }
+    }
+
     /// Set `KEYWAVE_PREVIEW_DIR` to look at some of the frames.
     #[test]
     fn the_light_goes_to_a_computer_in_any_direction() {
@@ -265,6 +295,8 @@ mod tests {
             for frame in 0..=40 {
                 let picture = stage.frame(start + frame * FRAME, None).unwrap().unwrap();
                 let image = picture.image;
+                #[cfg(target_os = "macos")]
+                let image = image.snapshot();
                 assert_eq!([image.width(), image.height()], size.map(|s| 2 * s as u32));
                 assert_eq!(
                     image.pixels()[0].alpha(),
@@ -316,21 +348,37 @@ mod tests {
             let mut slowest = Duration::ZERO;
             // Replace a buffer of the wrong size once, then reuse it through
             // changes of selection, just like the overlay.
-            let mut spare = Pixmap::new(1, 1).unwrap();
+            #[cfg(not(target_os = "macos"))]
+            let mut spare = Some(Image::new(1, 1).unwrap());
+            #[cfg(target_os = "macos")]
+            let mut spare: Option<Image> = None;
             let selections: &[usize] = if others == 1 { &[1] } else { &[0, 1, 2] };
             for &to in selections {
                 ring.to = to;
                 stage.pick(ring.clone(), None);
                 let (grid, _) = place(&ring);
                 for n in 0..80 {
-                    let buffer = spare.data().as_ptr();
+                    #[cfg(not(target_os = "macos"))]
+                    let buffer = spare.as_ref().unwrap().data().as_ptr();
+                    #[cfg(target_os = "macos")]
+                    let buffer = spare.as_ref().map(Image::buffer);
                     let drawing = Instant::now();
-                    let picture = stage.frame(start + frame * FRAME, Some(spare)).unwrap();
+                    let picture = stage.frame(start + frame * FRAME, spare).unwrap();
                     slowest = slowest.max(drawing.elapsed());
                     let image = picture.unwrap().image;
+                    spare = Some(image);
+                    let image = spare.as_ref().unwrap();
+                    #[cfg(not(target_os = "macos"))]
                     if frame > 0 {
                         assert_eq!(image.data().as_ptr(), buffer);
                     }
+                    #[cfg(target_os = "macos")]
+                    let image = {
+                        if frame > 0 {
+                            assert_eq!(Some(image.buffer()), buffer);
+                        }
+                        image.snapshot()
+                    };
                     frame += 1;
                     assert_eq!(image.pixels()[0].alpha(), 0);
                     for i in 0..=others {
@@ -343,7 +391,6 @@ mod tests {
                         let file = folder.join(format!("ring-{look:?}-{others}-{to}-{n:02}.png"));
                         image.save_png(file).unwrap();
                     }
-                    spare = image;
                 }
                 assert!(stage.show.landed());
             }
@@ -394,25 +441,28 @@ mod tests {
                 let picture = stage.frame(start + frames * FRAME, None).unwrap();
                 slowest = slowest.max(drawing.elapsed());
                 let Some(picture) = picture else { break };
-                let pixels = picture.image.pixels();
+                let image = picture.image;
+                #[cfg(target_os = "macos")]
+                let image = image.snapshot();
+                let pixels = image.pixels();
                 assert_eq!(pixels[0].alpha(), 0, "The light fades before the end");
-                let middle = pixels[pixels.len() / 2 + picture.image.width() as usize / 2];
+                let middle = pixels[pixels.len() / 2 + image.width() as usize / 2];
                 assert!(middle.alpha() > 150, "{name} has a card in the middle");
-                assert_ne!(before, Some(picture.image.clone()), "{name} {frames}");
+                assert_ne!(before, Some(image.clone()), "{name} {frames}");
                 if let Some(folder) = &preview
                     && [4, 18, 36, 54, 72].contains(&frames)
                 {
                     let file = folder.join(format!("{name}-{frames:02}.png"));
-                    picture.image.save_png(file).unwrap();
+                    image.save_png(file).unwrap();
                 }
                 // The empty end of the last card, away from the light.
-                let x = picture.image.width() * 4 / 5;
-                let corner = picture.image.pixel(x, picture.image.height() * 5 / 8);
+                let x = image.width() * 4 / 5;
+                let corner = image.pixel(x, image.height() * 5 / 8);
                 let corner = corner.unwrap().demultiply();
                 if corner.alpha() > 200 {
                     assert_eq!(corner.green() > 120, light, "{name} {frames} {corner:?}");
                 }
-                before = Some(picture.image);
+                before = Some(image);
                 frames += 1;
             }
             eprintln!(

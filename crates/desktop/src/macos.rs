@@ -17,8 +17,8 @@ use objc2_app_kit::{
     NSWindowButton, NSWindowCollectionBehavior, NSWindowDidMoveNotification, NSWindowStyleMask,
 };
 use objc2_foundation::{
-    NSDictionary, NSNotification, NSNotificationCenter, NSNumber, NSPoint, NSRect, NSRunLoop,
-    NSRunLoopCommonModes, NSSize, NSTimer, ns_string,
+    NSDictionary, NSNotification, NSNotificationCenter, NSNumber, NSOperationQueue, NSPoint,
+    NSRect, NSRunLoop, NSRunLoopCommonModes, NSSize, NSTimer, ns_string,
 };
 use objc2_io_surface::{
     IOSurface, IOSurfaceLockOptions, IOSurfacePropertyKeyBytesPerElement,
@@ -49,6 +49,25 @@ pub fn appearance(light: bool) {
     };
     let appearance = NSAppearance::appearanceNamed(name);
     NSApplication::sharedApplication(mtm).setAppearance(appearance.as_deref());
+}
+
+thread_local! {
+    static TRAY_TIMER: RefCell<Option<Retained<NSTimer>>> = const { RefCell::new(None) };
+}
+
+/// A completed popup frame should not wait for the next 16 ms housekeeping tick.
+pub fn wake_tray() -> impl Fn() + Send + 'static {
+    || {
+        autoreleasepool(|_| {
+            let wake = RcBlock::new(|| {
+                if let Some(timer) = TRAY_TIMER.with_borrow(Clone::clone) {
+                    timer.fire();
+                }
+            });
+            // SAFETY: the queue copies the capture-free block and runs it on main.
+            unsafe { NSOperationQueue::mainQueue().addOperationWithBlock(&wake) };
+        })
+    }
 }
 
 pub fn run(step: impl FnMut() -> Result<bool, String> + 'static) -> Result<(), String> {
@@ -88,7 +107,9 @@ pub fn run(step: impl FnMut() -> Result<bool, String> + 'static) -> Result<(), S
             NSRunLoop::mainRunLoop().addTimer_forMode(&timer, NSRunLoopCommonModes);
             timer
         };
+        TRAY_TIMER.set(Some(timer.clone()));
         app.run();
+        TRAY_TIMER.take();
         timer.invalidate();
     });
     result.replace(Ok(()))
@@ -120,6 +141,32 @@ define_class!(
     }
 );
 
+/// The popup supplies padded BGRA rows straight from Metal. Other overlays
+/// supply tightly packed RGBA rows from tiny-skia.
+pub(crate) trait Pixels {
+    fn width(&self) -> u32;
+    fn height(&self) -> u32;
+    fn data(&self) -> &[u8];
+    fn stride(&self) -> usize;
+    const BGRA: bool;
+}
+
+impl Pixels for Pixmap {
+    fn width(&self) -> u32 {
+        self.width()
+    }
+    fn height(&self) -> u32 {
+        self.height()
+    }
+    fn data(&self) -> &[u8] {
+        self.data()
+    }
+    fn stride(&self) -> usize {
+        self.width() as usize * 4
+    }
+    const BGRA: bool = false;
+}
+
 /// Frames that the window server and the graphics card read from memory that
 /// they share with Keywave. An image instead would cost a copy and a color
 /// conversion on the processor for each frame. One frame can be on screen and
@@ -127,7 +174,7 @@ define_class!(
 struct Frames([Retained<IOSurface>; 3]);
 
 impl Frames {
-    fn new(pixels: &Pixmap) -> Result<Self, String> {
+    fn new(pixels: &impl Pixels) -> Result<Self, String> {
         let [width, height] = [pixels.width(), pixels.height()].map(|side| side as i32);
         let number = |value: i32| -> Retained<AnyObject> { NSNumber::new_i32(value).into() };
         // SAFETY: the keys are immutable constants of IOSurface.
@@ -158,10 +205,13 @@ impl Frames {
     }
 
     /// None while the system still reads all of them.
-    fn write(&self, pixels: &Pixmap) -> Option<&IOSurface> {
+    fn write<P: Pixels>(&self, pixels: &P) -> Option<&IOSurface> {
         let surface = self.0.iter().find(|surface| !surface.isInUse())?;
         let row = pixels.width() as usize * 4;
         let stride = surface.bytesPerRow() as usize;
+        if row > stride || pixels.height() as usize > surface.height() as usize {
+            return None;
+        }
         // SAFETY: the surface is as large as the pixels, and nothing else uses
         // its memory between the lock and the unlock.
         unsafe {
@@ -169,8 +219,17 @@ impl Frames {
                 return None;
             }
             let base = surface.baseAddress().cast::<u8>().as_ptr();
-            for (y, from) in pixels.data().chunks_exact(row).enumerate() {
+            for (y, from) in pixels
+                .data()
+                .chunks_exact(pixels.stride())
+                .take(pixels.height() as usize)
+                .enumerate()
+            {
                 let to = slice::from_raw_parts_mut(base.add(y * stride), row);
+                if P::BGRA {
+                    to.copy_from_slice(&from[..row]);
+                    continue;
+                }
                 let pixels = to.as_chunks_mut::<4>().0.iter_mut();
                 for (to, &[r, g, b, a]) in pixels.zip(from.as_chunks::<4>().0) {
                     *to = [b, g, r, a];
@@ -181,7 +240,7 @@ impl Frames {
         Some(surface)
     }
 
-    fn show(&self, pixels: &Pixmap, layers: &[Retained<CALayer>]) {
+    fn show(&self, pixels: &impl Pixels, layers: &[Retained<CALayer>]) {
         let Some(surface) = self.write(pixels) else {
             return;
         };
@@ -307,7 +366,7 @@ pub struct Overlay {
 impl Overlay {
     /// Show an image in the middle of every screen, with `scale` pixels per
     /// point.
-    pub fn show(pixels: Pixmap, scale: f32) -> Result<Self, String> {
+    pub fn show(pixels: impl Pixels, scale: f32) -> Result<Self, String> {
         Self::place(pixels, scale, None, false)
     }
 
@@ -324,7 +383,7 @@ impl Overlay {
     }
 
     fn place(
-        pixels: Pixmap,
+        pixels: impl Pixels,
         scale: f32,
         icon: Option<&tray_icon::TrayIcon>,
         dismissible: bool,
@@ -424,7 +483,7 @@ impl Overlay {
 
     /// Replace the artwork with a frame of the same size, or skip the frame if
     /// the system still reads the previous ones.
-    pub fn draw(&mut self, pixels: &Pixmap) -> Result<(), String> {
+    pub fn draw(&mut self, pixels: &impl Pixels) -> Result<(), String> {
         autoreleasepool(|_| self.frames.show(pixels, &self.layers));
         Ok(())
     }

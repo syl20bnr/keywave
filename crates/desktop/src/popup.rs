@@ -11,11 +11,13 @@ use std::{
     time::{Duration, Instant},
 };
 
+#[cfg(target_os = "macos")]
+use crate::platform::Pixels;
 use crate::{Flash, Picker, TICK, platform};
+use gpu::Image;
 use relay_keyboard::Sound;
 use stage::{Picture, Stage, Track};
 use switch::Switch;
-use tiny_skia::Pixmap;
 
 use keywave_popup::light::MOST_CARDS;
 pub use keywave_popup::{fit, flight, switch};
@@ -32,7 +34,7 @@ type Window = ueye_iced::headless::HeadlessWindow<desk::Desk, iced_wgpu::Rendere
 /// Time from handing a frame to the system to seeing it: one frame to be shown,
 /// and half of one while the display draws it.
 const DISPLAY: Duration = Duration::from_millis(25);
-const PICKER_FRAME: Duration = Duration::from_nanos(1_000_000_000 / 120);
+const FAST_FRAME: Duration = Duration::from_nanos(1_000_000_000 / 120);
 
 enum Ask {
     Show(Box<(Switch, Track)>),
@@ -46,7 +48,7 @@ enum Ask {
         /// When the tray should present it, and when it will be seen.
         due: Instant,
         seen: Instant,
-        spare: Option<Pixmap>,
+        spare: Option<Image>,
     },
 }
 
@@ -70,9 +72,9 @@ impl Artist {
     fn new() -> Self {
         let (asks, asked) = mpsc::channel();
         let (answer, answers) = mpsc::channel();
-        #[cfg(windows)]
+        #[cfg(any(windows, target_os = "macos"))]
         let wake = platform::wake_tray();
-        #[cfg(not(windows))]
+        #[cfg(not(any(windows, target_os = "macos")))]
         let wake = || {};
         let work = move || {
             if let Err(error) = draw(&asked, &answer, wake) {
@@ -110,9 +112,9 @@ fn draw(asked: &Receiver<Ask>, answer: &Sender<Answer>, wake: impl Fn()) -> Resu
                 spare,
             } => {
                 let picture = stage.frame(seen, spare)?;
-                // Windows can present as soon as we wake the tray. Only the
+                // The main thread can present as soon as we wake the tray. Only the
                 // renderer waits, and a late frame goes out immediately.
-                if cfg!(windows)
+                if cfg!(any(windows, target_os = "macos"))
                     && let Some(left) = due.checked_duration_since(Instant::now())
                 {
                     thread::sleep(left);
@@ -143,7 +145,7 @@ struct Screen {
     size: [u32; 2],
     scale: f32,
     /// Alternate two images while the renderer and tray work in parallel.
-    spare: Option<Pixmap>,
+    spare: Option<Image>,
 }
 
 impl Popup {
@@ -197,7 +199,11 @@ impl Popup {
             .asks
             .send(Ask::Show(Box::new((switch, track))))
             .is_ok()
-            .then_some(TICK);
+            .then_some(if cfg!(target_os = "macos") {
+                FAST_FRAME
+            } else {
+                TICK
+            });
         self.period.is_some()
     }
 
@@ -242,7 +248,11 @@ impl Popup {
             .asks
             .send(Ask::Pick(Box::new((list.clone(), picker.sound.clone()))))
             .is_ok()
-            .then_some(if cfg!(windows) { PICKER_FRAME } else { TICK });
+            .then_some(if cfg!(any(windows, target_os = "macos")) {
+                FAST_FRAME
+            } else {
+                TICK
+            });
         self.list = self.period.is_some().then_some(list);
         self.period.is_some()
     }
@@ -276,12 +286,12 @@ impl Popup {
             // Keep the cadence through small variations in wake-up time. After
             // a missed frame or a pause, start afresh without queueing a burst.
             let next = artist.due + period;
-            artist.due = if cfg!(windows) && next > now {
+            artist.due = if cfg!(any(windows, target_os = "macos")) && next > now {
                 next
             } else {
                 now + period
             };
-            let display = if period == PICKER_FRAME {
+            let display = if period == FAST_FRAME {
                 period + period / 2
             } else {
                 DISPLAY
@@ -357,7 +367,7 @@ fn look(look: crate::Look) -> Option<switch::Look> {
     }
 }
 
-#[cfg(all(test, windows))]
+#[cfg(all(test, any(windows, target_os = "macos")))]
 mod tests {
     use super::*;
 
@@ -373,7 +383,7 @@ mod tests {
                 busy: false,
                 due: Instant::now() - Duration::from_secs(1),
             }),
-            period: Some(PICKER_FRAME),
+            period: Some(FAST_FRAME),
             list: Some(Switch::default()),
             id: 1,
             overlay: None,
@@ -383,8 +393,8 @@ mod tests {
         let Ask::Frame { due, seen, .. } = requests.try_recv().unwrap() else {
             panic!("expected the first frame");
         };
-        assert!(due >= start + PICKER_FRAME);
-        assert_eq!(seen - due, PICKER_FRAME + PICKER_FRAME / 2);
+        assert!(due >= start + FAST_FRAME);
+        assert_eq!(seen - due, FAST_FRAME + FAST_FRAME / 2);
         popup.tick().unwrap();
         assert!(requests.try_recv().is_err());
 
@@ -404,7 +414,7 @@ mod tests {
             panic!("expected the next frame");
         };
         assert_eq!(id, 2);
-        assert_eq!(seen - next, PICKER_FRAME + PICKER_FRAME / 2);
+        assert_eq!(seen - next, FAST_FRAME + FAST_FRAME / 2);
         assert!(next >= due + Duration::from_nanos(1_000_000_000 / 120));
     }
 }

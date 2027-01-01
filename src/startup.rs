@@ -202,7 +202,18 @@ fn desktop_entry(exe: &str) -> String {
 
 #[cfg(any(target_os = "macos", test))]
 fn launch_agent(exe: &str) -> String {
-    let exe = exe
+    // A directly executed LaunchAgent inherits daemon scheduling. Let Launch
+    // Services start the exact installed app, including renamed/moved bundles.
+    let path = std::path::Path::new(exe);
+    let bundle = path.ancestors().nth(3).filter(|root| {
+        root.extension().is_some_and(|ext| ext == "app")
+            && path.parent() == Some(root.join("Contents/MacOS").as_path())
+    });
+    let (launcher, target) = match bundle.and_then(|root| root.to_str()) {
+        Some(app) => ("<string>/usr/bin/open</string><string>-g</string>", app),
+        None => ("", exe),
+    };
+    let target = target
         .replace('&', "&amp;")
         .replace('<', "&lt;")
         .replace('>', "&gt;");
@@ -211,7 +222,7 @@ fn launch_agent(exe: &str) -> String {
 <plist version="1.0">
 <dict>
     <key>Label</key><string>com.syl20bnr.keywave</string>
-    <key>ProgramArguments</key><array><string>{exe}</string></array>
+    <key>ProgramArguments</key><array>{launcher}<string>{target}</string></array>
     <key>RunAtLoad</key><true/>
 </dict>
 </plist>
@@ -242,6 +253,14 @@ mod tests {
         ] {
             assert!(!needs_version_refresh(&other, location, old));
         }
+    }
+
+    #[test]
+    fn login_opens_the_installed_bundle_via_launch_services() {
+        let agent = launch_agent("/A & B/My Keywave.app/Contents/MacOS/Keywave");
+        assert!(agent.contains("<string>/usr/bin/open</string><string>-g</string><string>/A &amp; B/My Keywave.app</string>"));
+        assert!(!agent.contains("Contents/MacOS"));
+        assert!(!launch_agent("/tmp/target/release/keywave").contains("/usr/bin/open"));
     }
 
     #[test]
