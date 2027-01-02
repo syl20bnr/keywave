@@ -5,7 +5,7 @@ use crate::received::Received;
 use arboard::{Clipboard, ImageData};
 use keywave::{Id, Preferences};
 use relay_desktop::tr_with;
-use relay_links::{Content, TRANSFER_FILES, TRANSFER_LIMIT};
+use relay_links::{Content, HANDOFF_MEDIA_LIMIT, TRANSFER_FILES, TRANSFER_LIMIT};
 use std::sync::Weak;
 use std::{
     borrow::Cow,
@@ -83,13 +83,24 @@ impl Share {
                         if stale() {
                             continue;
                         }
+                        // When switching back, the original files may still be
+                        // on the clipboard. Only inspect paths supplied locally.
+                        if switch.is_some()
+                            && let Some(board) = &mut board
+                            && already_present(board, &content)
+                        {
+                            continue;
+                        }
+                        if stale() {
+                            continue;
+                        }
                         let saved = save(&folder, &from, &content);
                         // A full disk still leaves something to paste.
                         let paths = saved.as_deref().unwrap_or_default();
                         if !stale()
                             && let Some(board) = &mut board
                         {
-                            write(board, &content, paths);
+                            write(board, &content, paths, stale);
                         }
                         received.add(paths);
                         Outcome::Saved {
@@ -251,16 +262,65 @@ fn decode(file: &[u8]) -> Option<ImageData<'static>> {
     })
 }
 
-fn write(board: &mut Clipboard, content: &Content, saved: &[PathBuf]) {
-    let _ = match content {
-        Content::Text(text) => board.set_text(text.as_str()),
-        Content::Image(file) => match decode(file) {
-            Some(image) => board.set_image(image),
-            None => return,
-        },
-        Content::Files(_) if saved.is_empty() => return,
-        Content::Files(_) => board.set().file_list(saved),
-    };
+fn already_present(board: &mut Clipboard, incoming: &Content) -> bool {
+    match incoming {
+        Content::Files(files) => board
+            .get()
+            .file_list()
+            .is_ok_and(|paths| same_files(&paths, files)),
+        Content::Image(_) => {
+            !board.get().file_list().is_ok_and(|paths| !paths.is_empty())
+                && board
+                    .get_image()
+                    .ok()
+                    .and_then(|image| encode(&image))
+                    .as_ref()
+                    == Some(incoming)
+        }
+        Content::Text(_) => false,
+    }
+}
+
+fn same_files(paths: &[PathBuf], files: &[(String, Vec<u8>)]) -> bool {
+    paths.len() == files.len()
+        && paths
+            .iter()
+            .zip(files)
+            .all(|(path, (name, _))| path.file_name().is_some_and(|file| file == name.as_str()))
+        && matches!(read_files(paths, HANDOFF_MEDIA_LIMIT), Ok(Content::Files(current)) if current == files)
+}
+
+pub(crate) fn retry_write(
+    stale: impl Fn() -> bool,
+    mut attempt: impl FnMut() -> Result<(), arboard::Error>,
+) {
+    for delay in [0, 20, 50, 100] {
+        if delay != 0 {
+            thread::sleep(Duration::from_millis(delay));
+        }
+        if stale() || !matches!(attempt(), Err(arboard::Error::ClipboardOccupied)) {
+            break;
+        }
+    }
+}
+
+fn write(board: &mut Clipboard, content: &Content, saved: &[PathBuf], stale: impl Fn() -> bool) {
+    match content {
+        Content::Text(text) => retry_write(stale, || board.set_text(text.as_str())),
+        Content::Image(file) => {
+            if let Some(image) = decode(file) {
+                retry_write(stale, || {
+                    board.set_image(ImageData {
+                        width: image.width,
+                        height: image.height,
+                        bytes: Cow::Borrowed(&image.bytes),
+                    })
+                });
+            }
+        }
+        Content::Files(_) if saved.is_empty() => {}
+        Content::Files(_) => retry_write(stale, || board.set().file_list(saved)),
+    }
 }
 
 fn save(folder: &Path, from: &str, content: &Content) -> io::Result<Vec<PathBuf>> {
@@ -316,7 +376,6 @@ fn create(folder: &Path, name: &str, bytes: &[u8]) -> io::Result<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use relay_links::HANDOFF_MEDIA_LIMIT;
 
     #[test]
     fn saved_clipboards_never_replace_a_file_and_stay_private() {
@@ -380,7 +439,36 @@ mod tests {
     }
 
     #[test]
-    fn video_at_the_switch_limit_is_pasteable_from_the_saved_paths() {
+    fn retry_only_while_the_clipboard_is_busy_and_the_switch_is_current() {
+        let mut attempts = 0;
+        retry_write(
+            || false,
+            || {
+                attempts += 1;
+                if attempts == 1 {
+                    Err(arboard::Error::ClipboardOccupied)
+                } else {
+                    Ok(())
+                }
+            },
+        );
+        assert_eq!(attempts, 2);
+        retry_write(|| true, || panic!("the switch was cancelled"));
+    }
+
+    #[test]
+    fn unchanged_files_on_the_return_trip_need_no_second_copy() {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = [dir.path().join("clip.mp4")];
+        let files = [("clip.mp4".into(), vec![0, 255])];
+        fs::write(&paths[0], [0, 255]).unwrap();
+        assert!(same_files(&paths, &files));
+        fs::write(&paths[0], [0, 254]).unwrap();
+        assert!(!same_files(&paths, &files));
+    }
+
+    #[test]
+    fn video_at_the_switch_limit_is_saved_for_paste() {
         let dir = tempfile::tempdir().unwrap();
         let video = dir.path().join("clip.mp4");
         let bytes = vec![0x42; HANDOFF_MEDIA_LIMIT];

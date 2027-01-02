@@ -126,10 +126,10 @@ impl Worker {
                                 let _ = done.send((token, content));
                             }
                         }
-                        Job::Write(text) if token.strong_count() != 0 => {
-                            let _ = board.set_text(text.as_str());
-                        }
-                        Job::Write(_) => {}
+                        Job::Write(text) => crate::share::retry_write(
+                            || token.strong_count() == 0,
+                            || board.set_text(text.as_str()),
+                        ),
                     }
                 }
             })
