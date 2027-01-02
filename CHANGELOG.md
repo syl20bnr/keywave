@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 1.5.5
+
+### New
+
+- Copy a file, video or image, switch computers and paste directly into a compatible app. Enable **Include files and images when switching** in **Settings → Peers** on both computers. Automatic transfers support up to 10 MiB per selection and save a copy in the clipboard folder. Use F7 for larger transfers up to 64 MiB.
+
+### Fixes
+
+- Switching now transfers long clipboard text within the 64 MiB transfer limit. Update both computers to go beyond the previous 8 KiB limit.
+- Keywave retries clipboard writes when another app has the clipboard open and avoids saving duplicate files when you switch back.
+
 ## 1.5.4
 
 ### Improvements
