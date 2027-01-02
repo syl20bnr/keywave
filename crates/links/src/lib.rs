@@ -24,7 +24,9 @@ use std::{
 };
 use tokio::sync::oneshot;
 use transfer::Download;
-pub use transfer::{Content, FILES as TRANSFER_FILES, LIMIT as TRANSFER_LIMIT, file_name};
+pub use transfer::{
+    Content, FILES as TRANSFER_FILES, HANDOFF_MEDIA_LIMIT, LIMIT as TRANSFER_LIMIT, file_name,
+};
 use wire::{Hello, Message};
 use zeroize::Zeroizing;
 

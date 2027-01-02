@@ -8,6 +8,8 @@ use zeroize::{Zeroize, Zeroizing};
 
 /// Largest clipboard in bytes.
 pub const LIMIT: usize = 64 << 20;
+/// Automatic handoffs count file bodies or encoded image bytes, excluding headers.
+pub const HANDOFF_MEDIA_LIMIT: usize = 10 << 20;
 pub const FILES: usize = 1000;
 /// Bytes in one part. Its record is much larger than one for input.
 const PART: usize = 6144;
@@ -40,6 +42,18 @@ enum Header {
 }
 
 impl Content {
+    fn allowed_on_switch(&self, files: bool) -> bool {
+        match self {
+            Self::Text(text) => !text.is_empty() && !text.contains('\0') && !text.contains("kw1_"),
+            Self::Image(png) => files && (1..=HANDOFF_MEDIA_LIMIT).contains(&png.len()),
+            Self::Files(list) => {
+                files
+                    && (1..=FILES).contains(&list.len())
+                    && list.iter().map(|(_, data)| data.len()).sum::<usize>() <= HANDOFF_MEDIA_LIMIT
+            }
+        }
+    }
+
     fn encode(&self) -> Option<Bytes> {
         let (header, bodies): (_, Vec<&[u8]>) = match self {
             Self::Text(text) => (Header::Text, vec![text.as_bytes()]),
@@ -218,9 +232,7 @@ impl Download {
 
 impl Mesh {
     pub fn handoff(&self, id: Id, counter: u64, content: &Content) -> bool {
-        if let Content::Text(text) = content
-            && (text.is_empty() || text.contains('\0') || text.contains("kw1_"))
-        {
+        if !content.allowed_on_switch(true) {
             return false;
         }
         let Some(mut upload) = Upload::new(content) else {
@@ -310,7 +322,7 @@ impl Peers {
                 }
                 let counter = download.counter;
                 let content = download.finish().filter(|content| {
-                    counter.is_none() || (enabled && (files || matches!(content, Content::Text(_))))
+                    counter.is_none() || (enabled && content.allowed_on_switch(files))
                 });
                 link.queue(Message::Transfer(Step::Done(content.is_some())));
                 content.map(|content| match counter {
@@ -332,6 +344,21 @@ impl Peers {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn automatic_media_limit_excludes_headers_and_counts_the_entire_selection() {
+        let video = ("clip.mp4".into(), vec![1; HANDOFF_MEDIA_LIMIT]);
+        let mut selection = Content::Files(vec![video]);
+        assert!(selection.allowed_on_switch(true));
+        assert!(!selection.allowed_on_switch(false));
+        if let Content::Files(files) = &mut selection {
+            files.push(("note".into(), vec![1]));
+        }
+        assert!(!selection.allowed_on_switch(true));
+        assert!(selection.encode().is_some()); // manual transfer
+        assert!(Content::Image(vec![1; HANDOFF_MEDIA_LIMIT]).allowed_on_switch(true));
+        assert!(!Content::Image(vec![1; HANDOFF_MEDIA_LIMIT + 1]).allowed_on_switch(true));
+    }
 
     #[test]
     fn contents_survive_encoding_and_never_show_in_logs() {

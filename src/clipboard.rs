@@ -118,8 +118,10 @@ impl Worker {
                     };
                     match job {
                         Job::Read { files } => {
-                            if let Ok(content) = crate::share::read(board, files)
-                                && token.strong_count() != 0
+                            if let Ok(content) = crate::share::read(
+                                board,
+                                files.then_some(relay_links::HANDOFF_MEDIA_LIMIT),
+                            ) && token.strong_count() != 0
                             {
                                 let _ = done.send((token, content));
                             }

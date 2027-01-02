@@ -64,9 +64,9 @@ impl Share {
                 }
                 let outcome = match job {
                     Job::Read(peers) => {
-                        let read = board
-                            .as_mut()
-                            .map_or(Err(UNAVAILABLE), |board| read(board, true));
+                        let read = board.as_mut().map_or(Err(UNAVAILABLE), |board| {
+                            read(board, Some(TRANSFER_LIMIT - 1))
+                        });
                         Outcome::Read(peers, read)
                     }
                     Job::Save {
@@ -150,14 +150,17 @@ const FOLDER: &str = "Folders cannot be sent. Copy the files inside.";
 const UNREADABLE: &str = "Could not read the copied files.";
 const DISCOVERY_KEY: &str = "Discovery Keys cannot be sent.";
 
-pub(crate) fn read(board: &mut Clipboard, files: bool) -> Result<Content, &'static str> {
+pub(crate) fn read(
+    board: &mut Clipboard,
+    media_limit: Option<usize>,
+) -> Result<Content, &'static str> {
     // File managers also offer names as text and icons as images. Office
     // applications offer a picture of their text.
-    if files
+    if let Some(limit) = media_limit
         && let Ok(paths) = board.get().file_list()
         && !paths.is_empty()
     {
-        return read_files(&paths);
+        return read_files(&paths, limit);
     }
     if let Ok(text) = board.get_text()
         && !text.is_empty()
@@ -173,18 +176,20 @@ pub(crate) fn read(board: &mut Clipboard, files: bool) -> Result<Content, &'stat
         }
         return Ok(Content::Text(text.into()));
     }
-    if !files {
-        return Err(EMPTY);
-    }
+    let limit = media_limit.ok_or(EMPTY)?;
     let image = board.get_image().map_err(|_| EMPTY)?;
-    encode(&image).ok_or(UNAVAILABLE)
+    let png = encode(&image).ok_or(UNAVAILABLE)?;
+    if matches!(&png, Content::Image(bytes) if bytes.len() > limit) {
+        return Err(TOO_LARGE);
+    }
+    Ok(png)
 }
 
-fn read_files(paths: &[PathBuf]) -> Result<Content, &'static str> {
+fn read_files(paths: &[PathBuf], limit: usize) -> Result<Content, &'static str> {
     if paths.len() > TRANSFER_FILES {
         return Err(TOO_LARGE);
     }
-    let mut remaining = TRANSFER_LIMIT as u64;
+    let mut remaining = limit as u64 + 1;
     let mut files = Vec::with_capacity(paths.len());
     for path in paths {
         let data = fs::symlink_metadata(path).map_err(|_| UNREADABLE)?;
@@ -311,6 +316,7 @@ fn create(folder: &Path, name: &str, bytes: &[u8]) -> io::Result<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use relay_links::HANDOFF_MEDIA_LIMIT;
 
     #[test]
     fn saved_clipboards_never_replace_a_file_and_stay_private() {
@@ -348,6 +354,7 @@ mod tests {
 
     #[test]
     fn copied_files_are_read_whole_and_folders_refused() {
+        let read_files = |paths: &[PathBuf]| super::read_files(paths, HANDOFF_MEDIA_LIMIT);
         let dir = tempfile::tempdir().unwrap();
         let file = dir.path().join("a.txt");
         fs::write(&file, "hello").unwrap();
@@ -370,6 +377,24 @@ mod tests {
             .set_len(TRANSFER_LIMIT as u64)
             .unwrap();
         assert_eq!(read_files(&[large]), Err(TOO_LARGE));
+    }
+
+    #[test]
+    fn video_at_the_switch_limit_is_pasteable_from_the_saved_paths() {
+        let dir = tempfile::tempdir().unwrap();
+        let video = dir.path().join("clip.mp4");
+        let bytes = vec![0x42; HANDOFF_MEDIA_LIMIT];
+        fs::write(&video, &bytes).unwrap();
+        let content = read_files(std::slice::from_ref(&video), HANDOFF_MEDIA_LIMIT).unwrap();
+        let paths = save(&dir.path().join("clipboard"), "Studio", &content).unwrap();
+        assert_eq!(paths[0].file_name().unwrap(), "clip.mp4");
+        assert_eq!(fs::read(&paths[0]).unwrap(), bytes);
+        let extra = dir.path().join("extra");
+        fs::write(&extra, [1]).unwrap();
+        assert_eq!(
+            read_files(&[video, extra], HANDOFF_MEDIA_LIMIT),
+            Err(TOO_LARGE)
+        );
     }
 
     #[test]
