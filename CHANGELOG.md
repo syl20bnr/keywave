@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 1.5.4
+
+### Improvements
+
+- Click an update notification to open the update page, or use × to dismiss it.
+- Received clipboard notifications show the saved filename and open the clipboard folder when clicked. For multiple files, the notification shows the first filename and the number of additional files.
+
 ## 1.5.3
 
 ### Improvements

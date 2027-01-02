@@ -1,6 +1,6 @@
 [package]
 name = "keywave"
-version = "1.5.3"
+version = "1.5.4"
 license = "MIT"
 edition = "2024"
 rust-version = "1.100"
