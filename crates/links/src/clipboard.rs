@@ -10,7 +10,7 @@ use zeroize::{Zeroize, Zeroizing};
 const CHUNK: usize = 192;
 const LIMIT: usize = 8192;
 
-pub fn shareable(text: &str) -> bool {
+fn shareable(text: &str) -> bool {
     !text.is_empty() && text.len() <= LIMIT && !text.contains('\0') && !text.contains("kw1_")
 }
 
@@ -45,25 +45,26 @@ fn chunks(text: &str) -> impl Iterator<Item = ClipboardChunk> + '_ {
 }
 
 impl Mesh {
-    pub fn send_clipboard(&self, id: Id, counter: u64, text: &str) {
+    pub fn send_clipboard(&self, id: Id, counter: u64, text: &str) -> bool {
         if !shareable(text) {
-            return;
+            return false;
         }
         let mut peers = self.hub.peers.lock().unwrap();
         if !peers.shares_clipboard(id) {
-            return;
+            return false;
         }
         let link = peers.links.get_mut(&id).unwrap();
         // A slow link needs room for input and releases. Skip the whole
         // transfer if it would occupy more than half the queue.
         if link.outgoing.len() + text.len().div_ceil(CHUNK) > CAPACITY / 2 {
-            return;
+            return false;
         }
         for chunk in chunks(text) {
             if !link.queue(Message::Data(Packet::Clipboard { counter, chunk })) {
-                break;
+                return false;
             }
         }
+        true
     }
 }
 

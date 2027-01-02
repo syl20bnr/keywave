@@ -1015,6 +1015,12 @@ impl Session {
                 self.clipboard.receive(sender, counter, chunk);
                 return;
             }
+            Event::Handoff(sender, counter, content) => {
+                if let relay_links::Content::Text(text) = content {
+                    self.clipboard.snapshot(sender, counter, text);
+                }
+                return;
+            }
             Event::Transfer(sender, content) => {
                 let from = self.peer_name(sender);
                 let folder = self.router.state.preferences.clipboard_folder();

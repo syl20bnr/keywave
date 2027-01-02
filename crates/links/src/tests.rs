@@ -112,6 +112,11 @@ async fn clipboard_needs_both_opt_ins_but_input_can_be_one_way() {
                 matches!(next(peer).await, Event::Peer {ready: true, clipboard, ..} if clipboard == mutual)
             );
         }
+        let long = Content::Text("☕".repeat(100_000).into());
+        assert_eq!(a.handoff(b.id(), 4, &long), mutual);
+        if mutual {
+            assert_eq!(next(&b).await, Event::Handoff(a.id(), 4, long));
+        }
         let text = "☕".repeat(2000);
         a.send_clipboard(b.id(), 5, &text);
         b.send_clipboard(a.id(), 6, "return trip");

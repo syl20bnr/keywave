@@ -60,9 +60,13 @@ impl Outbox {
         }
     }
 
-    /// Returns false if there was no transfer.
+    /// Only manual transfers need a delivery notification.
     pub fn finish_upload(&self) -> bool {
-        self.upload.lock().unwrap().take().is_some()
+        self.upload
+            .lock()
+            .unwrap()
+            .take()
+            .is_some_and(|upload| upload.counter.is_none())
     }
 
     /// For a single consumer. Dropping the future loses no message.

@@ -1,6 +1,6 @@
 //! Transfer a single text snapshot at a mutually approved handoff. Clipboard
 //! access can wait on another process, so keep it off the input loop.
-use relay_links::{ClipboardBuffer, ClipboardChunk, Id, Mesh, shareable_clipboard};
+use relay_links::{ClipboardBuffer, ClipboardChunk, Content, Id, Mesh, TRANSFER_LIMIT};
 use std::{
     sync::{
         Arc, Weak,
@@ -25,6 +25,7 @@ pub struct Clipboard {
     // identical handoff that was still waiting on an OS clipboard read.
     token: Arc<()>,
     incoming: ClipboardBuffer,
+    received: bool,
     pending: Option<Job>,
     worker: Option<Worker>,
 }
@@ -37,6 +38,7 @@ impl Clipboard {
         self.token = Arc::new(());
         self.route = route;
         self.incoming = ClipboardBuffer::default();
+        self.received = false;
         self.pending = matches!(route, Some((_, _, true))).then_some(Job::Read);
     }
 
@@ -44,6 +46,13 @@ impl Clipboard {
         if self.route == Some((peer, counter, false))
             && let Some(text) = self.incoming.push(chunk)
         {
+            self.snapshot(peer, counter, text);
+        }
+    }
+
+    pub fn snapshot(&mut self, peer: Id, counter: u64, text: Text) {
+        if !self.received && self.route == Some((peer, counter, false)) {
+            self.received = true;
             self.pending = Some(Job::Write(text));
         }
     }
@@ -57,7 +66,9 @@ impl Clipboard {
             && token.strong_count() != 0
             && let Some((id, counter, true)) = self.route
         {
-            mesh.send_clipboard(id, counter, &text);
+            if !mesh.send_clipboard(id, counter, &text) {
+                mesh.handoff(id, counter, &Content::Text(text));
+            }
         }
         if let Some(job) = self.pending.take()
             && let Err(TrySendError::Full((_, job))) =
@@ -96,7 +107,12 @@ impl Worker {
                         Job::Read => {
                             if let Ok(text) = board.get_text() {
                                 let text = Zeroizing::new(text);
-                                if token.strong_count() != 0 && shareable_clipboard(&text) {
+                                if token.strong_count() != 0
+                                    && text.len() < TRANSFER_LIMIT
+                                    && !text.is_empty()
+                                    && !text.contains('\0')
+                                    && !text.contains("kw1_")
+                                {
                                     let _ = done.send((token, text));
                                 }
                             }

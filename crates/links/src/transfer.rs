@@ -131,6 +131,10 @@ pub(super) enum Step {
     Start {
         size: usize,
     },
+    Handoff {
+        size: usize,
+        counter: u64,
+    },
     Part(String),
     /// The recipient has taken one part.
     Ack,
@@ -140,6 +144,7 @@ pub(super) enum Step {
 
 /// The sending half of a transfer.
 pub(super) struct Upload {
+    pub(super) counter: Option<u64>,
     bytes: Bytes,
     started: bool,
     sent: usize,
@@ -149,6 +154,7 @@ pub(super) struct Upload {
 impl Upload {
     pub fn new(content: &Content) -> Option<Self> {
         Some(Self {
+            counter: None,
             bytes: content.encode()?,
             started: false,
             sent: 0,
@@ -164,7 +170,10 @@ impl Upload {
         if !self.started {
             self.started = true;
             let size = self.bytes.len();
-            return Some(Message::Transfer(Step::Start { size }));
+            return Some(Message::Transfer(match self.counter {
+                Some(counter) => Step::Handoff { size, counter },
+                None => Step::Start { size },
+            }));
         }
         let rest = &self.bytes[self.sent..];
         if rest.is_empty() || self.pending == WINDOW {
@@ -179,6 +188,7 @@ impl Upload {
 
 /// The receiving half of a transfer.
 pub(super) struct Download {
+    counter: Option<u64>,
     size: usize,
     // Grows with what has arrived, never with what the sender announced.
     parts: Vec<Bytes>,
@@ -207,6 +217,21 @@ impl Download {
 }
 
 impl Mesh {
+    pub fn handoff(&self, id: Id, counter: u64, content: &Content) -> bool {
+        let Content::Text(text) = content else {
+            return false;
+        };
+        if text.is_empty() || text.contains('\0') || text.contains("kw1_") {
+            return false;
+        }
+        let Some(mut upload) = Upload::new(content) else {
+            return false;
+        };
+        upload.counter = Some(counter);
+        let peers = self.hub.peers.lock().unwrap();
+        peers.can_handoff(id) && peers.links[&id].outgoing.upload(upload)
+    }
+
     /// Start sending in the background. [`Event::Sent`] reports the outcome.
     /// Returns false if the computer can't take it now or it is too large.
     pub fn transfer(&self, id: Id, content: &Content) -> bool {
@@ -220,6 +245,10 @@ impl Mesh {
 }
 
 impl Peers {
+    fn can_handoff(&self, id: Id) -> bool {
+        self.shares_clipboard(id) && self.links[&id].remote.as_ref().is_some_and(|r| r.handoff)
+    }
+
     /// Whether the other computer lets this one send a clipboard.
     pub(super) fn accepts_transfer(&self, id: Id) -> bool {
         self.ready(id) && (self.links[&id].remote.as_ref()).is_some_and(|r| r.transfer)
@@ -231,12 +260,18 @@ impl Peers {
         if !self.ready(id) {
             return None;
         }
+        let enabled = self.can_handoff(id);
         let link = self.links.get_mut(&id)?;
         match step {
-            Step::Start { size } => {
+            Step::Start { size } | Step::Handoff { size, .. } => {
+                let counter = match step {
+                    Step::Handoff { counter, .. } => Some(counter),
+                    _ => None,
+                };
                 link.download = None;
-                if size <= LIMIT {
+                if size <= LIMIT && (counter.is_none() || enabled) {
                     link.download = Some(Download {
+                        counter,
                         size,
                         parts: vec![],
                         received: 0,
@@ -258,9 +293,15 @@ impl Peers {
                     link.download = Some(download);
                     return None;
                 }
-                let content = download.finish();
+                let counter = download.counter;
+                let content = download.finish().filter(|content| {
+                    counter.is_none() || (enabled && matches!(content, Content::Text(_)))
+                });
                 link.queue(Message::Transfer(Step::Done(content.is_some())));
-                content.map(|content| Event::Transfer(id, content))
+                content.map(|content| match counter {
+                    Some(counter) => Event::Handoff(id, counter, content),
+                    None => Event::Transfer(id, content),
+                })
             }
             Step::Ack => {
                 link.outgoing.acknowledge();

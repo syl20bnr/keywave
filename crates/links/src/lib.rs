@@ -9,7 +9,7 @@ mod outbox;
 mod transfer;
 mod wire;
 
-pub use clipboard::{ClipboardBuffer, ClipboardChunk, shareable as shareable_clipboard};
+pub use clipboard::{ClipboardBuffer, ClipboardChunk};
 use flume::{Receiver, Sender};
 use hkdf::Hkdf;
 pub use key::DiscoveryKey;
@@ -101,6 +101,8 @@ pub enum Event {
     Received(Id, Packet),
     /// Another computer sent its clipboard.
     Transfer(Id, Content),
+    /// A snapshot for one specific switch. Never save it as a manual transfer.
+    Handoff(Id, u64, Content),
     /// Whether the other computer took our clipboard.
     Sent(Id, bool),
     /// Where the computers are, as another one knows it.
@@ -408,6 +410,7 @@ impl Peers {
                 trusted,
                 receive_only: trusted && self.outbound_only.contains(&id),
                 clipboard: trusted && self.clipboard.contains(&id),
+                handoff: trusted && self.clipboard.contains(&id),
                 transfer: trusted,
                 layout: trusted,
                 os: trusted.then(|| std::env::consts::OS.to_owned()),
