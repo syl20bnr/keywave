@@ -35,7 +35,7 @@ pub enum Outcome {
     Read(Vec<Id>, Result<Content, &'static str>),
     Saved {
         from: String,
-        result: io::Result<()>,
+        result: io::Result<Vec<PathBuf>>,
     },
     Unopened(PathBuf),
 }
@@ -77,8 +77,10 @@ impl Share {
                             write(board, &content, paths);
                         }
                         received.add(paths);
-                        let result = saved.map(|_| ());
-                        Outcome::Saved { from, result }
+                        Outcome::Saved {
+                            from,
+                            result: saved,
+                        }
                     }
                     Job::Clean(age) => {
                         received.clean(age, SystemTime::now());

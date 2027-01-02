@@ -1,3 +1,4 @@
+use crate::artwork::NoticeHit;
 use std::{
     cell::{Cell, RefCell},
     ptr::{NonNull, null_mut},
@@ -119,11 +120,11 @@ define_class!(
     // SAFETY: this view stays on AppKit's main thread. The method signatures
     // match NSView and NSResponder, and the click flag belongs to the view.
     #[unsafe(super(NSView))]
-    #[name = "KeywaveUpdateNoticeView"]
-    #[ivars = Cell<bool>]
-    struct UpdateNoticeView;
+    #[name = "KeywaveClickableNoticeView"]
+    #[ivars = Cell<Option<NoticeHit>>]
+    struct ClickableNoticeView;
 
-    impl UpdateNoticeView {
+    impl ClickableNoticeView {
         #[unsafe(method(acceptsFirstMouse:))]
         fn accepts_first_mouse(&self, _event: Option<&NSEvent>) -> bool {
             true
@@ -135,8 +136,11 @@ define_class!(
         }
 
         #[unsafe(method(mouseDown:))]
-        fn mouse_down(&self, _event: &NSEvent) {
-            self.ivars().set(true);
+        fn mouse_down(&self, event: &NSEvent) {
+            let point = event.locationInWindow();
+            let size = self.bounds().size;
+            self.ivars().set(Some(NoticeHit::at(size.width as f32, point.x as f32,
+                (size.height - point.y) as f32)));
         }
     }
 );
@@ -359,7 +363,7 @@ pub struct Overlay {
     panels: Vec<Retained<NSPanel>>,
     layers: Vec<Retained<CALayer>>,
     frames: Frames,
-    notice: Option<Retained<UpdateNoticeView>>,
+    notice: Option<Retained<ClickableNoticeView>>,
     alpha: u8,
 }
 
@@ -374,19 +378,19 @@ impl Overlay {
         Self::place(pixels, 2., Some(icon), false)
     }
 
-    pub fn update_notice(pixels: Pixmap, icon: &tray_icon::TrayIcon) -> Result<Self, String> {
+    pub fn clickable_notice(pixels: Pixmap, icon: &tray_icon::TrayIcon) -> Result<Self, String> {
         Self::place(pixels, 2., Some(icon), true)
     }
 
-    pub fn dismissed(&self) -> bool {
-        self.notice.as_ref().is_some_and(|view| view.ivars().get())
+    pub fn notice_hit(&self) -> Option<NoticeHit> {
+        self.notice.as_ref()?.ivars().get()
     }
 
     fn place(
         pixels: impl Pixels,
         scale: f32,
         icon: Option<&tray_icon::TrayIcon>,
-        dismissible: bool,
+        clickable: bool,
     ) -> Result<Self, String> {
         let mtm = MainThreadMarker::new().ok_or("Keywave needs the main thread")?;
         let frames = Frames::new(&pixels)?;
@@ -441,7 +445,7 @@ impl Overlay {
             panel.setHasShadow(false);
             panel.setOpaque(false);
             panel.setHidesOnDeactivate(false);
-            panel.setIgnoresMouseEvents(!dismissible);
+            panel.setIgnoresMouseEvents(!clickable);
             panel.setLevel(NSPopUpMenuWindowLevel);
             panel.setCollectionBehavior(
                 NSWindowCollectionBehavior::CanJoinAllSpaces
@@ -449,12 +453,12 @@ impl Overlay {
                     | NSWindowCollectionBehavior::IgnoresCycle,
             );
             let frame = NSRect::new(NSPoint::default(), size);
-            let view = if dismissible {
+            let view = if clickable {
                 panel.setBecomesKeyOnlyIfNeeded(true);
-                let allocated = UpdateNoticeView::alloc(mtm).set_ivars(Cell::new(false));
+                let allocated = ClickableNoticeView::alloc(mtm).set_ivars(Cell::new(None));
                 // SAFETY: call NSView's designated initializer on the
                 // allocated subclass after setting its click flag.
-                let view: Retained<UpdateNoticeView> =
+                let view: Retained<ClickableNoticeView> =
                     unsafe { msg_send![super(allocated), initWithFrame: frame] };
                 notice = Some(view.clone());
                 view.into_super()

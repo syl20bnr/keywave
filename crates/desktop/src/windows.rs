@@ -1,3 +1,4 @@
+use crate::artwork::NoticeHit;
 use std::{
     io,
     mem::MaybeUninit,
@@ -243,14 +244,14 @@ impl Overlay {
         Self::near_tray(image, icon, false)
     }
 
-    pub fn update_notice(image: Pixmap, icon: &tray_icon::TrayIcon) -> Result<Self, String> {
+    pub fn clickable_notice(image: Pixmap, icon: &tray_icon::TrayIcon) -> Result<Self, String> {
         Self::near_tray(image, icon, true)
     }
 
     fn near_tray(
         image: Pixmap,
         icon: &tray_icon::TrayIcon,
-        dismissible: bool,
+        clickable: bool,
     ) -> Result<Self, String> {
         let anchor = icon
             .rect()
@@ -285,19 +286,28 @@ impl Overlay {
             },
         });
         let panel =
-            Panel::new(&work, &image, 2., Some(anchor), dismissible).map_err(|e| e.to_string())?;
+            Panel::new(&work, &image, 2., Some(anchor), clickable).map_err(|e| e.to_string())?;
         Ok(Self {
             panels: vec![panel],
             alpha: Some(0),
         })
     }
 
-    pub fn dismissed(&self) -> bool {
-        // SAFETY: the tray thread owns each live window. Its user data is a
-        // flag set only by the update notice's subclass, never a Rust pointer.
-        self.panels
-            .iter()
-            .any(|panel| unsafe { GetWindowLongPtrW(panel.hwnd, GWLP_USERDATA) != 0 })
+    pub fn notice_hit(&self) -> Option<NoticeHit> {
+        self.panels.iter().find_map(|panel| {
+            // SAFETY: our subclass stores the packed mouse position plus one.
+            let value = unsafe { GetWindowLongPtrW(panel.hwnd, GWLP_USERDATA) };
+            if value == 0 {
+                return None;
+            }
+            let point = value - 1;
+            let density = 2. * panel.scale;
+            Some(NoticeHit::at(
+                panel.size.cx as f32 / density,
+                point as i16 as f32 / density,
+                (point >> 16) as i16 as f32 / density,
+            ))
+        })
     }
 
     /// Replace the artwork. Present it once, with the new opacity in `update`.
@@ -335,7 +345,7 @@ unsafe extern "system" fn notice_proc(
         WM_MOUSEACTIVATE => MA_NOACTIVATE as LRESULT,
         WM_LBUTTONDOWN => {
             // SAFETY: the subclass is installed only on our own live window.
-            unsafe { SetWindowLongPtrW(hwnd, GWLP_USERDATA, 1) };
+            unsafe { SetWindowLongPtrW(hwnd, GWLP_USERDATA, l.wrapping_add(1)) };
             0
         }
         // SAFETY: forward untouched messages to the next subclass.
@@ -360,7 +370,7 @@ impl Panel {
         image: &Pixmap,
         density: f32,
         anchor: Option<POINT>,
-        dismissible: bool,
+        clickable: bool,
     ) -> io::Result<Self> {
         let mut panel = Self {
             hwnd: null_mut(),
@@ -372,7 +382,7 @@ impl Panel {
             size: SIZE::default(),
         };
         let mut style = WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOPMOST | WS_EX_TOOLWINDOW;
-        if !dismissible {
+        if !clickable {
             style |= WS_EX_TRANSPARENT;
         }
         // SAFETY: all handles are owned by panel and checked before use.
@@ -395,7 +405,7 @@ impl Panel {
             if panel.hwnd.is_null() {
                 return Err(io::Error::last_os_error());
             }
-            if dismissible && SetWindowSubclass(panel.hwnd, Some(notice_proc), 1, 0) == 0 {
+            if clickable && SetWindowSubclass(panel.hwnd, Some(notice_proc), 1, 0) == 0 {
                 return Err(io::Error::last_os_error());
             }
             let scale = GetDpiForWindow(panel.hwnd).max(96) as f32 / 96. / density;
@@ -563,28 +573,27 @@ mod tests {
     }
 
     #[test]
-    fn only_the_update_notice_accepts_a_click_without_activation() {
+    fn interactive_notices_accept_clicks_without_activation() {
         let image = Pixmap::new(80, 40).unwrap();
         let screen = RECT {
             right: 800,
             bottom: 600,
             ..Default::default()
         };
-        for dismissible in [false, true] {
-            let panel =
-                Panel::new(&screen, &image, 2., Some(POINT::default()), dismissible).unwrap();
+        for clickable in [false, true] {
+            let panel = Panel::new(&screen, &image, 2., Some(POINT::default()), clickable).unwrap();
             let hwnd = panel.hwnd;
             let overlay = Overlay {
                 panels: vec![panel],
                 alpha: Some(0),
             };
-            assert!(!overlay.dismissed());
+            assert!(overlay.notice_hit().is_none());
             // SAFETY: send messages synchronously to our own hidden window.
             unsafe {
                 let style = GetWindowLongW(hwnd, GWL_EXSTYLE) as u32;
                 assert_ne!(style & WS_EX_NOACTIVATE, 0);
-                assert_eq!(style & WS_EX_TRANSPARENT == 0, dismissible);
-                if dismissible {
+                assert_eq!(style & WS_EX_TRANSPARENT == 0, clickable);
+                if clickable {
                     assert_eq!(SendMessageW(hwnd, WM_NCHITTEST, 0, 0), HTCLIENT as LRESULT);
                     assert_eq!(
                         SendMessageW(hwnd, WM_MOUSEACTIVATE, 0, 0),
@@ -593,7 +602,7 @@ mod tests {
                 }
                 SendMessageW(hwnd, WM_LBUTTONDOWN, 0, 0);
             }
-            assert_eq!(overlay.dismissed(), dismissible);
+            assert_eq!(overlay.notice_hit().is_some(), clickable);
         }
     }
 

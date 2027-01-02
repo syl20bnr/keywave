@@ -507,6 +507,28 @@ fn separable(name: &str) -> bool {
 }
 
 pub(crate) const MARGIN: f32 = 20.;
+
+fn close_center(width: f32) -> (f32, f32) {
+    (width - MARGIN - 28., MARGIN + 36.)
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum NoticeHit {
+    Body,
+    Close,
+}
+
+impl NoticeHit {
+    /// Logical points from the top left, including the transparent margin.
+    pub(crate) fn at(width: f32, x: f32, y: f32) -> Self {
+        let (cx, cy) = close_center(width);
+        if (x - cx).abs() <= 16. && (y - cy).abs() <= 16. {
+            Self::Close
+        } else {
+            Self::Body
+        }
+    }
+}
 pub(crate) const HEIGHT: f32 = 96.;
 const CUT: f32 = 16.;
 // Keep this much of the wave clear on both sides of the name.
@@ -823,9 +845,7 @@ impl Renderer {
         );
         update_dot(&mut image, 2. * (MARGIN + 54.), 2. * (MARGIN + 19.), 11.);
 
-        // A visible close control distinguishes the sticky card from the
-        // transient network notifications. The whole card dismisses it.
-        let (x, y) = (image.width() as f32 / 2. - MARGIN - 28., MARGIN + 36.);
+        let (x, y) = close_center(image.width() as f32 / 2.);
         let fg = if light { INK } else { WHITE };
         chamfer(&mut image, [x - 12., y - 12., 24., 24.], 5., &solid(fg, 26));
         let mut cross = PathBuilder::new();

@@ -1,5 +1,5 @@
-//! The resident process owns the OS menu and desktop overlays. Only the
-//! persistent update notification accepts clicks. The panel runs separately.
+//! The resident process owns the OS menu and desktop overlays. Update and
+//! received clipboard notifications accept clicks. The panel runs separately.
 use std::{
     cell::RefCell,
     collections::VecDeque,
@@ -91,7 +91,7 @@ impl State {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Notice {
     pub title: String,
-    /// Translated when it shows.
+    /// Saved filename for received clipboards, otherwise translated when shown.
     pub text: String,
     pub badge: Badge,
 }
@@ -260,8 +260,8 @@ impl Shell {
     }
 
     fn action(&mut self) -> Action {
-        if let Some(version) = self.notifications.take_dismissal() {
-            return Action::DismissUpdatePopup(version);
+        if let Some(action) = self.notifications.take_action() {
+            return action;
         }
         if let Ok(event) = MenuEvent::receiver().try_recv() {
             return match event.id.as_ref() {
@@ -562,16 +562,20 @@ impl Notifications {
         }
     }
 
-    fn take_dismissal(&mut self) -> Option<String> {
-        if self
-            .update_popup
-            .as_ref()
-            .is_some_and(platform::Overlay::dismissed)
+    fn take_action(&mut self) -> Option<Action> {
+        if let Some((_, overlay)) = &self.visible
+            && overlay.overlay.notice_hit().is_some()
         {
-            self.update_popup = None;
-            return self.update_version.take();
+            self.visible = None;
+            return Some(Action::ClipboardFolder);
         }
-        None
+        let hit = self.update_popup.as_ref()?.notice_hit()?;
+        self.update_popup = None;
+        let version = self.update_version.take()?;
+        Some(match hit {
+            artwork::NoticeHit::Body => Action::UpdateStatus,
+            artwork::NoticeHit::Close => Action::DismissUpdatePopup(version),
+        })
     }
 
     fn enqueue(&mut self, device: &Device, joined: bool) {
@@ -616,8 +620,14 @@ impl Notifications {
             self.update_popup = None;
             let Notice { title, text, badge } = &change.notice;
             let (accent, light) = (status.accent, status.light);
-            let image = renderer.notification(title, tr(text), *badge, accent, light);
-            let overlay = platform::Overlay::notification(image, icon)?;
+            let overlay = if *badge == Badge::Received {
+                let subtitle = format!("{} · {title}", tr("Clipboard received"));
+                let image = renderer.notification(text, &subtitle, *badge, accent, light);
+                platform::Overlay::clickable_notice(image, icon)?
+            } else {
+                let image = renderer.notification(title, tr(text), *badge, accent, light);
+                platform::Overlay::notification(image, icon)?
+            };
             let overlay = TimedOverlay::new(overlay, NOTIFICATION_DURATION, Fade::QUICK);
             self.visible = Some((change.id, overlay));
         }
@@ -644,7 +654,7 @@ impl Notifications {
             && let Some(version) = &self.update_version
         {
             let image = renderer.update_notice(version, status.accent, status.light);
-            self.update_popup = Some(platform::Overlay::update_notice(image, icon)?);
+            self.update_popup = Some(platform::Overlay::clickable_notice(image, icon)?);
         }
         if let Some(popup) = &mut self.update_popup {
             popup.update(255)?;
@@ -660,6 +670,16 @@ fn opacity(progress: f32) -> u8 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_the_close_button_dismisses_an_update() {
+        use artwork::NoticeHit;
+        for width in [318., 400.] {
+            assert_eq!(NoticeHit::at(width, width - 48., 56.), NoticeHit::Close);
+            assert_eq!(NoticeHit::at(width, width - 48., 30.), NoticeHit::Body);
+            assert_eq!(NoticeHit::at(width, 110., 56.), NoticeHit::Body);
+        }
+    }
 
     #[test]
     fn sticky_updates_survive_connection_changes_and_pause_until_dismissed() {

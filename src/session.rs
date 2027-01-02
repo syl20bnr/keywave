@@ -1413,7 +1413,18 @@ impl Session {
             }
             Outcome::Read(_, Err(reason)) => self.not_sent(reason),
             Outcome::Saved { from, result } => match result {
-                Ok(()) => self.notify(from, "Clipboard received", Badge::Received),
+                Ok(paths) => {
+                    let mut name = paths
+                        .first()
+                        .and_then(|path| path.file_name())
+                        .unwrap_or_default()
+                        .to_string_lossy()
+                        .into_owned();
+                    if paths.len() > 1 {
+                        name.push_str(&format!(" (+{})", paths.len() - 1));
+                    }
+                    self.notify(from, &name, Badge::Received);
+                }
                 Err(_) => self.notify(from, "Could not save the clipboard", Badge::Failed),
             },
             Outcome::Unopened(folder) => {
@@ -1945,6 +1956,22 @@ mod tests {
         app.share();
         app.network(Event::Gone([3; 32]));
         assert!(app.picker().is_none());
+    }
+
+    #[test]
+    fn received_notice_uses_the_saved_name_and_counts_additional_files() {
+        let (_dir, mut app) = fixture();
+        app.shared(Outcome::Saved {
+            from: "Studio".into(),
+            result: Ok(vec![
+                "folder/photo (2).png".into(),
+                "folder/note.txt".into(),
+            ]),
+        });
+        let notice = app.notices.pop().unwrap();
+        assert_eq!(notice.badge, Badge::Received);
+        assert_eq!(notice.title, "Studio");
+        assert_eq!(notice.text, "photo (2).png (+1)");
     }
 
     #[test]

@@ -1,6 +1,7 @@
 //! Each overlay owns a layer-shell connection. Switch feedback covers every
 //! output, while notifications appear on one.
 //! The separate StatusNotifierItem service owns the persistent Waybar icon.
+use crate::artwork::NoticeHit;
 use std::{collections::HashMap, fs::File, os::fd::AsFd, os::unix::fs::FileExt, thread};
 
 use rustix::fs::{MemfdFlags, memfd_create};
@@ -130,14 +131,15 @@ pub struct Overlay {
 enum Kind {
     Centered,
     Notification,
-    UpdateNotice,
+    ClickableNotice,
 }
 
 struct Panels {
     layers: Vec<Panel>,
-    // Only the update notice has an input region or binds input devices.
+    // Only clickable notices have an input region or binds input devices.
     pointers: Option<HashMap<u32, wl_pointer::WlPointer>>,
-    dismissed: bool,
+    width: f32,
+    hit: Option<NoticeHit>,
 }
 
 struct Panel {
@@ -214,12 +216,12 @@ impl Overlay {
         Self::place(image, Kind::Notification)
     }
 
-    pub fn update_notice(image: Pixmap, _icon: &tray_icon::TrayIcon) -> Result<Self, String> {
-        Self::place(image, Kind::UpdateNotice)
+    pub fn clickable_notice(image: Pixmap, _icon: &tray_icon::TrayIcon) -> Result<Self, String> {
+        Self::place(image, Kind::ClickableNotice)
     }
 
-    pub fn dismissed(&self) -> bool {
-        self.panels.dismissed
+    pub fn notice_hit(&self) -> Option<NoticeHit> {
+        self.panels.hit
     }
 
     fn place(image: Pixmap, kind: Kind) -> Result<Self, String> {
@@ -244,8 +246,9 @@ impl Overlay {
         let region = compositor.create_region(&qh, ());
         let mut panels = Panels {
             layers: Vec::new(),
-            pointers: matches!(kind, Kind::UpdateNotice).then(HashMap::new),
-            dismissed: false,
+            pointers: matches!(kind, Kind::ClickableNotice).then(HashMap::new),
+            width: image.width() as f32 / 2.,
+            hit: None,
         };
         if panels.pointers.is_some() {
             // The pixmap is 2×. Leave the shadow and transparent margin click-through.
@@ -374,7 +377,7 @@ impl Overlay {
             .dispatch_pending(&mut self.panels)
             .map_err(|e| e.to_string())?;
         if self.panels.pointers.is_some() && self.panels.layers.iter().all(|layer| layer.closed) {
-            return Err("Wayland closed the update notification".into());
+            return Err("Wayland closed the notification".into());
         }
         if self.opacity != alpha {
             self.opacity = alpha;
@@ -454,7 +457,7 @@ impl Dispatch<wl_seat::WlSeat, u32> for Panels {
             if caps.contains(wl_seat::Capability::Pointer) {
                 pointers
                     .entry(*name)
-                    .or_insert_with(|| seat.get_pointer(qh, ()));
+                    .or_insert_with(|| seat.get_pointer(qh, std::sync::Mutex::new(None)));
             } else {
                 panels.remove_pointer(*name);
             }
@@ -462,22 +465,43 @@ impl Dispatch<wl_seat::WlSeat, u32> for Panels {
     }
 }
 
-impl Dispatch<wl_pointer::WlPointer, ()> for Panels {
+type PointerHit = std::sync::Mutex<Option<NoticeHit>>;
+
+impl Dispatch<wl_pointer::WlPointer, PointerHit> for Panels {
     fn event(
         panels: &mut Self,
         _: &wl_pointer::WlPointer,
         event: wl_pointer::Event,
-        _: &(),
+        hover: &PointerHit,
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
-        if let wl_pointer::Event::Button {
-            button: 0x110, // Linux BTN_LEFT
-            state: WEnum::Value(wl_pointer::ButtonState::Pressed),
-            ..
-        } = event
-        {
-            panels.dismissed = true;
+        use wl_pointer::Event;
+        let mut hover = hover.lock().unwrap();
+        match event {
+            Event::Enter {
+                surface_x,
+                surface_y,
+                ..
+            }
+            | Event::Motion {
+                surface_x,
+                surface_y,
+                ..
+            } => {
+                *hover = Some(NoticeHit::at(
+                    panels.width,
+                    surface_x as f32,
+                    surface_y as f32,
+                ));
+            }
+            Event::Leave { .. } => *hover = None,
+            Event::Button {
+                button: 0x110, // Linux BTN_LEFT
+                state: WEnum::Value(wl_pointer::ButtonState::Pressed),
+                ..
+            } => panels.hit = *hover,
+            _ => {}
         }
     }
 }
