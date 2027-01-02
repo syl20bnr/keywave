@@ -31,6 +31,8 @@ pub(super) struct Hello {
     pub clipboard: bool,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub handoff: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub clipboard_files: bool,
     /// Takes a clipboard sent on request. Older versions leave this out and
     /// can't read [`Message::Transfer`].
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]

@@ -8,7 +8,7 @@ use zeroize::{Zeroize, Zeroizing};
 
 /// Largest clipboard in bytes.
 pub const LIMIT: usize = 64 << 20;
-const FILES: usize = 1000;
+pub const FILES: usize = 1000;
 /// Bytes in one part. Its record is much larger than one for input.
 const PART: usize = 6144;
 /// Parts on their way at once. A key press waits behind no more than these.
@@ -218,10 +218,9 @@ impl Download {
 
 impl Mesh {
     pub fn handoff(&self, id: Id, counter: u64, content: &Content) -> bool {
-        let Content::Text(text) = content else {
-            return false;
-        };
-        if text.is_empty() || text.contains('\0') || text.contains("kw1_") {
+        if let Content::Text(text) = content
+            && (text.is_empty() || text.contains('\0') || text.contains("kw1_"))
+        {
             return false;
         }
         let Some(mut upload) = Upload::new(content) else {
@@ -229,7 +228,13 @@ impl Mesh {
         };
         upload.counter = Some(counter);
         let peers = self.hub.peers.lock().unwrap();
-        peers.can_handoff(id) && peers.links[&id].outgoing.upload(upload)
+        peers.can_handoff(id)
+            && (matches!(content, Content::Text(_)) || peers.shares_files(id))
+            && peers.links[&id].outgoing.upload(upload)
+    }
+
+    pub fn shares_files(&self, id: Id) -> bool {
+        self.hub.peers.lock().unwrap().shares_files(id)
     }
 
     /// Start sending in the background. [`Event::Sent`] reports the outcome.
@@ -245,6 +250,15 @@ impl Mesh {
 }
 
 impl Peers {
+    fn shares_files(&self, id: Id) -> bool {
+        self.can_handoff(id)
+            && self.clipboard_files.contains(&id)
+            && self.links[&id]
+                .remote
+                .as_ref()
+                .is_some_and(|r| r.clipboard_files)
+    }
+
     fn can_handoff(&self, id: Id) -> bool {
         self.shares_clipboard(id) && self.links[&id].remote.as_ref().is_some_and(|r| r.handoff)
     }
@@ -261,6 +275,7 @@ impl Peers {
             return None;
         }
         let enabled = self.can_handoff(id);
+        let files = self.shares_files(id);
         let link = self.links.get_mut(&id)?;
         match step {
             Step::Start { size } | Step::Handoff { size, .. } => {
@@ -295,7 +310,7 @@ impl Peers {
                 }
                 let counter = download.counter;
                 let content = download.finish().filter(|content| {
-                    counter.is_none() || (enabled && matches!(content, Content::Text(_)))
+                    counter.is_none() || (enabled && (files || matches!(content, Content::Text(_))))
                 });
                 link.queue(Message::Transfer(Step::Done(content.is_some())));
                 content.map(|content| match counter {

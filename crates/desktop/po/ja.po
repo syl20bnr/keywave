@@ -510,6 +510,9 @@ msgstr "直接切り替え"
 msgid "Share clipboard text when switching"
 msgstr "切り替え時にクリップボードのテキストを共有"
 
+msgid "Include files and images when switching"
+msgstr "切り替え時にファイルと画像を含める"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "両方のコンピュータで有効にしてください。コピーしたテキストにパスワードが含まれることがあります。"
 

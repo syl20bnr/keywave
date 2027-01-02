@@ -510,6 +510,9 @@ msgstr "Przełącz bezpośrednio"
 msgid "Share clipboard text when switching"
 msgstr "Udostępniaj tekst schowka przy przełączaniu"
 
+msgid "Include files and images when switching"
+msgstr "Uwzględniaj pliki i obrazy przy przełączaniu"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Włącz na obu komputerach. Skopiowany tekst może zawierać hasła."
 

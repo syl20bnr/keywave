@@ -24,7 +24,7 @@ use std::{
 };
 use tokio::sync::oneshot;
 use transfer::Download;
-pub use transfer::{Content, LIMIT as TRANSFER_LIMIT, file_name};
+pub use transfer::{Content, FILES as TRANSFER_FILES, LIMIT as TRANSFER_LIMIT, file_name};
 use wire::{Hello, Message};
 use zeroize::Zeroizing;
 
@@ -101,7 +101,7 @@ pub enum Event {
     Received(Id, Packet),
     /// Another computer sent its clipboard.
     Transfer(Id, Content),
-    /// A snapshot for one specific switch. Never save it as a manual transfer.
+    /// A snapshot for one specific switch. Check the route before applying it.
     Handoff(Id, u64, Content),
     /// Whether the other computer took our clipboard.
     Sent(Id, bool),
@@ -178,6 +178,7 @@ impl Mesh {
             discovery_key,
             HashSet::new(),
             HashSet::new(),
+            HashSet::new(),
         )
     }
 
@@ -188,12 +189,14 @@ impl Mesh {
         discovery_key: &DiscoveryKey,
         outbound_only: HashSet<Id>,
         clipboard: HashSet<Id>,
+        clipboard_files: HashSet<Id>,
     ) -> Result<Self, String> {
         let (mut mesh, stop) = Self::new(secret, name, trusted, discovery_key)?;
         {
             let mut peers = mesh.hub.peers.lock().unwrap();
             peers.outbound_only = outbound_only;
             peers.clipboard = clipboard;
+            peers.clipboard_files = clipboard_files;
         }
         let hub = mesh.hub.clone();
         let runtime = tokio::runtime::Builder::new_current_thread()
@@ -249,6 +252,7 @@ impl Mesh {
                 trusted: trusted.into_iter().collect(),
                 outbound_only: HashSet::new(),
                 clipboard: HashSet::new(),
+                clipboard_files: HashSet::new(),
                 links: HashMap::new(),
             }),
         });
@@ -318,6 +322,7 @@ impl Mesh {
             peers.trusted.remove(&id);
             peers.outbound_only.remove(&id);
             peers.clipboard.remove(&id);
+            peers.clipboard_files.remove(&id);
             // Drop the session and all unsent data. Discovery will establish
             // a new, unapproved connection if this peer is still nearby.
             if let Some(link) = peers.links.get_mut(&id) {
@@ -359,6 +364,7 @@ struct Peers {
     trusted: HashSet<Id>,
     outbound_only: HashSet<Id>,
     clipboard: HashSet<Id>,
+    clipboard_files: HashSet<Id>,
     links: HashMap<Id, Link>,
 }
 
@@ -410,6 +416,7 @@ impl Peers {
                 trusted,
                 receive_only: trusted && self.outbound_only.contains(&id),
                 clipboard: trusted && self.clipboard.contains(&id),
+                clipboard_files: trusted && self.clipboard_files.contains(&id),
                 handoff: trusted && self.clipboard.contains(&id),
                 transfer: trusted,
                 layout: trusted,

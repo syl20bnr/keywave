@@ -510,6 +510,9 @@ msgstr "Közvetlen váltás"
 msgid "Share clipboard text when switching"
 msgstr "Vágólap szövegének megosztása váltáskor"
 
+msgid "Include files and images when switching"
+msgstr "Fájlok és képek megosztása váltáskor"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Mindkét gépen kapcsolja be. A másolt szöveg jelszavakat is tartalmazhat."
 

@@ -510,6 +510,9 @@ msgstr "Acesso direto"
 msgid "Share clipboard text when switching"
 msgstr "Partilhar o texto da área de transferência ao mudar"
 
+msgid "Include files and images when switching"
+msgstr "Incluir arquivos e imagens ao alternar"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Ative nos dois computadores. O texto copiado pode incluir palavras-passe."
 

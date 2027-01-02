@@ -510,6 +510,9 @@ msgstr "Переключить напрямую"
 msgid "Share clipboard text when switching"
 msgstr "Передавать текст буфера обмена при переключении"
 
+msgid "Include files and images when switching"
+msgstr "Включать файлы и изображения при переключении"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Включите на обоих компьютерах. Скопированный текст может содержать пароли."
 

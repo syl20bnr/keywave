@@ -510,6 +510,9 @@ msgstr "Перемкнути напряму"
 msgid "Share clipboard text when switching"
 msgstr "Передавати текст буфера обміну під час перемикання"
 
+msgid "Include files and images when switching"
+msgstr "Включати файли та зображення під час перемикання"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Увімкніть на обох комп’ютерах. Скопійований текст може містити паролі."
 

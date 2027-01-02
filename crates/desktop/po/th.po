@@ -510,6 +510,9 @@ msgstr "สลับโดยตรง"
 msgid "Share clipboard text when switching"
 msgstr "แชร์ข้อความในคลิปบอร์ดเมื่อสลับ"
 
+msgid "Include files and images when switching"
+msgstr "รวมไฟล์และรูปภาพเมื่อสลับเครื่อง"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "เปิดใช้บนทั้งสองเครื่อง ข้อความที่คัดลอกอาจมีรหัสผ่าน"
 

@@ -510,6 +510,9 @@ msgstr "Chuyển trực tiếp"
 msgid "Share clipboard text when switching"
 msgstr "Chia sẻ văn bản đã sao chép khi chuyển"
 
+msgid "Include files and images when switching"
+msgstr "Bao gồm tệp và hình ảnh khi chuyển máy"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Bật trên cả hai máy tính. Văn bản đã sao chép có thể chứa mật khẩu."
 

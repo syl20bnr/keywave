@@ -58,6 +58,7 @@
   {"action":"assert","role":"Button","name":"Save changes","disabled":true},
   {"action":"click","role":"Tab","name":"Peers"},
   {"action":"assert","role":"Checkbox","name":"Share clipboard text when switching"},
+  {"action":"assert","role":"Checkbox","name":"Include files and images when switching"},
   {"action":"click","role":"Tab","name":"Selected"},
   {"action":"assert","role":"Button","name":"Change folder…"},
   {"action":"click","role":"Tab","name":"Days"},

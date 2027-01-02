@@ -510,6 +510,9 @@ msgstr "바로 전환"
 msgid "Share clipboard text when switching"
 msgstr "전환할 때 클립보드 텍스트 공유"
 
+msgid "Include files and images when switching"
+msgstr "전환 시 파일 및 이미지 포함"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "두 컴퓨터 모두에서 켜십시오. 복사한 텍스트에 암호가 있을 수 있습니다."
 

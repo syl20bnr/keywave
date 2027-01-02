@@ -62,6 +62,8 @@ In **Settings → Peers**, select a trusted computer and choose a direct shortcu
 
 **Share clipboard text when switching** is off by default. Enable it on both computers for each pair you want to use. Switching sends a single snapshot of plain text within the 64 MiB transfer limit (8 KiB with older versions) to the destination. Switching back to the computer with your keyboard brings back the other computer’s clipboard text, even with one-way control. Update both computers for this to work. Keywave skips empty text and text containing a Discovery Key prefix. Other copied secrets, including passwords, can still reach the other computer and its clipboard history. Clipboard access depends on OS and compositor support.
 
+To send copied files and images automatically, check **Include files and images when switching** for the peer on both computers. This also enables text sharing. Existing text-only settings stay text-only. Keywave sends regular files of any type, including files with no extension, up to 1,000 files and 64 MiB total including metadata. A selection containing a folder cannot be sent. Files and images go to the [clipboard folder](#send-the-clipboard) and are ready to paste. Switched text stays on the clipboard without a saved copy. Wait for large transfers to finish before switching again.
+
 The icon shows a **K** over a sound wave. A right arrow means sending and a left arrow means receiving. Hover where supported to see the destination or source. Turn off **Show input direction in the tray** to keep the normal icon during sharing.
 
 Under **Settings → Style**, turn **Monochrome tray icon** on for a single-color symbol or off for the colored tile. Choose **Save changes** to apply it. Omarchy and macOS default to monochrome. Windows and other Linux desktops default to color. When sharing pauses, the monochrome icon shows a pause badge and the colored wave turns gray.
@@ -86,7 +88,7 @@ When several computers can receive the clipboard, all are selected at first. Pre
 
 Keywave sends copied text, an image or files up to 64 MB in total. It refuses folders and text that contains a Discovery Key. Anything else you copied goes out as it is, including passwords. The clipboard travels over the same encrypted connection as your input, only to paired computers.
 
-A received clipboard is ready to paste. It is also saved under a new name in **Downloads/Keywave**, readable only by your user on macOS and Linux. To choose another place, use **Change folder…** in **Settings → Peers**, shown when **Send clipboard to** is **All** or **Selected**. A computer set to **None** can still receive clipboards, and saves them in the same folder. A computer accepts clipboards only from paired computers. **Allow this computer to control mine** can stay off.
+A received clipboard is ready to paste. It is also saved under a new name in **Downloads/Keywave**, readable only by your user on macOS and Linux. To choose another place, use **Change folder…** in **Settings → Peers**, shown when **Send clipboard to** is **All** or **Selected**, or automatic file sharing is enabled. A computer set to **None** can still receive clipboards, and saves them in the same folder. A computer accepts clipboards only from paired computers. **Allow this computer to control mine** can stay off.
 
 **Open clipboard folder** in the tray menu opens that folder.
 

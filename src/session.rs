@@ -594,6 +594,12 @@ impl Session {
                     .filter(|(_, r)| r.clipboard)
                     .map(|(id, _)| *id)
                     .collect(),
+                controls
+                    .rules
+                    .iter()
+                    .filter(|(_, r)| r.clipboard_files && r.clipboard)
+                    .map(|(id, _)| *id)
+                    .collect(),
             )
             .map(Network::Mesh)
         };
@@ -1016,15 +1022,23 @@ impl Session {
                 return;
             }
             Event::Handoff(sender, counter, content) => {
-                if let relay_links::Content::Text(text) = content {
-                    self.clipboard.snapshot(sender, counter, text);
+                if let Some(token) = self.clipboard.accept(sender, counter) {
+                    match content {
+                        Content::Text(text) => self.clipboard.write(text),
+                        other => self.outbox.save(
+                            self.peer_name(sender),
+                            other,
+                            self.router.state.preferences.clipboard_folder(),
+                            Some(token),
+                        ),
+                    }
                 }
                 return;
             }
             Event::Transfer(sender, content) => {
                 let from = self.peer_name(sender);
                 let folder = self.router.state.preferences.clipboard_folder();
-                self.outbox.save(from, content, folder);
+                self.outbox.save(from, content, folder, None);
                 return;
             }
             Event::Sent(id, accepted) => {

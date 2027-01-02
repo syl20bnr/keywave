@@ -510,6 +510,9 @@ msgstr "直接切换"
 msgid "Share clipboard text when switching"
 msgstr "切换时共享剪贴板文本"
 
+msgid "Include files and images when switching"
+msgstr "切换时包含文件和图像"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "请在两台电脑上都启用。拷贝的文本可能包含密码。"
 

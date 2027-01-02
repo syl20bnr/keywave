@@ -510,6 +510,9 @@ msgstr "Skift direkte"
 msgid "Share clipboard text when switching"
 msgstr "Del tekst fra udklipsholderen ved skift"
 
+msgid "Include files and images when switching"
+msgstr "Medtag filer og billeder ved skift"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Slå til på begge computere. Kopieret tekst kan indeholde adgangskoder."
 

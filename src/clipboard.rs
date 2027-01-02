@@ -1,6 +1,6 @@
-//! Transfer a single text snapshot at a mutually approved handoff. Clipboard
+//! Transfer a single snapshot at a mutually approved handoff. Clipboard
 //! access can wait on another process, so keep it off the input loop.
-use relay_links::{ClipboardBuffer, ClipboardChunk, Content, Id, Mesh, TRANSFER_LIMIT};
+use relay_links::{ClipboardBuffer, ClipboardChunk, Content, Id, Mesh};
 use std::{
     sync::{
         Arc, Weak,
@@ -13,7 +13,7 @@ use zeroize::Zeroizing;
 type Text = Zeroizing<String>;
 
 enum Job {
-    Read,
+    Read { files: bool },
     Write(Text),
 }
 
@@ -39,22 +39,28 @@ impl Clipboard {
         self.route = route;
         self.incoming = ClipboardBuffer::default();
         self.received = false;
-        self.pending = matches!(route, Some((_, _, true))).then_some(Job::Read);
+        self.pending = matches!(route, Some((_, _, true))).then_some(Job::Read { files: false });
     }
 
     pub fn receive(&mut self, peer: Id, counter: u64, chunk: ClipboardChunk) {
         if self.route == Some((peer, counter, false))
             && let Some(text) = self.incoming.push(chunk)
+            && self.accept(peer, counter).is_some()
         {
-            self.snapshot(peer, counter, text);
+            self.pending = Some(Job::Write(text));
         }
     }
 
-    pub fn snapshot(&mut self, peer: Id, counter: u64, text: Text) {
-        if !self.received && self.route == Some((peer, counter, false)) {
-            self.received = true;
-            self.pending = Some(Job::Write(text));
+    pub fn accept(&mut self, peer: Id, counter: u64) -> Option<Weak<()>> {
+        if self.received || self.route != Some((peer, counter, false)) {
+            return None;
         }
+        self.received = true;
+        Some(Arc::downgrade(&self.token))
+    }
+
+    pub fn write(&mut self, text: Text) {
+        self.pending = Some(Job::Write(text));
     }
 
     pub fn poll(&mut self, mesh: &Mesh) {
@@ -62,13 +68,20 @@ impl Clipboard {
             self.worker = Worker::start();
         }
         let Some(worker) = &self.worker else { return };
-        if let Ok((token, text)) = worker.reads.try_recv()
+        if let Ok((token, content)) = worker.reads.try_recv()
             && token.strong_count() != 0
             && let Some((id, counter, true)) = self.route
         {
-            if !mesh.send_clipboard(id, counter, &text) {
-                mesh.handoff(id, counter, &Content::Text(text));
+            let sent =
+                matches!(&content, Content::Text(text) if mesh.send_clipboard(id, counter, text));
+            if !sent {
+                mesh.handoff(id, counter, &content);
             }
+        }
+        if let Some(Job::Read { files }) = &mut self.pending
+            && let Some((id, _, true)) = self.route
+        {
+            *files = mesh.shares_files(id);
         }
         if let Some(job) = self.pending.take()
             && let Err(TrySendError::Full((_, job))) =
@@ -81,7 +94,7 @@ impl Clipboard {
 
 struct Worker {
     jobs: SyncSender<(Weak<()>, Job)>,
-    reads: Receiver<(Weak<()>, Text)>,
+    reads: Receiver<(Weak<()>, Content)>,
 }
 
 impl Worker {
@@ -104,17 +117,11 @@ impl Worker {
                         continue;
                     };
                     match job {
-                        Job::Read => {
-                            if let Ok(text) = board.get_text() {
-                                let text = Zeroizing::new(text);
-                                if token.strong_count() != 0
-                                    && text.len() < TRANSFER_LIMIT
-                                    && !text.is_empty()
-                                    && !text.contains('\0')
-                                    && !text.contains("kw1_")
-                                {
-                                    let _ = done.send((token, text));
-                                }
+                        Job::Read { files } => {
+                            if let Ok(content) = crate::share::read(board, files)
+                                && token.strong_count() != 0
+                            {
+                                let _ = done.send((token, content));
                             }
                         }
                         Job::Write(text) if token.strong_count() != 0 => {
@@ -154,18 +161,33 @@ mod tests {
     }
 
     #[test]
+    fn a_bulk_snapshot_is_bound_to_one_switch_and_excludes_legacy_replays() {
+        let mut clipboard = Clipboard::default();
+        let id = [1; 32];
+        clipboard.route(Some((id, 4, false)));
+        assert!(clipboard.accept(id, 3).is_none());
+        assert!(clipboard.accept([2; 32], 4).is_none());
+        let token = clipboard.accept(id, 4).unwrap();
+        clipboard.receive(id, 4, hello());
+        assert!(clipboard.pending.is_none());
+        assert!(clipboard.accept(id, 4).is_none());
+        clipboard.route(None);
+        assert_eq!(token.strong_count(), 0);
+    }
+
+    #[test]
     fn read_once_and_cancel_on_route_change_even_if_the_counter_repeats() {
         let mut clipboard = Clipboard::default();
         let route = Some(([1; 32], 1, true));
         clipboard.route(route);
         let delayed = Arc::downgrade(&clipboard.token);
-        assert!(matches!(clipboard.pending.take(), Some(Job::Read)));
+        assert!(matches!(clipboard.pending.take(), Some(Job::Read { .. })));
         clipboard.route(route);
         clipboard.receive([1; 32], 1, hello());
         assert!(clipboard.pending.is_none());
         clipboard.route(None);
         clipboard.route(route);
         assert_eq!(delayed.strong_count(), 0);
-        assert!(matches!(clipboard.pending, Some(Job::Read)));
+        assert!(matches!(clipboard.pending, Some(Job::Read { .. })));
     }
 }

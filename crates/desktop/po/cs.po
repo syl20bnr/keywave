@@ -510,6 +510,9 @@ msgstr "Přepnout přímo"
 msgid "Share clipboard text when switching"
 msgstr "Při přepnutí sdílet text schránky"
 
+msgid "Include files and images when switching"
+msgstr "Při přepnutí zahrnout soubory a obrázky"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Zapněte na obou počítačích. Zkopírovaný text může obsahovat hesla."
 

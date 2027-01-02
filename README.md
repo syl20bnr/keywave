@@ -30,7 +30,7 @@
 
 Copy text, an image, or files. Press <kbd>F7</kbd> to choose who gets your clipboard, then <kbd>Enter</kbd> to send. Paste as usual.
 
-Clipboard sharing is off by default. [Choose which computers can receive your clipboard](docs/guide.md#send-the-clipboard) to get started.
+You can also [share text, files and images when switching](docs/guide.md#make-the-switch-yours). Clipboard sharing is off by default. [Choose which computers can receive your clipboard](docs/guide.md#send-the-clipboard) to get started.
 
 <p align="center">
   <img src="brand/clipboard.webp" width="100%" alt="Animation: F7 opens a list of computers on Studio. Choosing Zenith sends it a copied picture.">

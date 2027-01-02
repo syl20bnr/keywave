@@ -97,6 +97,44 @@ async fn encrypted_links_require_both_approvals_then_preserve_order() {
 }
 
 #[tokio::test]
+async fn switch_files_need_both_file_permissions_in_addition_to_text() {
+    for mutual in [false, true] {
+        let (a, b) = pair();
+        for (local, remote) in [(&a, &b), (&b, &a)] {
+            local.trust(remote.id(), true);
+            let mut peers = local.hub.peers.lock().unwrap();
+            peers.clipboard.insert(remote.id());
+            if mutual || local.id() == a.id() {
+                peers.clipboard_files.insert(remote.id());
+            }
+        }
+        open(&a, &b, b.hub.alias).await;
+        for peer in [&a, &b] {
+            assert!(matches!(
+                next(peer).await,
+                Event::Peer {
+                    clipboard: true,
+                    ..
+                }
+            ));
+        }
+        assert_eq!(a.shares_files(b.id()), mutual);
+        assert_eq!(b.shares_files(a.id()), mutual);
+        let files = Content::Files(vec![
+            ("data.xyz".into(), (0..=255).cycle().take(90_000).collect()),
+            ("empty".into(), vec![]),
+        ]);
+        let image = Content::Image(vec![7; 8193]);
+        assert_eq!(a.handoff(b.id(), 2, &files), mutual);
+        assert_eq!(b.handoff(a.id(), 3, &image), mutual);
+        if mutual {
+            assert_eq!(next(&b).await, Event::Handoff(a.id(), 2, files));
+            assert_eq!(next(&a).await, Event::Handoff(b.id(), 3, image));
+        }
+    }
+}
+
+#[tokio::test]
 async fn clipboard_needs_both_opt_ins_but_input_can_be_one_way() {
     for mutual in [false, true] {
         let (a, b) = pair();

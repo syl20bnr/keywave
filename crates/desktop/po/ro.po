@@ -510,6 +510,9 @@ msgstr "Comută direct"
 msgid "Share clipboard text when switching"
 msgstr "Partajează textul din clipboard la comutare"
 
+msgid "Include files and images when switching"
+msgstr "Include fișiere și imagini la comutare"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Activează pe ambele computere. Textul copiat poate conține parole."
 

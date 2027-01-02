@@ -49,6 +49,7 @@ pub struct Rule {
     pub receive: bool,
     pub speed: u16,
     pub clipboard: bool,
+    pub clipboard_files: bool,
     pub send: bool,
 }
 
@@ -59,6 +60,7 @@ impl Default for Rule {
             receive: true,
             speed: 100,
             clipboard: false,
+            clipboard_files: false,
             send: false,
         }
     }
@@ -152,6 +154,7 @@ struct StoredRule {
     receive: bool,
     speed: u16,
     clipboard: bool,
+    clipboard_files: bool,
     send: bool,
     key: Option<Shortcut>,
 }
@@ -259,6 +262,7 @@ impl From<Rule> for StoredRule {
             receive: rule.receive,
             speed: rule.speed,
             clipboard: rule.clipboard,
+            clipboard_files: rule.clipboard_files,
             send: rule.send,
             key: rule.shortcut,
         }
@@ -277,6 +281,7 @@ impl TryFrom<StoredRule> for Rule {
             receive: stored.receive,
             speed: stored.speed,
             clipboard: stored.clipboard,
+            clipboard_files: stored.clipboard_files,
             send: stored.send,
         })
     }
@@ -344,6 +349,26 @@ mod tests {
         );
         assert_eq!(saved["rules"][0][1]["shortcut"], 11);
         assert_eq!(saved["rules"][1][1]["shortcut"], json!(null));
+    }
+
+    #[test]
+    fn file_sharing_requires_a_separate_opt_in() {
+        let mut controls: Controls = serde_json::from_value(json!({
+            "rules": [[vec![1; 32], {"clipboard": true}]]
+        }))
+        .unwrap();
+        let id = [1; 32];
+        let rule = controls.rule(id);
+        assert!(rule.clipboard && !rule.clipboard_files);
+        controls.set_rule(
+            id,
+            Rule {
+                clipboard_files: true,
+                ..rule
+            },
+        );
+        let saved = serde_json::to_value(&controls).unwrap();
+        assert_eq!(serde_json::from_value::<Controls>(saved).unwrap(), controls);
     }
 
     #[test]

@@ -510,6 +510,9 @@ msgstr "Beralih langsung"
 msgid "Share clipboard text when switching"
 msgstr "Bagikan teks papan klip saat beralih"
 
+msgid "Include files and images when switching"
+msgstr "Sertakan berkas dan gambar saat beralih"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Aktifkan di kedua komputer. Teks yang disalin dapat berisi kata sandi."
 

@@ -193,11 +193,18 @@ impl Panel {
             Recipients::All => tr_with("{} sends what you copied to any of your trusted computers. If several are connected, a list asks which one, or all of them.", c.share),
             Recipients::Selected => tr_with("{} sends what you copied only to the computers you check here. If several of them are connected, a list asks which one, or all of them.", c.share),
         };
-        card = card.child(Label::caption(behavior).color(FAINT));
+        // "None" only disables the manual shortcut. Its usual explanation
+        // would be misleading when a switch still sends a snapshot.
+        if c.recipients != Recipients::None || !c.rules.iter().any(|(_, r)| r.clipboard) {
+            card = card.child(Label::caption(behavior).color(FAINT));
+        }
         // Without the choice of a folder there is nothing to say about it, but
         // never hide that Keywave deletes files.
         let sends = c.recipients != Recipients::None;
-        if !sends && self.draft.clipboard_expiry.is_none() {
+        if !sends
+            && !c.rules.iter().any(|(_, r)| r.clipboard_files)
+            && self.draft.clipboard_expiry.is_none()
+        {
             return shimmer(Surface::new().padding(Size::Lg).child(card));
         }
         if c.recipients == Recipients::Selected {
@@ -354,7 +361,30 @@ impl Panel {
             .child(
                 Checkbox::new(format!("clipboard-{id:?}"), r.clipboard)
                     .label(tr("Share clipboard text when switching"))
-                    .on_change(move |clipboard| Message::Rule(id, Rule { clipboard, ..r })),
+                    .on_change(move |clipboard| {
+                        Message::Rule(
+                            id,
+                            Rule {
+                                clipboard,
+                                clipboard_files: clipboard && r.clipboard_files,
+                                ..r
+                            },
+                        )
+                    }),
+            )
+            .child(
+                Checkbox::new(format!("clipboard-files-{id:?}"), r.clipboard_files)
+                    .label(tr("Include files and images when switching"))
+                    .on_change(move |clipboard_files| {
+                        Message::Rule(
+                            id,
+                            Rule {
+                                clipboard: clipboard_files || r.clipboard,
+                                clipboard_files,
+                                ..r
+                            },
+                        )
+                    }),
             )
             .child(
                 Label::caption(tr(

@@ -510,6 +510,9 @@ msgstr "Vaihda suoraan"
 msgid "Share clipboard text when switching"
 msgstr "Jaa leikepöydän teksti vaihdettaessa"
 
+msgid "Include files and images when switching"
+msgstr "Sisällytä tiedostot ja kuvat vaihdettaessa"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Ota käyttöön molemmilla tietokoneilla. Kopioitu teksti voi sisältää salasanoja."
 

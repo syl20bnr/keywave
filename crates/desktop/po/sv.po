@@ -510,6 +510,9 @@ msgstr "Byt direkt"
 msgid "Share clipboard text when switching"
 msgstr "Dela urklippstext vid byte"
 
+msgid "Include files and images when switching"
+msgstr "Inkludera filer och bilder vid byte"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Slå på detta på båda datorerna. Kopierad text kan innehålla lösenord."
 

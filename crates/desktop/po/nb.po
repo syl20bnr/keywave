@@ -510,6 +510,9 @@ msgstr "Bytt direkte"
 msgid "Share clipboard text when switching"
 msgstr "Del tekst fra utklippstavlen ved bytte"
 
+msgid "Include files and images when switching"
+msgstr "Ta med filer og bilder ved bytte"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Slå på dette på begge datamaskinene. Kopiert tekst kan inneholde passord."
 

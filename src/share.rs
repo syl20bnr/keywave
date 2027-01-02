@@ -5,11 +5,12 @@ use crate::received::Received;
 use arboard::{Clipboard, ImageData};
 use keywave::{Id, Preferences};
 use relay_desktop::tr_with;
-use relay_links::{Content, TRANSFER_LIMIT};
+use relay_links::{Content, TRANSFER_FILES, TRANSFER_LIMIT};
+use std::sync::Weak;
 use std::{
     borrow::Cow,
     fs::{self, File},
-    io::{self, Cursor, Write},
+    io::{self, Cursor, Read, Write},
     path::{Path, PathBuf},
     sync::mpsc::{self, Receiver, Sender, SyncSender},
     thread,
@@ -25,6 +26,7 @@ enum Job {
         from: String,
         content: Content,
         folder: PathBuf,
+        switch: Option<Weak<()>>,
     },
     /// Delete the saved ones that are older than this.
     Clean(Duration),
@@ -62,18 +64,31 @@ impl Share {
                 }
                 let outcome = match job {
                     Job::Read(peers) => {
-                        let read = board.as_mut().map_or(Err(UNAVAILABLE), read);
+                        let read = board
+                            .as_mut()
+                            .map_or(Err(UNAVAILABLE), |board| read(board, true));
                         Outcome::Read(peers, read)
                     }
                     Job::Save {
                         from,
                         content,
                         folder,
+                        switch,
                     } => {
+                        let stale = || {
+                            switch
+                                .as_ref()
+                                .is_some_and(|token| token.strong_count() == 0)
+                        };
+                        if stale() {
+                            continue;
+                        }
                         let saved = save(&folder, &from, &content);
                         // A full disk still leaves something to paste.
                         let paths = saved.as_deref().unwrap_or_default();
-                        if let Some(board) = &mut board {
+                        if !stale()
+                            && let Some(board) = &mut board
+                        {
                             write(board, &content, paths);
                         }
                         received.add(paths);
@@ -106,11 +121,12 @@ impl Share {
         let _ = self.jobs.send(Job::Read(peers));
     }
 
-    pub fn save(&self, from: String, content: Content, folder: PathBuf) {
+    pub fn save(&self, from: String, content: Content, folder: PathBuf, switch: Option<Weak<()>>) {
         let _ = self.jobs.send(Job::Save {
             from,
             content,
             folder,
+            switch,
         });
     }
 
@@ -134,10 +150,11 @@ const FOLDER: &str = "Folders cannot be sent. Copy the files inside.";
 const UNREADABLE: &str = "Could not read the copied files.";
 const DISCOVERY_KEY: &str = "Discovery Keys cannot be sent.";
 
-fn read(board: &mut Clipboard) -> Result<Content, &'static str> {
+pub(crate) fn read(board: &mut Clipboard, files: bool) -> Result<Content, &'static str> {
     // File managers also offer names as text and icons as images. Office
     // applications offer a picture of their text.
-    if let Ok(paths) = board.get().file_list()
+    if files
+        && let Ok(paths) = board.get().file_list()
         && !paths.is_empty()
     {
         return read_files(&paths);
@@ -145,6 +162,9 @@ fn read(board: &mut Clipboard) -> Result<Content, &'static str> {
     if let Ok(text) = board.get_text()
         && !text.is_empty()
     {
+        if text.contains('\0') {
+            return Err(EMPTY);
+        }
         if text.contains("kw1_") {
             return Err(DISCOVERY_KEY);
         }
@@ -153,14 +173,21 @@ fn read(board: &mut Clipboard) -> Result<Content, &'static str> {
         }
         return Ok(Content::Text(text.into()));
     }
+    if !files {
+        return Err(EMPTY);
+    }
     let image = board.get_image().map_err(|_| EMPTY)?;
     encode(&image).ok_or(UNAVAILABLE)
 }
 
 fn read_files(paths: &[PathBuf]) -> Result<Content, &'static str> {
-    let mut size = 0;
+    if paths.len() > TRANSFER_FILES {
+        return Err(TOO_LARGE);
+    }
+    let mut remaining = TRANSFER_LIMIT as u64;
+    let mut files = Vec::with_capacity(paths.len());
     for path in paths {
-        let data = fs::metadata(path).map_err(|_| UNREADABLE)?;
+        let data = fs::symlink_metadata(path).map_err(|_| UNREADABLE)?;
         if data.is_dir() {
             return Err(FOLDER);
         }
@@ -168,17 +195,26 @@ fn read_files(paths: &[PathBuf]) -> Result<Content, &'static str> {
         if !data.is_file() {
             return Err(UNREADABLE);
         }
-        size += data.len();
-        if size >= TRANSFER_LIMIT as u64 {
+        if data.len() >= remaining {
             return Err(TOO_LARGE);
         }
+        // A file can grow after the metadata check.
+        let mut bytes = Vec::with_capacity(data.len() as usize);
+        File::open(path)
+            .and_then(|file| file.take(remaining).read_to_end(&mut bytes))
+            .map_err(|_| UNREADABLE)?;
+        remaining -= bytes.len() as u64;
+        if remaining == 0 {
+            return Err(TOO_LARGE);
+        }
+        let name = path
+            .file_name()
+            .ok_or(UNREADABLE)?
+            .to_string_lossy()
+            .into_owned();
+        files.push((name, bytes));
     }
-    let read = |path: &PathBuf| {
-        let name = path.file_name()?.to_string_lossy().into_owned();
-        Some((name, fs::read(path).ok()?))
-    };
-    let files: Option<Vec<_>> = paths.iter().map(read).collect();
-    files.map(Content::Files).ok_or(UNREADABLE)
+    Ok(Content::Files(files))
 }
 
 fn encode(image: &ImageData) -> Option<Content> {
@@ -319,6 +355,15 @@ mod tests {
         assert_eq!(read_files(std::slice::from_ref(&file)), Ok(expected));
         assert_eq!(read_files(&[file, dir.path().into()]), Err(FOLDER));
         assert_eq!(read_files(&[dir.path().join("gone")]), Err(UNREADABLE));
+        let binary = dir.path().join("binary");
+        fs::write(&binary, [0, 255, 13, 10]).unwrap();
+        let content = read_files(std::slice::from_ref(&binary)).unwrap();
+        let paths = save(dir.path(), "Studio", &content).unwrap();
+        assert_eq!(fs::read(&paths[0]).unwrap(), [0, 255, 13, 10]);
+        assert_eq!(
+            read_files(&vec![binary; TRANSFER_FILES + 1]),
+            Err(TOO_LARGE)
+        );
         let large = dir.path().join("large");
         File::create(&large)
             .unwrap()

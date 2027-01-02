@@ -510,6 +510,9 @@ msgstr "Doğrudan geç"
 msgid "Share clipboard text when switching"
 msgstr "Geçişte pano metnini paylaş"
 
+msgid "Include files and images when switching"
+msgstr "Geçiş sırasında dosyaları ve resimleri dahil et"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "İki bilgisayarda da açın. Kopyalanan metin parola içerebilir."
 

@@ -510,6 +510,9 @@ msgstr "Απευθείας εναλλαγή"
 msgid "Share clipboard text when switching"
 msgstr "Κοινή χρήση κειμένου προχείρου κατά την εναλλαγή"
 
+msgid "Include files and images when switching"
+msgstr "Συμπερίληψη αρχείων και εικόνων κατά την εναλλαγή"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Ενεργοποιήστε το και στους δύο υπολογιστές. Το κείμενο που αντιγράψατε μπορεί να περιέχει συνθηματικά."
 

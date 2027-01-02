@@ -510,6 +510,9 @@ msgstr "Direct wisselen"
 msgid "Share clipboard text when switching"
 msgstr "Deel klembordtekst bij wisselen"
 
+msgid "Include files and images when switching"
+msgstr "Bestanden en afbeeldingen meenemen bij het wisselen"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "Zet dit op beide computers aan. Gekopieerde tekst kan wachtwoorden bevatten."
 

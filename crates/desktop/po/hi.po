@@ -510,6 +510,9 @@ msgstr "सीधे बदलें"
 msgid "Share clipboard text when switching"
 msgstr "बदलने पर क्लिपबोर्ड का टेक्स्ट शेयर करें"
 
+msgid "Include files and images when switching"
+msgstr "स्विच करते समय फ़ाइलें और इमेज शामिल करें"
+
 msgid "Enable on both computers. Copied text can include passwords."
 msgstr "इसे दोनों कंप्यूटर पर चालू करें। कॉपी किए गए टेक्स्ट में पासवर्ड हो सकते हैं।"
 
